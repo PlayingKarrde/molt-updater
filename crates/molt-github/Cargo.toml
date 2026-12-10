@@ -13,3 +13,5 @@ workspace = true
 
 [dependencies]
 molt-core.workspace = true
+tokio-util.workspace = true
+serde.workspace = true
