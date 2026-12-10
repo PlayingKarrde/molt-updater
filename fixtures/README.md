@@ -1,5 +1,8 @@
 # Golden fixtures
 
+> Molt reproduces these fixtures exactly, except for the deliberate departures in
+> [`docs/decisions/D8-parity-deviations.md`](../docs/decisions/D8-parity-deviations.md).
+
 Behaviour specification for the Rust ports (WP-S1 to S5). Every file here is the recorded output of
 **git-updater's own JavaScript** for a deterministic set of inputs. The Rust code must reproduce it exactly,
 bugs included. Where JS behaviour looks wrong it is listed under [Suspicious behaviour](#suspicious-behaviour)
