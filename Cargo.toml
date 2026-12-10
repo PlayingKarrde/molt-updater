@@ -1,8 +1,9 @@
 [workspace]
 resolver = "3"
 members = ["crates/*", "apps/*"]
-# Toolkit spikes (O2) are standalone projects with heavy GUI dependencies.
-exclude = ["spikes"]
+# Toolkit spikes (O2) and the design reference screen (U2) are standalone projects
+# with heavy GUI dependencies.
+exclude = ["spikes", "design"]
 
 [workspace.package]
 version = "0.0.0"

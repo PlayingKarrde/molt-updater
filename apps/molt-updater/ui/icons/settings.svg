@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="16" height="16">
+  <!-- Molt status/UI icon: 16 grid, 1.5 stroke, round caps and joins, black (tinted with `colorize`). -->
+  <g fill="none" stroke="#000" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M14.20 7.18 L14.20 8.82 L12.25 9.76 L11.65 10.80 L11.80 12.96 L10.39 13.77 L8.60 12.56 L7.40 12.56 L5.61 13.77 L4.20 12.96 L4.35 10.80 L3.75 9.76 L1.80 8.82 L1.80 7.18 L3.75 6.24 L4.35 5.20 L4.20 3.04 L5.61 2.23 L7.40 3.44 L8.60 3.44 L10.39 2.23 L11.80 3.04 L11.65 5.20 L12.25 6.24 Z"/>
+    <circle cx="8" cy="8" r="2"/>
+  </g>
+</svg>

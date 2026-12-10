@@ -1,0 +1,17 @@
+[package]
+name = "molt-design-reference"
+version = "0.0.0"
+edition = "2024"
+publish = false
+license = "MIT"
+description = "U2 reference screen: the main window drawn only with theme.slint and the icon set"
+
+[dependencies]
+slint = "=1.19.1"
+png = "0.18"
+
+[build-dependencies]
+slint-build = "=1.19.1"
+
+# Standalone project: excluded from the root workspace.
+[workspace]

@@ -1,0 +1,204 @@
+// Molt Updater design tokens (WP-U2).
+//
+// One `export global Theme` that every custom component reads. Standard widgets keep the
+// platform style (Fluent on Windows and Linux, Cupertino on macOS); these tokens are
+// tuned to sit next to them. Every colour is `dark ? <dark> : <light>` and is
+// contrast-checked by design/tools/contrast.py (results in design/contrast.md).
+//
+// Keep the colour lines in the exact form
+//     out property <color> name: dark ? #RRGGBB : #RRGGBB;
+// because the contrast script parses them. Run it after every change:
+//     python3 design/tools/contrast.py --write design/contrast.md
+//
+// How O7 wires it (see design/README.md):
+//   - Theme.mode: the user's "Appearance" setting (System / Light / Dark). Theme applies
+//     it to `Palette.color-scheme` itself, so the standard widgets follow too.
+//   - Theme.reduced-motion: from the OS probe (Slint's MotionPreference on Windows,
+//     O7's probe on macOS and Linux). Every duration below collapses when it is true.
+
+import { Palette } from "std-widgets.slint";
+
+export enum ThemeMode { system, light, dark }
+
+// The colour roles named by docs/ux/row-states.md.
+export enum StatusRole { muted, working, success, info, warning, danger, accent }
+
+export global Theme {
+    // ---------------------------------------------------------------- scheme
+    // The user's Appearance setting. Changing it also forces the standard widgets'
+    // palette, and "System" hands the palette back to the OS (ColorScheme.unknown).
+    in-out property <ThemeMode> mode: ThemeMode.system;
+    changed mode => {
+        Palette.color-scheme = mode == ThemeMode.light ? ColorScheme.light
+            : mode == ThemeMode.dark ? ColorScheme.dark : ColorScheme.unknown;
+    }
+    // Read the scheme back from the resolved palette, not from Palette.color-scheme: after
+    // a reset to `unknown` only the resolved colours still follow the OS. Works for
+    // Fluent, Cupertino and any other style with a light/dark background.
+    property <color> palette-background: Palette.background;
+    out property <bool> dark: palette-background.to-hsv().value < 0.5;
+
+    // ---------------------------------------------------------------- surfaces
+    // sunken: sidebar and status bar. base: toolbar, table, details pane.
+    // raised: toasts, menus, popovers, sheets and dialogs.
+    out property <color> surface-sunken: dark ? #202020 : #F3F3F3;
+    out property <color> surface: dark ? #272727 : #FBFBFB;
+    out property <color> surface-raised: dark ? #2E2E2E : #FFFFFF;
+    out property <color> row-hover: dark ? #313131 : #F0F0F0;
+    out property <color> row-selected: dark ? #1C3A55 : #E2ECF7;
+    out property <color> row-selected-hover: dark ? #22435F : #DAE6F5;
+    out property <color> badge: dark ? #3A3A3A : #EAEAEA;
+    out property <color> code-block: dark ? #1E1E1E : #F0F0F0;
+    out property <color> scrim: dark ? #00000099 : #00000066;
+
+    // ---------------------------------------------------------------- text
+    out property <color> text: dark ? #F3F3F3 : #1B1B1B;
+    out property <color> text-secondary: dark ? #C8C8C8 : #545454;
+    // Placeholders and muted text that carries information (owner, ages, help text).
+    out property <color> text-tertiary: dark ? #ADADAD : #616161;
+    // Exempt from contrast (WCAG 1.4.3); a disabled control's reason text uses text-secondary.
+    out property <color> text-disabled: dark ? #6E6E6E : #A3A3A3;
+    out property <color> text-on-accent: dark ? #000000 : #FFFFFF;
+    out property <color> link: dark ? #60CDFF : #005FB8;
+
+    // ---------------------------------------------------------------- lines
+    // border: decorative dividers (no contrast requirement).
+    // border-strong: input, checkbox and chip outlines (3:1, WCAG 1.4.11).
+    out property <color> border: dark ? #3B3B3B : #E0E0E0;
+    out property <color> border-strong: dark ? #8F8F8F : #7A7A7A;
+
+    // ---------------------------------------------------------------- accent and focus
+    // The Fluent default accent, so custom controls match the standard primary button.
+    out property <color> accent: dark ? #60CDFF : #005FB8;
+    out property <color> accent-hover: dark ? #7CD6FF : #0A6BC7;
+    out property <color> accent-subtle: dark ? #1C3A55 : #E2ECF7;
+    out property <color> focus-ring: dark ? #60CDFF : #005FB8;
+    out property <color> progress-track: dark ? #4D4D4D : #D4D4D4;
+
+    // ---------------------------------------------------------------- status roles
+    // Foreground (text and icon) colours. Status is never colour-only: each state also has
+    // an icon family (ui/icons) and words.
+    out property <color> muted: dark ? #C8C8C8 : #545454;
+    out property <color> working: dark ? #60CDFF : #005FB8;
+    out property <color> success: dark ? #6CCB5F : #0B6E0B;
+    out property <color> info: dark ? #4FD8C8 : #006C66;
+    out property <color> warning: dark ? #F2C14E : #8A5300;
+    out property <color> danger: dark ? #FF99A4 : #B8261A;
+    // Soft fills for banners, notices and toast icons' plates.
+    out property <color> info-subtle: dark ? #13393A : #DEF4F1;
+    out property <color> success-subtle: dark ? #213A1F : #DFF3DC;
+    out property <color> warning-subtle: dark ? #3F321A : #FBEFD5;
+    out property <color> danger-subtle: dark ? #46262A : #FBE5E7;
+
+    // ---------------------------------------------------------------- brand
+    // For the logo, About and first run only; the UI uses the roles above.
+    out property <color> brand-ink: dark ? #0A3236 : #0A3236;
+    out property <color> brand-shell: dark ? #5EEAD4 : #0F766E;
+
+    public pure function role-color(role: StatusRole) -> color {
+        if role == StatusRole.working { return working; }
+        if role == StatusRole.success { return success; }
+        if role == StatusRole.info { return info; }
+        if role == StatusRole.warning { return warning; }
+        if role == StatusRole.danger { return danger; }
+        if role == StatusRole.accent { return accent; }
+        return muted;
+    }
+    public pure function role-subtle(role: StatusRole) -> color {
+        if role == StatusRole.success { return success-subtle; }
+        if role == StatusRole.info { return info-subtle; }
+        if role == StatusRole.warning { return warning-subtle; }
+        if role == StatusRole.danger { return danger-subtle; }
+        if role == StatusRole.accent || role == StatusRole.working { return accent-subtle; }
+        return badge;
+    }
+
+    // ---------------------------------------------------------------- type
+    // 1rem is the window's default font size (14 px on every platform; O7 sets
+    // `default-font-size: 14px` on the window so layouts match docs/ux/window-sizing.md).
+    // System UI font everywhere (Segoe UI Variable, SF Pro, the desktop's sans).
+    out property <relative-font-size> font-caption: 0.8571rem;   // 12 px: badges, shortcut hints
+    out property <relative-font-size> font-label: 0.7857rem;     // 11 px semibold, caps: group headings
+    out property <relative-font-size> font-body: 1rem;           // 14 px: everything else
+    out property <relative-font-size> font-subtitle: 1.1429rem;  // 16 px semibold: pane sections, dialog titles
+    out property <relative-font-size> font-title: 1.4286rem;     // 20 px semibold: details-pane app name
+    out property <relative-font-size> font-display: 2rem;        // 28 px semibold: empty states, first run
+    out property <int> weight-regular: 400;
+    out property <int> weight-semibold: 600;
+    out property <int> weight-bold: 700;
+    out property <length> label-letter-spacing: 0.6px;
+    out property <string> font-mono: "monospace";
+
+    // ---------------------------------------------------------------- spacing (4 px grid)
+    out property <length> space-0-5: 2px;
+    out property <length> space-1: 4px;
+    out property <length> space-2: 8px;
+    out property <length> space-3: 12px;
+    out property <length> space-4: 16px;
+    out property <length> space-5: 20px;
+    out property <length> space-6: 24px;
+    out property <length> space-8: 32px;
+    out property <length> space-12: 48px;
+
+    // ---------------------------------------------------------------- radii
+    out property <length> radius-sm: 4px;    // badges, checkboxes, progress bars
+    out property <length> radius-md: 6px;    // buttons, chips' focus, rows' focus ring, nav items
+    out property <length> radius-lg: 8px;    // toasts, banners, menus, popovers, cards
+    out property <length> radius-xl: 12px;   // sheets and dialogs
+    out property <length> radius-pill: 14px; // chips (height 28)
+
+    // ---------------------------------------------------------------- elevation
+    // Slint drop shadows: blur, y offset, colour. Raised surfaces also get a 1 px border.
+    out property <length> shadow-menu-blur: 8px;
+    out property <length> shadow-menu-y: 2px;
+    out property <length> shadow-toast-blur: 16px;
+    out property <length> shadow-toast-y: 4px;
+    out property <length> shadow-sheet-blur: 32px;
+    out property <length> shadow-sheet-y: 8px;
+    out property <color> shadow: dark ? #00000080 : #00000029;
+
+    // ---------------------------------------------------------------- sizes
+    // From docs/ux/window-sizing.md and accessibility.md §6. No compact density: the
+    // spec fixes the row at 40 and asks for none.
+    out property <length> toolbar-height: 48px;
+    out property <length> statusbar-height: 28px;
+    out property <length> banner-height: 40px;
+    out property <length> header-height: 32px;
+    out property <length> row-height: 40px;
+    out property <length> group-header-height: 32px;
+    out property <length> nav-item-height: 28px;
+    out property <length> chip-height: 28px;
+    out property <length> row-button-height: 28px;
+    out property <length> toolbar-button-height: 32px;
+    out property <length> min-target: 24px;
+    out property <length> selection-bar-width: 3px;
+    out property <length> focus-ring-width: 2px;
+    out property <length> icon-sm: 16px;   // rows, buttons, badges
+    out property <length> icon-md: 20px;   // details-pane status line, toasts, banners
+    out property <length> icon-lg: 32px;   // empty states
+    out property <length> sidebar-width: 200px;
+    out property <length> details-width: 340px;
+    out property <length> toast-width: 360px;
+    out property <length> dialog-width: 440px;
+    out property <length> sheet-width: 640px;
+
+    // ---------------------------------------------------------------- motion
+    // See design/motion.md. With reduced-motion every movement becomes instant and
+    // fades are capped at 100 ms. Use these in `animate` blocks, never literals.
+    in-out property <bool> reduced-motion: false;
+    out property <duration> motion-hover: reduced-motion ? 0ms : 100ms;
+    out property <duration> motion-fade: reduced-motion ? 100ms : 150ms;
+    out property <duration> motion-toast-in: reduced-motion ? 0ms : 200ms;
+    out property <duration> motion-toast-out: reduced-motion ? 0ms : 150ms;
+    out property <duration> motion-pane: reduced-motion ? 0ms : 200ms;
+    out property <duration> motion-sheet: reduced-motion ? 0ms : 250ms;
+    out property <duration> motion-sheet-out: reduced-motion ? 0ms : 150ms;
+    out property <duration> motion-progress: reduced-motion ? 0ms : 120ms;
+    // Loop periods. Under reduced motion these loops don't run at all (static forms).
+    out property <duration> spinner-period: 900ms;
+    out property <duration> indeterminate-period: 1200ms;
+    // Moving distance for slide-ins (toast rises, overlay pane slides). 0 when reduced.
+    out property <length> motion-toast-rise: reduced-motion ? 0px : 12px;
+    out property <length> motion-pane-slide: reduced-motion ? 0px : 24px;
+    out property <length> motion-sheet-rise: reduced-motion ? 0px : 16px;
+}

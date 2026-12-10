@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
+  <title>Molt Updater app icon, small sizes</title>
+  <!-- Hand-tuned for 16, 24 and 32 px: tile fills the canvas, flat colours,
+       heavier strokes, shapes on whole and half pixels at 16 px. -->
+  <rect x="1" y="1" width="30" height="30" rx="7" fill="#0E454A"/>
+  <rect x="1.5" y="1.5" width="29" height="29" rx="6.5" fill="none" stroke="#2B8088" stroke-opacity="0.6" stroke-width="1"/>
+  <path d="M16 5 C20.6 6 23.6 10 24 16.5 C21.4 15.3 18.8 14.7 16 14.7 C13.2 14.7 10.6 15.3 8 16.5 C8.4 10 11.4 6 16 5 Z" fill="#5EEAD4" stroke="#5EEAD4" stroke-width="1" stroke-linejoin="round"/>
+  <g fill="none" stroke="#8DB7B3" stroke-width="3.2" stroke-linecap="round">
+    <path d="M8.6 26 C9 23.2 10.4 21.2 13 20.2"/>
+    <path d="M23.4 26 C23 23.2 21.6 21.2 19 20.2"/>
+  </g>
+</svg>
