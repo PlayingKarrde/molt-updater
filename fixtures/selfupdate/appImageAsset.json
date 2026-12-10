@@ -1,0 +1,1374 @@
+{
+  "cases": [
+    {
+      "input": {
+        "arch": "x64",
+        "assets": ["git-updater-0.3.1-linux-x64.tar.gz", "git-updater-0.3.1-linux-x86_64.AppImage"]
+      },
+      "name": "appImageAsset: picks the AppImage, never the tarball [x64]",
+      "output": "git-updater-0.3.1-linux-x86_64.AppImage",
+      "sources": ["selfupdate-appimage.test.js"]
+    },
+    {
+      "input": {
+        "arch": "arm64",
+        "assets": ["git-updater-0.3.1-linux-x64.tar.gz", "git-updater-0.3.1-linux-x86_64.AppImage"]
+      },
+      "name": "appImageAsset: picks the AppImage, never the tarball [arm64]",
+      "output": "git-updater-0.3.1-linux-x86_64.AppImage",
+      "sources": ["selfupdate-appimage.test.js"]
+    },
+    {
+      "input": {
+        "arch": "ia32",
+        "assets": ["git-updater-0.3.1-linux-x64.tar.gz", "git-updater-0.3.1-linux-x86_64.AppImage"]
+      },
+      "name": "appImageAsset: picks the AppImage, never the tarball [ia32]",
+      "output": "git-updater-0.3.1-linux-x86_64.AppImage",
+      "sources": ["selfupdate-appimage.test.js"]
+    },
+    {
+      "error": { "message": "this release has no AppImage to update to — download it from the release page" },
+      "input": { "arch": "x64", "assets": ["x.tar.gz"] },
+      "name": "appImageAsset: picks the AppImage, never the tarball [x64] #2",
+      "sources": ["selfupdate-appimage.test.js"]
+    },
+    {
+      "error": { "message": "this release has no AppImage to update to — download it from the release page" },
+      "input": { "arch": "arm64", "assets": ["x.tar.gz"] },
+      "name": "appImageAsset: picks the AppImage, never the tarball [arm64] #2",
+      "sources": ["selfupdate-appimage.test.js"]
+    },
+    {
+      "error": { "message": "this release has no AppImage to update to — download it from the release page" },
+      "input": { "arch": "ia32", "assets": ["x.tar.gz"] },
+      "name": "appImageAsset: picks the AppImage, never the tarball [ia32] #2",
+      "sources": ["selfupdate-appimage.test.js"]
+    },
+    {
+      "error": { "message": "this release has no AppImage to update to — download it from the release page" },
+      "input": { "arch": "x64", "assets": null },
+      "name": "null list [x64]",
+      "sources": []
+    },
+    {
+      "input": {
+        "arch": "x64",
+        "assets": [
+          "Cherry-Studio-2.2.8-linux-arm64.AppImage",
+          "Cherry-Studio-2.2.8-linux-arm64.deb",
+          "Cherry-Studio-2.2.8-linux-arm64.rpm",
+          "Cherry-Studio-2.2.8-linux-x64.AppImage",
+          "Cherry-Studio-2.2.8-linux-x64.deb",
+          "Cherry-Studio-2.2.8-linux-x64.rpm",
+          "Cherry-Studio-2.2.8-mac-arm64.dmg",
+          "Cherry-Studio-2.2.8-mac-arm64.zip",
+          "Cherry-Studio-2.2.8-mac-arm64.zip.blockmap",
+          "Cherry-Studio-2.2.8-mac-x64.dmg",
+          "Cherry-Studio-2.2.8-mac-x64.zip",
+          "Cherry-Studio-2.2.8-mac-x64.zip.blockmap",
+          "Cherry-Studio-2.2.8-win-arm64-portable.exe",
+          "Cherry-Studio-2.2.8-win-arm64-setup.exe",
+          "Cherry-Studio-2.2.8-win-arm64-setup.exe.blockmap",
+          "Cherry-Studio-2.2.8-win-x64-portable.exe",
+          "Cherry-Studio-2.2.8-win-x64-setup.exe",
+          "Cherry-Studio-2.2.8-win-x64-setup.exe.blockmap",
+          "latest-linux-arm64.yml",
+          "latest-linux.yml",
+          "latest-mac.yml",
+          "latest.yml",
+          "release-history.json"
+        ]
+      },
+      "name": "release CherryHQ/cherry-studio@v2.2.8 [x64]",
+      "output": "Cherry-Studio-2.2.8-linux-x64.AppImage",
+      "sources": []
+    },
+    {
+      "input": {
+        "arch": "arm64",
+        "assets": [
+          "Cherry-Studio-2.2.8-linux-arm64.AppImage",
+          "Cherry-Studio-2.2.8-linux-arm64.deb",
+          "Cherry-Studio-2.2.8-linux-arm64.rpm",
+          "Cherry-Studio-2.2.8-linux-x64.AppImage",
+          "Cherry-Studio-2.2.8-linux-x64.deb",
+          "Cherry-Studio-2.2.8-linux-x64.rpm",
+          "Cherry-Studio-2.2.8-mac-arm64.dmg",
+          "Cherry-Studio-2.2.8-mac-arm64.zip",
+          "Cherry-Studio-2.2.8-mac-arm64.zip.blockmap",
+          "Cherry-Studio-2.2.8-mac-x64.dmg",
+          "Cherry-Studio-2.2.8-mac-x64.zip",
+          "Cherry-Studio-2.2.8-mac-x64.zip.blockmap",
+          "Cherry-Studio-2.2.8-win-arm64-portable.exe",
+          "Cherry-Studio-2.2.8-win-arm64-setup.exe",
+          "Cherry-Studio-2.2.8-win-arm64-setup.exe.blockmap",
+          "Cherry-Studio-2.2.8-win-x64-portable.exe",
+          "Cherry-Studio-2.2.8-win-x64-setup.exe",
+          "Cherry-Studio-2.2.8-win-x64-setup.exe.blockmap",
+          "latest-linux-arm64.yml",
+          "latest-linux.yml",
+          "latest-mac.yml",
+          "latest.yml",
+          "release-history.json"
+        ]
+      },
+      "name": "release CherryHQ/cherry-studio@v2.2.8 [arm64]",
+      "output": "Cherry-Studio-2.2.8-linux-arm64.AppImage",
+      "sources": []
+    },
+    {
+      "input": {
+        "arch": "x64",
+        "assets": [
+          "latest-arm64-linux-arm64.yml",
+          "latest-arm64-mac.yml",
+          "latest-arm64.yml",
+          "latest-armv7l-linux-arm.yml",
+          "latest-x64-linux.yml",
+          "latest-x64.yml",
+          "latest-x86_64-mac.yml",
+          "tabby-1.0.238-linux-arm64.AppImage",
+          "tabby-1.0.238-linux-arm64.deb",
+          "tabby-1.0.238-linux-arm64.pacman",
+          "tabby-1.0.238-linux-arm64.rpm",
+          "tabby-1.0.238-linux-arm64.tar.gz",
+          "tabby-1.0.238-linux-armv7l.AppImage",
+          "tabby-1.0.238-linux-armv7l.deb",
+          "tabby-1.0.238-linux-armv7l.pacman",
+          "tabby-1.0.238-linux-armv7l.rpm",
+          "tabby-1.0.238-linux-armv7l.tar.gz",
+          "tabby-1.0.238-linux-x64.AppImage",
+          "tabby-1.0.238-linux-x64.deb",
+          "tabby-1.0.238-linux-x64.pacman",
+          "tabby-1.0.238-linux-x64.rpm",
+          "tabby-1.0.238-linux-x64.tar.gz",
+          "tabby-1.0.238-macos-arm64.dmg",
+          "tabby-1.0.238-macos-arm64.dmg.blockmap",
+          "tabby-1.0.238-macos-arm64.zip",
+          "tabby-1.0.238-macos-x86_64.dmg",
+          "tabby-1.0.238-macos-x86_64.dmg.blockmap",
+          "tabby-1.0.238-macos-x86_64.zip",
+          "tabby-1.0.238-portable-arm64.zip",
+          "tabby-1.0.238-portable-x64.zip",
+          "tabby-1.0.238-setup-arm64.exe",
+          "tabby-1.0.238-setup-arm64.exe.blockmap",
+          "tabby-1.0.238-setup-x64.exe",
+          "tabby-1.0.238-setup-x64.exe.blockmap"
+        ]
+      },
+      "name": "release Eugeny/tabby@v1.0.238 [x64]",
+      "output": "tabby-1.0.238-linux-x64.AppImage",
+      "sources": []
+    },
+    {
+      "input": {
+        "arch": "arm64",
+        "assets": [
+          "latest-arm64-linux-arm64.yml",
+          "latest-arm64-mac.yml",
+          "latest-arm64.yml",
+          "latest-armv7l-linux-arm.yml",
+          "latest-x64-linux.yml",
+          "latest-x64.yml",
+          "latest-x86_64-mac.yml",
+          "tabby-1.0.238-linux-arm64.AppImage",
+          "tabby-1.0.238-linux-arm64.deb",
+          "tabby-1.0.238-linux-arm64.pacman",
+          "tabby-1.0.238-linux-arm64.rpm",
+          "tabby-1.0.238-linux-arm64.tar.gz",
+          "tabby-1.0.238-linux-armv7l.AppImage",
+          "tabby-1.0.238-linux-armv7l.deb",
+          "tabby-1.0.238-linux-armv7l.pacman",
+          "tabby-1.0.238-linux-armv7l.rpm",
+          "tabby-1.0.238-linux-armv7l.tar.gz",
+          "tabby-1.0.238-linux-x64.AppImage",
+          "tabby-1.0.238-linux-x64.deb",
+          "tabby-1.0.238-linux-x64.pacman",
+          "tabby-1.0.238-linux-x64.rpm",
+          "tabby-1.0.238-linux-x64.tar.gz",
+          "tabby-1.0.238-macos-arm64.dmg",
+          "tabby-1.0.238-macos-arm64.dmg.blockmap",
+          "tabby-1.0.238-macos-arm64.zip",
+          "tabby-1.0.238-macos-x86_64.dmg",
+          "tabby-1.0.238-macos-x86_64.dmg.blockmap",
+          "tabby-1.0.238-macos-x86_64.zip",
+          "tabby-1.0.238-portable-arm64.zip",
+          "tabby-1.0.238-portable-x64.zip",
+          "tabby-1.0.238-setup-arm64.exe",
+          "tabby-1.0.238-setup-arm64.exe.blockmap",
+          "tabby-1.0.238-setup-x64.exe",
+          "tabby-1.0.238-setup-x64.exe.blockmap"
+        ]
+      },
+      "name": "release Eugeny/tabby@v1.0.238 [arm64]",
+      "output": "tabby-1.0.238-linux-arm64.AppImage",
+      "sources": []
+    },
+    {
+      "input": {
+        "arch": "x64",
+        "assets": [
+          "git-updater-0.3.0-arm64.zip",
+          "git-updater-0.3.0-linux-arm64.AppImage",
+          "git-updater-0.3.0-linux-arm64.tar.gz",
+          "git-updater-0.3.0-linux-x64.tar.gz",
+          "git-updater-0.3.0-linux-x86_64.AppImage",
+          "git-updater-0.3.0-mac-arm64.dmg",
+          "git-updater-0.3.0-mac-arm64.zip",
+          "git-updater-0.3.0-mac-arm64.zip.blockmap",
+          "git-updater-0.3.0-x64.zip",
+          "latest-mac.yml"
+        ]
+      },
+      "name": "release PlayingKarrde/git-updater@v0.3.0 [x64]",
+      "output": "git-updater-0.3.0-linux-x86_64.AppImage",
+      "sources": []
+    },
+    {
+      "input": {
+        "arch": "arm64",
+        "assets": [
+          "git-updater-0.3.0-arm64.zip",
+          "git-updater-0.3.0-linux-arm64.AppImage",
+          "git-updater-0.3.0-linux-arm64.tar.gz",
+          "git-updater-0.3.0-linux-x64.tar.gz",
+          "git-updater-0.3.0-linux-x86_64.AppImage",
+          "git-updater-0.3.0-mac-arm64.dmg",
+          "git-updater-0.3.0-mac-arm64.zip",
+          "git-updater-0.3.0-mac-arm64.zip.blockmap",
+          "git-updater-0.3.0-x64.zip",
+          "latest-mac.yml"
+        ]
+      },
+      "name": "release PlayingKarrde/git-updater@v0.3.0 [arm64]",
+      "output": "git-updater-0.3.0-linux-arm64.AppImage",
+      "sources": []
+    },
+    {
+      "input": {
+        "arch": "x64",
+        "assets": [
+          "bedrock-panel-arm64.dmg",
+          "bedrock-panel-arm64.dmg.blockmap",
+          "bedrock-panel-arm64.zip",
+          "bedrock-panel-arm64.zip.blockmap",
+          "bedrock-panel-portable.exe",
+          "bedrock-panel-setup.exe",
+          "bedrock-panel-setup.exe.blockmap",
+          "bedrock-panel-x86_64.AppImage",
+          "bedrock-panel_amd64.deb",
+          "latest-linux.yml",
+          "latest-mac.yml",
+          "latest.yml"
+        ]
+      },
+      "name": "release TeeJS/open-quake@v1.0.1 [x64]",
+      "output": "bedrock-panel-x86_64.AppImage",
+      "sources": []
+    },
+    {
+      "input": {
+        "arch": "arm64",
+        "assets": [
+          "bedrock-panel-arm64.dmg",
+          "bedrock-panel-arm64.dmg.blockmap",
+          "bedrock-panel-arm64.zip",
+          "bedrock-panel-arm64.zip.blockmap",
+          "bedrock-panel-portable.exe",
+          "bedrock-panel-setup.exe",
+          "bedrock-panel-setup.exe.blockmap",
+          "bedrock-panel-x86_64.AppImage",
+          "bedrock-panel_amd64.deb",
+          "latest-linux.yml",
+          "latest-mac.yml",
+          "latest.yml"
+        ]
+      },
+      "name": "release TeeJS/open-quake@v1.0.1 [arm64]",
+      "output": "bedrock-panel-x86_64.AppImage",
+      "sources": []
+    },
+    {
+      "input": {
+        "arch": "x64",
+        "assets": [
+          "Full.Sources.tar.gz",
+          "imhex-1.38.1-ArchLinux-x86_64.pkg.tar.zst",
+          "imhex-1.38.1-Fedora-41-x86_64.rpm",
+          "imhex-1.38.1-Fedora-42-x86_64.rpm",
+          "imhex-1.38.1-Fedora-43-x86_64.rpm",
+          "imhex-1.38.1-Fedora-rawhide-x86_64.rpm",
+          "imhex-1.38.1-RHEL-AlmaLinux-9-x86_64.rpm",
+          "imhex-1.38.1-Ubuntu-24.04-x86_64.deb",
+          "imhex-1.38.1-Ubuntu-25.04-x86_64.deb",
+          "imhex-1.38.1-Web.zip",
+          "imhex-1.38.1-Windows-Portable-NoGPU-x86_64.zip",
+          "imhex-1.38.1-Windows-Portable-arm64.zip",
+          "imhex-1.38.1-Windows-Portable-x86_64.zip",
+          "imhex-1.38.1-Windows-arm64.msi",
+          "imhex-1.38.1-Windows-x86_64.msi",
+          "imhex-1.38.1-arm64.AppImage",
+          "imhex-1.38.1-arm64.AppImage.zsync",
+          "imhex-1.38.1-arm64.flatpak",
+          "imhex-1.38.1-arm64.snap",
+          "imhex-1.38.1-macOS-NoGPU-x86_64.dmg",
+          "imhex-1.38.1-macOS-arm64.dmg",
+          "imhex-1.38.1-macOS-x86_64.dmg",
+          "imhex-1.38.1-x86_64.AppImage",
+          "imhex-1.38.1-x86_64.AppImage.zsync",
+          "imhex-1.38.1-x86_64.flatpak",
+          "imhex-1.38.1-x86_64.snap"
+        ]
+      },
+      "name": "release WerWolv/ImHex@v1.38.1 [x64]",
+      "output": "imhex-1.38.1-x86_64.AppImage",
+      "sources": []
+    },
+    {
+      "input": {
+        "arch": "arm64",
+        "assets": [
+          "Full.Sources.tar.gz",
+          "imhex-1.38.1-ArchLinux-x86_64.pkg.tar.zst",
+          "imhex-1.38.1-Fedora-41-x86_64.rpm",
+          "imhex-1.38.1-Fedora-42-x86_64.rpm",
+          "imhex-1.38.1-Fedora-43-x86_64.rpm",
+          "imhex-1.38.1-Fedora-rawhide-x86_64.rpm",
+          "imhex-1.38.1-RHEL-AlmaLinux-9-x86_64.rpm",
+          "imhex-1.38.1-Ubuntu-24.04-x86_64.deb",
+          "imhex-1.38.1-Ubuntu-25.04-x86_64.deb",
+          "imhex-1.38.1-Web.zip",
+          "imhex-1.38.1-Windows-Portable-NoGPU-x86_64.zip",
+          "imhex-1.38.1-Windows-Portable-arm64.zip",
+          "imhex-1.38.1-Windows-Portable-x86_64.zip",
+          "imhex-1.38.1-Windows-arm64.msi",
+          "imhex-1.38.1-Windows-x86_64.msi",
+          "imhex-1.38.1-arm64.AppImage",
+          "imhex-1.38.1-arm64.AppImage.zsync",
+          "imhex-1.38.1-arm64.flatpak",
+          "imhex-1.38.1-arm64.snap",
+          "imhex-1.38.1-macOS-NoGPU-x86_64.dmg",
+          "imhex-1.38.1-macOS-arm64.dmg",
+          "imhex-1.38.1-macOS-x86_64.dmg",
+          "imhex-1.38.1-x86_64.AppImage",
+          "imhex-1.38.1-x86_64.AppImage.zsync",
+          "imhex-1.38.1-x86_64.flatpak",
+          "imhex-1.38.1-x86_64.snap"
+        ]
+      },
+      "name": "release WerWolv/ImHex@v1.38.1 [arm64]",
+      "output": "imhex-1.38.1-arm64.AppImage",
+      "sources": []
+    },
+    {
+      "input": {
+        "arch": "x64",
+        "assets": [
+          "Motrix-2.5.2-13-dsm-arm64.spk",
+          "Motrix-2.5.2-13-dsm-arm64.spk.abi.json",
+          "Motrix-2.5.2-13-dsm-arm64.spk.sha256",
+          "Motrix-2.5.2-13-dsm-x64.spk",
+          "Motrix-2.5.2-13-dsm-x64.spk.abi.json",
+          "Motrix-2.5.2-13-dsm-x64.spk.sha256",
+          "Motrix-2.5.2-aarch64.flatpak",
+          "Motrix-2.5.2-aarch64.pacman",
+          "Motrix-2.5.2-arm64.AppImage",
+          "Motrix-2.5.2-arm64.AppImage.zsync",
+          "Motrix-2.5.2-arm64.dmg",
+          "Motrix-2.5.2-arm64.dmg.blockmap",
+          "Motrix-2.5.2-arm64.zip",
+          "Motrix-2.5.2-arm64.zip.blockmap",
+          "Motrix-2.5.2-fnos-arm64.fpk",
+          "Motrix-2.5.2-fnos-arm64.fpk.sha256",
+          "Motrix-2.5.2-fnos-x64.fpk",
+          "Motrix-2.5.2-fnos-x64.fpk.sha256",
+          "Motrix-2.5.2-win-arm64.zip",
+          "Motrix-2.5.2-win.zip",
+          "Motrix-2.5.2-x64.dmg",
+          "Motrix-2.5.2-x64.dmg.blockmap",
+          "Motrix-2.5.2-x64.pacman",
+          "Motrix-2.5.2-x64.zip",
+          "Motrix-2.5.2-x64.zip.blockmap",
+          "Motrix-2.5.2-x86_64.AppImage",
+          "Motrix-2.5.2-x86_64.AppImage.zsync",
+          "Motrix-2.5.2-x86_64.flatpak",
+          "Motrix-2.5.2.aarch64.rpm",
+          "Motrix-2.5.2.x86_64.rpm",
+          "Motrix-Native-Host-2.5.2-linux-arm64.tar.gz",
+          "Motrix-Native-Host-2.5.2-linux-x64.tar.gz",
+          "Motrix-Setup-2.5.2-arm64.exe",
+          "Motrix-Setup-2.5.2-arm64.exe.blockmap",
+          "Motrix-Setup-2.5.2.exe",
+          "Motrix-Setup-2.5.2.exe.blockmap",
+          "Motrix_2.5.2_amd64.deb",
+          "Motrix_2.5.2_arm64.deb",
+          "beta-linux-arm64.yml",
+          "beta-linux.yml",
+          "beta-mac.yml",
+          "beta.yml",
+          "latest-linux-arm64.yml",
+          "latest-linux.yml",
+          "latest-mac.yml",
+          "latest.yml"
+        ]
+      },
+      "name": "release agalwood/Motrix@v2.5.2 [x64]",
+      "output": "Motrix-2.5.2-x86_64.AppImage",
+      "sources": []
+    },
+    {
+      "input": {
+        "arch": "arm64",
+        "assets": [
+          "Motrix-2.5.2-13-dsm-arm64.spk",
+          "Motrix-2.5.2-13-dsm-arm64.spk.abi.json",
+          "Motrix-2.5.2-13-dsm-arm64.spk.sha256",
+          "Motrix-2.5.2-13-dsm-x64.spk",
+          "Motrix-2.5.2-13-dsm-x64.spk.abi.json",
+          "Motrix-2.5.2-13-dsm-x64.spk.sha256",
+          "Motrix-2.5.2-aarch64.flatpak",
+          "Motrix-2.5.2-aarch64.pacman",
+          "Motrix-2.5.2-arm64.AppImage",
+          "Motrix-2.5.2-arm64.AppImage.zsync",
+          "Motrix-2.5.2-arm64.dmg",
+          "Motrix-2.5.2-arm64.dmg.blockmap",
+          "Motrix-2.5.2-arm64.zip",
+          "Motrix-2.5.2-arm64.zip.blockmap",
+          "Motrix-2.5.2-fnos-arm64.fpk",
+          "Motrix-2.5.2-fnos-arm64.fpk.sha256",
+          "Motrix-2.5.2-fnos-x64.fpk",
+          "Motrix-2.5.2-fnos-x64.fpk.sha256",
+          "Motrix-2.5.2-win-arm64.zip",
+          "Motrix-2.5.2-win.zip",
+          "Motrix-2.5.2-x64.dmg",
+          "Motrix-2.5.2-x64.dmg.blockmap",
+          "Motrix-2.5.2-x64.pacman",
+          "Motrix-2.5.2-x64.zip",
+          "Motrix-2.5.2-x64.zip.blockmap",
+          "Motrix-2.5.2-x86_64.AppImage",
+          "Motrix-2.5.2-x86_64.AppImage.zsync",
+          "Motrix-2.5.2-x86_64.flatpak",
+          "Motrix-2.5.2.aarch64.rpm",
+          "Motrix-2.5.2.x86_64.rpm",
+          "Motrix-Native-Host-2.5.2-linux-arm64.tar.gz",
+          "Motrix-Native-Host-2.5.2-linux-x64.tar.gz",
+          "Motrix-Setup-2.5.2-arm64.exe",
+          "Motrix-Setup-2.5.2-arm64.exe.blockmap",
+          "Motrix-Setup-2.5.2.exe",
+          "Motrix-Setup-2.5.2.exe.blockmap",
+          "Motrix_2.5.2_amd64.deb",
+          "Motrix_2.5.2_arm64.deb",
+          "beta-linux-arm64.yml",
+          "beta-linux.yml",
+          "beta-mac.yml",
+          "beta.yml",
+          "latest-linux-arm64.yml",
+          "latest-linux.yml",
+          "latest-mac.yml",
+          "latest.yml"
+        ]
+      },
+      "name": "release agalwood/Motrix@v2.5.2 [arm64]",
+      "output": "Motrix-2.5.2-arm64.AppImage",
+      "sources": []
+    },
+    {
+      "input": {
+        "arch": "x64",
+        "assets": [
+          "CHECKSUMS.txt",
+          "audacity-linux-4.0.2-aarch64.AppImage",
+          "audacity-linux-4.0.2-x86_64.AppImage",
+          "audacity-macOS-4.0.2-arm64.dmg",
+          "audacity-macOS-4.0.2-universal.dmg",
+          "audacity-macOS-4.0.2-x86_64.dmg",
+          "audacity-sources-4.0.2.tar.xz",
+          "audacity-win-4.0.2-arm64.7z",
+          "audacity-win-4.0.2-arm64.msi",
+          "audacity-win-4.0.2-x86_64.7z",
+          "audacity-win-4.0.2-x86_64.msi"
+        ]
+      },
+      "name": "release audacity/audacity@Audacity-4.0.2 [x64]",
+      "output": "audacity-linux-4.0.2-x86_64.AppImage",
+      "sources": []
+    },
+    {
+      "input": {
+        "arch": "arm64",
+        "assets": [
+          "CHECKSUMS.txt",
+          "audacity-linux-4.0.2-aarch64.AppImage",
+          "audacity-linux-4.0.2-x86_64.AppImage",
+          "audacity-macOS-4.0.2-arm64.dmg",
+          "audacity-macOS-4.0.2-universal.dmg",
+          "audacity-macOS-4.0.2-x86_64.dmg",
+          "audacity-sources-4.0.2.tar.xz",
+          "audacity-win-4.0.2-arm64.7z",
+          "audacity-win-4.0.2-arm64.msi",
+          "audacity-win-4.0.2-x86_64.7z",
+          "audacity-win-4.0.2-x86_64.msi"
+        ]
+      },
+      "name": "release audacity/audacity@Audacity-4.0.2 [arm64]",
+      "output": "audacity-linux-4.0.2-aarch64.AppImage",
+      "sources": []
+    },
+    {
+      "input": {
+        "arch": "x64",
+        "assets": [
+          "bit-Bitwarden-2026.11.0-amd64.deb",
+          "bit-Bitwarden-2026.11.0-arm64-store.appx",
+          "bit-Bitwarden-2026.11.0-arm64.appx",
+          "bit-Bitwarden-2026.11.0-ia32-store.appx",
+          "bit-Bitwarden-2026.11.0-ia32.appx",
+          "bit-Bitwarden-2026.11.0-universal-mac.zip",
+          "bit-Bitwarden-2026.11.0-universal.dmg",
+          "bit-Bitwarden-2026.11.0-universal.dmg.blockmap",
+          "bit-Bitwarden-2026.11.0-universal.pkg.archive",
+          "bit-Bitwarden-2026.11.0-x64-store.appx",
+          "bit-Bitwarden-2026.11.0-x64.appx",
+          "bit-Bitwarden-2026.11.0-x86_64.AppImage",
+          "bit-Bitwarden-2026.11.0-x86_64.rpm",
+          "bit-Bitwarden-Installer-2026.11.0.exe",
+          "bit-Bitwarden-Portable-2026.11.0.exe",
+          "bit-bitwarden-2026.11.0-arm64.nsis.7z",
+          "bit-bitwarden-2026.11.0-ia32.nsis.7z",
+          "bit-bitwarden-2026.11.0-x64.nsis.7z",
+          "bit-bitwarden.2026.11.0.nupkg",
+          "bit-bitwarden_2026.11.0_amd64.snap",
+          "bit-bitwarden_2026.11.0_arm64.snap",
+          "bit-bitwarden_2026.11.0_arm64.tar.gz",
+          "bit-bitwarden_2026.11.0_x64.tar.gz",
+          "bit-latest-linux.yml",
+          "bit-latest-mac.yml",
+          "bit-latest.yml",
+          "bit-macos-build-number.json",
+          "oss-Bitwarden-2026.11.0-amd64.deb",
+          "oss-Bitwarden-2026.11.0-arm64-store.appx",
+          "oss-Bitwarden-2026.11.0-arm64.appx",
+          "oss-Bitwarden-2026.11.0-ia32-store.appx",
+          "oss-Bitwarden-2026.11.0-ia32.appx",
+          "oss-Bitwarden-2026.11.0-universal-mac.zip",
+          "oss-Bitwarden-2026.11.0-universal.dmg",
+          "oss-Bitwarden-2026.11.0-universal.dmg.blockmap",
+          "oss-Bitwarden-2026.11.0-universal.pkg.archive",
+          "oss-Bitwarden-2026.11.0-x64-store.appx",
+          "oss-Bitwarden-2026.11.0-x64.appx",
+          "oss-Bitwarden-2026.11.0-x86_64.AppImage",
+          "oss-Bitwarden-2026.11.0-x86_64.rpm",
+          "oss-Bitwarden-Installer-2026.11.0.exe",
+          "oss-Bitwarden-Portable-2026.11.0.exe",
+          "oss-bitwarden-2026.11.0-arm64.nsis.7z",
+          "oss-bitwarden-2026.11.0-ia32.nsis.7z",
+          "oss-bitwarden-2026.11.0-x64.nsis.7z",
+          "oss-bitwarden.2026.11.0.nupkg",
+          "oss-bitwarden_2026.11.0_amd64.snap",
+          "oss-bitwarden_2026.11.0_arm64.snap",
+          "oss-bitwarden_2026.11.0_arm64.tar.gz",
+          "oss-bitwarden_2026.11.0_x64.tar.gz",
+          "oss-latest-linux.yml",
+          "oss-latest-mac.yml",
+          "oss-latest.yml",
+          "oss-macos-build-number.json"
+        ]
+      },
+      "name": "release bitwarden/clients@desktop-v2026.11.0 [x64]",
+      "output": "bit-Bitwarden-2026.11.0-x86_64.AppImage",
+      "sources": []
+    },
+    {
+      "input": {
+        "arch": "arm64",
+        "assets": [
+          "bit-Bitwarden-2026.11.0-amd64.deb",
+          "bit-Bitwarden-2026.11.0-arm64-store.appx",
+          "bit-Bitwarden-2026.11.0-arm64.appx",
+          "bit-Bitwarden-2026.11.0-ia32-store.appx",
+          "bit-Bitwarden-2026.11.0-ia32.appx",
+          "bit-Bitwarden-2026.11.0-universal-mac.zip",
+          "bit-Bitwarden-2026.11.0-universal.dmg",
+          "bit-Bitwarden-2026.11.0-universal.dmg.blockmap",
+          "bit-Bitwarden-2026.11.0-universal.pkg.archive",
+          "bit-Bitwarden-2026.11.0-x64-store.appx",
+          "bit-Bitwarden-2026.11.0-x64.appx",
+          "bit-Bitwarden-2026.11.0-x86_64.AppImage",
+          "bit-Bitwarden-2026.11.0-x86_64.rpm",
+          "bit-Bitwarden-Installer-2026.11.0.exe",
+          "bit-Bitwarden-Portable-2026.11.0.exe",
+          "bit-bitwarden-2026.11.0-arm64.nsis.7z",
+          "bit-bitwarden-2026.11.0-ia32.nsis.7z",
+          "bit-bitwarden-2026.11.0-x64.nsis.7z",
+          "bit-bitwarden.2026.11.0.nupkg",
+          "bit-bitwarden_2026.11.0_amd64.snap",
+          "bit-bitwarden_2026.11.0_arm64.snap",
+          "bit-bitwarden_2026.11.0_arm64.tar.gz",
+          "bit-bitwarden_2026.11.0_x64.tar.gz",
+          "bit-latest-linux.yml",
+          "bit-latest-mac.yml",
+          "bit-latest.yml",
+          "bit-macos-build-number.json",
+          "oss-Bitwarden-2026.11.0-amd64.deb",
+          "oss-Bitwarden-2026.11.0-arm64-store.appx",
+          "oss-Bitwarden-2026.11.0-arm64.appx",
+          "oss-Bitwarden-2026.11.0-ia32-store.appx",
+          "oss-Bitwarden-2026.11.0-ia32.appx",
+          "oss-Bitwarden-2026.11.0-universal-mac.zip",
+          "oss-Bitwarden-2026.11.0-universal.dmg",
+          "oss-Bitwarden-2026.11.0-universal.dmg.blockmap",
+          "oss-Bitwarden-2026.11.0-universal.pkg.archive",
+          "oss-Bitwarden-2026.11.0-x64-store.appx",
+          "oss-Bitwarden-2026.11.0-x64.appx",
+          "oss-Bitwarden-2026.11.0-x86_64.AppImage",
+          "oss-Bitwarden-2026.11.0-x86_64.rpm",
+          "oss-Bitwarden-Installer-2026.11.0.exe",
+          "oss-Bitwarden-Portable-2026.11.0.exe",
+          "oss-bitwarden-2026.11.0-arm64.nsis.7z",
+          "oss-bitwarden-2026.11.0-ia32.nsis.7z",
+          "oss-bitwarden-2026.11.0-x64.nsis.7z",
+          "oss-bitwarden.2026.11.0.nupkg",
+          "oss-bitwarden_2026.11.0_amd64.snap",
+          "oss-bitwarden_2026.11.0_arm64.snap",
+          "oss-bitwarden_2026.11.0_arm64.tar.gz",
+          "oss-bitwarden_2026.11.0_x64.tar.gz",
+          "oss-latest-linux.yml",
+          "oss-latest-mac.yml",
+          "oss-latest.yml",
+          "oss-macos-build-number.json"
+        ]
+      },
+      "name": "release bitwarden/clients@desktop-v2026.11.0 [arm64]",
+      "output": "bit-Bitwarden-2026.11.0-x86_64.AppImage",
+      "sources": []
+    },
+    {
+      "input": {
+        "arch": "x64",
+        "assets": [
+          "Files-SHA256-Hashes.txt",
+          "draw.io-32.8.0-windows-installer.exe",
+          "draw.io-32.8.0-windows-installer.exe.blockmap",
+          "draw.io-32.8.0-windows.zip",
+          "draw.io-32.8.0.msi",
+          "draw.io-arm64-32.8.0-windows-arm64-installer.exe",
+          "draw.io-arm64-32.8.0-windows-arm64-installer.exe.blockmap",
+          "draw.io-arm64-32.8.0-windows-arm64-no-installer.exe",
+          "draw.io-arm64-32.8.0.dmg",
+          "draw.io-arm64-32.8.0.dmg.blockmap",
+          "draw.io-arm64-32.8.0.zip",
+          "draw.io-arm64-32.8.0.zip.blockmap",
+          "draw.io-universal-32.8.0.dmg",
+          "draw.io-universal-32.8.0.dmg.blockmap",
+          "draw.io-x64-32.8.0.dmg",
+          "draw.io-x64-32.8.0.dmg.blockmap",
+          "draw.io-x64-32.8.0.zip",
+          "draw.io-x64-32.8.0.zip.blockmap",
+          "drawio-aarch64-32.8.0.rpm",
+          "drawio-amd64-32.8.0.deb",
+          "drawio-arm64-32.8.0.AppImage",
+          "drawio-arm64-32.8.0.deb",
+          "drawio-x86_64-32.8.0.AppImage",
+          "drawio-x86_64-32.8.0.rpm",
+          "latest-arm64.yml",
+          "latest-linux-arm64.yml",
+          "latest-linux.yml",
+          "latest-mac.yml",
+          "latest.yml"
+        ]
+      },
+      "name": "release jgraph/drawio-desktop@v32.8.0 [x64]",
+      "output": "drawio-x86_64-32.8.0.AppImage",
+      "sources": []
+    },
+    {
+      "input": {
+        "arch": "arm64",
+        "assets": [
+          "Files-SHA256-Hashes.txt",
+          "draw.io-32.8.0-windows-installer.exe",
+          "draw.io-32.8.0-windows-installer.exe.blockmap",
+          "draw.io-32.8.0-windows.zip",
+          "draw.io-32.8.0.msi",
+          "draw.io-arm64-32.8.0-windows-arm64-installer.exe",
+          "draw.io-arm64-32.8.0-windows-arm64-installer.exe.blockmap",
+          "draw.io-arm64-32.8.0-windows-arm64-no-installer.exe",
+          "draw.io-arm64-32.8.0.dmg",
+          "draw.io-arm64-32.8.0.dmg.blockmap",
+          "draw.io-arm64-32.8.0.zip",
+          "draw.io-arm64-32.8.0.zip.blockmap",
+          "draw.io-universal-32.8.0.dmg",
+          "draw.io-universal-32.8.0.dmg.blockmap",
+          "draw.io-x64-32.8.0.dmg",
+          "draw.io-x64-32.8.0.dmg.blockmap",
+          "draw.io-x64-32.8.0.zip",
+          "draw.io-x64-32.8.0.zip.blockmap",
+          "drawio-aarch64-32.8.0.rpm",
+          "drawio-amd64-32.8.0.deb",
+          "drawio-arm64-32.8.0.AppImage",
+          "drawio-arm64-32.8.0.deb",
+          "drawio-x86_64-32.8.0.AppImage",
+          "drawio-x86_64-32.8.0.rpm",
+          "latest-arm64.yml",
+          "latest-linux-arm64.yml",
+          "latest-linux.yml",
+          "latest-mac.yml",
+          "latest.yml"
+        ]
+      },
+      "name": "release jgraph/drawio-desktop@v32.8.0 [arm64]",
+      "output": "drawio-arm64-32.8.0.AppImage",
+      "sources": []
+    },
+    {
+      "input": {
+        "arch": "x64",
+        "assets": [
+          "Joplin-3.7.24-arm64.DMG",
+          "Joplin-3.7.24-arm64.dmg.blockmap",
+          "Joplin-3.7.24-arm64.pkg",
+          "Joplin-3.7.24-arm64.zip",
+          "Joplin-3.7.24-arm64.zip.blockmap",
+          "Joplin-3.7.24-mac.zip",
+          "Joplin-3.7.24-mac.zip.blockmap",
+          "Joplin-3.7.24.AppImage",
+          "Joplin-3.7.24.AppImage.sha512",
+          "Joplin-3.7.24.deb",
+          "Joplin-3.7.24.dmg",
+          "Joplin-3.7.24.dmg.blockmap",
+          "Joplin-3.7.24.pkg",
+          "Joplin-Setup-3.7.24.exe",
+          "Joplin-Setup-3.7.24.exe.blockmap",
+          "JoplinPortable.exe",
+          "latest-linux.yml",
+          "latest-mac-arm64.yml",
+          "latest-mac.yml",
+          "latest.yml"
+        ]
+      },
+      "name": "release laurent22/joplin@v3.7.24 [x64]",
+      "output": "Joplin-3.7.24.AppImage",
+      "sources": []
+    },
+    {
+      "input": {
+        "arch": "arm64",
+        "assets": [
+          "Joplin-3.7.24-arm64.DMG",
+          "Joplin-3.7.24-arm64.dmg.blockmap",
+          "Joplin-3.7.24-arm64.pkg",
+          "Joplin-3.7.24-arm64.zip",
+          "Joplin-3.7.24-arm64.zip.blockmap",
+          "Joplin-3.7.24-mac.zip",
+          "Joplin-3.7.24-mac.zip.blockmap",
+          "Joplin-3.7.24.AppImage",
+          "Joplin-3.7.24.AppImage.sha512",
+          "Joplin-3.7.24.deb",
+          "Joplin-3.7.24.dmg",
+          "Joplin-3.7.24.dmg.blockmap",
+          "Joplin-3.7.24.pkg",
+          "Joplin-Setup-3.7.24.exe",
+          "Joplin-Setup-3.7.24.exe.blockmap",
+          "JoplinPortable.exe",
+          "latest-linux.yml",
+          "latest-mac-arm64.yml",
+          "latest-mac.yml",
+          "latest.yml"
+        ]
+      },
+      "name": "release laurent22/joplin@v3.7.24 [arm64]",
+      "output": "Joplin-3.7.24.AppImage",
+      "sources": []
+    },
+    {
+      "input": {
+        "arch": "x64",
+        "assets": [
+          "LocalSend-1.19.0-android-arm32v7.apk",
+          "LocalSend-1.19.0-android-arm64v8.apk",
+          "LocalSend-1.19.0-android-google-play.apk",
+          "LocalSend-1.19.0-android-x64.apk",
+          "LocalSend-1.19.0-linux-arm-64.deb",
+          "LocalSend-1.19.0-linux-arm-64.tar.gz",
+          "LocalSend-1.19.0-linux-x86-64.AppImage",
+          "LocalSend-1.19.0-linux-x86-64.AppImage.zsync",
+          "LocalSend-1.19.0-linux-x86-64.deb",
+          "LocalSend-1.19.0-linux-x86-64.rpm",
+          "LocalSend-1.19.0-linux-x86-64.tar.gz",
+          "LocalSend-1.19.0-windows-arm-64.zip",
+          "LocalSend-1.19.0-windows-x86-64.exe",
+          "LocalSend-1.19.0-windows-x86-64.zip",
+          "LocalSend-1.19.0.dmg",
+          "LocalSend-CLI-1.19.0-linux-arm-64-musl.tar.gz",
+          "LocalSend-CLI-1.19.0-linux-arm-64.tar.gz",
+          "LocalSend-CLI-1.19.0-linux-x86-64-musl.tar.gz",
+          "LocalSend-CLI-1.19.0-linux-x86-64.tar.gz",
+          "LocalSend-CLI-1.19.0-macos-arm-64.tar.gz",
+          "LocalSend-CLI-1.19.0-macos-x86-64.tar.gz",
+          "LocalSend-CLI-1.19.0-windows-arm-64.exe",
+          "LocalSend-CLI-1.19.0-windows-x86-64.exe"
+        ]
+      },
+      "name": "release localsend/localsend@v1.19.0 [x64]",
+      "output": "LocalSend-1.19.0-linux-x86-64.AppImage",
+      "sources": []
+    },
+    {
+      "input": {
+        "arch": "arm64",
+        "assets": [
+          "LocalSend-1.19.0-android-arm32v7.apk",
+          "LocalSend-1.19.0-android-arm64v8.apk",
+          "LocalSend-1.19.0-android-google-play.apk",
+          "LocalSend-1.19.0-android-x64.apk",
+          "LocalSend-1.19.0-linux-arm-64.deb",
+          "LocalSend-1.19.0-linux-arm-64.tar.gz",
+          "LocalSend-1.19.0-linux-x86-64.AppImage",
+          "LocalSend-1.19.0-linux-x86-64.AppImage.zsync",
+          "LocalSend-1.19.0-linux-x86-64.deb",
+          "LocalSend-1.19.0-linux-x86-64.rpm",
+          "LocalSend-1.19.0-linux-x86-64.tar.gz",
+          "LocalSend-1.19.0-windows-arm-64.zip",
+          "LocalSend-1.19.0-windows-x86-64.exe",
+          "LocalSend-1.19.0-windows-x86-64.zip",
+          "LocalSend-1.19.0.dmg",
+          "LocalSend-CLI-1.19.0-linux-arm-64-musl.tar.gz",
+          "LocalSend-CLI-1.19.0-linux-arm-64.tar.gz",
+          "LocalSend-CLI-1.19.0-linux-x86-64-musl.tar.gz",
+          "LocalSend-CLI-1.19.0-linux-x86-64.tar.gz",
+          "LocalSend-CLI-1.19.0-macos-arm-64.tar.gz",
+          "LocalSend-CLI-1.19.0-macos-x86-64.tar.gz",
+          "LocalSend-CLI-1.19.0-windows-arm-64.exe",
+          "LocalSend-CLI-1.19.0-windows-x86-64.exe"
+        ]
+      },
+      "name": "release localsend/localsend@v1.19.0 [arm64]",
+      "output": "LocalSend-1.19.0-linux-x86-64.AppImage",
+      "sources": []
+    },
+    {
+      "input": {
+        "arch": "x64",
+        "assets": [
+          "SHA256SUMS.txt",
+          "builder-debug.yml",
+          "latest-linux-arm64.yml",
+          "latest-linux.yml",
+          "latest-mac.yml",
+          "latest.yml",
+          "marktext-linux-0.24.0.AppImage",
+          "marktext-linux-0.24.0.deb",
+          "marktext-linux-0.24.0.rpm",
+          "marktext-linux-0.24.0.snap",
+          "marktext-linux-0.24.0.tar.gz",
+          "marktext-linux-arm64-0.24.0.AppImage",
+          "marktext-linux-arm64-0.24.0.deb",
+          "marktext-linux-arm64-0.24.0.rpm",
+          "marktext-linux-arm64-0.24.0.tar.gz",
+          "marktext-mac-arm64-0.24.0.dmg",
+          "marktext-mac-arm64-0.24.0.dmg.blockmap",
+          "marktext-mac-arm64-0.24.0.zip",
+          "marktext-mac-arm64-0.24.0.zip.blockmap",
+          "marktext-mac-x64-0.24.0.dmg",
+          "marktext-mac-x64-0.24.0.dmg.blockmap",
+          "marktext-mac-x64-0.24.0.zip",
+          "marktext-mac-x64-0.24.0.zip.blockmap",
+          "marktext-win-arm64-0.24.0-setup.exe",
+          "marktext-win-arm64-0.24.0-setup.exe.blockmap",
+          "marktext-win-arm64-0.24.0.zip",
+          "marktext-win-x64-0.24.0-setup.exe",
+          "marktext-win-x64-0.24.0-setup.exe.blockmap",
+          "marktext-win-x64-0.24.0.zip"
+        ]
+      },
+      "name": "release marktext/marktext@v0.24.0 [x64]",
+      "output": "marktext-linux-0.24.0.AppImage",
+      "sources": []
+    },
+    {
+      "input": {
+        "arch": "arm64",
+        "assets": [
+          "SHA256SUMS.txt",
+          "builder-debug.yml",
+          "latest-linux-arm64.yml",
+          "latest-linux.yml",
+          "latest-mac.yml",
+          "latest.yml",
+          "marktext-linux-0.24.0.AppImage",
+          "marktext-linux-0.24.0.deb",
+          "marktext-linux-0.24.0.rpm",
+          "marktext-linux-0.24.0.snap",
+          "marktext-linux-0.24.0.tar.gz",
+          "marktext-linux-arm64-0.24.0.AppImage",
+          "marktext-linux-arm64-0.24.0.deb",
+          "marktext-linux-arm64-0.24.0.rpm",
+          "marktext-linux-arm64-0.24.0.tar.gz",
+          "marktext-mac-arm64-0.24.0.dmg",
+          "marktext-mac-arm64-0.24.0.dmg.blockmap",
+          "marktext-mac-arm64-0.24.0.zip",
+          "marktext-mac-arm64-0.24.0.zip.blockmap",
+          "marktext-mac-x64-0.24.0.dmg",
+          "marktext-mac-x64-0.24.0.dmg.blockmap",
+          "marktext-mac-x64-0.24.0.zip",
+          "marktext-mac-x64-0.24.0.zip.blockmap",
+          "marktext-win-arm64-0.24.0-setup.exe",
+          "marktext-win-arm64-0.24.0-setup.exe.blockmap",
+          "marktext-win-arm64-0.24.0.zip",
+          "marktext-win-x64-0.24.0-setup.exe",
+          "marktext-win-x64-0.24.0-setup.exe.blockmap",
+          "marktext-win-x64-0.24.0.zip"
+        ]
+      },
+      "name": "release marktext/marktext@v0.24.0 [arm64]",
+      "output": "marktext-linux-arm64-0.24.0.AppImage",
+      "sources": []
+    },
+    {
+      "input": {
+        "arch": "x64",
+        "assets": [
+          "nvim-linux-arm64.appimage",
+          "nvim-linux-arm64.appimage.zsync",
+          "nvim-linux-arm64.tar.gz",
+          "nvim-linux-x86_64.appimage",
+          "nvim-linux-x86_64.appimage.zsync",
+          "nvim-linux-x86_64.tar.gz",
+          "nvim-macos-arm64.tar.gz",
+          "nvim-macos-x86_64.tar.gz",
+          "nvim-wasm-emscripten.zip",
+          "nvim-win-arm64.msi",
+          "nvim-win-arm64.zip",
+          "nvim-win64.msi",
+          "nvim-win64.zip"
+        ]
+      },
+      "name": "release neovim/neovim@v0.13.0 [x64]",
+      "output": "nvim-linux-x86_64.appimage",
+      "sources": []
+    },
+    {
+      "input": {
+        "arch": "arm64",
+        "assets": [
+          "nvim-linux-arm64.appimage",
+          "nvim-linux-arm64.appimage.zsync",
+          "nvim-linux-arm64.tar.gz",
+          "nvim-linux-x86_64.appimage",
+          "nvim-linux-x86_64.appimage.zsync",
+          "nvim-linux-x86_64.tar.gz",
+          "nvim-macos-arm64.tar.gz",
+          "nvim-macos-x86_64.tar.gz",
+          "nvim-wasm-emscripten.zip",
+          "nvim-win-arm64.msi",
+          "nvim-win-arm64.zip",
+          "nvim-win64.msi",
+          "nvim-win64.zip"
+        ]
+      },
+      "name": "release neovim/neovim@v0.13.0 [arm64]",
+      "output": "nvim-linux-arm64.appimage",
+      "sources": []
+    },
+    {
+      "input": {
+        "arch": "x64",
+        "assets": [
+          "qbittorrent-5.3.1.tar.xz",
+          "qbittorrent-5.3.1.tar.xz.asc",
+          "qbittorrent-5.3.1_lt12_x86_64.AppImage",
+          "qbittorrent-5.3.1_lt12_x86_64.AppImage.asc",
+          "qbittorrent-5.3.1_x86_64.AppImage",
+          "qbittorrent-5.3.1_x86_64.AppImage.asc",
+          "qbittorrent_5.3.1_lt12_x64_setup.exe",
+          "qbittorrent_5.3.1_lt12_x64_setup.exe.asc",
+          "qbittorrent_5.3.1_x64_setup.exe",
+          "qbittorrent_5.3.1_x64_setup.exe.asc"
+        ]
+      },
+      "name": "release qbittorrent/qBittorrent@release-5.3.1 [x64]",
+      "output": "qbittorrent-5.3.1_x86_64.AppImage",
+      "sources": []
+    },
+    {
+      "input": {
+        "arch": "arm64",
+        "assets": [
+          "qbittorrent-5.3.1.tar.xz",
+          "qbittorrent-5.3.1.tar.xz.asc",
+          "qbittorrent-5.3.1_lt12_x86_64.AppImage",
+          "qbittorrent-5.3.1_lt12_x86_64.AppImage.asc",
+          "qbittorrent-5.3.1_x86_64.AppImage",
+          "qbittorrent-5.3.1_x86_64.AppImage.asc",
+          "qbittorrent_5.3.1_lt12_x64_setup.exe",
+          "qbittorrent_5.3.1_lt12_x64_setup.exe.asc",
+          "qbittorrent_5.3.1_x64_setup.exe",
+          "qbittorrent_5.3.1_x64_setup.exe.asc"
+        ]
+      },
+      "name": "release qbittorrent/qBittorrent@release-5.3.1 [arm64]",
+      "output": "qbittorrent-5.3.1_x86_64.AppImage",
+      "sources": []
+    },
+    {
+      "input": {
+        "arch": "x64",
+        "assets": [
+          "rustdesk-1.5.5-0-x86_64.pkg.tar.zst",
+          "rustdesk-1.5.5-0.aarch64-suse.rpm",
+          "rustdesk-1.5.5-0.aarch64.rpm",
+          "rustdesk-1.5.5-0.x86_64-suse.rpm",
+          "rustdesk-1.5.5-0.x86_64.rpm",
+          "rustdesk-1.5.5-aarch64-signed.apk",
+          "rustdesk-1.5.5-aarch64.AppImage",
+          "rustdesk-1.5.5-aarch64.deb",
+          "rustdesk-1.5.5-aarch64.dmg",
+          "rustdesk-1.5.5-aarch64.exe",
+          "rustdesk-1.5.5-aarch64.flatpak",
+          "rustdesk-1.5.5-aarch64.msi",
+          "rustdesk-1.5.5-armv7-sciter.deb",
+          "rustdesk-1.5.5-armv7-signed.apk",
+          "rustdesk-1.5.5-riscv64.deb",
+          "rustdesk-1.5.5-universal-signed.apk",
+          "rustdesk-1.5.5-unsigned.tar.gz",
+          "rustdesk-1.5.5-x86-sciter.exe",
+          "rustdesk-1.5.5-x86_64-sciter.deb",
+          "rustdesk-1.5.5-x86_64-sciter.flatpak",
+          "rustdesk-1.5.5-x86_64-signed.apk",
+          "rustdesk-1.5.5-x86_64.AppImage",
+          "rustdesk-1.5.5-x86_64.deb",
+          "rustdesk-1.5.5-x86_64.dmg",
+          "rustdesk-1.5.5-x86_64.exe",
+          "rustdesk-1.5.5-x86_64.flatpak",
+          "rustdesk-1.5.5-x86_64.msi",
+          "rustdesk-update.json",
+          "rustdesk-update.json.sig",
+          "rustdesk.sbom.json"
+        ]
+      },
+      "name": "release rustdesk/rustdesk@1.5.5 [x64]",
+      "output": "rustdesk-1.5.5-x86_64.AppImage",
+      "sources": []
+    },
+    {
+      "input": {
+        "arch": "arm64",
+        "assets": [
+          "rustdesk-1.5.5-0-x86_64.pkg.tar.zst",
+          "rustdesk-1.5.5-0.aarch64-suse.rpm",
+          "rustdesk-1.5.5-0.aarch64.rpm",
+          "rustdesk-1.5.5-0.x86_64-suse.rpm",
+          "rustdesk-1.5.5-0.x86_64.rpm",
+          "rustdesk-1.5.5-aarch64-signed.apk",
+          "rustdesk-1.5.5-aarch64.AppImage",
+          "rustdesk-1.5.5-aarch64.deb",
+          "rustdesk-1.5.5-aarch64.dmg",
+          "rustdesk-1.5.5-aarch64.exe",
+          "rustdesk-1.5.5-aarch64.flatpak",
+          "rustdesk-1.5.5-aarch64.msi",
+          "rustdesk-1.5.5-armv7-sciter.deb",
+          "rustdesk-1.5.5-armv7-signed.apk",
+          "rustdesk-1.5.5-riscv64.deb",
+          "rustdesk-1.5.5-universal-signed.apk",
+          "rustdesk-1.5.5-unsigned.tar.gz",
+          "rustdesk-1.5.5-x86-sciter.exe",
+          "rustdesk-1.5.5-x86_64-sciter.deb",
+          "rustdesk-1.5.5-x86_64-sciter.flatpak",
+          "rustdesk-1.5.5-x86_64-signed.apk",
+          "rustdesk-1.5.5-x86_64.AppImage",
+          "rustdesk-1.5.5-x86_64.deb",
+          "rustdesk-1.5.5-x86_64.dmg",
+          "rustdesk-1.5.5-x86_64.exe",
+          "rustdesk-1.5.5-x86_64.flatpak",
+          "rustdesk-1.5.5-x86_64.msi",
+          "rustdesk-update.json",
+          "rustdesk-update.json.sig",
+          "rustdesk.sbom.json"
+        ]
+      },
+      "name": "release rustdesk/rustdesk@1.5.5 [arm64]",
+      "output": "rustdesk-1.5.5-aarch64.AppImage",
+      "sources": []
+    },
+    {
+      "input": {
+        "arch": "x64",
+        "assets": [
+          "latest-linux.yml",
+          "latest-mac.yml",
+          "latest.yml",
+          "upscayl-2.15.0-linux.AppImage",
+          "upscayl-2.15.0-linux.deb",
+          "upscayl-2.15.0-linux.rpm",
+          "upscayl-2.15.0-linux.zip",
+          "upscayl-2.15.0-mac.dmg",
+          "upscayl-2.15.0-mac.dmg.blockmap",
+          "upscayl-2.15.0-mac.zip",
+          "upscayl-2.15.0-mac.zip.blockmap",
+          "upscayl-2.15.0-win.exe",
+          "upscayl-2.15.0-win.exe.blockmap",
+          "upscayl-2.15.0-win.zip"
+        ]
+      },
+      "name": "release upscayl/upscayl@v2.15.0 [x64]",
+      "output": "upscayl-2.15.0-linux.AppImage",
+      "sources": []
+    },
+    {
+      "input": {
+        "arch": "arm64",
+        "assets": [
+          "latest-linux.yml",
+          "latest-mac.yml",
+          "latest.yml",
+          "upscayl-2.15.0-linux.AppImage",
+          "upscayl-2.15.0-linux.deb",
+          "upscayl-2.15.0-linux.rpm",
+          "upscayl-2.15.0-linux.zip",
+          "upscayl-2.15.0-mac.dmg",
+          "upscayl-2.15.0-mac.dmg.blockmap",
+          "upscayl-2.15.0-mac.zip",
+          "upscayl-2.15.0-mac.zip.blockmap",
+          "upscayl-2.15.0-win.exe",
+          "upscayl-2.15.0-win.exe.blockmap",
+          "upscayl-2.15.0-win.zip"
+        ]
+      },
+      "name": "release upscayl/upscayl@v2.15.0 [arm64]",
+      "output": "upscayl-2.15.0-linux.AppImage",
+      "sources": []
+    },
+    {
+      "input": { "arch": "x64", "assets": ["app-1.0.0-x86_64.AppImage", "app-1.0.0-linux-x64.zip"] },
+      "name": "release tests: app-1.0.0-x86_64.AppImage +1 [x64]",
+      "output": "app-1.0.0-x86_64.AppImage",
+      "sources": []
+    },
+    {
+      "input": { "arch": "arm64", "assets": ["app-1.0.0-x86_64.AppImage", "app-1.0.0-linux-x64.zip"] },
+      "name": "release tests: app-1.0.0-x86_64.AppImage +1 [arm64]",
+      "output": "app-1.0.0-x86_64.AppImage",
+      "sources": []
+    },
+    {
+      "input": { "arch": "x64", "assets": ["app-1.0.AppImage"] },
+      "name": "release tests: app-1.0.AppImage [x64]",
+      "output": "app-1.0.AppImage",
+      "sources": []
+    },
+    {
+      "input": { "arch": "arm64", "assets": ["app-1.0.AppImage"] },
+      "name": "release tests: app-1.0.AppImage [arm64]",
+      "output": "app-1.0.AppImage",
+      "sources": []
+    },
+    {
+      "input": {
+        "arch": "x64",
+        "assets": [
+          "App-1.2.3-arm64.dmg",
+          "App-1.2.3-arm64-mac.zip",
+          "App-Setup-1.2.3-win-x64.exe",
+          "App-1.2.3-linux-x86_64.AppImage"
+        ]
+      },
+      "name": "release tests: App-1.2.3-arm64.dmg +3 [x64]",
+      "output": "App-1.2.3-linux-x86_64.AppImage",
+      "sources": []
+    },
+    {
+      "input": {
+        "arch": "arm64",
+        "assets": [
+          "App-1.2.3-arm64.dmg",
+          "App-1.2.3-arm64-mac.zip",
+          "App-Setup-1.2.3-win-x64.exe",
+          "App-1.2.3-linux-x86_64.AppImage"
+        ]
+      },
+      "name": "release tests: App-1.2.3-arm64.dmg +3 [arm64]",
+      "output": "App-1.2.3-linux-x86_64.AppImage",
+      "sources": []
+    },
+    {
+      "input": { "arch": "x64", "assets": ["app-1.2.3-x86_64.AppImage", "app-1.2.3-aarch64.AppImage"] },
+      "name": "release tests: app-1.2.3-x86_64.AppImage +1 [x64]",
+      "output": "app-1.2.3-x86_64.AppImage",
+      "sources": []
+    },
+    {
+      "input": { "arch": "arm64", "assets": ["app-1.2.3-x86_64.AppImage", "app-1.2.3-aarch64.AppImage"] },
+      "name": "release tests: app-1.2.3-x86_64.AppImage +1 [arm64]",
+      "output": "app-1.2.3-aarch64.AppImage",
+      "sources": []
+    },
+    {
+      "input": {
+        "arch": "x64",
+        "assets": [
+          "app-1.2.3-x86_64.AppImage",
+          "app-1.2.3-linux-x64.tar.gz",
+          "App-1.2.3-universal.dmg",
+          "App-Setup-1.2.3-win-x64.exe"
+        ]
+      },
+      "name": "release tests: app-1.2.3-x86_64.AppImage +3 [x64]",
+      "output": "app-1.2.3-x86_64.AppImage",
+      "sources": []
+    },
+    {
+      "input": {
+        "arch": "arm64",
+        "assets": [
+          "app-1.2.3-x86_64.AppImage",
+          "app-1.2.3-linux-x64.tar.gz",
+          "App-1.2.3-universal.dmg",
+          "App-Setup-1.2.3-win-x64.exe"
+        ]
+      },
+      "name": "release tests: app-1.2.3-x86_64.AppImage +3 [arm64]",
+      "output": "app-1.2.3-x86_64.AppImage",
+      "sources": []
+    },
+    {
+      "input": { "arch": "x64", "assets": ["app-1.2.3-x86_64.AppImage", "App-Setup-1.2.3-win-x64.exe"] },
+      "name": "release tests: app-1.2.3-x86_64.AppImage +1 #2 [x64]",
+      "output": "app-1.2.3-x86_64.AppImage",
+      "sources": []
+    },
+    {
+      "input": { "arch": "arm64", "assets": ["app-1.2.3-x86_64.AppImage", "App-Setup-1.2.3-win-x64.exe"] },
+      "name": "release tests: app-1.2.3-x86_64.AppImage +1 #2 [arm64]",
+      "output": "app-1.2.3-x86_64.AppImage",
+      "sources": []
+    },
+    {
+      "input": { "arch": "x64", "assets": ["app-1.2.3-x86_64.AppImage"] },
+      "name": "release tests: app-1.2.3-x86_64.AppImage [x64]",
+      "output": "app-1.2.3-x86_64.AppImage",
+      "sources": []
+    },
+    {
+      "input": { "arch": "arm64", "assets": ["app-1.2.3-x86_64.AppImage"] },
+      "name": "release tests: app-1.2.3-x86_64.AppImage [arm64]",
+      "output": "app-1.2.3-x86_64.AppImage",
+      "sources": []
+    },
+    {
+      "input": {
+        "arch": "x64",
+        "assets": [
+          "bedrock-panel-arm64.dmg",
+          "bedrock-panel-arm64.zip",
+          "bedrock-panel-portable.exe",
+          "bedrock-panel-setup.exe",
+          "bedrock-panel-x86_64.AppImage",
+          "bedrock-panel_amd64.deb"
+        ]
+      },
+      "name": "release tests: bedrock-panel-arm64.dmg +5 [x64]",
+      "output": "bedrock-panel-x86_64.AppImage",
+      "sources": []
+    },
+    {
+      "input": {
+        "arch": "arm64",
+        "assets": [
+          "bedrock-panel-arm64.dmg",
+          "bedrock-panel-arm64.zip",
+          "bedrock-panel-portable.exe",
+          "bedrock-panel-setup.exe",
+          "bedrock-panel-x86_64.AppImage",
+          "bedrock-panel_amd64.deb"
+        ]
+      },
+      "name": "release tests: bedrock-panel-arm64.dmg +5 [arm64]",
+      "output": "bedrock-panel-x86_64.AppImage",
+      "sources": []
+    },
+    {
+      "input": { "arch": "x64", "assets": ["git-updater-9.9.9-linux-x86_64.AppImage"] },
+      "name": "release tests: git-updater-9.9.9-linux-x86_64.AppImage [x64]",
+      "output": "git-updater-9.9.9-linux-x86_64.AppImage",
+      "sources": []
+    },
+    {
+      "input": { "arch": "arm64", "assets": ["git-updater-9.9.9-linux-x86_64.AppImage"] },
+      "name": "release tests: git-updater-9.9.9-linux-x86_64.AppImage [arm64]",
+      "output": "git-updater-9.9.9-linux-x86_64.AppImage",
+      "sources": []
+    },
+    {
+      "input": { "arch": "x64", "assets": ["widget-x86_64.AppImage"] },
+      "name": "release tests: widget-x86_64.AppImage [x64]",
+      "output": "widget-x86_64.AppImage",
+      "sources": []
+    },
+    {
+      "input": { "arch": "arm64", "assets": ["widget-x86_64.AppImage"] },
+      "name": "release tests: widget-x86_64.AppImage [arm64]",
+      "output": "widget-x86_64.AppImage",
+      "sources": []
+    },
+    {
+      "input": { "arch": "x64", "assets": ["widget-1.2.3-linux-x86_64.AppImage"] },
+      "name": "release tests: widget-1.2.3-linux-x86_64.AppImage [x64]",
+      "output": "widget-1.2.3-linux-x86_64.AppImage",
+      "sources": []
+    },
+    {
+      "input": { "arch": "arm64", "assets": ["widget-1.2.3-linux-x86_64.AppImage"] },
+      "name": "release tests: widget-1.2.3-linux-x86_64.AppImage [arm64]",
+      "output": "widget-1.2.3-linux-x86_64.AppImage",
+      "sources": []
+    },
+    {
+      "input": {
+        "arch": "x64",
+        "assets": [
+          "git-updater-0.1.7-linux-x64.AppImage",
+          "git-updater-0.1.7-linux-arm64.AppImage",
+          "git-updater-0.1.7-linux-x64.tar.gz",
+          "git-updater-0.1.7-linux-arm64.tar.gz"
+        ]
+      },
+      "name": "release tests: git-updater-0.1.7-linux-x64.AppImage +3 [x64]",
+      "output": "git-updater-0.1.7-linux-x64.AppImage",
+      "sources": []
+    },
+    {
+      "input": {
+        "arch": "arm64",
+        "assets": [
+          "git-updater-0.1.7-linux-x64.AppImage",
+          "git-updater-0.1.7-linux-arm64.AppImage",
+          "git-updater-0.1.7-linux-x64.tar.gz",
+          "git-updater-0.1.7-linux-arm64.tar.gz"
+        ]
+      },
+      "name": "release tests: git-updater-0.1.7-linux-x64.AppImage +3 [arm64]",
+      "output": "git-updater-0.1.7-linux-arm64.AppImage",
+      "sources": []
+    },
+    {
+      "input": { "arch": "x64", "assets": ["git-updater-9.9.9-linux-x64.AppImage"] },
+      "name": "release tests: git-updater-9.9.9-linux-x64.AppImage [x64]",
+      "output": "git-updater-9.9.9-linux-x64.AppImage",
+      "sources": []
+    },
+    {
+      "input": { "arch": "arm64", "assets": ["git-updater-9.9.9-linux-x64.AppImage"] },
+      "name": "release tests: git-updater-9.9.9-linux-x64.AppImage [arm64]",
+      "output": "git-updater-9.9.9-linux-x64.AppImage",
+      "sources": []
+    }
+  ],
+  "function": "selfupdate.appImageAsset",
+  "notes": "The AppImage among a release's assets for this machine: filters to *.AppImage then core.pickAsset(list, \"portable\", null, null, \"linux\"). The arch is NOT a parameter (pickAsset gets null and reads process.arch), so the exporter pins process.arch per case. output: the asset NAME or an error.",
+  "source": "src/selfupdate.js",
+  "spec": {
+    "commit": "e91c02d232be844b01e99edc4f7f6cd07c21c01e",
+    "repo": "https://github.com/PlayingKarrde/git-updater"
+  }
+}

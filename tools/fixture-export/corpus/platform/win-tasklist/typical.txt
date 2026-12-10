@@ -1,0 +1,6 @@
+"System Idle Process","0","Services","0","8 K"
+"System","4","Services","0","144 K"
+"notepad++.exe","1234","Console","1","12,345 K"
+"ShareX.exe","99","Console","1","1 K"
+"chrome.exe","7788","Console","1","210,004 K"
+"Code - Insiders.exe","4321","Console","1","99 K"

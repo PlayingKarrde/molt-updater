@@ -1,0 +1,155 @@
+{
+  "cases": [
+    {
+      "input": { "value": "" },
+      "name": "\"\"",
+      "output": null,
+      "sources": ["openapp.test.js"]
+    },
+    {
+      "input": { "value": "\"C:\\Program Files\\App\\app.exe\",0" },
+      "name": "\"\\\"C:\\\\Program Files\\\\App\\\\app.exe\\\",0\"",
+      "output": "C:\\Program Files\\App\\app.exe",
+      "sources": ["openapp.test.js"]
+    },
+    {
+      "input": { "value": "C:\\App\\app.exe,-15" },
+      "name": "\"C:\\\\App\\\\app.exe,-15\"",
+      "output": "C:\\App\\app.exe",
+      "sources": ["openapp.test.js"]
+    },
+    {
+      "input": { "value": "C:\\App\\app.exe" },
+      "name": "\"C:\\\\App\\\\app.exe\"",
+      "output": "C:\\App\\app.exe",
+      "sources": ["openapp.test.js"]
+    },
+    {
+      "input": { "value": "C:\\a\\b.exe" },
+      "name": "\"C:\\\\a\\\\b.exe\"",
+      "output": "C:\\a\\b.exe",
+      "sources": []
+    },
+    {
+      "input": { "value": "C:\\a\\b.exe,0" },
+      "name": "\"C:\\\\a\\\\b.exe,0\"",
+      "output": "C:\\a\\b.exe",
+      "sources": []
+    },
+    {
+      "input": { "value": "C:\\a\\b.exe, 0" },
+      "name": "\"C:\\\\a\\\\b.exe, 0\"",
+      "output": "C:\\a\\b.exe",
+      "sources": []
+    },
+    {
+      "input": { "value": "C:\\a\\b.exe,-15" },
+      "name": "\"C:\\\\a\\\\b.exe,-15\"",
+      "output": "C:\\a\\b.exe",
+      "sources": []
+    },
+    {
+      "input": { "value": "\"C:\\a b\\c.exe\"" },
+      "name": "\"\\\"C:\\\\a b\\\\c.exe\\\"\"",
+      "output": "C:\\a b\\c.exe",
+      "sources": []
+    },
+    {
+      "input": { "value": "\"C:\\a b\\c.exe\",0" },
+      "name": "\"\\\"C:\\\\a b\\\\c.exe\\\",0\"",
+      "output": "C:\\a b\\c.exe",
+      "sources": []
+    },
+    {
+      "input": { "value": "\"C:\\a b\\c.exe\", 1 " },
+      "name": "\"\\\"C:\\\\a b\\\\c.exe\\\", 1 \"",
+      "output": "C:\\a b\\c.exe",
+      "sources": []
+    },
+    {
+      "input": { "value": "   " },
+      "name": "\"   \"",
+      "output": null,
+      "sources": []
+    },
+    {
+      "input": { "value": null },
+      "name": "null",
+      "output": null,
+      "sources": []
+    },
+    {
+      "input": { "value": "\"\"" },
+      "name": "\"\\\"\\\"\"",
+      "output": null,
+      "sources": []
+    },
+    {
+      "input": { "value": "\"" },
+      "name": "\"\\\"\"",
+      "output": "\"",
+      "sources": []
+    },
+    {
+      "input": { "value": ",0" },
+      "name": "\",0\"",
+      "output": null,
+      "sources": []
+    },
+    {
+      "input": { "value": "\"C:\\x.exe" },
+      "name": "\"\\\"C:\\\\x.exe\"",
+      "output": "\"C:\\x.exe",
+      "sources": []
+    },
+    {
+      "input": { "value": "C:\\x.exe\"" },
+      "name": "\"C:\\\\x.exe\\\"\"",
+      "output": "C:\\x.exe\"",
+      "sources": []
+    },
+    {
+      "input": { "value": "'C:\\x.exe'" },
+      "name": "\"'C:\\\\x.exe'\"",
+      "output": "'C:\\x.exe'",
+      "sources": []
+    },
+    {
+      "input": { "value": "C:\\x.exe,0,1" },
+      "name": "\"C:\\\\x.exe,0,1\"",
+      "output": "C:\\x.exe,0",
+      "sources": []
+    },
+    {
+      "input": { "value": "C:\\x.exe,abc" },
+      "name": "\"C:\\\\x.exe,abc\"",
+      "output": "C:\\x.exe,abc",
+      "sources": []
+    },
+    {
+      "input": { "value": "  C:\\x.exe  " },
+      "name": "\"  C:\\\\x.exe  \"",
+      "output": "C:\\x.exe",
+      "sources": []
+    },
+    {
+      "input": { "value": "\"  C:\\x.exe  \"" },
+      "name": "\"\\\"  C:\\\\x.exe  \\\"\"",
+      "output": "C:\\x.exe",
+      "sources": []
+    },
+    {
+      "input": { "value": "C:\\Program Files (x86)\\App\\app.exe,3" },
+      "name": "\"C:\\\\Program Files (x86)\\\\App\\\\app.exe,3\"",
+      "output": "C:\\Program Files (x86)\\App\\app.exe",
+      "sources": []
+    }
+  ],
+  "function": "platform/win.cleanIconPath",
+  "notes": "DisplayIcon value to a plain path, or null. Strips ONE trailing \",<index>\" then ONE pair of wrapping quotes.",
+  "source": "src/platform/win.js",
+  "spec": {
+    "commit": "e91c02d232be844b01e99edc4f7f6cd07c21c01e",
+    "repo": "https://github.com/PlayingKarrde/git-updater"
+  }
+}

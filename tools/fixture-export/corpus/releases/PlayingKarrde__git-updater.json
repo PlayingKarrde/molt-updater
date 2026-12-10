@@ -1,0 +1,18 @@
+{
+  "owner": "PlayingKarrde",
+  "repo": "git-updater",
+  "tag": "v0.3.0",
+  "prerelease": false,
+  "assets": [
+    "git-updater-0.3.0-arm64.zip",
+    "git-updater-0.3.0-linux-arm64.AppImage",
+    "git-updater-0.3.0-linux-arm64.tar.gz",
+    "git-updater-0.3.0-linux-x64.tar.gz",
+    "git-updater-0.3.0-linux-x86_64.AppImage",
+    "git-updater-0.3.0-mac-arm64.dmg",
+    "git-updater-0.3.0-mac-arm64.zip",
+    "git-updater-0.3.0-mac-arm64.zip.blockmap",
+    "git-updater-0.3.0-x64.zip",
+    "latest-mac.yml"
+  ]
+}

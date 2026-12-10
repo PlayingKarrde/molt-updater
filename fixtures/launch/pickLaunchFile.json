@@ -1,0 +1,638 @@
+{
+  "cases": [
+    {
+      "input": {
+        "files": ["app/deep/thing.exe", "main.exe", "redist/vc_redist.exe"],
+        "platform": "win32",
+        "repoName": "zzz"
+      },
+      "name": "pickLaunchFile (win): with no name match, the shallowest non-noise exe wins [win32]",
+      "output": "main.exe",
+      "sources": ["openapp.test.js"]
+    },
+    {
+      "input": {
+        "files": ["bin/deskflow", "deskflow", "share/doc/readme.txt"],
+        "platform": "linux",
+        "repoName": "deskflow"
+      },
+      "name": "pickLaunchFile (linux): falls back to a top-level extension-less binary [linux]",
+      "output": "deskflow",
+      "sources": ["openapp.test.js"]
+    },
+    {
+      "input": {
+        "files": ["deskflow.AppImage", "README", "lib/thing.so"],
+        "platform": "linux",
+        "repoName": "deskflow"
+      },
+      "name": "pickLaunchFile (linux): prefers an AppImage [linux]",
+      "output": "deskflow.AppImage",
+      "sources": ["openapp.test.js"]
+    },
+    {
+      "input": {
+        "files": ["Extra/Helper.app/Contents/x", "Main.app/Contents/y"],
+        "platform": "darwin",
+        "repoName": "nomatch"
+      },
+      "name": "pickLaunchFile (mac): shallowest .app wins when several are present [darwin]",
+      "output": "Main.app",
+      "sources": ["openapp.test.js"]
+    },
+    {
+      "input": {
+        "files": ["license.txt", "readme.txt", "updater/LICENSE", "updater/README", "notepad++.exe"],
+        "platform": "linux",
+        "repoName": "notepad-plus-plus"
+      },
+      "name": "launch file: an extension-less document is not a program [linux]",
+      "output": null,
+      "sources": ["openapp.test.js"]
+    },
+    {
+      "input": {
+        "files": ["LICENSE", "brave", "chrome_crashpad_handler"],
+        "platform": "linux",
+        "repoName": "brave-browser"
+      },
+      "name": "launch file: the execute bit decides when the caller can check it [linux]",
+      "output": "brave",
+      "sources": ["openapp.test.js"]
+    },
+    {
+      "input": { "files": ["readme.txt", "data.bin"], "platform": "win32", "repoName": "foo" },
+      "name": "pickLaunchFile (win): no exe at all -> null [win32]",
+      "output": null,
+      "sources": ["openapp.test.js"]
+    },
+    {
+      "input": {
+        "files": [
+          "ShareX.app/Contents/Info.plist",
+          "ShareX.app/Contents/MacOS/ShareX",
+          "ShareX.app/Contents/Resources/icon.icns"
+        ],
+        "platform": "darwin",
+        "repoName": "ShareX"
+      },
+      "name": "pickLaunchFile (mac): resolves the .app bundle dir from its many members [darwin]",
+      "output": "ShareX.app",
+      "sources": ["openapp.test.js"]
+    },
+    {
+      "input": {
+        "files": ["ShareX.exe", "unins000.exe", "vc_redist.x64.exe", "ShareX.CrashHandler.exe", "ffmpeg.exe"],
+        "platform": "win32",
+        "repoName": "ShareX"
+      },
+      "name": "pickLaunchFile (win): prefers the app-named exe over bundled noise [win32]",
+      "output": "ShareX.exe",
+      "sources": ["openapp.test.js"]
+    },
+    {
+      "input": {
+        "files": ["tools/ffmpeg.exe", "bin/notepad++.exe", "setup.exe"],
+        "platform": "win32",
+        "repoName": "notepad-plus-plus"
+      },
+      "name": "pickLaunchFile (win): a name match wins even when nested deeper [win32]",
+      "output": "bin/notepad++.exe",
+      "sources": ["openapp.test.js"]
+    },
+    {
+      "input": { "files": ["unins000.exe"], "platform": "win32", "repoName": "foo" },
+      "name": "pickLaunchFile (win): falls back to noise-only when nothing else exists [win32]",
+      "output": "unins000.exe",
+      "sources": ["openapp.test.js"]
+    },
+    {
+      "input": { "files": [], "platform": "win32", "repoName": "foo" },
+      "name": "pickLaunchFile: empty/missing manifest -> null [win32]",
+      "output": null,
+      "sources": ["openapp.test.js"]
+    },
+    {
+      "input": { "files": null, "platform": "win32", "repoName": "foo" },
+      "name": "pickLaunchFile: empty/missing manifest -> null [win32] #2",
+      "output": null,
+      "sources": ["openapp.test.js"]
+    },
+    {
+      "input": {
+        "execFiles": ["brave", "chrome_crashpad_handler"],
+        "files": ["LICENSE", "brave", "chrome_crashpad_handler"],
+        "platform": "linux",
+        "repoName": "brave-browser"
+      },
+      "name": "launch file: the execute bit decides when the caller can check it [linux] #2",
+      "output": "brave",
+      "sources": ["openapp.test.js"]
+    },
+    {
+      "input": { "execFiles": [], "files": ["myapp", "data/blob"], "platform": "linux", "repoName": "myapp" },
+      "name": "launch file: a manifest with no modes falls back rather than refusing [linux]",
+      "output": "myapp",
+      "sources": ["openapp.test.js"]
+    },
+    {
+      "input": { "files": ["bin\\App.exe", "bin\\unins000.exe"], "platform": "win32", "repoName": "app" },
+      "name": "win: backslash manifest paths are normalised [win32]",
+      "output": "bin/App.exe",
+      "sources": []
+    },
+    {
+      "input": { "files": ["bin\\App.exe", "bin\\unins000.exe"], "platform": "darwin", "repoName": "app" },
+      "name": "win: backslash manifest paths are normalised [darwin]",
+      "output": null,
+      "sources": []
+    },
+    {
+      "input": { "files": ["bin\\App.exe", "bin\\unins000.exe"], "platform": "linux", "repoName": "app" },
+      "name": "win: backslash manifest paths are normalised [linux]",
+      "output": null,
+      "sources": []
+    },
+    {
+      "input": { "files": ["setup.exe", "update.exe", "helper.exe"], "platform": "win32", "repoName": "zzz" },
+      "name": "win: every exe is noise, so the unfiltered set is used [win32]",
+      "output": "setup.exe",
+      "sources": []
+    },
+    {
+      "input": { "files": ["setup.exe", "update.exe", "helper.exe"], "platform": "darwin", "repoName": "zzz" },
+      "name": "win: every exe is noise, so the unfiltered set is used [darwin]",
+      "output": null,
+      "sources": []
+    },
+    {
+      "input": { "files": ["setup.exe", "update.exe", "helper.exe"], "platform": "linux", "repoName": "zzz" },
+      "name": "win: every exe is noise, so the unfiltered set is used [linux]",
+      "output": null,
+      "sources": []
+    },
+    {
+      "input": { "files": ["a/longer-name.exe", "b/x.exe"], "platform": "win32", "repoName": "zzz" },
+      "name": "win: the shorter path breaks a depth tie [win32]",
+      "output": "b/x.exe",
+      "sources": []
+    },
+    {
+      "input": { "files": ["a/longer-name.exe", "b/x.exe"], "platform": "darwin", "repoName": "zzz" },
+      "name": "win: the shorter path breaks a depth tie [darwin]",
+      "output": null,
+      "sources": []
+    },
+    {
+      "input": { "files": ["a/longer-name.exe", "b/x.exe"], "platform": "linux", "repoName": "zzz" },
+      "name": "win: the shorter path breaks a depth tie [linux]",
+      "output": null,
+      "sources": []
+    },
+    {
+      "input": { "files": ["main.exe", "deep/er/MyApp-gui.exe"], "platform": "win32", "repoName": "myapp" },
+      "name": "win: a repo-name substring match beats a shallower non-match [win32]",
+      "output": "deep/er/MyApp-gui.exe",
+      "sources": []
+    },
+    {
+      "input": { "files": ["main.exe", "deep/er/MyApp-gui.exe"], "platform": "darwin", "repoName": "myapp" },
+      "name": "win: a repo-name substring match beats a shallower non-match [darwin]",
+      "output": null,
+      "sources": []
+    },
+    {
+      "input": { "files": ["main.exe", "deep/er/MyApp-gui.exe"], "platform": "linux", "repoName": "myapp" },
+      "name": "win: a repo-name substring match beats a shallower non-match [linux]",
+      "output": null,
+      "sources": []
+    },
+    {
+      "input": { "files": ["x/notepad++.exe", "notepad.exe"], "platform": "win32", "repoName": "notepad-plus-plus" },
+      "name": "win: the repo name contained in the exe name [win32]",
+      "output": "notepad.exe",
+      "sources": []
+    },
+    {
+      "input": { "files": ["x/notepad++.exe", "notepad.exe"], "platform": "darwin", "repoName": "notepad-plus-plus" },
+      "name": "win: the repo name contained in the exe name [darwin]",
+      "output": null,
+      "sources": []
+    },
+    {
+      "input": { "files": ["x/notepad++.exe", "notepad.exe"], "platform": "linux", "repoName": "notepad-plus-plus" },
+      "name": "win: the repo name contained in the exe name [linux]",
+      "output": null,
+      "sources": []
+    },
+    {
+      "input": { "files": ["APP.EXE"], "platform": "win32", "repoName": "app" },
+      "name": "win: .EXE upper case [win32]",
+      "output": "APP.EXE",
+      "sources": []
+    },
+    {
+      "input": { "files": ["APP.EXE"], "platform": "darwin", "repoName": "app" },
+      "name": "win: .EXE upper case [darwin]",
+      "output": null,
+      "sources": []
+    },
+    {
+      "input": { "files": ["APP.EXE"], "platform": "linux", "repoName": "app" },
+      "name": "win: .EXE upper case [linux]",
+      "output": null,
+      "sources": []
+    },
+    {
+      "input": { "files": ["updater-helper.exe", "Real.exe"], "platform": "win32", "repoName": "real" },
+      "name": "win: noise words inside a longer exe name [win32]",
+      "output": "Real.exe",
+      "sources": []
+    },
+    {
+      "input": { "files": ["updater-helper.exe", "Real.exe"], "platform": "darwin", "repoName": "real" },
+      "name": "win: noise words inside a longer exe name [darwin]",
+      "output": null,
+      "sources": []
+    },
+    {
+      "input": { "files": ["updater-helper.exe", "Real.exe"], "platform": "linux", "repoName": "real" },
+      "name": "win: noise words inside a longer exe name [linux]",
+      "output": null,
+      "sources": []
+    },
+    {
+      "input": { "files": ["a.exe", "b/c.exe"], "platform": "win32", "repoName": "" },
+      "name": "win: empty repo name [win32]",
+      "output": "a.exe",
+      "sources": []
+    },
+    {
+      "input": { "files": ["a.exe", "b/c.exe"], "platform": "darwin", "repoName": "" },
+      "name": "win: empty repo name [darwin]",
+      "output": null,
+      "sources": []
+    },
+    {
+      "input": { "files": ["a.exe", "b/c.exe"], "platform": "linux", "repoName": "" },
+      "name": "win: empty repo name [linux]",
+      "output": null,
+      "sources": []
+    },
+    {
+      "input": {
+        "files": ["Outer.app/Contents/Library/Inner.app/Contents/x", "Outer.app/Contents/y"],
+        "platform": "win32",
+        "repoName": "inner"
+      },
+      "name": "mac: a .app inside a .app counts both prefixes; the shallowest wins [win32]",
+      "output": null,
+      "sources": []
+    },
+    {
+      "input": {
+        "files": ["Outer.app/Contents/Library/Inner.app/Contents/x", "Outer.app/Contents/y"],
+        "platform": "darwin",
+        "repoName": "inner"
+      },
+      "name": "mac: a .app inside a .app counts both prefixes; the shallowest wins [darwin]",
+      "output": "Outer.app",
+      "sources": []
+    },
+    {
+      "input": {
+        "files": ["Outer.app/Contents/Library/Inner.app/Contents/x", "Outer.app/Contents/y"],
+        "platform": "linux",
+        "repoName": "inner"
+      },
+      "name": "mac: a .app inside a .app counts both prefixes; the shallowest wins [linux]",
+      "output": "Outer.app/Contents/y",
+      "sources": []
+    },
+    {
+      "input": { "files": ["A.app/x", "B.app/x"], "platform": "win32", "repoName": "b" },
+      "name": "mac: name match beats shallowness among equal depth [win32]",
+      "output": null,
+      "sources": []
+    },
+    {
+      "input": { "files": ["A.app/x", "B.app/x"], "platform": "darwin", "repoName": "b" },
+      "name": "mac: name match beats shallowness among equal depth [darwin]",
+      "output": "B.app",
+      "sources": []
+    },
+    {
+      "input": { "files": ["A.app/x", "B.app/x"], "platform": "linux", "repoName": "b" },
+      "name": "mac: name match beats shallowness among equal depth [linux]",
+      "output": "A.app/x",
+      "sources": []
+    },
+    {
+      "input": { "files": ["readme.txt", "bin/tool"], "platform": "win32", "repoName": "tool" },
+      "name": "mac: no .app anywhere [win32]",
+      "output": null,
+      "sources": []
+    },
+    {
+      "input": { "files": ["readme.txt", "bin/tool"], "platform": "darwin", "repoName": "tool" },
+      "name": "mac: no .app anywhere [darwin]",
+      "output": null,
+      "sources": []
+    },
+    {
+      "input": { "files": ["readme.txt", "bin/tool"], "platform": "linux", "repoName": "tool" },
+      "name": "mac: no .app anywhere [linux]",
+      "output": "bin/tool",
+      "sources": []
+    },
+    {
+      "input": { "files": ["Foo.app"], "platform": "win32", "repoName": "foo" },
+      "name": "mac: a path that merely ends in .app as a file [win32]",
+      "output": null,
+      "sources": []
+    },
+    {
+      "input": { "files": ["Foo.app"], "platform": "darwin", "repoName": "foo" },
+      "name": "mac: a path that merely ends in .app as a file [darwin]",
+      "output": "Foo.app",
+      "sources": []
+    },
+    {
+      "input": { "files": ["Foo.app"], "platform": "linux", "repoName": "foo" },
+      "name": "mac: a path that merely ends in .app as a file [linux]",
+      "output": null,
+      "sources": []
+    },
+    {
+      "input": { "files": ["FOO.APP/Contents/x"], "platform": "win32", "repoName": "foo" },
+      "name": "mac: .APP in capitals [win32]",
+      "output": null,
+      "sources": []
+    },
+    {
+      "input": { "files": ["FOO.APP/Contents/x"], "platform": "darwin", "repoName": "foo" },
+      "name": "mac: .APP in capitals [darwin]",
+      "output": "FOO.APP",
+      "sources": []
+    },
+    {
+      "input": { "files": ["FOO.APP/Contents/x"], "platform": "linux", "repoName": "foo" },
+      "name": "mac: .APP in capitals [linux]",
+      "output": "FOO.APP/Contents/x",
+      "sources": []
+    },
+    {
+      "input": { "files": ["a/other.AppImage", "deskflow.AppImage"], "platform": "win32", "repoName": "deskflow" },
+      "name": "linux: two AppImages, name match first [win32]",
+      "output": null,
+      "sources": []
+    },
+    {
+      "input": { "files": ["a/other.AppImage", "deskflow.AppImage"], "platform": "darwin", "repoName": "deskflow" },
+      "name": "linux: two AppImages, name match first [darwin]",
+      "output": null,
+      "sources": []
+    },
+    {
+      "input": { "files": ["a/other.AppImage", "deskflow.AppImage"], "platform": "linux", "repoName": "deskflow" },
+      "name": "linux: two AppImages, name match first [linux]",
+      "output": "deskflow.AppImage",
+      "sources": []
+    },
+    {
+      "input": { "files": ["x/y/z.AppImage", "w.AppImage"], "platform": "win32", "repoName": "nomatch" },
+      "name": "linux: two AppImages, shallower first [win32]",
+      "output": null,
+      "sources": []
+    },
+    {
+      "input": { "files": ["x/y/z.AppImage", "w.AppImage"], "platform": "darwin", "repoName": "nomatch" },
+      "name": "linux: two AppImages, shallower first [darwin]",
+      "output": null,
+      "sources": []
+    },
+    {
+      "input": { "files": ["x/y/z.AppImage", "w.AppImage"], "platform": "linux", "repoName": "nomatch" },
+      "name": "linux: two AppImages, shallower first [linux]",
+      "output": "w.AppImage",
+      "sources": []
+    },
+    {
+      "input": {
+        "files": ["LICENSE", "README", "CHANGELOG", "COPYING", "NOTICE", "Makefile", "tool"],
+        "platform": "win32",
+        "repoName": "tool"
+      },
+      "name": "linux: bare binary beats nothing; docs excluded by name [win32]",
+      "output": null,
+      "sources": []
+    },
+    {
+      "input": {
+        "files": ["LICENSE", "README", "CHANGELOG", "COPYING", "NOTICE", "Makefile", "tool"],
+        "platform": "darwin",
+        "repoName": "tool"
+      },
+      "name": "linux: bare binary beats nothing; docs excluded by name [darwin]",
+      "output": null,
+      "sources": []
+    },
+    {
+      "input": {
+        "files": ["LICENSE", "README", "CHANGELOG", "COPYING", "NOTICE", "Makefile", "tool"],
+        "platform": "linux",
+        "repoName": "tool"
+      },
+      "name": "linux: bare binary beats nothing; docs excluded by name [linux]",
+      "output": "tool",
+      "sources": []
+    },
+    {
+      "input": {
+        "files": ["LICENSE", "README", "AUTHORS", "TODO"],
+        "platform": "win32",
+        "repoName": "x"
+      },
+      "name": "linux: only docs, so null [win32]",
+      "output": null,
+      "sources": []
+    },
+    {
+      "input": {
+        "files": ["LICENSE", "README", "AUTHORS", "TODO"],
+        "platform": "darwin",
+        "repoName": "x"
+      },
+      "name": "linux: only docs, so null [darwin]",
+      "output": null,
+      "sources": []
+    },
+    {
+      "input": {
+        "files": ["LICENSE", "README", "AUTHORS", "TODO"],
+        "platform": "linux",
+        "repoName": "x"
+      },
+      "name": "linux: only docs, so null [linux]",
+      "output": null,
+      "sources": []
+    },
+    {
+      "input": { "files": ["file.abcdef"], "platform": "win32", "repoName": "file" },
+      "name": "linux: a file with a 6-character extension counts as a binary [win32]",
+      "output": null,
+      "sources": []
+    },
+    {
+      "input": { "files": ["file.abcdef"], "platform": "darwin", "repoName": "file" },
+      "name": "linux: a file with a 6-character extension counts as a binary [darwin]",
+      "output": null,
+      "sources": []
+    },
+    {
+      "input": { "files": ["file.abcdef"], "platform": "linux", "repoName": "file" },
+      "name": "linux: a file with a 6-character extension counts as a binary [linux]",
+      "output": "file.abcdef",
+      "sources": []
+    },
+    {
+      "input": { "files": ["file.abcde"], "platform": "win32", "repoName": "file" },
+      "name": "linux: a file with a 5-character extension does not [win32]",
+      "output": null,
+      "sources": []
+    },
+    {
+      "input": { "files": ["file.abcde"], "platform": "darwin", "repoName": "file" },
+      "name": "linux: a file with a 5-character extension does not [darwin]",
+      "output": null,
+      "sources": []
+    },
+    {
+      "input": { "files": ["file.abcde"], "platform": "linux", "repoName": "file" },
+      "name": "linux: a file with a 5-character extension does not [linux]",
+      "output": null,
+      "sources": []
+    },
+    {
+      "input": { "files": ["APP.APPIMAGE"], "platform": "win32", "repoName": "app" },
+      "name": "linux: .AppImage in capitals [win32]",
+      "output": null,
+      "sources": []
+    },
+    {
+      "input": { "files": ["APP.APPIMAGE"], "platform": "darwin", "repoName": "app" },
+      "name": "linux: .AppImage in capitals [darwin]",
+      "output": null,
+      "sources": []
+    },
+    {
+      "input": { "files": ["APP.APPIMAGE"], "platform": "linux", "repoName": "app" },
+      "name": "linux: .AppImage in capitals [linux]",
+      "output": "APP.APPIMAGE",
+      "sources": []
+    },
+    {
+      "input": { "files": ["tool", "other"], "platform": "win32", "repoName": "other" },
+      "name": "linux: the execute bit narrows only when something passes [win32]",
+      "output": null,
+      "sources": []
+    },
+    {
+      "input": { "files": ["tool", "other"], "platform": "darwin", "repoName": "other" },
+      "name": "linux: the execute bit narrows only when something passes [darwin]",
+      "output": null,
+      "sources": []
+    },
+    {
+      "input": { "files": ["tool", "other"], "platform": "linux", "repoName": "other" },
+      "name": "linux: the execute bit narrows only when something passes [linux]",
+      "output": "other",
+      "sources": []
+    },
+    {
+      "input": { "files": [], "platform": "win32", "repoName": "x" },
+      "name": "no files [win32]",
+      "output": null,
+      "sources": []
+    },
+    {
+      "input": { "files": [], "platform": "darwin", "repoName": "x" },
+      "name": "no files [darwin]",
+      "output": null,
+      "sources": []
+    },
+    {
+      "input": { "files": [], "platform": "linux", "repoName": "x" },
+      "name": "no files [linux]",
+      "output": null,
+      "sources": []
+    },
+    {
+      "input": { "files": null, "platform": "win32", "repoName": "x" },
+      "name": "null manifest [win32]",
+      "output": null,
+      "sources": []
+    },
+    {
+      "input": { "files": null, "platform": "darwin", "repoName": "x" },
+      "name": "null manifest [darwin]",
+      "output": null,
+      "sources": []
+    },
+    {
+      "input": { "files": null, "platform": "linux", "repoName": "x" },
+      "name": "null manifest [linux]",
+      "output": null,
+      "sources": []
+    },
+    {
+      "input": { "files": ["", null, "a.exe"], "platform": "win32", "repoName": "a" },
+      "name": "junk entries in the manifest are dropped [win32]",
+      "output": "a.exe",
+      "sources": []
+    },
+    {
+      "input": { "files": ["", null, "a.exe"], "platform": "darwin", "repoName": "a" },
+      "name": "junk entries in the manifest are dropped [darwin]",
+      "output": null,
+      "sources": []
+    },
+    {
+      "input": { "files": ["", null, "a.exe"], "platform": "linux", "repoName": "a" },
+      "name": "junk entries in the manifest are dropped [linux]",
+      "output": "null",
+      "sources": []
+    },
+    {
+      "input": { "files": [5, "a.exe"], "platform": "win32", "repoName": "a" },
+      "name": "numeric entries are stringified [win32]",
+      "output": "a.exe",
+      "sources": []
+    },
+    {
+      "input": { "files": [5, "a.exe"], "platform": "darwin", "repoName": "a" },
+      "name": "numeric entries are stringified [darwin]",
+      "output": null,
+      "sources": []
+    },
+    {
+      "input": { "files": [5, "a.exe"], "platform": "linux", "repoName": "a" },
+      "name": "numeric entries are stringified [linux]",
+      "output": "5",
+      "sources": []
+    },
+    {
+      "input": { "execFiles": ["tool"], "files": ["tool", "other"], "platform": "linux", "repoName": "other" },
+      "name": "linux: the execute bit narrows only when something passes (tool is executable) [linux]",
+      "output": "tool",
+      "sources": []
+    }
+  ],
+  "function": "core.pickLaunchFile",
+  "notes": "Which file to launch for a PORTABLE app from its install manifest. input: { files, repoName, platform, execFiles? }. execFiles stands in for the isExec predicate (a function in JS, so it cannot be serialised): when present the predicate is `p => execFiles.includes(p)`; when absent no predicate is passed. Manifest paths may use either separator and are normalised to \"/\". output: the chosen path (a .app directory on macOS) or null. Every manifest runs on all three platforms unless a test pinned one.",
+  "source": "src/core.js",
+  "spec": {
+    "commit": "e91c02d232be844b01e99edc4f7f6cd07c21c01e",
+    "repo": "https://github.com/PlayingKarrde/git-updater"
+  }
+}

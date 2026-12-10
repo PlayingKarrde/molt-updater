@@ -1,0 +1,355 @@
+{
+  "cases": [
+    {
+      "input": { "dirs": ["/Applications", "/Users/example/Applications"], "path": "" },
+      "name": "\"\" in 2 dir(s)",
+      "output": false,
+      "sources": ["appfilter.test.js"]
+    },
+    {
+      "input": { "dirs": ["/Applications", "/Users/example/Applications"], "path": "/Applications/Claude.app" },
+      "name": "\"/Applications/Claude.app\" in 2 dir(s)",
+      "output": true,
+      "sources": ["appfilter.test.js"]
+    },
+    {
+      "input": { "dirs": ["/Applications", "/Users/example/Applications"], "path": "/Applications/Docker.app" },
+      "name": "\"/Applications/Docker.app\" in 2 dir(s)",
+      "output": true,
+      "sources": ["appfilter.test.js"]
+    },
+    {
+      "input": {
+        "dirs": ["/Applications", "/Users/example/Applications"],
+        "path": "/Applications/Foo.app/Contents/Library/LoginItems/FooHelper.app"
+      },
+      "name": "\"/Applications/Foo.app/Contents/Library/LoginItems/FooHelper.app\" in 2 dir(s)",
+      "output": false,
+      "sources": ["appfilter.test.js"]
+    },
+    {
+      "input": { "dirs": ["/Applications", "/Users/example/Applications"], "path": "/Applications/NotAnApp" },
+      "name": "\"/Applications/NotAnApp\" in 2 dir(s)",
+      "output": false,
+      "sources": ["appfilter.test.js"]
+    },
+    {
+      "input": {
+        "dirs": ["/Applications", "/Users/example/Applications"],
+        "path": "/Applications/Setapp/CleanShot X.app"
+      },
+      "name": "\"/Applications/Setapp/CleanShot X.app\" in 2 dir(s)",
+      "output": true,
+      "sources": ["appfilter.test.js"]
+    },
+    {
+      "input": { "dirs": ["/Applications", "/Users/example/Applications"], "path": "/Applications/TestGUI.app.in" },
+      "name": "\"/Applications/TestGUI.app.in\" in 2 dir(s)",
+      "output": false,
+      "sources": ["appfilter.test.js"]
+    },
+    {
+      "input": {
+        "dirs": ["/Applications", "/Users/example/Applications"],
+        "path": "/Applications/Utilities/Foo.app/Contents/XPCServices/Bar.app"
+      },
+      "name": "\"/Applications/Utilities/Foo.app/Contents/XPCServices/Bar.app\" in 2 dir(s)",
+      "output": false,
+      "sources": ["appfilter.test.js"]
+    },
+    {
+      "input": {
+        "dirs": ["/Applications", "/Users/example/Applications"],
+        "path": "/Applications/Utilities/Terminal.app"
+      },
+      "name": "\"/Applications/Utilities/Terminal.app\" in 2 dir(s)",
+      "output": true,
+      "sources": ["appfilter.test.js"]
+    },
+    {
+      "input": {
+        "dirs": ["/Applications", "/Users/example/Applications"],
+        "path": "/Applications/Vendor/Suite/Thing.app"
+      },
+      "name": "\"/Applications/Vendor/Suite/Thing.app\" in 2 dir(s)",
+      "output": false,
+      "sources": ["appfilter.test.js"]
+    },
+    {
+      "input": {
+        "dirs": ["/Applications", "/Users/example/Applications"],
+        "path": "/Library/Application Support/Script Editor/Templates/Droplets/Droplet.app"
+      },
+      "name": "\"/Library/Application Support/Script Editor/Templates/Droplets/Droplet.app\" in 2 dir(s)",
+      "output": false,
+      "sources": ["appfilter.test.js"]
+    },
+    {
+      "input": {
+        "dirs": ["/Applications", "/Users/example/Applications"],
+        "path": "/System/Library/CoreServices/Finder.app/Contents/Applications/AirDrop.app"
+      },
+      "name": "\"/System/Library/CoreServices/Finder.app/Contents/Applications/AirDrop.app\" in 2 dir(s)",
+      "output": false,
+      "sources": ["appfilter.test.js"]
+    },
+    {
+      "input": {
+        "dirs": ["/Applications", "/Users/example/Applications"],
+        "path": "/Users/example/Applications/Some Tool.app"
+      },
+      "name": "\"/Users/example/Applications/Some Tool.app\" in 2 dir(s)",
+      "output": true,
+      "sources": ["appfilter.test.js"]
+    },
+    {
+      "input": {
+        "dirs": ["/Applications", "/Users/example/Applications"],
+        "path": "/Users/example/github/bedrock-panel/dist/mac-arm64/Bedrock Panel.app"
+      },
+      "name": "\"/Users/example/github/bedrock-panel/dist/mac-arm64/Bedrock Panel.app\" in 2 dir(s)",
+      "output": false,
+      "sources": ["appfilter.test.js"]
+    },
+    {
+      "input": {
+        "dirs": ["/Applications", "/Users/example/Applications"],
+        "path": "/Users/example/github/bedrock-panel/node_modules/electron/dist/Electron.app"
+      },
+      "name": "\"/Users/example/github/bedrock-panel/node_modules/electron/dist/Electron.app\" in 2 dir(s)",
+      "output": false,
+      "sources": ["appfilter.test.js"]
+    },
+    {
+      "input": {
+        "dirs": ["/Applications", "/Users/example/Applications"],
+        "path": "/Users/example/Library/Application Support/Claude/claude-code/2.1.266/Claude.app"
+      },
+      "name": "\"/Users/example/Library/Application Support/Claude/claude-code/2.1.266/Claude.app\" in 2 dir(s)",
+      "output": false,
+      "sources": ["appfilter.test.js"]
+    },
+    {
+      "input": { "dirs": ["/Applications", "/Users/example/Applications"], "path": null },
+      "name": "null in 2 dir(s)",
+      "output": false,
+      "sources": ["appfilter.test.js"]
+    },
+    {
+      "input": { "dirs": ["/Applications", "/Users/example/Applications"], "path": "/Applications/Docker.APP" },
+      "name": "\"/Applications/Docker.APP\" in 2 dir(s)",
+      "output": true,
+      "sources": []
+    },
+    {
+      "input": { "dirs": ["/Applications", "/Users/example/Applications"], "path": "/Applications/Docker.app/" },
+      "name": "\"/Applications/Docker.app/\" in 2 dir(s)",
+      "output": true,
+      "sources": []
+    },
+    {
+      "input": { "dirs": ["/Applications", "/Users/example/Applications"], "path": "/Applications//Docker.app" },
+      "name": "\"/Applications//Docker.app\" in 2 dir(s)",
+      "output": false,
+      "sources": []
+    },
+    {
+      "input": { "dirs": ["/Applications", "/Users/example/Applications"], "path": "/Applications/./Docker.app" },
+      "name": "\"/Applications/./Docker.app\" in 2 dir(s)",
+      "output": false,
+      "sources": []
+    },
+    {
+      "input": { "dirs": ["/Applications", "/Users/example/Applications"], "path": "/Applications/A/B/Thing.app" },
+      "name": "\"/Applications/A/B/Thing.app\" in 2 dir(s)",
+      "output": false,
+      "sources": []
+    },
+    {
+      "input": { "dirs": ["/Applications", "/Users/example/Applications"], "path": "/Applications/.hidden/Thing.app" },
+      "name": "\"/Applications/.hidden/Thing.app\" in 2 dir(s)",
+      "output": true,
+      "sources": []
+    },
+    {
+      "input": {
+        "dirs": ["/Applications", "/Users/example/Applications"],
+        "path": "/Applications/Foo.app/Contents/Library/LoginItems/H.app"
+      },
+      "name": "\"/Applications/Foo.app/Contents/Library/LoginItems/H.app\" in 2 dir(s)",
+      "output": false,
+      "sources": []
+    },
+    {
+      "input": { "dirs": ["/Applications", "/Users/example/Applications"], "path": "/Applications/Foo.app.app" },
+      "name": "\"/Applications/Foo.app.app\" in 2 dir(s)",
+      "output": true,
+      "sources": []
+    },
+    {
+      "input": {
+        "dirs": ["/Applications", "/Users/example/Applications"],
+        "path": "/Users/example/Applications/Vendor/Tool.app"
+      },
+      "name": "\"/Users/example/Applications/Vendor/Tool.app\" in 2 dir(s)",
+      "output": true,
+      "sources": []
+    },
+    {
+      "input": {
+        "dirs": ["/Applications", "/Users/example/Applications"],
+        "path": "/Users/example/Applications/Vendor/Sub/Tool.app"
+      },
+      "name": "\"/Users/example/Applications/Vendor/Sub/Tool.app\" in 2 dir(s)",
+      "output": false,
+      "sources": []
+    },
+    {
+      "input": {
+        "dirs": ["/Applications", "/Users/example/Applications"],
+        "path": "/Users/example/Downloads/Thing.app"
+      },
+      "name": "\"/Users/example/Downloads/Thing.app\" in 2 dir(s)",
+      "output": false,
+      "sources": []
+    },
+    {
+      "input": {
+        "dirs": ["/Applications", "/Users/example/Applications"],
+        "path": "/Volumes/Disk/Applications/Thing.app"
+      },
+      "name": "\"/Volumes/Disk/Applications/Thing.app\" in 2 dir(s)",
+      "output": false,
+      "sources": []
+    },
+    {
+      "input": { "dirs": ["/Applications", "/Users/example/Applications"], "path": "/Applications" },
+      "name": "\"/Applications\" in 2 dir(s)",
+      "output": false,
+      "sources": []
+    },
+    {
+      "input": { "dirs": ["/Applications", "/Users/example/Applications"], "path": "/Applications/" },
+      "name": "\"/Applications/\" in 2 dir(s)",
+      "output": false,
+      "sources": []
+    },
+    {
+      "input": { "dirs": ["/Applications", "/Users/example/Applications"], "path": ".app" },
+      "name": "\".app\" in 2 dir(s)",
+      "output": false,
+      "sources": []
+    },
+    {
+      "input": { "dirs": ["/Applications", "/Users/example/Applications"], "path": "/Applications/.app" },
+      "name": "\"/Applications/.app\" in 2 dir(s)",
+      "output": true,
+      "sources": []
+    },
+    {
+      "input": { "dirs": ["/Applications", "/Users/example/Applications"], "path": "Docker.app" },
+      "name": "\"Docker.app\" in 2 dir(s)",
+      "output": false,
+      "sources": []
+    },
+    {
+      "input": { "dirs": ["/Applications", "/Users/example/Applications"], "path": "Applications/Docker.app" },
+      "name": "\"Applications/Docker.app\" in 2 dir(s)",
+      "output": false,
+      "sources": []
+    },
+    {
+      "input": { "dirs": ["/Applications", "/Users/example/Applications"], "path": "/applications/Docker.app" },
+      "name": "\"/applications/Docker.app\" in 2 dir(s)",
+      "output": false,
+      "sources": []
+    },
+    {
+      "input": { "dirs": ["/Applications", "/Users/example/Applications"], "path": "/Applications/Docker.app " },
+      "name": "\"/Applications/Docker.app \" in 2 dir(s)",
+      "output": false,
+      "sources": []
+    },
+    {
+      "input": { "dirs": ["/Applications", "/Users/example/Applications"], "path": " /Applications/Docker.app" },
+      "name": "\" /Applications/Docker.app\" in 2 dir(s)",
+      "output": false,
+      "sources": []
+    },
+    {
+      "input": { "dirs": ["/Applications", "/Users/example/Applications"], "path": "\\Applications\\Docker.app" },
+      "name": "\"\\\\Applications\\\\Docker.app\" in 2 dir(s)",
+      "output": false,
+      "sources": []
+    },
+    {
+      "input": { "dirs": ["/Applications", "/Users/example/Applications"], "path": "C:\\Applications\\Docker.app" },
+      "name": "\"C:\\\\Applications\\\\Docker.app\" in 2 dir(s)",
+      "output": false,
+      "sources": []
+    },
+    {
+      "input": { "dirs": ["/Applications", "/Users/example/Applications"], "path": "/Applications/../Docker.app" },
+      "name": "\"/Applications/../Docker.app\" in 2 dir(s)",
+      "output": false,
+      "sources": []
+    },
+    {
+      "input": { "dirs": ["/Applications", "/Users/example/Applications"], "path": "/Applications/Sub/../Docker.app" },
+      "name": "\"/Applications/Sub/../Docker.app\" in 2 dir(s)",
+      "output": false,
+      "sources": []
+    },
+    {
+      "input": { "dirs": [], "path": "/Applications/Docker.app" },
+      "name": "\"/Applications/Docker.app\" in 0 dir(s)",
+      "output": false,
+      "sources": []
+    },
+    {
+      "input": { "dirs": ["/Applications/"], "path": "/Applications/Docker.app" },
+      "name": "\"/Applications/Docker.app\" in 1 dir(s)",
+      "output": false,
+      "sources": []
+    },
+    {
+      "input": { "dirs": ["/Applications/Utilities"], "path": "/Applications/Utilities/Terminal.app" },
+      "name": "\"/Applications/Utilities/Terminal.app\" in 1 dir(s)",
+      "output": true,
+      "sources": []
+    },
+    {
+      "input": { "dirs": ["/Applications", "/Users/example/Applications"], "path": null },
+      "name": "non-string path null",
+      "output": false
+    },
+    {
+      "input": {
+        "dirs": ["/Applications", "/Users/example/Applications"],
+        "path": { "$undefined": true }
+      },
+      "name": "non-string path undefined",
+      "output": false
+    },
+    {
+      "input": { "dirs": ["/Applications", "/Users/example/Applications"], "path": 5 },
+      "name": "non-string path 5",
+      "output": false
+    },
+    {
+      "input": {
+        "dirs": ["/Applications", "/Users/example/Applications"],
+        "path": {}
+      },
+      "name": "non-string path [object Object]",
+      "output": false
+    }
+  ],
+  "function": "platform/appfilter.isInstalledAppPath",
+  "notes": "Which .app paths count as an installed application. dirs is passed explicitly (the default APP_DIRS() reads the host home directory and is not fixtured). POSIX paths only: the function uses the host `path` module, which is exactly what it needs on macOS. Rules: ends in .app, no .app ancestor, directory is an app dir or ONE level below it.",
+  "source": "src/platform/appfilter.js",
+  "spec": {
+    "commit": "e91c02d232be844b01e99edc4f7f6cd07c21c01e",
+    "repo": "https://github.com/PlayingKarrde/git-updater"
+  }
+}

@@ -1,0 +1,1066 @@
+{
+  "cases": [
+    {
+      "input": { "tag": " " },
+      "name": "normTag(\" \")",
+      "output": "",
+      "sources": []
+    },
+    {
+      "input": { "tag": " 1.2.3 " },
+      "name": "normTag(\" 1.2.3 \")",
+      "output": "1.2.3",
+      "sources": []
+    },
+    {
+      "input": { "tag": "" },
+      "name": "normTag(\"\")",
+      "output": "",
+      "sources": []
+    },
+    {
+      "input": { "tag": "(1.2.3)" },
+      "name": "normTag(\"(1.2.3)\")",
+      "output": "1.2.3)",
+      "sources": []
+    },
+    {
+      "input": { "tag": "\t1.2.3\n" },
+      "name": "normTag(\"\\t1.2.3\\n\")",
+      "output": "1.2.3",
+      "sources": []
+    },
+    {
+      "input": { "tag": "0.0.0" },
+      "name": "normTag(\"0.0.0\")",
+      "output": "0.0.0",
+      "sources": []
+    },
+    {
+      "input": { "tag": "0.0.1" },
+      "name": "normTag(\"0.0.1\")",
+      "output": "0.0.1",
+      "sources": []
+    },
+    {
+      "input": { "tag": "0.13.14" },
+      "name": "normTag(\"0.13.14\")",
+      "output": "0.13.14",
+      "sources": []
+    },
+    {
+      "input": { "tag": "0" },
+      "name": "normTag(\"0\")",
+      "output": "0",
+      "sources": []
+    },
+    {
+      "input": { "tag": "00.1" },
+      "name": "normTag(\"00.1\")",
+      "output": "00.1",
+      "sources": []
+    },
+    {
+      "input": { "tag": "1 .2.3" },
+      "name": "normTag(\"1 .2.3\")",
+      "output": "1 .2.3",
+      "sources": []
+    },
+    {
+      "input": { "tag": "1..2" },
+      "name": "normTag(\"1..2\")",
+      "output": "1..2",
+      "sources": []
+    },
+    {
+      "input": { "tag": "1.0.0-" },
+      "name": "normTag(\"1.0.0-\")",
+      "output": "1.0.0-",
+      "sources": []
+    },
+    {
+      "input": { "tag": "1.0.0-0" },
+      "name": "normTag(\"1.0.0-0\")",
+      "output": "1.0.0-0",
+      "sources": []
+    },
+    {
+      "input": { "tag": "1.0.0-1" },
+      "name": "normTag(\"1.0.0-1\")",
+      "output": "1.0.0-1",
+      "sources": []
+    },
+    {
+      "input": { "tag": "1.0.0-2" },
+      "name": "normTag(\"1.0.0-2\")",
+      "output": "1.0.0-2",
+      "sources": []
+    },
+    {
+      "input": { "tag": "1.0.0-alpha.1" },
+      "name": "normTag(\"1.0.0-alpha.1\")",
+      "output": "1.0.0-alpha.1",
+      "sources": []
+    },
+    {
+      "input": { "tag": "1.0.0-alpha" },
+      "name": "normTag(\"1.0.0-alpha\")",
+      "output": "1.0.0-alpha",
+      "sources": []
+    },
+    {
+      "input": { "tag": "1.0.0-beta.1" },
+      "name": "normTag(\"1.0.0-beta.1\")",
+      "output": "1.0.0-beta.1",
+      "sources": []
+    },
+    {
+      "input": { "tag": "1.0.0-beta.10" },
+      "name": "normTag(\"1.0.0-beta.10\")",
+      "output": "1.0.0-beta.10",
+      "sources": []
+    },
+    {
+      "input": { "tag": "1.0.0-beta.2" },
+      "name": "normTag(\"1.0.0-beta.2\")",
+      "output": "1.0.0-beta.2",
+      "sources": []
+    },
+    {
+      "input": { "tag": "1.0.0-beta.9" },
+      "name": "normTag(\"1.0.0-beta.9\")",
+      "output": "1.0.0-beta.9",
+      "sources": []
+    },
+    {
+      "input": { "tag": "1.0.0-beta" },
+      "name": "normTag(\"1.0.0-beta\")",
+      "output": "1.0.0-beta",
+      "sources": []
+    },
+    {
+      "input": { "tag": "1.0.0-rc.1" },
+      "name": "normTag(\"1.0.0-rc.1\")",
+      "output": "1.0.0-rc.1",
+      "sources": []
+    },
+    {
+      "input": { "tag": "1.0.0-rc1" },
+      "name": "normTag(\"1.0.0-rc1\")",
+      "output": "1.0.0-rc1",
+      "sources": []
+    },
+    {
+      "input": { "tag": "1.0.0-RC1" },
+      "name": "normTag(\"1.0.0-RC1\")",
+      "output": "1.0.0-RC1",
+      "sources": []
+    },
+    {
+      "input": { "tag": "1.0.0-rc10" },
+      "name": "normTag(\"1.0.0-rc10\")",
+      "output": "1.0.0-rc10",
+      "sources": []
+    },
+    {
+      "input": { "tag": "1.0.0-rc2" },
+      "name": "normTag(\"1.0.0-rc2\")",
+      "output": "1.0.0-rc2",
+      "sources": []
+    },
+    {
+      "input": { "tag": "1.0.0" },
+      "name": "normTag(\"1.0.0\")",
+      "output": "1.0.0",
+      "sources": []
+    },
+    {
+      "input": { "tag": "1.0" },
+      "name": "normTag(\"1.0\")",
+      "output": "1.0",
+      "sources": []
+    },
+    {
+      "input": { "tag": "1.02.3" },
+      "name": "normTag(\"1.02.3\")",
+      "output": "1.02.3",
+      "sources": []
+    },
+    {
+      "input": { "tag": "1.10.0" },
+      "name": "normTag(\"1.10.0\")",
+      "output": "1.10.0",
+      "sources": []
+    },
+    {
+      "input": { "tag": "1.11.2" },
+      "name": "normTag(\"1.11.2\")",
+      "output": "1.11.2",
+      "sources": []
+    },
+    {
+      "input": { "tag": "1.2,3" },
+      "name": "normTag(\"1.2,3\")",
+      "output": "1.2,3",
+      "sources": []
+    },
+    {
+      "input": { "tag": "1.2.0-rc1" },
+      "name": "normTag(\"1.2.0-rc1\")",
+      "output": "1.2.0-rc1",
+      "sources": []
+    },
+    {
+      "input": { "tag": "1.2.0-rc1+build.5" },
+      "name": "normTag(\"1.2.0-rc1+build.5\")",
+      "output": "1.2.0-rc1+build.5",
+      "sources": []
+    },
+    {
+      "input": { "tag": "1.2.0-rc10" },
+      "name": "normTag(\"1.2.0-rc10\")",
+      "output": "1.2.0-rc10",
+      "sources": []
+    },
+    {
+      "input": { "tag": "1.2.0-rc2" },
+      "name": "normTag(\"1.2.0-rc2\")",
+      "output": "1.2.0-rc2",
+      "sources": []
+    },
+    {
+      "input": { "tag": "1.2.0" },
+      "name": "normTag(\"1.2.0\")",
+      "output": "1.2.0",
+      "sources": []
+    },
+    {
+      "input": { "tag": "1.2.0+" },
+      "name": "normTag(\"1.2.0+\")",
+      "output": "1.2.0+",
+      "sources": []
+    },
+    {
+      "input": { "tag": "1.2.0+a" },
+      "name": "normTag(\"1.2.0+a\")",
+      "output": "1.2.0+a",
+      "sources": []
+    },
+    {
+      "input": { "tag": "1.2.0+abc" },
+      "name": "normTag(\"1.2.0+abc\")",
+      "output": "1.2.0+abc",
+      "sources": []
+    },
+    {
+      "input": { "tag": "1.2.0+b" },
+      "name": "normTag(\"1.2.0+b\")",
+      "output": "1.2.0+b",
+      "sources": []
+    },
+    {
+      "input": { "tag": "1.2.0+build.5" },
+      "name": "normTag(\"1.2.0+build.5\")",
+      "output": "1.2.0+build.5",
+      "sources": []
+    },
+    {
+      "input": { "tag": "1.2.1" },
+      "name": "normTag(\"1.2.1\")",
+      "output": "1.2.1",
+      "sources": []
+    },
+    {
+      "input": { "tag": "1.2.3 ()" },
+      "name": "normTag(\"1.2.3 ()\")",
+      "output": "1.2.3 ()",
+      "sources": []
+    },
+    {
+      "input": { "tag": "1.2.3 (build 5)" },
+      "name": "normTag(\"1.2.3 (build 5)\")",
+      "output": "1.2.3 (build 5)",
+      "sources": []
+    },
+    {
+      "input": { "tag": "1.2.3 beta" },
+      "name": "normTag(\"1.2.3 beta\")",
+      "output": "1.2.3 beta",
+      "sources": []
+    },
+    {
+      "input": { "tag": "1.2.3 build 9" },
+      "name": "normTag(\"1.2.3 build 9\")",
+      "output": "1.2.3 build 9",
+      "sources": []
+    },
+    {
+      "input": { "tag": "1.2.3_4" },
+      "name": "normTag(\"1.2.3_4\")",
+      "output": "1.2.3_4",
+      "sources": []
+    },
+    {
+      "input": { "tag": "1.2.3-rc1 (build 5)" },
+      "name": "normTag(\"1.2.3-rc1 (build 5)\")",
+      "output": "1.2.3-rc1 (build 5)",
+      "sources": []
+    },
+    {
+      "input": { "tag": "1.2.3-rc2 (build 9)" },
+      "name": "normTag(\"1.2.3-rc2 (build 9)\")",
+      "output": "1.2.3-rc2 (build 9)",
+      "sources": []
+    },
+    {
+      "input": { "tag": "1.2.3-ß" },
+      "name": "normTag(\"1.2.3-ß\")",
+      "output": "1.2.3-ß",
+      "sources": []
+    },
+    {
+      "input": { "tag": "1.2.3." },
+      "name": "normTag(\"1.2.3.\")",
+      "output": "1.2.3.",
+      "sources": []
+    },
+    {
+      "input": { "tag": "1.2.3.0" },
+      "name": "normTag(\"1.2.3.0\")",
+      "output": "1.2.3.0",
+      "sources": []
+    },
+    {
+      "input": { "tag": "1.2.3.4" },
+      "name": "normTag(\"1.2.3.4\")",
+      "output": "1.2.3.4",
+      "sources": []
+    },
+    {
+      "input": { "tag": "1.2.3.5" },
+      "name": "normTag(\"1.2.3.5\")",
+      "output": "1.2.3.5",
+      "sources": []
+    },
+    {
+      "input": { "tag": "1.2.3" },
+      "name": "normTag(\"1.2.3\")",
+      "output": "1.2.3",
+      "sources": ["selfupdate.test.js"]
+    },
+    {
+      "input": { "tag": "1.٢.3" },
+      "name": "normTag(\"1.٢.3\")",
+      "output": "1.٢.3",
+      "sources": []
+    },
+    {
+      "input": { "tag": "１.２.３" },
+      "name": "normTag(\"１.２.３\")",
+      "output": "１.２.３",
+      "sources": []
+    },
+    {
+      "input": { "tag": "1.2.3abc" },
+      "name": "normTag(\"1.2.3abc\")",
+      "output": "1.2.3abc",
+      "sources": []
+    },
+    {
+      "input": { "tag": "1.2.x" },
+      "name": "normTag(\"1.2.x\")",
+      "output": "1.2.x",
+      "sources": []
+    },
+    {
+      "input": { "tag": "1.2" },
+      "name": "normTag(\"1.2\")",
+      "output": "1.2",
+      "sources": []
+    },
+    {
+      "input": { "tag": "1.5.5" },
+      "name": "normTag(\"1.5.5\")",
+      "output": "1.5.5",
+      "sources": []
+    },
+    {
+      "input": { "tag": "1.9.9" },
+      "name": "normTag(\"1.9.9\")",
+      "output": "1.9.9",
+      "sources": ["selfupdate.test.js"]
+    },
+    {
+      "input": { "tag": "1.94.117" },
+      "name": "normTag(\"1.94.117\")",
+      "output": "1.94.117",
+      "sources": []
+    },
+    {
+      "input": { "tag": "1.94.118" },
+      "name": "normTag(\"1.94.118\")",
+      "output": "1.94.118",
+      "sources": []
+    },
+    {
+      "input": { "tag": "1.95.20" },
+      "name": "normTag(\"1.95.20\")",
+      "output": "1.95.20",
+      "sources": []
+    },
+    {
+      "input": { "tag": "1" },
+      "name": "normTag(\"1\")",
+      "output": "1",
+      "sources": []
+    },
+    {
+      "input": { "tag": "10.0.0" },
+      "name": "normTag(\"10.0.0\")",
+      "output": "10.0.0",
+      "sources": []
+    },
+    {
+      "input": { "tag": "10.0.19045.5555" },
+      "name": "normTag(\"10.0.19045.5555\")",
+      "output": "10.0.19045.5555",
+      "sources": []
+    },
+    {
+      "input": { "tag": "11.5.0" },
+      "name": "normTag(\"11.5.0\")",
+      "output": "11.5.0",
+      "sources": []
+    },
+    {
+      "input": { "tag": "152.1.101.63" },
+      "name": "normTag(\"152.1.101.63\")",
+      "output": "152.1.101.63",
+      "sources": []
+    },
+    {
+      "input": { "tag": "152.1.94.117" },
+      "name": "normTag(\"152.1.94.117\")",
+      "output": "152.1.94.117",
+      "sources": []
+    },
+    {
+      "input": { "tag": "153.1.101.63" },
+      "name": "normTag(\"153.1.101.63\")",
+      "output": "153.1.101.63",
+      "sources": []
+    },
+    {
+      "input": { "tag": "16.0.0" },
+      "name": "normTag(\"16.0.0\")",
+      "output": "16.0.0",
+      "sources": []
+    },
+    {
+      "input": { "tag": "18446744073709551616" },
+      "name": "normTag(\"18446744073709551616\")",
+      "output": "18446744073709551616",
+      "sources": []
+    },
+    {
+      "input": { "tag": "2.0.0-pre" },
+      "name": "normTag(\"2.0.0-pre\")",
+      "output": "2.0.0-pre",
+      "sources": []
+    },
+    {
+      "input": { "tag": "2.0.0" },
+      "name": "normTag(\"2.0.0\")",
+      "output": "2.0.0",
+      "sources": ["runner.test.js", "selfupdate.test.js"]
+    },
+    {
+      "input": { "tag": "2.15.0" },
+      "name": "normTag(\"2.15.0\")",
+      "output": "2.15.0",
+      "sources": []
+    },
+    {
+      "input": { "tag": "2.16.60.2" },
+      "name": "normTag(\"2.16.60.2\")",
+      "output": "2.16.60.2",
+      "sources": []
+    },
+    {
+      "input": { "tag": "2.16.60.3" },
+      "name": "normTag(\"2.16.60.3\")",
+      "output": "2.16.60.3",
+      "sources": []
+    },
+    {
+      "input": { "tag": "2.47.0.windows.2" },
+      "name": "normTag(\"2.47.0.windows.2\")",
+      "output": "2.47.0.windows.2",
+      "sources": []
+    },
+    {
+      "input": { "tag": "2026-12-06" },
+      "name": "normTag(\"2026-12-06\")",
+      "output": "2026-12-06",
+      "sources": []
+    },
+    {
+      "input": { "tag": "2026-12-07" },
+      "name": "normTag(\"2026-12-07\")",
+      "output": "2026-12-07",
+      "sources": []
+    },
+    {
+      "input": { "tag": "2026.01.05" },
+      "name": "normTag(\"2026.01.05\")",
+      "output": "2026.01.05",
+      "sources": []
+    },
+    {
+      "input": { "tag": "2026.1.5" },
+      "name": "normTag(\"2026.1.5\")",
+      "output": "2026.1.5",
+      "sources": []
+    },
+    {
+      "input": { "tag": "2026.12.06" },
+      "name": "normTag(\"2026.12.06\")",
+      "output": "2026.12.06",
+      "sources": []
+    },
+    {
+      "input": { "tag": "2026.12.07" },
+      "name": "normTag(\"2026.12.07\")",
+      "output": "2026.12.07",
+      "sources": []
+    },
+    {
+      "input": { "tag": "20261206" },
+      "name": "normTag(\"20261206\")",
+      "output": "20261206",
+      "sources": []
+    },
+    {
+      "input": { "tag": "20261207" },
+      "name": "normTag(\"20261207\")",
+      "output": "20261207",
+      "sources": []
+    },
+    {
+      "input": { "tag": "2147483648" },
+      "name": "normTag(\"2147483648\")",
+      "output": "2147483648",
+      "sources": []
+    },
+    {
+      "input": { "tag": "26.032.0217" },
+      "name": "normTag(\"26.032.0217\")",
+      "output": "26.032.0217",
+      "sources": []
+    },
+    {
+      "input": { "tag": "26.06" },
+      "name": "normTag(\"26.06\")",
+      "output": "26.06",
+      "sources": []
+    },
+    {
+      "input": { "tag": "26246.1702.5102.8942" },
+      "name": "normTag(\"26246.1702.5102.8942\")",
+      "output": "26246.1702.5102.8942",
+      "sources": []
+    },
+    {
+      "input": { "tag": "3.0 Final" },
+      "name": "normTag(\"3.0 Final\")",
+      "output": "3.0 Final",
+      "sources": []
+    },
+    {
+      "input": { "tag": "33.0.3" },
+      "name": "normTag(\"33.0.3\")",
+      "output": "33.0.3",
+      "sources": []
+    },
+    {
+      "input": { "tag": "4.7.2-stable" },
+      "name": "normTag(\"4.7.2-stable\")",
+      "output": "4.7.2-stable",
+      "sources": []
+    },
+    {
+      "input": { "tag": "4.8-stable" },
+      "name": "normTag(\"4.8-stable\")",
+      "output": "4.8-stable",
+      "sources": []
+    },
+    {
+      "input": { "tag": "4294967296.0" },
+      "name": "normTag(\"4294967296.0\")",
+      "output": "4294967296.0",
+      "sources": []
+    },
+    {
+      "input": { "tag": "5.5.3.20260724" },
+      "name": "normTag(\"5.5.3.20260724\")",
+      "output": "5.5.3.20260724",
+      "sources": []
+    },
+    {
+      "input": { "tag": "5.5.3" },
+      "name": "normTag(\"5.5.3\")",
+      "output": "5.5.3",
+      "sources": []
+    },
+    {
+      "input": { "tag": "5.5.4" },
+      "name": "normTag(\"5.5.4\")",
+      "output": "5.5.4",
+      "sources": []
+    },
+    {
+      "input": { "tag": "5.5.5" },
+      "name": "normTag(\"5.5.5\")",
+      "output": "5.5.5",
+      "sources": []
+    },
+    {
+      "input": { "tag": "7.1.5 (84650)" },
+      "name": "normTag(\"7.1.5 (84650)\")",
+      "output": "7.1.5 (84650)",
+      "sources": []
+    },
+    {
+      "input": { "tag": "7.1.6 (84651)" },
+      "name": "normTag(\"7.1.6 (84651)\")",
+      "output": "7.1.6 (84651)",
+      "sources": []
+    },
+    {
+      "input": { "tag": "9007199254740992" },
+      "name": "normTag(\"9007199254740992\")",
+      "output": "9007199254740992",
+      "sources": []
+    },
+    {
+      "input": { "tag": "9007199254740993.1" },
+      "name": "normTag(\"9007199254740993.1\")",
+      "output": "9007199254740993.1",
+      "sources": []
+    },
+    {
+      "input": { "tag": "9007199254740993" },
+      "name": "normTag(\"9007199254740993\")",
+      "output": "9007199254740993",
+      "sources": []
+    },
+    {
+      "input": { "tag": "99.0.0 (1)" },
+      "name": "normTag(\"99.0.0 (1)\")",
+      "output": "99.0.0 (1)",
+      "sources": []
+    },
+    {
+      "input": { "tag": "99999999999999999999.1" },
+      "name": "normTag(\"99999999999999999999.1\")",
+      "output": "99999999999999999999.1",
+      "sources": []
+    },
+    {
+      "input": { "tag": "alpha" },
+      "name": "normTag(\"alpha\")",
+      "output": "alpha",
+      "sources": []
+    },
+    {
+      "input": { "tag": "app_v3.1" },
+      "name": "normTag(\"app_v3.1\")",
+      "output": "3.1",
+      "sources": []
+    },
+    {
+      "input": { "tag": "Audacity-3.7.8" },
+      "name": "normTag(\"Audacity-3.7.8\")",
+      "output": "3.7.8",
+      "sources": ["pickwindows.test.js"]
+    },
+    {
+      "input": { "tag": "Audacity-4.0.2" },
+      "name": "normTag(\"Audacity-4.0.2\")",
+      "output": "4.0.2",
+      "sources": []
+    },
+    {
+      "input": { "tag": "build-abc" },
+      "name": "normTag(\"build-abc\")",
+      "output": "build-abc",
+      "sources": []
+    },
+    {
+      "input": { "tag": "desktop-v2026.11.0" },
+      "name": "normTag(\"desktop-v2026.11.0\")",
+      "output": "2026.11.0",
+      "sources": []
+    },
+    {
+      "input": { "tag": "jdk-21.0.13.1+2" },
+      "name": "normTag(\"jdk-21.0.13.1+2\")",
+      "output": "21.0.13.1+2",
+      "sources": []
+    },
+    {
+      "input": { "tag": "jdk-21.0.5+11" },
+      "name": "normTag(\"jdk-21.0.5+11\")",
+      "output": "21.0.5+11",
+      "sources": []
+    },
+    {
+      "input": { "tag": "latest" },
+      "name": "normTag(\"latest\")",
+      "output": "latest",
+      "sources": []
+    },
+    {
+      "input": { "tag": "N/A" },
+      "name": "normTag(\"N/A\")",
+      "output": "N/A",
+      "sources": []
+    },
+    {
+      "input": { "tag": "nightly-2026-12-06" },
+      "name": "normTag(\"nightly-2026-12-06\")",
+      "output": "2026-12-06",
+      "sources": []
+    },
+    {
+      "input": { "tag": "nightly" },
+      "name": "normTag(\"nightly\")",
+      "output": "nightly",
+      "sources": []
+    },
+    {
+      "input": { "tag": "ODP" },
+      "name": "normTag(\"ODP\")",
+      "output": "ODP",
+      "sources": ["pickwindows.test.js"]
+    },
+    {
+      "input": { "tag": "release-5.3.1" },
+      "name": "normTag(\"release-5.3.1\")",
+      "output": "5.3.1",
+      "sources": []
+    },
+    {
+      "input": { "tag": "release-candidate" },
+      "name": "normTag(\"release-candidate\")",
+      "output": "release-candidate",
+      "sources": []
+    },
+    {
+      "input": { "tag": "release/v2.6.2" },
+      "name": "normTag(\"release/v2.6.2\")",
+      "output": "2.6.2",
+      "sources": []
+    },
+    {
+      "input": { "tag": "release/v2.6.3" },
+      "name": "normTag(\"release/v2.6.3\")",
+      "output": "2.6.3",
+      "sources": ["pickwindows.test.js"]
+    },
+    {
+      "input": { "tag": "stable" },
+      "name": "normTag(\"stable\")",
+      "output": "stable",
+      "sources": []
+    },
+    {
+      "input": { "tag": "v 1.2" },
+      "name": "normTag(\"v 1.2\")",
+      "output": "1.2",
+      "sources": []
+    },
+    {
+      "input": { "tag": "v" },
+      "name": "normTag(\"v\")",
+      "output": "v",
+      "sources": []
+    },
+    {
+      "input": { "tag": "v0.0.0" },
+      "name": "normTag(\"v0.0.0\")",
+      "output": "0.0.0",
+      "sources": []
+    },
+    {
+      "input": { "tag": "v0.102.3290" },
+      "name": "normTag(\"v0.102.3290\")",
+      "output": "0.102.3290",
+      "sources": []
+    },
+    {
+      "input": { "tag": "v0.13.0" },
+      "name": "normTag(\"v0.13.0\")",
+      "output": "0.13.0",
+      "sources": []
+    },
+    {
+      "input": { "tag": "v0.2.3" },
+      "name": "normTag(\"v0.2.3\")",
+      "output": "0.2.3",
+      "sources": ["selfupdate.test.js"]
+    },
+    {
+      "input": { "tag": "v0.2.4-beta.1" },
+      "name": "normTag(\"v0.2.4-beta.1\")",
+      "output": "0.2.4-beta.1",
+      "sources": ["selfupdate.test.js"]
+    },
+    {
+      "input": { "tag": "v0.24.0" },
+      "name": "normTag(\"v0.24.0\")",
+      "output": "0.24.0",
+      "sources": []
+    },
+    {
+      "input": { "tag": "v0.27.0" },
+      "name": "normTag(\"v0.27.0\")",
+      "output": "0.27.0",
+      "sources": []
+    },
+    {
+      "input": { "tag": "v0.3.0" },
+      "name": "normTag(\"v0.3.0\")",
+      "output": "0.3.0",
+      "sources": []
+    },
+    {
+      "input": { "tag": "v0.3.2" },
+      "name": "normTag(\"v0.3.2\")",
+      "output": "0.3.2",
+      "sources": []
+    },
+    {
+      "input": { "tag": "v0.40.21" },
+      "name": "normTag(\"v0.40.21\")",
+      "output": "0.40.21",
+      "sources": []
+    },
+    {
+      "input": { "tag": "v0.67.0" },
+      "name": "normTag(\"v0.67.0\")",
+      "output": "0.67.0",
+      "sources": []
+    },
+    {
+      "input": { "tag": "v1.0.1" },
+      "name": "normTag(\"v1.0.1\")",
+      "output": "1.0.1",
+      "sources": []
+    },
+    {
+      "input": { "tag": "v1.0.238" },
+      "name": "normTag(\"v1.0.238\")",
+      "output": "1.0.238",
+      "sources": []
+    },
+    {
+      "input": { "tag": "v1.1.19" },
+      "name": "normTag(\"v1.1.19\")",
+      "output": "1.1.19",
+      "sources": []
+    },
+    {
+      "input": { "tag": "v1.101.63" },
+      "name": "normTag(\"v1.101.63\")",
+      "output": "1.101.63",
+      "sources": []
+    },
+    {
+      "input": { "tag": "v1.19.0" },
+      "name": "normTag(\"v1.19.0\")",
+      "output": "1.19.0",
+      "sources": []
+    },
+    {
+      "input": { "tag": "v1.2.0" },
+      "name": "normTag(\"v1.2.0\")",
+      "output": "1.2.0",
+      "sources": []
+    },
+    {
+      "input": { "tag": "V1.2" },
+      "name": "normTag(\"V1.2\")",
+      "output": "1.2",
+      "sources": []
+    },
+    {
+      "input": { "tag": "v1.27.0" },
+      "name": "normTag(\"v1.27.0\")",
+      "output": "1.27.0",
+      "sources": []
+    },
+    {
+      "input": { "tag": "v1.32.0" },
+      "name": "normTag(\"v1.32.0\")",
+      "output": "1.32.0",
+      "sources": []
+    },
+    {
+      "input": { "tag": "v1.38.1" },
+      "name": "normTag(\"v1.38.1\")",
+      "output": "1.38.1",
+      "sources": []
+    },
+    {
+      "input": { "tag": "v1.76.1" },
+      "name": "normTag(\"v1.76.1\")",
+      "output": "1.76.1",
+      "sources": []
+    },
+    {
+      "input": { "tag": "v1.9.9" },
+      "name": "normTag(\"v1.9.9\")",
+      "output": "1.9.9",
+      "sources": []
+    },
+    {
+      "input": { "tag": "v2.0.0" },
+      "name": "normTag(\"v2.0.0\")",
+      "output": "2.0.0",
+      "sources": ["assetchoice.test.js", "runner.test.js"]
+    },
+    {
+      "input": { "tag": "v2.11.9" },
+      "name": "normTag(\"v2.11.9\")",
+      "output": "2.11.9",
+      "sources": []
+    },
+    {
+      "input": { "tag": "v2.15.0" },
+      "name": "normTag(\"v2.15.0\")",
+      "output": "2.15.0",
+      "sources": []
+    },
+    {
+      "input": { "tag": "v2.16.60.2" },
+      "name": "normTag(\"v2.16.60.2\")",
+      "output": "2.16.60.2",
+      "sources": []
+    },
+    {
+      "input": { "tag": "v2.2.0" },
+      "name": "normTag(\"v2.2.0\")",
+      "output": "2.2.0",
+      "sources": []
+    },
+    {
+      "input": { "tag": "v2.2.8" },
+      "name": "normTag(\"v2.2.8\")",
+      "output": "2.2.8",
+      "sources": []
+    },
+    {
+      "input": { "tag": "v2.5.2" },
+      "name": "normTag(\"v2.5.2\")",
+      "output": "2.5.2",
+      "sources": []
+    },
+    {
+      "input": { "tag": "v2.56.1.windows.1" },
+      "name": "normTag(\"v2.56.1.windows.1\")",
+      "output": "2.56.1.windows.1",
+      "sources": []
+    },
+    {
+      "input": { "tag": "v2.56.1.windows.2" },
+      "name": "normTag(\"v2.56.1.windows.2\")",
+      "output": "2.56.1.windows.2",
+      "sources": []
+    },
+    {
+      "input": { "tag": "v2.56.1" },
+      "name": "normTag(\"v2.56.1\")",
+      "output": "2.56.1",
+      "sources": []
+    },
+    {
+      "input": { "tag": "v2.56.2.windows.1" },
+      "name": "normTag(\"v2.56.2.windows.1\")",
+      "output": "2.56.2.windows.1",
+      "sources": []
+    },
+    {
+      "input": { "tag": "v2026.12.06" },
+      "name": "normTag(\"v2026.12.06\")",
+      "output": "2026.12.06",
+      "sources": []
+    },
+    {
+      "input": { "tag": "v22.5.0" },
+      "name": "normTag(\"v22.5.0\")",
+      "output": "22.5.0",
+      "sources": []
+    },
+    {
+      "input": { "tag": "v3.10.0" },
+      "name": "normTag(\"v3.10.0\")",
+      "output": "3.10.0",
+      "sources": []
+    },
+    {
+      "input": { "tag": "v3.7.24" },
+      "name": "normTag(\"v3.7.24\")",
+      "output": "3.7.24",
+      "sources": []
+    },
+    {
+      "input": { "tag": "v32.8.0" },
+      "name": "normTag(\"v32.8.0\")",
+      "output": "32.8.0",
+      "sources": []
+    },
+    {
+      "input": { "tag": "v5.0.1" },
+      "name": "normTag(\"v5.0.1\")",
+      "output": "5.0.1",
+      "sources": []
+    },
+    {
+      "input": { "tag": "v7.7.1" },
+      "name": "normTag(\"v7.7.1\")",
+      "output": "7.7.1",
+      "sources": []
+    },
+    {
+      "input": { "tag": "v8.9.9.1" },
+      "name": "normTag(\"v8.9.9.1\")",
+      "output": "8.9.9.1",
+      "sources": []
+    },
+    {
+      "input": { "tag": "v9.9.9" },
+      "name": "normTag(\"v9.9.9\")",
+      "output": "9.9.9",
+      "sources": ["selfupdate-appimage.test.js"]
+    },
+    {
+      "input": { "tag": "vv1.2" },
+      "name": "normTag(\"vv1.2\")",
+      "output": "1.2",
+      "sources": []
+    },
+    {
+      "input": { "tag": null },
+      "name": "normTag(null)",
+      "output": "",
+      "sources": []
+    }
+  ],
+  "function": "core.normTag",
+  "source": "src/core.js",
+  "spec": {
+    "commit": "e91c02d232be844b01e99edc4f7f6cd07c21c01e",
+    "repo": "https://github.com/PlayingKarrde/git-updater"
+  }
+}

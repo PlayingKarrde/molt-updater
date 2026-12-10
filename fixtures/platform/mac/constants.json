@@ -1,0 +1,20 @@
+{
+  "cases": [
+    {
+      "input": {},
+      "name": "constants",
+      "output": {
+        "LICENCE_AGREEMENT": "this disk image requires agreeing to a licence agreement before it can be opened, and git-updater will not agree to one for you — open the image yourself, accept the licence, and install the app by hand",
+        "PKG_IN_DMG": "this disk image contains an installer package (.pkg) rather than an application, which git-updater cannot install on macOS — install it by hand from the disk image",
+        "STORE_MANAGED": ["apple", "apple_sw", "mac_app_store"]
+      }
+    }
+  ],
+  "function": "platform/mac.{PKG_IN_DMG, LICENCE_AGREEMENT, STORE_MANAGED}",
+  "notes": "User-facing strings and the provenance set the macOS inventory skips. STORE_MANAGED is internal (not exported) and written as a sorted array.",
+  "source": "src/platform/mac.js",
+  "spec": {
+    "commit": "e91c02d232be844b01e99edc4f7f6cd07c21c01e",
+    "repo": "https://github.com/PlayingKarrde/git-updater"
+  }
+}

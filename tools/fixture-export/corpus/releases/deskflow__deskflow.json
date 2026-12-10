@@ -1,0 +1,32 @@
+{
+  "owner": "deskflow",
+  "repo": "deskflow",
+  "tag": "v1.27.0",
+  "prerelease": false,
+  "assets": [
+    "deskflow-1.27.0-arch-x86_64.pkg.tar.zst",
+    "deskflow-1.27.0-debian-forky-aarch64.deb",
+    "deskflow-1.27.0-debian-forky-x86_64.deb",
+    "deskflow-1.27.0-debian-trixie-aarch64.deb",
+    "deskflow-1.27.0-debian-trixie-x86_64.deb",
+    "deskflow-1.27.0-fedora-44-aarch64.rpm",
+    "deskflow-1.27.0-fedora-44-x86_64.rpm",
+    "deskflow-1.27.0-fedora-46-aarch64.rpm",
+    "deskflow-1.27.0-fedora-46-x86_64.rpm",
+    "deskflow-1.27.0-linux-aarch64.flatpak",
+    "deskflow-1.27.0-linux-x86_64.flatpak",
+    "deskflow-1.27.0-macos-arm64.dmg",
+    "deskflow-1.27.0-macos-x86_64.dmg",
+    "deskflow-1.27.0-opensuse-tumbleweed-aarch64.rpm",
+    "deskflow-1.27.0-opensuse-tumbleweed-x86_64.rpm",
+    "deskflow-1.27.0-ubuntu-resolute-aarch64.deb",
+    "deskflow-1.27.0-ubuntu-resolute-x86_64.deb",
+    "deskflow-1.27.0-ubuntu-stonking-aarch64.deb",
+    "deskflow-1.27.0-ubuntu-stonking-x86_64.deb",
+    "deskflow-1.27.0-win-arm64-portable.zip",
+    "deskflow-1.27.0-win-arm64.msi",
+    "deskflow-1.27.0-win-x64-portable.zip",
+    "deskflow-1.27.0-win-x64.msi",
+    "sums.txt"
+  ]
+}

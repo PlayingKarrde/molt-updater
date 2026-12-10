@@ -1,0 +1,15 @@
+{
+  "owner": "microsoft",
+  "repo": "PowerToys",
+  "tag": "v0.102.3290",
+  "prerelease": false,
+  "assets": [
+    "GroupPolicyObjectFiles-0.102.3290.0.zip",
+    "PowerToysSetup-0.102.3290.0-arm64.exe",
+    "PowerToysSetup-0.102.3290.0-x64.exe",
+    "PowerToysUserSetup-0.102.3290.0-arm64.exe",
+    "PowerToysUserSetup-0.102.3290.0-x64.exe",
+    "symbols-arm64.zip",
+    "symbols-x64.zip"
+  ]
+}

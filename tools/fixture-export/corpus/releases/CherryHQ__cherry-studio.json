@@ -1,0 +1,31 @@
+{
+  "owner": "CherryHQ",
+  "repo": "cherry-studio",
+  "tag": "v2.2.8",
+  "prerelease": false,
+  "assets": [
+    "Cherry-Studio-2.2.8-linux-arm64.AppImage",
+    "Cherry-Studio-2.2.8-linux-arm64.deb",
+    "Cherry-Studio-2.2.8-linux-arm64.rpm",
+    "Cherry-Studio-2.2.8-linux-x64.AppImage",
+    "Cherry-Studio-2.2.8-linux-x64.deb",
+    "Cherry-Studio-2.2.8-linux-x64.rpm",
+    "Cherry-Studio-2.2.8-mac-arm64.dmg",
+    "Cherry-Studio-2.2.8-mac-arm64.zip",
+    "Cherry-Studio-2.2.8-mac-arm64.zip.blockmap",
+    "Cherry-Studio-2.2.8-mac-x64.dmg",
+    "Cherry-Studio-2.2.8-mac-x64.zip",
+    "Cherry-Studio-2.2.8-mac-x64.zip.blockmap",
+    "Cherry-Studio-2.2.8-win-arm64-portable.exe",
+    "Cherry-Studio-2.2.8-win-arm64-setup.exe",
+    "Cherry-Studio-2.2.8-win-arm64-setup.exe.blockmap",
+    "Cherry-Studio-2.2.8-win-x64-portable.exe",
+    "Cherry-Studio-2.2.8-win-x64-setup.exe",
+    "Cherry-Studio-2.2.8-win-x64-setup.exe.blockmap",
+    "latest-linux-arm64.yml",
+    "latest-linux.yml",
+    "latest-mac.yml",
+    "latest.yml",
+    "release-history.json"
+  ]
+}

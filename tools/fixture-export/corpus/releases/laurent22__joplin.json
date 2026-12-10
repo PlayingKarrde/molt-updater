@@ -1,0 +1,28 @@
+{
+  "owner": "laurent22",
+  "repo": "joplin",
+  "tag": "v3.7.24",
+  "prerelease": false,
+  "assets": [
+    "Joplin-3.7.24-arm64.DMG",
+    "Joplin-3.7.24-arm64.dmg.blockmap",
+    "Joplin-3.7.24-arm64.pkg",
+    "Joplin-3.7.24-arm64.zip",
+    "Joplin-3.7.24-arm64.zip.blockmap",
+    "Joplin-3.7.24-mac.zip",
+    "Joplin-3.7.24-mac.zip.blockmap",
+    "Joplin-3.7.24.AppImage",
+    "Joplin-3.7.24.AppImage.sha512",
+    "Joplin-3.7.24.deb",
+    "Joplin-3.7.24.dmg",
+    "Joplin-3.7.24.dmg.blockmap",
+    "Joplin-3.7.24.pkg",
+    "Joplin-Setup-3.7.24.exe",
+    "Joplin-Setup-3.7.24.exe.blockmap",
+    "JoplinPortable.exe",
+    "latest-linux.yml",
+    "latest-mac-arm64.yml",
+    "latest-mac.yml",
+    "latest.yml"
+  ]
+}

@@ -1,0 +1,8314 @@
+[
+ {
+  "fn": "catalog.matchInstalled",
+  "args": [
+   [
+    {
+     "DisplayName": "7-Zip 26.02 (x64 edition)",
+     "DisplayVersion": "1.0"
+    },
+    {
+     "DisplayName": "Notepad++ (64-bit x64)",
+     "DisplayVersion": "1.0"
+    },
+    {
+     "DisplayName": "Git version 2.47.0",
+     "DisplayVersion": "1.0"
+    },
+    {
+     "DisplayName": "Some Random App",
+     "DisplayVersion": "1.0"
+    }
+   ],
+   {
+    "$set": []
+   },
+   "win32"
+  ],
+  "sources": [
+   {
+    "file": "catalog.test.js",
+    "test": "matchInstalled: finds known apps by registry DisplayName"
+   }
+  ]
+ },
+ {
+  "fn": "catalog.matchInstalled",
+  "args": [
+   [
+    {
+     "DisplayName": "7-Zip 26.02 (x64 edition)",
+     "DisplayVersion": "1.0"
+    }
+   ],
+   {
+    "$set": [
+     "ip7z/7zip"
+    ]
+   },
+   "win32"
+  ],
+  "sources": [
+   {
+    "file": "catalog.test.js",
+    "test": "matchInstalled: marks already-tracked repos"
+   }
+  ]
+ },
+ {
+  "fn": "catalog.matchInstalled",
+  "args": [
+   [
+    {
+     "DisplayName": "7-Zip 26.02 (x64 edition)",
+     "DisplayVersion": "1.0"
+    }
+   ],
+   {
+    "$set": []
+   },
+   "win32"
+  ],
+  "sources": [
+   {
+    "file": "catalog.test.js",
+    "test": "catalog: Windows and macOS still use the display-name regex"
+   }
+  ]
+ },
+ {
+  "fn": "catalog.matchInstalled",
+  "args": [
+   [
+    {
+     "DisplayName": "7zip",
+     "DisplayVersion": "1.0"
+    }
+   ],
+   {
+    "$set": []
+   },
+   "linux"
+  ],
+  "sources": [
+   {
+    "file": "catalog.test.js",
+    "test": "catalog: Linux matches the real package name, which the display regex misses"
+   },
+   {
+    "file": "catalog.test.js",
+    "test": "catalog: p7zip-full is not treated as 7-Zip"
+   }
+  ]
+ },
+ {
+  "fn": "catalog.matchInstalled",
+  "args": [
+   [
+    {
+     "DisplayName": "Brave",
+     "DisplayVersion": "1.0"
+    },
+    {
+     "DisplayName": "Temurin 8",
+     "DisplayVersion": "1.0"
+    },
+    {
+     "DisplayName": "Temurin 11",
+     "DisplayVersion": "1.0"
+    },
+    {
+     "DisplayName": "Temurin 17",
+     "DisplayVersion": "1.0"
+    },
+    {
+     "DisplayName": "Temurin 21",
+     "DisplayVersion": "1.0"
+    },
+    {
+     "DisplayName": "Temurin 25",
+     "DisplayVersion": "1.0"
+    },
+    {
+     "DisplayName": "OpenCode",
+     "DisplayVersion": "1.0"
+    },
+    {
+     "DisplayName": "Claude Code",
+     "DisplayVersion": "1.0"
+    },
+    {
+     "DisplayName": "ComfyUI",
+     "DisplayVersion": "1.0"
+    },
+    {
+     "DisplayName": "CC Switch",
+     "DisplayVersion": "1.0"
+    },
+    {
+     "DisplayName": "OpenAI Codex",
+     "DisplayVersion": "1.0"
+    },
+    {
+     "DisplayName": "MoneyPrinterTurbo",
+     "DisplayVersion": "1.0"
+    },
+    {
+     "DisplayName": "Pi",
+     "DisplayVersion": "1.0"
+    },
+    {
+     "DisplayName": "Open Design",
+     "DisplayVersion": "1.0"
+    },
+    {
+     "DisplayName": "OpenHands",
+     "DisplayVersion": "1.0"
+    },
+    {
+     "DisplayName": "LobeHub",
+     "DisplayVersion": "1.0"
+    },
+    {
+     "DisplayName": "GPT4All",
+     "DisplayVersion": "1.0"
+    },
+    {
+     "DisplayName": "Unsloth",
+     "DisplayVersion": "1.0"
+    },
+    {
+     "DisplayName": "GPT Academic",
+     "DisplayVersion": "1.0"
+    },
+    {
+     "DisplayName": "Clash Verge Rev",
+     "DisplayVersion": "1.0"
+    },
+    {
+     "DisplayName": "v2rayN",
+     "DisplayVersion": "1.0"
+    },
+    {
+     "DisplayName": "frp",
+     "DisplayVersion": "1.0"
+    },
+    {
+     "DisplayName": "RTK",
+     "DisplayVersion": "1.0"
+    },
+    {
+     "DisplayName": "Stirling PDF",
+     "DisplayVersion": "1.0"
+    },
+    {
+     "DisplayName": "Ventoy",
+     "DisplayVersion": "1.0"
+    },
+    {
+     "DisplayName": "AppFlowy",
+     "DisplayVersion": "1.0"
+    },
+    {
+     "DisplayName": "AFFiNE",
+     "DisplayVersion": "1.0"
+    },
+    {
+     "DisplayName": "Tabby",
+     "DisplayVersion": "1.0"
+    },
+    {
+     "DisplayName": "OpenBB",
+     "DisplayVersion": "1.0"
+    },
+    {
+     "DisplayName": "World Monitor",
+     "DisplayVersion": "1.0"
+    },
+    {
+     "DisplayName": "Zed",
+     "DisplayVersion": "1.0"
+    },
+    {
+     "DisplayName": "Bun",
+     "DisplayVersion": "1.0"
+    },
+    {
+     "DisplayName": "uv",
+     "DisplayVersion": "1.0"
+    },
+    {
+     "DisplayName": "act",
+     "DisplayVersion": "1.0"
+    },
+    {
+     "DisplayName": "Daytona",
+     "DisplayVersion": "1.0"
+    },
+    {
+     "DisplayName": "Tailwind CSS CLI",
+     "DisplayVersion": "1.0"
+    },
+    {
+     "DisplayName": "CodeGraph",
+     "DisplayVersion": "1.0"
+    },
+    {
+     "DisplayName": "Open Interpreter",
+     "DisplayVersion": "1.0"
+    },
+    {
+     "DisplayName": "Cline",
+     "DisplayVersion": "1.0"
+    },
+    {
+     "DisplayName": "gpt4free",
+     "DisplayVersion": "1.0"
+    },
+    {
+     "DisplayName": "AnythingLLM",
+     "DisplayVersion": "1.0"
+    },
+    {
+     "DisplayName": "Daily Stock Analysis",
+     "DisplayVersion": "1.0"
+    },
+    {
+     "DisplayName": "Strix",
+     "DisplayVersion": "1.0"
+    },
+    {
+     "DisplayName": "Orca",
+     "DisplayVersion": "1.0"
+    },
+    {
+     "DisplayName": "Faceswap",
+     "DisplayVersion": "1.0"
+    },
+    {
+     "DisplayName": "ChatGPT Desktop",
+     "DisplayVersion": "1.0"
+    },
+    {
+     "DisplayName": "Goose",
+     "DisplayVersion": "1.0"
+    },
+    {
+     "DisplayName": "Voicebox",
+     "DisplayVersion": "1.0"
+    },
+    {
+     "DisplayName": "Cherry Studio",
+     "DisplayVersion": "1.0"
+    },
+    {
+     "DisplayName": "CLIProxyAPI",
+     "DisplayVersion": "1.0"
+    },
+    {
+     "DisplayName": "Upscayl",
+     "DisplayVersion": "1.0"
+    },
+    {
+     "DisplayName": "AIRI",
+     "DisplayVersion": "1.0"
+    },
+    {
+     "DisplayName": "Multica",
+     "DisplayVersion": "1.0"
+    },
+    {
+     "DisplayName": "Text Generation WebUI",
+     "DisplayVersion": "1.0"
+    },
+    {
+     "DisplayName": "whisper.cpp",
+     "DisplayVersion": "1.0"
+    },
+    {
+     "DisplayName": "Atom",
+     "DisplayVersion": "1.0"
+    },
+    {
+     "DisplayName": "MarkText",
+     "DisplayVersion": "1.0"
+    },
+    {
+     "DisplayName": "Typst",
+     "DisplayVersion": "1.0"
+    },
+    {
+     "DisplayName": "Memos",
+     "DisplayVersion": "1.0"
+    },
+    {
+     "DisplayName": "Dive",
+     "DisplayVersion": "1.0"
+    },
+    {
+     "DisplayName": "Kotlin",
+     "DisplayVersion": "1.0"
+    },
+    {
+     "DisplayName": "PocketBase",
+     "DisplayVersion": "1.0"
+    },
+    {
+     "DisplayName": "Meilisearch",
+     "DisplayVersion": "1.0"
+    },
+    {
+     "DisplayName": "Gogs",
+     "DisplayVersion": "1.0"
+    },
+    {
+     "DisplayName": "AList",
+     "DisplayVersion": "1.0"
+    },
+    {
+     "DisplayName": "LX Music Desktop",
+     "DisplayVersion": "1.0"
+    },
+    {
+     "DisplayName": "Spotube",
+     "DisplayVersion": "1.0"
+    },
+    {
+     "DisplayName": "FlClash",
+     "DisplayVersion": "1.0"
+    }
+   ],
+   {
+    "$set": []
+   },
+   "linux"
+  ],
+  "sources": [
+   {
+    "file": "catalog.test.js",
+    "test": "catalog: an entry with no linux identifiers is not offered on Linux at all"
+   }
+  ]
+ },
+ {
+  "fn": "catalog.matchInstalled",
+  "args": [
+   [
+    {
+     "DisplayName": "Bunch of Tools",
+     "DisplayVersion": "1"
+    },
+    {
+     "DisplayName": "uvex Driver",
+     "DisplayVersion": "1"
+    },
+    {
+     "DisplayName": "action runner",
+     "DisplayVersion": "1"
+    },
+    {
+     "DisplayName": "pilot",
+     "DisplayVersion": "1"
+    }
+   ],
+   {
+    "$set": []
+   },
+   "win32"
+  ],
+  "sources": [
+   {
+    "file": "catalog.test.js",
+    "test": "catalog: generic names stay exact-anchored (no false positives)"
+   }
+  ]
+ },
+ {
+  "fn": "catalog.matchInstalled",
+  "args": [
+   [
+    {
+     "DisplayName": "Eclipse Temurin JRE with Hotspot 21.0.5+11 (x64)",
+     "DisplayVersion": "1.0"
+    }
+   ],
+   {
+    "$set": []
+   },
+   "win32"
+  ],
+  "sources": [
+   {
+    "file": "catalog.test.js",
+    "test": "matchInstalled: Temurin maps per major version"
+   }
+  ]
+ },
+ {
+  "fn": "catalog.matchInstalled",
+  "args": [
+   [
+    {
+     "DisplayName": "libtesseract5",
+     "DisplayVersion": "1.0"
+    },
+    {
+     "DisplayName": "libtesseract-dev",
+     "DisplayVersion": "1.0"
+    }
+   ],
+   {
+    "$set": []
+   },
+   "linux"
+  ],
+  "sources": [
+   {
+    "file": "catalog.test.js",
+    "test": "catalog: Linux does not match a shared library for the application"
+   }
+  ]
+ },
+ {
+  "fn": "catalog.matchInstalled",
+  "args": [
+   [
+    {
+     "DisplayName": "OBS Studio",
+     "DisplayVersion": "1.0"
+    }
+   ],
+   {
+    "$set": []
+   },
+   "darwin"
+  ],
+  "sources": [
+   {
+    "file": "catalog.test.js",
+    "test": "catalog: an entry with no platforms field is offered everywhere"
+   },
+   {
+    "file": "catalog.test.js",
+    "test": "catalog: Windows and macOS still use the display-name regex"
+   }
+  ]
+ },
+ {
+  "fn": "catalog.matchInstalled",
+  "args": [
+   [
+    {
+     "DisplayName": "OBS Studio",
+     "DisplayVersion": "1.0"
+    }
+   ],
+   {
+    "$set": []
+   },
+   "linux"
+  ],
+  "sources": [
+   {
+    "file": "catalog.test.js",
+    "test": "catalog: an entry with no platforms field is offered everywhere"
+   },
+   {
+    "file": "catalog.test.js",
+    "test": "catalog: Linux matches flatpak and snap human names as well as package names"
+   }
+  ]
+ },
+ {
+  "fn": "catalog.matchInstalled",
+  "args": [
+   [
+    {
+     "DisplayName": "OBS Studio",
+     "DisplayVersion": "1.0"
+    }
+   ],
+   {
+    "$set": []
+   },
+   "win32"
+  ],
+  "sources": [
+   {
+    "file": "catalog.test.js",
+    "test": "catalog: an entry with no platforms field is offered everywhere"
+   }
+  ]
+ },
+ {
+  "fn": "catalog.matchInstalled",
+  "args": [
+   [
+    {
+     "DisplayName": "obs-studio",
+     "DisplayVersion": "1.0"
+    }
+   ],
+   {
+    "$set": []
+   },
+   "linux"
+  ],
+  "sources": [
+   {
+    "file": "catalog.test.js",
+    "test": "catalog: Linux matches flatpak and snap human names as well as package names"
+   }
+  ]
+ },
+ {
+  "fn": "catalog.matchInstalled",
+  "args": [
+   [
+    {
+     "DisplayName": "orca",
+     "DisplayVersion": "1.0"
+    }
+   ],
+   {
+    "$set": []
+   },
+   "linux"
+  ],
+  "sources": [
+   {
+    "file": "catalog.test.js",
+    "test": "catalog: Linux does not match an unrelated package that shares a name"
+   }
+  ]
+ },
+ {
+  "fn": "catalog.matchInstalled",
+  "args": [
+   [
+    {
+     "DisplayName": "p7zip-full",
+     "DisplayVersion": "1.0"
+    }
+   ],
+   {
+    "$set": []
+   },
+   "linux"
+  ],
+  "sources": [
+   {
+    "file": "catalog.test.js",
+    "test": "catalog: p7zip-full is not treated as 7-Zip"
+   }
+  ]
+ },
+ {
+  "fn": "catalog.matchInstalled",
+  "args": [
+   [
+    {
+     "DisplayName": "ShareX",
+     "DisplayVersion": "1.0"
+    },
+    {
+     "DisplayName": "Notepad++ (64-bit x64)",
+     "DisplayVersion": "1.0"
+    },
+    {
+     "DisplayName": "PowerToys (Preview)",
+     "DisplayVersion": "1.0"
+    }
+   ],
+   {
+    "$set": []
+   },
+   "darwin"
+  ],
+  "sources": [
+   {
+    "file": "catalog.test.js",
+    "test": "catalog: Windows-only entries are never offered on macOS or Linux"
+   }
+  ]
+ },
+ {
+  "fn": "catalog.matchInstalled",
+  "args": [
+   [
+    {
+     "DisplayName": "ShareX",
+     "DisplayVersion": "1.0"
+    },
+    {
+     "DisplayName": "Notepad++ (64-bit x64)",
+     "DisplayVersion": "1.0"
+    },
+    {
+     "DisplayName": "PowerToys (Preview)",
+     "DisplayVersion": "1.0"
+    }
+   ],
+   {
+    "$set": []
+   },
+   "linux"
+  ],
+  "sources": [
+   {
+    "file": "catalog.test.js",
+    "test": "catalog: Windows-only entries are never offered on macOS or Linux"
+   }
+  ]
+ },
+ {
+  "fn": "catalog.matchInstalled",
+  "args": [
+   [
+    {
+     "DisplayName": "ShareX",
+     "DisplayVersion": "1.0"
+    },
+    {
+     "DisplayName": "Notepad++ (64-bit x64)",
+     "DisplayVersion": "1.0"
+    },
+    {
+     "DisplayName": "PowerToys (Preview)",
+     "DisplayVersion": "1.0"
+    }
+   ],
+   {
+    "$set": []
+   },
+   "win32"
+  ],
+  "sources": [
+   {
+    "file": "catalog.test.js",
+    "test": "catalog: Windows-only entries are never offered on macOS or Linux"
+   }
+  ]
+ },
+ {
+  "fn": "core.alignInstalledVersion",
+  "args": [
+   "1.94.117",
+   "1.94.118"
+  ],
+  "sources": [
+   {
+    "file": "pickwindows.test.js",
+    "test": "brave-style version schemes align (registry 152.1.94.117 vs tag 1.94.117)"
+   }
+  ]
+ },
+ {
+  "fn": "core.alignInstalledVersion",
+  "args": [
+   "152.1.94.117",
+   "1.94.117"
+  ],
+  "sources": [
+   {
+    "file": "core.test.js",
+    "test": "cmpVersion: the shapes that already worked still work"
+   },
+   {
+    "file": "pickwindows.test.js",
+    "test": "brave-style version schemes align (registry 152.1.94.117 vs tag 1.94.117)"
+   }
+  ]
+ },
+ {
+  "fn": "core.alignInstalledVersion",
+  "args": [
+   "152.1.94.117",
+   "1.95.20"
+  ],
+  "sources": [
+   {
+    "file": "pickwindows.test.js",
+    "test": "brave-style version schemes align (registry 152.1.94.117 vs tag 1.94.117)"
+   }
+  ]
+ },
+ {
+  "fn": "core.alignInstalledVersion",
+  "args": [
+   "5.5.3.20260724",
+   "5.5.3"
+  ],
+  "sources": [
+   {
+    "file": "core.test.js",
+    "test": "cmpVersion: the shapes that already worked still work"
+   },
+   {
+    "file": "pickwindows.test.js",
+    "test": "tesseract-style build-date suffix aligns to the leading parts"
+   }
+  ]
+ },
+ {
+  "fn": "core.alignInstalledVersion",
+  "args": [
+   "5.5.3.20260724",
+   "5.5.4"
+  ],
+  "sources": [
+   {
+    "file": "pickwindows.test.js",
+    "test": "tesseract-style build-date suffix aligns to the leading parts"
+   }
+  ]
+ },
+ {
+  "fn": "core.assetChoices",
+  "args": [
+   [
+    {
+     "name": "app-1.0-linux-x86_64.tar.gz",
+     "size": 1000
+    },
+    {
+     "name": "app-1.0-linux-arm64.tar.gz",
+     "size": 1000
+    }
+   ],
+   "portable",
+   "x64",
+   null,
+   "linux",
+   null
+  ],
+  "sources": [
+   {
+    "file": "assetchoice.test.js",
+    "test": "choices: close is set when two ok builds score within a point"
+   }
+  ]
+ },
+ {
+  "fn": "core.assetChoices",
+  "args": [
+   [
+    {
+     "name": "app-1.0-linux-x86_64.tar.gz",
+     "size": 1000
+    },
+    {
+     "name": "app-1.0-linux-x86_64.tar.xz",
+     "size": 1000
+    }
+   ],
+   "portable",
+   "x64",
+   null,
+   "linux",
+   null
+  ],
+  "sources": [
+   {
+    "file": "assetchoice.test.js",
+    "test": "choices: close is set when two ok builds score within a point"
+   }
+  ]
+ },
+ {
+  "fn": "core.assetChoices",
+  "args": [
+   [
+    {
+     "name": "OBS-Studio-32.2.2-Ubuntu-24.04-x86_64.deb",
+     "size": 1000
+    },
+    {
+     "name": "OBS-Studio-32.2.2-Ubuntu-26.04-x86_64.deb",
+     "size": 1000
+    },
+    {
+     "name": "OBS-Studio-32.2.2-Sources.tar.gz",
+     "size": 1000
+    },
+    {
+     "name": "OBS-Studio-32.2.2-Windows.zip",
+     "size": 1000
+    },
+    {
+     "name": "SHA256SUMS",
+     "size": 1000
+    },
+    {
+     "name": "OBS-Studio-32.2.2-Ubuntu-24.04-x86_64.deb.sha256",
+     "size": 1000
+    }
+   ],
+   "installer",
+   "x64",
+   null,
+   "linux",
+   {
+    "id": "ubuntu",
+    "versionId": "26.04"
+   }
+  ],
+  "sources": [
+   {
+    "file": "assetchoice.test.js",
+    "test": "choices: metadata is hidden, builds are classified, auto pick is marked"
+   }
+  ]
+ },
+ {
+  "fn": "core.assetChoices",
+  "args": [
+   [
+    {
+     "name": "OBS-Studio-32.2.2-Ubuntu-24.04-x86_64.deb",
+     "size": 1000
+    },
+    {
+     "name": "OBS-Studio-32.2.2-Ubuntu-26.04-x86_64.deb",
+     "size": 1000
+    },
+    {
+     "name": "OBS-Studio-32.2.2-Sources.tar.gz",
+     "size": 1000
+    },
+    {
+     "name": "OBS-Studio-32.2.2-Windows.zip",
+     "size": 1000
+    },
+    {
+     "name": "SHA256SUMS",
+     "size": 1000
+    },
+    {
+     "name": "OBS-Studio-32.2.2-Ubuntu-24.04-x86_64.deb.sha256",
+     "size": 1000
+    }
+   ],
+   "portable",
+   "x64",
+   null,
+   "linux",
+   null
+  ],
+  "sources": [
+   {
+    "file": "assetchoice.test.js",
+    "test": "choices: a build of the other type is marked, not offered as ok"
+   }
+  ]
+ },
+ {
+  "fn": "core.assetChoices",
+  "args": [
+   [
+    {
+     "name": "thing.bin",
+     "size": 1000
+    }
+   ],
+   "portable",
+   "x64",
+   null,
+   "linux",
+   null
+  ],
+  "sources": [
+   {
+    "file": "assetchoice.test.js",
+    "test": "choices: a file with no platform marker is unknown, still listed"
+   }
+  ]
+ },
+ {
+  "fn": "core.assetPatternFor",
+  "args": [
+   "app-1.0-x64.tar.gz",
+   "1.0",
+   [
+    "app-1.0-x64.tar.gz",
+    "app-1.0-x64.tar.gz.part2",
+    "app-1.0.1-x64.tar.gz"
+   ]
+  ],
+  "sources": [
+   {
+    "file": "assetchoice.test.js",
+    "test": "pattern: falls back to the exact name when * would also match a sibling"
+   }
+  ]
+ },
+ {
+  "fn": "core.assetPatternFor",
+  "args": [
+   "app-linux-x64.tar.gz",
+   "v1.0.0"
+  ],
+  "sources": [
+   {
+    "file": "assetchoice.test.js",
+    "test": "pattern: a name without the version is kept exactly"
+   }
+  ]
+ },
+ {
+  "fn": "core.assetPatternFor",
+  "args": [
+   "app1-x64-1.tar.gz",
+   "1"
+  ],
+  "sources": [
+   {
+    "file": "assetchoice.test.js",
+    "test": "pattern: a too-short version is not wildcarded"
+   }
+  ]
+ },
+ {
+  "fn": "core.assetPatternFor",
+  "args": [
+   "Godot_v4.5-stable_linux.x86_64.zip",
+   "4.5-stable"
+  ],
+  "sources": [
+   {
+    "file": "assetchoice.test.js",
+    "test": "pattern: a \"v\" in both tag and name is replaced with the version"
+   }
+  ]
+ },
+ {
+  "fn": "core.assetPatternFor",
+  "args": [
+   "OBS-Studio-32.2.2-Ubuntu-24.04-x86_64.deb",
+   "32.2.2"
+  ],
+  "sources": [
+   {
+    "file": "assetchoice.test.js",
+    "test": "pattern: the version becomes *, so the next release matches the same file"
+   }
+  ]
+ },
+ {
+  "fn": "core.assetPatternFor",
+  "args": [
+   "tool-v1.2.3-linux.tar.gz",
+   "v1.2.3"
+  ],
+  "sources": [
+   {
+    "file": "assetchoice.test.js",
+    "test": "pattern: a \"v\" in both tag and name is replaced with the version"
+   }
+  ]
+ },
+ {
+  "fn": "core.assetPatternFor",
+  "args": [
+   "weird*name.zip",
+   "v1.0.0"
+  ],
+  "sources": [
+   {
+    "file": "assetchoice.test.js",
+    "test": "pattern: a name that reads as a glob is pinned with an escaped regex"
+   }
+  ]
+ },
+ {
+  "fn": "core.buildSummary",
+  "args": [
+   [
+    {
+     "repo": "acme/widget",
+     "id": "acme/widget#portable",
+     "from": {
+      "$undefined": true
+     },
+     "to": "2.0.0",
+     "status": "failed",
+     "reason": "disk image opened — accept the licence, then install the app by hand from it"
+    }
+   ]
+  ],
+  "sources": [
+   {
+    "file": "runner.test.js",
+    "test": "runner: a licence-agreement dmg is opened for the user to accept, not dead-ended"
+   }
+  ]
+ },
+ {
+  "fn": "core.buildSummary",
+  "args": [
+   [
+    {
+     "repo": "acme/widget",
+     "id": "acme/widget#portable",
+     "from": {
+      "$undefined": true
+     },
+     "to": "2.0.0",
+     "status": "failed",
+     "reason": "widget is running — close it, then Retry"
+    }
+   ]
+  ],
+  "sources": [
+   {
+    "file": "runner.test.js",
+    "test": "runner: an app already running is refused before anything is downloaded"
+   },
+   {
+    "file": "runner.test.js",
+    "test": "runner: an app launched DURING the download is not overwritten"
+   }
+  ]
+ },
+ {
+  "fn": "core.buildSummary",
+  "args": [
+   [
+    {
+     "repo": "acme/widget",
+     "id": "acme/widget#portable",
+     "from": {
+      "$undefined": true
+     },
+     "to": "2.0.0",
+     "status": "updated",
+     "note": "no digest in test"
+    }
+   ]
+  ],
+  "sources": [
+   {
+    "file": "runner.test.js",
+    "test": "runner: an app that stays closed throughout is updated normally"
+   }
+  ]
+ },
+ {
+  "fn": "core.buildSummary",
+  "args": [
+   [
+    {
+     "repo": "acme/widget",
+     "id": "acme/widget#portable",
+     "status": "current",
+     "from": "2.0.0",
+     "to": "2.0.0"
+    }
+   ]
+  ],
+  "sources": [
+   {
+    "file": "runner.test.js",
+    "test": "runner: a hand-installed portable (OS inventory) at latest reads as current, not a reinstall"
+   }
+  ]
+ },
+ {
+  "fn": "core.buildSummary",
+  "args": [
+   [
+    {
+     "repo": "acme/widget",
+     "id": "acme/widget#portable",
+     "status": "failed",
+     "reason": "this disk image requires agreeing to a licence agreement before it can be opened",
+     "stopRun": false
+    }
+   ]
+  ],
+  "sources": [
+   {
+    "file": "runner.test.js",
+    "test": "runner: a licence-agreement dmg still dead-ends cleanly when there is no way to open it"
+   }
+  ]
+ },
+ {
+  "fn": "core.buildSummary",
+  "args": [
+   [
+    {
+     "repo": "acme/widget",
+     "status": "current",
+     "to": "1.2.3"
+    }
+   ]
+  ],
+  "sources": [
+   {
+    "file": "core.test.js",
+    "test": "summary: a current row with nothing to disclose stays clean"
+   }
+  ]
+ },
+ {
+  "fn": "core.buildSummary",
+  "args": [
+   [
+    {
+     "repo": "o/a",
+     "status": "updated",
+     "from": "1.0.0",
+     "to": "1.1.0"
+    },
+    {
+     "repo": "o/b",
+     "status": "current",
+     "to": "2.0.0"
+    },
+    {
+     "repo": "o/c",
+     "status": "failed",
+     "reason": "boom"
+    }
+   ]
+  ],
+  "sources": [
+   {
+    "file": "core.test.js",
+    "test": "buildSummary: counts and lines"
+   }
+  ]
+ },
+ {
+  "fn": "core.buildSummary",
+  "args": [
+   [
+    {
+     "repo": "o/r",
+     "id": "o/r#installer",
+     "status": "failed",
+     "reason": "no Linux installer asset in release. Assets: thing.bin",
+     "stopRun": false,
+     "chooseAsset": true,
+     "from": {
+      "$undefined": true
+     },
+     "to": "2.0.0"
+    }
+   ]
+  ],
+  "sources": [
+   {
+    "file": "assetchoice.test.js",
+    "test": "check: an update with no usable download comes back flagged chooseAsset"
+   }
+  ]
+ },
+ {
+  "fn": "core.buildSummary",
+  "args": [
+   [
+    {
+     "repo": "obsproject/obs-studio",
+     "status": "current",
+     "to": "32.2.2",
+     "note": "switched to Installer — ..."
+    }
+   ]
+  ],
+  "sources": [
+   {
+    "file": "core.test.js",
+    "test": "summary: a type correction is reported on a current row, not swallowed"
+   }
+  ]
+ },
+ {
+  "fn": "core.cmpVersion",
+  "args": [
+   "0.0.1",
+   ""
+  ],
+  "sources": [
+   {
+    "file": "core.test.js",
+    "test": "cmpVersion: unseen (empty) is always older"
+   }
+  ]
+ },
+ {
+  "fn": "core.cmpVersion",
+  "args": [
+   "0.1.10",
+   "0.1.10"
+  ],
+  "sources": [
+   {
+    "file": "selfupdate.test.js",
+    "test": "listVersions / newestNewerThan: app-* folders with the exe, newest first, only newer wins"
+   }
+  ]
+ },
+ {
+  "fn": "core.cmpVersion",
+  "args": [
+   "0.1.10",
+   "0.1.5"
+  ],
+  "sources": [
+   {
+    "file": "selfupdate.test.js",
+    "test": "listVersions / newestNewerThan: app-* folders with the exe, newest first, only newer wins"
+   }
+  ]
+ },
+ {
+  "fn": "core.cmpVersion",
+  "args": [
+   "0.1.10",
+   "0.1.6"
+  ],
+  "sources": [
+   {
+    "file": "selfupdate.test.js",
+    "test": "listVersions / newestNewerThan: app-* folders with the exe, newest first, only newer wins"
+   }
+  ]
+ },
+ {
+  "fn": "core.cmpVersion",
+  "args": [
+   "0.1.10",
+   "0.2.0"
+  ],
+  "sources": [
+   {
+    "file": "selfupdate.test.js",
+    "test": "listVersions / newestNewerThan: app-* folders with the exe, newest first, only newer wins"
+   }
+  ]
+ },
+ {
+  "fn": "core.cmpVersion",
+  "args": [
+   "0.1.5",
+   "0.1.6"
+  ],
+  "sources": [
+   {
+    "file": "selfupdate.test.js",
+    "test": "cleanupLeftovers: removes older app-* folders and stale stage/download dirs, keeps current+newer"
+   }
+  ]
+ },
+ {
+  "fn": "core.cmpVersion",
+  "args": [
+   "0.1.5",
+   "9.9.9"
+  ],
+  "sources": [
+   {
+    "file": "selfupdate.test.js",
+    "test": "handoffTarget: launcher hands off; a version folder never hands off to itself"
+   }
+  ]
+ },
+ {
+  "fn": "core.cmpVersion",
+  "args": [
+   "0.1.6",
+   "0.1.6"
+  ],
+  "sources": [
+   {
+    "file": "selfupdate.test.js",
+    "test": "cleanupLeftovers: removes older app-* folders and stale stage/download dirs, keeps current+newer"
+   }
+  ]
+ },
+ {
+  "fn": "core.cmpVersion",
+  "args": [
+   "0.1.6",
+   "0.1.7"
+  ],
+  "sources": [
+   {
+    "file": "selfupdate.test.js",
+    "test": "cleanupLeftovers: removes older app-* folders and stale stage/download dirs, keeps current+newer"
+   }
+  ]
+ },
+ {
+  "fn": "core.cmpVersion",
+  "args": [
+   "0.1.7",
+   "0.1.6"
+  ],
+  "sources": [
+   {
+    "file": "selfupdate.test.js",
+    "test": "cleanupLeftovers: removes older app-* folders and stale stage/download dirs, keeps current+newer"
+   }
+  ]
+ },
+ {
+  "fn": "core.cmpVersion",
+  "args": [
+   "0.2.3",
+   "0.2.3"
+  ],
+  "sources": [
+   {
+    "file": "selfupdate.test.js",
+    "test": "checkForUpdate: the stable channel (default) ignores a newer prerelease"
+   }
+  ]
+ },
+ {
+  "fn": "core.cmpVersion",
+  "args": [
+   "0.2.4-beta.1",
+   "0.2.3"
+  ],
+  "sources": [
+   {
+    "file": "selfupdate.test.js",
+    "test": "checkForUpdate: the beta channel (prerelease:true) offers the newest prerelease"
+   }
+  ]
+ },
+ {
+  "fn": "core.cmpVersion",
+  "args": [
+   "1.2.0-rc1",
+   "1.2.0"
+  ],
+  "sources": [
+   {
+    "file": "core.test.js",
+    "test": "cmpVersion: prerelease is older than release"
+   },
+   {
+    "file": "core.test.js",
+    "test": "cmpVersion: the shapes that already worked still work"
+   }
+  ]
+ },
+ {
+  "fn": "core.cmpVersion",
+  "args": [
+   "1.2.0-rc10",
+   "1.2.0-rc2"
+  ],
+  "sources": [
+   {
+    "file": "hardening.test.js",
+    "test": "cmpVersion: prerelease numbers compare naturally (rc10 > rc2)"
+   }
+  ]
+ },
+ {
+  "fn": "core.cmpVersion",
+  "args": [
+   "1.2.0-rc2",
+   "1.2.0-rc1"
+  ],
+  "sources": [
+   {
+    "file": "core.test.js",
+    "test": "cmpVersion: prerelease is older than release"
+   }
+  ]
+ },
+ {
+  "fn": "core.cmpVersion",
+  "args": [
+   "1.2.0-rc2",
+   "1.2.0-rc10"
+  ],
+  "sources": [
+   {
+    "file": "hardening.test.js",
+    "test": "cmpVersion: prerelease numbers compare naturally (rc10 > rc2)"
+   }
+  ]
+ },
+ {
+  "fn": "core.cmpVersion",
+  "args": [
+   "1.2.0",
+   "1.2.0-rc1"
+  ],
+  "sources": [
+   {
+    "file": "core.test.js",
+    "test": "cmpVersion: prerelease is older than release"
+   }
+  ]
+ },
+ {
+  "fn": "core.cmpVersion",
+  "args": [
+   "1.2.0",
+   "1.2.0"
+  ],
+  "sources": [
+   {
+    "file": "core.test.js",
+    "test": "cmpVersion: basic ordering"
+   }
+  ]
+ },
+ {
+  "fn": "core.cmpVersion",
+  "args": [
+   "1.2.0",
+   "1.2.1"
+  ],
+  "sources": [
+   {
+    "file": "core.test.js",
+    "test": "cmpVersion: basic ordering"
+   }
+  ]
+ },
+ {
+  "fn": "core.cmpVersion",
+  "args": [
+   "1.2.0+a",
+   "1.2.0+b"
+  ],
+  "sources": [
+   {
+    "file": "hardening.test.js",
+    "test": "cmpVersion: build metadata does not affect precedence"
+   }
+  ]
+ },
+ {
+  "fn": "core.cmpVersion",
+  "args": [
+   "1.2.0+abc",
+   "1.2.0"
+  ],
+  "sources": [
+   {
+    "file": "core.test.js",
+    "test": "cmpVersion: the shapes that already worked still work"
+   }
+  ]
+ },
+ {
+  "fn": "core.cmpVersion",
+  "args": [
+   "1.2.0+build.5",
+   "1.2.0"
+  ],
+  "sources": [
+   {
+    "file": "hardening.test.js",
+    "test": "cmpVersion: build metadata does not affect precedence"
+   }
+  ]
+ },
+ {
+  "fn": "core.cmpVersion",
+  "args": [
+   "1.2.1",
+   "1.2.0"
+  ],
+  "sources": [
+   {
+    "file": "core.test.js",
+    "test": "cmpVersion: basic ordering"
+   }
+  ]
+ },
+ {
+  "fn": "core.cmpVersion",
+  "args": [
+   "1.2.3 build 9",
+   "1.2.3"
+  ],
+  "sources": [
+   {
+    "file": "core.test.js",
+    "test": "cmpVersion: an unparseable tail falls back to the leading run, not to zero"
+   }
+  ]
+ },
+ {
+  "fn": "core.cmpVersion",
+  "args": [
+   "1.2.3 build 9",
+   "1.2.4"
+  ],
+  "sources": [
+   {
+    "file": "core.test.js",
+    "test": "cmpVersion: an unparseable tail falls back to the leading run, not to zero"
+   }
+  ]
+ },
+ {
+  "fn": "core.cmpVersion",
+  "args": [
+   "1.2.3-rc1 (build 5)",
+   "1.2.2"
+  ],
+  "sources": [
+   {
+    "file": "core.test.js",
+    "test": "cmpVersion: a prerelease survives a parenthesised build suffix"
+   }
+  ]
+ },
+ {
+  "fn": "core.cmpVersion",
+  "args": [
+   "1.2.3-rc1 (build 5)",
+   "1.2.3"
+  ],
+  "sources": [
+   {
+    "file": "core.test.js",
+    "test": "cmpVersion: a prerelease survives a parenthesised build suffix"
+   }
+  ]
+ },
+ {
+  "fn": "core.cmpVersion",
+  "args": [
+   "1.2.3-rc2 (build 9)",
+   "1.2.3-rc1 (build 5)"
+  ],
+  "sources": [
+   {
+    "file": "core.test.js",
+    "test": "cmpVersion: a prerelease survives a parenthesised build suffix"
+   }
+  ]
+ },
+ {
+  "fn": "core.cmpVersion",
+  "args": [
+   "1.2",
+   "1.2.0"
+  ],
+  "sources": [
+   {
+    "file": "core.test.js",
+    "test": "cmpVersion: 1.2 equals 1.2.0"
+   },
+   {
+    "file": "core.test.js",
+    "test": "cmpVersion: the shapes that already worked still work"
+   }
+  ]
+ },
+ {
+  "fn": "core.cmpVersion",
+  "args": [
+   "1.94.117",
+   "1.94.117"
+  ],
+  "sources": [
+   {
+    "file": "pickwindows.test.js",
+    "test": "brave-style version schemes align (registry 152.1.94.117 vs tag 1.94.117)"
+   }
+  ]
+ },
+ {
+  "fn": "core.cmpVersion",
+  "args": [
+   "1.95.20",
+   "1.94.117"
+  ],
+  "sources": [
+   {
+    "file": "pickwindows.test.js",
+    "test": "brave-style version schemes align (registry 152.1.94.117 vs tag 1.94.117)"
+   }
+  ]
+ },
+ {
+  "fn": "core.cmpVersion",
+  "args": [
+   "26.032.0217",
+   "26.032.0217"
+  ],
+  "sources": [
+   {
+    "file": "core.test.js",
+    "test": "cmpVersion: the shapes that already worked still work"
+   }
+  ]
+ },
+ {
+  "fn": "core.cmpVersion",
+  "args": [
+   "26246.1702.5102.8942",
+   "26246.1702.5102.8942"
+  ],
+  "sources": [
+   {
+    "file": "core.test.js",
+    "test": "cmpVersion: the shapes that already worked still work"
+   }
+  ]
+ },
+ {
+  "fn": "core.cmpVersion",
+  "args": [
+   "5.5.3",
+   "5.5.3"
+  ],
+  "sources": [
+   {
+    "file": "pickwindows.test.js",
+    "test": "tesseract-style build-date suffix aligns to the leading parts"
+   }
+  ]
+ },
+ {
+  "fn": "core.cmpVersion",
+  "args": [
+   "5.5.4",
+   "5.5.3"
+  ],
+  "sources": [
+   {
+    "file": "pickwindows.test.js",
+    "test": "tesseract-style build-date suffix aligns to the leading parts"
+   }
+  ]
+ },
+ {
+  "fn": "core.cmpVersion",
+  "args": [
+   "7.1.5 (84650)",
+   "7.1.5"
+  ],
+  "sources": [
+   {
+    "file": "core.test.js",
+    "test": "cmpVersion: a trailing build number in parentheses is metadata, not precedence"
+   }
+  ]
+ },
+ {
+  "fn": "core.cmpVersion",
+  "args": [
+   "7.1.5 (84650)",
+   "7.1.6"
+  ],
+  "sources": [
+   {
+    "file": "core.test.js",
+    "test": "cmpVersion: a trailing build number in parentheses is metadata, not precedence"
+   }
+  ]
+ },
+ {
+  "fn": "core.cmpVersion",
+  "args": [
+   "7.1.5 (84650)",
+   "99.0.0 (1)"
+  ],
+  "sources": [
+   {
+    "file": "core.test.js",
+    "test": "cmpVersion: a trailing build number in parentheses is metadata, not precedence"
+   }
+  ]
+ },
+ {
+  "fn": "core.cmpVersion",
+  "args": [
+   "7.1.5 (84650)",
+   "v7.1.5"
+  ],
+  "sources": [
+   {
+    "file": "core.test.js",
+    "test": "cmpVersion: a trailing build number in parentheses is metadata, not precedence"
+   }
+  ]
+ },
+ {
+  "fn": "core.cmpVersion",
+  "args": [
+   "7.1.6 (84651)",
+   "7.1.5"
+  ],
+  "sources": [
+   {
+    "file": "core.test.js",
+    "test": "cmpVersion: a trailing build number in parentheses is metadata, not precedence"
+   }
+  ]
+ },
+ {
+  "fn": "core.cmpVersion",
+  "args": [
+   "9.9.9",
+   "0.1.4"
+  ],
+  "sources": [
+   {
+    "file": "selfupdate.test.js",
+    "test": "handoffTarget: launcher hands off; a version folder never hands off to itself"
+   }
+  ]
+ },
+ {
+  "fn": "core.cmpVersion",
+  "args": [
+   "9.9.9",
+   "0.1.5"
+  ],
+  "sources": [
+   {
+    "file": "selfupdate.test.js",
+    "test": "handoffTarget: launcher hands off; a version folder never hands off to itself"
+   }
+  ]
+ },
+ {
+  "fn": "core.cmpVersion",
+  "args": [
+   "9.9.9",
+   "0.3.0"
+  ],
+  "sources": [
+   {
+    "file": "selfupdate-appimage.test.js",
+    "test": "prepareUpdate: from an AppImage, replaces the image file and never writes beside the mount"
+   }
+  ]
+ },
+ {
+  "fn": "core.cmpVersion",
+  "args": [
+   "Audacity-3.7.8",
+   "3.7.8"
+  ],
+  "sources": [
+   {
+    "file": "pickwindows.test.js",
+    "test": "normTag strips word prefixes so such tags compare correctly"
+   }
+  ]
+ },
+ {
+  "fn": "core.cmpVersion",
+  "args": [
+   "nightly",
+   "nightly"
+  ],
+  "sources": [
+   {
+    "file": "core.test.js",
+    "test": "cmpVersion: an unparseable tail falls back to the leading run, not to zero"
+   }
+  ]
+ },
+ {
+  "fn": "core.cmpVersion",
+  "args": [
+   "release/v2.6.3",
+   "2.6.2"
+  ],
+  "sources": [
+   {
+    "file": "pickwindows.test.js",
+    "test": "normTag strips word prefixes so such tags compare correctly"
+   }
+  ]
+ },
+ {
+  "fn": "core.cmpVersion",
+  "args": [
+   "v1.2.0",
+   "1.2.0"
+  ],
+  "sources": [
+   {
+    "file": "core.test.js",
+    "test": "cmpVersion: leading v is stripped"
+   }
+  ]
+ },
+ {
+  "fn": "core.cmpVersion",
+  "args": [
+   "v2.0.0",
+   ""
+  ],
+  "sources": [
+   {
+    "file": "assetchoice.test.js",
+    "test": "check: an update with no usable download comes back flagged chooseAsset"
+   },
+   {
+    "file": "runner.test.js",
+    "test": "runner: a licence-agreement dmg is opened for the user to accept, not dead-ended"
+   },
+   {
+    "file": "runner.test.js",
+    "test": "runner: a licence-agreement dmg still dead-ends cleanly when there is no way to open it"
+   },
+   {
+    "file": "runner.test.js",
+    "test": "runner: an app already running is refused before anything is downloaded"
+   },
+   {
+    "file": "runner.test.js",
+    "test": "runner: an app launched DURING the download is not overwritten"
+   },
+   {
+    "file": "runner.test.js",
+    "test": "runner: an app that stays closed throughout is updated normally"
+   }
+  ]
+ },
+ {
+  "fn": "core.cmpVersion",
+  "args": [
+   "v2.0.0",
+   "2.0.0"
+  ],
+  "sources": [
+   {
+    "file": "runner.test.js",
+    "test": "runner: a hand-installed portable (OS inventory) at latest reads as current, not a reinstall"
+   }
+  ]
+ },
+ {
+  "fn": "core.cmpVersion",
+  "args": [
+   "v2.0.0",
+   "v1.9.9"
+  ],
+  "sources": [
+   {
+    "file": "core.test.js",
+    "test": "cmpVersion: leading v is stripped"
+   }
+  ]
+ },
+ {
+  "fn": "core.guessKind",
+  "args": [
+   "app_1.2.3_amd64.deb"
+  ],
+  "sources": [
+   {
+    "file": "pickplatform.test.js",
+    "test": "guessKind covers the mac and linux package formats"
+   }
+  ]
+ },
+ {
+  "fn": "core.guessKind",
+  "args": [
+   "app-1.2.3-1.x86_64.rpm"
+  ],
+  "sources": [
+   {
+    "file": "pickplatform.test.js",
+    "test": "guessKind covers the mac and linux package formats"
+   }
+  ]
+ },
+ {
+  "fn": "core.guessKind",
+  "args": [
+   "App-1.2.3.pkg"
+  ],
+  "sources": [
+   {
+    "file": "pickplatform.test.js",
+    "test": "guessKind covers the mac and linux package formats"
+   }
+  ]
+ },
+ {
+  "fn": "core.guessKind",
+  "args": [
+   "setup-x64.exe"
+  ],
+  "sources": [
+   {
+    "file": "pickwindows.test.js",
+    "test": "guessKind: msi vs exe"
+   }
+  ]
+ },
+ {
+  "fn": "core.guessKind",
+  "args": [
+   "setup-x64.msi"
+  ],
+  "sources": [
+   {
+    "file": "pickwindows.test.js",
+    "test": "guessKind: msi vs exe"
+   }
+  ]
+ },
+ {
+  "fn": "core.installerCmd",
+  "args": [
+   "deb",
+   "/tmp/app.deb",
+   [
+    "--force-confold",
+    "-i"
+   ]
+  ],
+  "sources": [
+   {
+    "file": "pickplatform.test.js",
+    "test": "installerCmd: mac and linux kinds, with and without overrides"
+   }
+  ]
+ },
+ {
+  "fn": "core.installerCmd",
+  "args": [
+   "deb",
+   "/tmp/app.deb"
+  ],
+  "sources": [
+   {
+    "file": "pickplatform.test.js",
+    "test": "installerCmd: mac and linux kinds, with and without overrides"
+   }
+  ]
+ },
+ {
+  "fn": "core.installerCmd",
+  "args": [
+   "inno",
+   "S.exe"
+  ],
+  "sources": [
+   {
+    "file": "core.test.js",
+    "test": "installerCmd: defaults per kind"
+   }
+  ]
+ },
+ {
+  "fn": "core.installerCmd",
+  "args": [
+   "msi",
+   "P.msi",
+   [
+    "/quiet"
+   ]
+  ],
+  "sources": [
+   {
+    "file": "core.test.js",
+    "test": "installerCmd: override args"
+   }
+  ]
+ },
+ {
+  "fn": "core.installerCmd",
+  "args": [
+   "msi",
+   "P.msi"
+  ],
+  "sources": [
+   {
+    "file": "core.test.js",
+    "test": "installerCmd: defaults per kind"
+   }
+  ]
+ },
+ {
+  "fn": "core.installerCmd",
+  "args": [
+   "nsis",
+   "S.exe",
+   [
+    "/S",
+    "/D=C:\\X"
+   ]
+  ],
+  "sources": [
+   {
+    "file": "core.test.js",
+    "test": "installerCmd: override args"
+   }
+  ]
+ },
+ {
+  "fn": "core.installerCmd",
+  "args": [
+   "nsis",
+   "S.exe"
+  ],
+  "sources": [
+   {
+    "file": "core.test.js",
+    "test": "installerCmd: defaults per kind"
+   }
+  ]
+ },
+ {
+  "fn": "core.installerCmd",
+  "args": [
+   "pkg",
+   "/tmp/App.pkg",
+   [
+    "-target",
+    "CurrentUserHomeDirectory"
+   ]
+  ],
+  "sources": [
+   {
+    "file": "pickplatform.test.js",
+    "test": "installerCmd: mac and linux kinds, with and without overrides"
+   }
+  ]
+ },
+ {
+  "fn": "core.installerCmd",
+  "args": [
+   "pkg",
+   "/tmp/App.pkg"
+  ],
+  "sources": [
+   {
+    "file": "pickplatform.test.js",
+    "test": "installerCmd: mac and linux kinds, with and without overrides"
+   }
+  ]
+ },
+ {
+  "fn": "core.installerCmd",
+  "args": [
+   "rpm",
+   "/tmp/app.rpm"
+  ],
+  "sources": [
+   {
+    "file": "pickplatform.test.js",
+    "test": "installerCmd: mac and linux kinds, with and without overrides"
+   }
+  ]
+ },
+ {
+  "fn": "core.installerCmd",
+  "args": [
+   "wix",
+   "x.exe"
+  ],
+  "sources": [
+   {
+    "file": "core.test.js",
+    "test": "installerCmd: unknown kind throws"
+   }
+  ]
+ },
+ {
+  "fn": "core.matchAsset",
+  "args": [
+   [
+    {
+     "name": "a.zip"
+    },
+    {
+     "name": "b.zip"
+    }
+   ],
+   "*.exe"
+  ],
+  "sources": [
+   {
+    "file": "core.test.js",
+    "test": "matchAsset: zero matches throws with available names"
+   }
+  ]
+ },
+ {
+  "fn": "core.matchAsset",
+  "args": [
+   [
+    {
+     "name": "app-1.2.3-setup.exe"
+    },
+    {
+     "name": "app-1.2.3.zip"
+    }
+   ],
+   "/setup\\.exe$/"
+  ],
+  "sources": [
+   {
+    "file": "core.test.js",
+    "test": "matchAsset: regex single hit"
+   }
+  ]
+ },
+ {
+  "fn": "core.matchAsset",
+  "args": [
+   [
+    {
+     "name": "OBS-Studio-32.3.0-Ubuntu-24.04-x86_64.deb",
+     "size": 1000
+    },
+    {
+     "name": "OBS-Studio-32.3.0-Ubuntu-26.04-x86_64.deb",
+     "size": 1000
+    }
+   ],
+   "OBS-Studio-*-Ubuntu-24.04-x86_64.deb"
+  ],
+  "sources": [
+   {
+    "file": "assetchoice.test.js",
+    "test": "pattern: the version becomes *, so the next release matches the same file"
+   }
+  ]
+ },
+ {
+  "fn": "core.matchAsset",
+  "args": [
+   [
+    {
+     "name": "tool-win-x64.zip"
+    },
+    {
+     "name": "tool-linux.tar.gz"
+    }
+   ],
+   "*-win-x64.zip"
+  ],
+  "sources": [
+   {
+    "file": "core.test.js",
+    "test": "matchAsset: glob single hit"
+   }
+  ]
+ },
+ {
+  "fn": "core.matchAsset",
+  "args": [
+   [
+    {
+     "name": "weird*name.zip",
+     "size": 1000
+    },
+    {
+     "name": "weirdXname.zip",
+     "size": 1000
+    }
+   ],
+   "/^weird\\*name\\.zip$/"
+  ],
+  "sources": [
+   {
+    "file": "assetchoice.test.js",
+    "test": "pattern: a name that reads as a glob is pinned with an escaped regex"
+   }
+  ]
+ },
+ {
+  "fn": "core.matchAsset",
+  "args": [
+   [
+    {
+     "name": "x-win.zip"
+    },
+    {
+     "name": "y-win.zip"
+    }
+   ],
+   "*-win.zip"
+  ],
+  "sources": [
+   {
+    "file": "core.test.js",
+    "test": "matchAsset: many matches asks to tighten"
+   }
+  ]
+ },
+ {
+  "fn": "core.normTag",
+  "args": [
+   "1.2.3"
+  ],
+  "sources": [
+   {
+    "file": "selfupdate.test.js",
+    "test": "writeApplyMarker/consumeApplyMarker: round-trips, is consumed once, detects a mismatch"
+   }
+  ]
+ },
+ {
+  "fn": "core.normTag",
+  "args": [
+   "1.9.9"
+  ],
+  "sources": [
+   {
+    "file": "selfupdate.test.js",
+    "test": "writeApplyMarker/consumeApplyMarker: round-trips, is consumed once, detects a mismatch"
+   }
+  ]
+ },
+ {
+  "fn": "core.normTag",
+  "args": [
+   "2.0.0"
+  ],
+  "sources": [
+   {
+    "file": "runner.test.js",
+    "test": "runner: a hand-installed portable (OS inventory) at latest reads as current, not a reinstall"
+   },
+   {
+    "file": "selfupdate.test.js",
+    "test": "writeApplyMarker/consumeApplyMarker: round-trips, is consumed once, detects a mismatch"
+   }
+  ]
+ },
+ {
+  "fn": "core.normTag",
+  "args": [
+   "Audacity-3.7.8"
+  ],
+  "sources": [
+   {
+    "file": "pickwindows.test.js",
+    "test": "normTag strips word prefixes so such tags compare correctly"
+   }
+  ]
+ },
+ {
+  "fn": "core.normTag",
+  "args": [
+   "ODP"
+  ],
+  "sources": [
+   {
+    "file": "pickwindows.test.js",
+    "test": "normTag strips word prefixes so such tags compare correctly"
+   }
+  ]
+ },
+ {
+  "fn": "core.normTag",
+  "args": [
+   "release/v2.6.3"
+  ],
+  "sources": [
+   {
+    "file": "pickwindows.test.js",
+    "test": "normTag strips word prefixes so such tags compare correctly"
+   }
+  ]
+ },
+ {
+  "fn": "core.normTag",
+  "args": [
+   "v0.2.3"
+  ],
+  "sources": [
+   {
+    "file": "selfupdate.test.js",
+    "test": "checkForUpdate: the stable channel (default) ignores a newer prerelease"
+   }
+  ]
+ },
+ {
+  "fn": "core.normTag",
+  "args": [
+   "v0.2.4-beta.1"
+  ],
+  "sources": [
+   {
+    "file": "selfupdate.test.js",
+    "test": "checkForUpdate: the beta channel (prerelease:true) offers the newest prerelease"
+   }
+  ]
+ },
+ {
+  "fn": "core.normTag",
+  "args": [
+   "v2.0.0"
+  ],
+  "sources": [
+   {
+    "file": "assetchoice.test.js",
+    "test": "check: an update with no usable download comes back flagged chooseAsset"
+   },
+   {
+    "file": "runner.test.js",
+    "test": "runner: a hand-installed portable (OS inventory) at latest reads as current, not a reinstall"
+   },
+   {
+    "file": "runner.test.js",
+    "test": "runner: a licence-agreement dmg is opened for the user to accept, not dead-ended"
+   },
+   {
+    "file": "runner.test.js",
+    "test": "runner: a licence-agreement dmg still dead-ends cleanly when there is no way to open it"
+   },
+   {
+    "file": "runner.test.js",
+    "test": "runner: an app already running is refused before anything is downloaded"
+   },
+   {
+    "file": "runner.test.js",
+    "test": "runner: an app launched DURING the download is not overwritten"
+   },
+   {
+    "file": "runner.test.js",
+    "test": "runner: an app that stays closed throughout is updated normally"
+   }
+  ]
+ },
+ {
+  "fn": "core.normTag",
+  "args": [
+   "v9.9.9"
+  ],
+  "sources": [
+   {
+    "file": "selfupdate-appimage.test.js",
+    "test": "prepareUpdate: from an AppImage, replaces the image file and never writes beside the mount"
+   }
+  ]
+ },
+ {
+  "fn": "core.pickAsset",
+  "args": [
+   [
+    {
+     "name": "app_1.2.3_amd64.deb"
+    },
+    {
+     "name": "app-1.2.3-1.x86_64.rpm"
+    }
+   ],
+   "installer",
+   "x64",
+   "deb",
+   "linux"
+  ],
+  "sources": [
+   {
+    "file": "pickplatform.test.js",
+    "test": "linux installer: never crosses package formats"
+   }
+  ]
+ },
+ {
+  "fn": "core.pickAsset",
+  "args": [
+   [
+    {
+     "name": "app_1.2.3_amd64.deb"
+    },
+    {
+     "name": "app-1.2.3-1.x86_64.rpm"
+    }
+   ],
+   "installer",
+   "x64",
+   "rpm",
+   "linux"
+  ],
+  "sources": [
+   {
+    "file": "pickplatform.test.js",
+    "test": "linux installer: never crosses package formats"
+   }
+  ]
+ },
+ {
+  "fn": "core.pickAsset",
+  "args": [
+   [
+    {
+     "name": "app_1.2.3_amd64.deb"
+    },
+    {
+     "name": "app-1.2.3-1.x86_64.rpm"
+    }
+   ],
+   "installer",
+   "x64",
+   null,
+   "linux"
+  ],
+  "sources": [
+   {
+    "file": "pickplatform.test.js",
+    "test": "linux installer: never crosses package formats"
+   }
+  ]
+ },
+ {
+  "fn": "core.pickAsset",
+  "args": [
+   [
+    {
+     "name": "App-1.0-amd64.deb"
+    },
+    {
+     "name": "App-1.0-x86_64.rpm"
+    }
+   ],
+   "installer",
+   "x64",
+   null,
+   "linux",
+   {
+    "id": "ubuntu",
+    "versionId": "26.04"
+   }
+  ],
+  "sources": [
+   {
+    "file": "pickplatform.test.js",
+    "test": "linux installer: an unknown host changes nothing"
+   }
+  ]
+ },
+ {
+  "fn": "core.pickAsset",
+  "args": [
+   [
+    {
+     "name": "App-1.0-amd64.deb"
+    },
+    {
+     "name": "App-1.0-x86_64.rpm"
+    }
+   ],
+   "installer",
+   "x64",
+   null,
+   "linux",
+   null
+  ],
+  "sources": [
+   {
+    "file": "pickplatform.test.js",
+    "test": "linux installer: an unknown host changes nothing"
+   }
+  ]
+ },
+ {
+  "fn": "core.pickAsset",
+  "args": [
+   [
+    {
+     "name": "App-1.0-source.tar.gz"
+    }
+   ],
+   "portable",
+   "x64",
+   null,
+   "linux"
+  ],
+  "sources": [
+   {
+    "file": "pickplatform.test.js",
+    "test": "linux portable: a source tarball is never a portable build"
+   }
+  ]
+ },
+ {
+  "fn": "core.pickAsset",
+  "args": [
+   [
+    {
+     "name": "App-1.0-sources.tar.gz"
+    }
+   ],
+   "portable",
+   "x64",
+   null,
+   "linux"
+  ],
+  "sources": [
+   {
+    "file": "pickplatform.test.js",
+    "test": "linux portable: a source tarball is never a portable build"
+   }
+  ]
+ },
+ {
+  "fn": "core.pickAsset",
+  "args": [
+   [
+    {
+     "name": "App-1.0-Ubuntu-24.04-x86_64-dbsym.ddeb"
+    }
+   ],
+   "installer",
+   "x64",
+   null,
+   "linux"
+  ],
+  "sources": [
+   {
+    "file": "pickplatform.test.js",
+    "test": "linux installer: debug-symbol companions are never the build"
+   }
+  ]
+ },
+ {
+  "fn": "core.pickAsset",
+  "args": [
+   [
+    {
+     "name": "app-1.0-x86_64.tar.gz"
+    }
+   ],
+   "portable",
+   "x64",
+   null,
+   "linux"
+  ],
+  "sources": [
+   {
+    "file": "pickplatform.test.js",
+    "test": "linux portable: tarballs never needed a platform word and still do not"
+   }
+  ]
+ },
+ {
+  "fn": "core.pickAsset",
+  "args": [
+   [
+    {
+     "name": "app-1.0.0-linux-x64.zip"
+    }
+   ],
+   "portable",
+   "x64",
+   null,
+   "linux"
+  ],
+  "sources": [
+   {
+    "file": "selfupdate.test.js",
+    "test": "selfupdate: the AppImage filter still decides when the picker alone would not"
+   }
+  ]
+ },
+ {
+  "fn": "core.pickAsset",
+  "args": [
+   [
+    {
+     "name": "app-1.0.0-x86_64.AppImage"
+    },
+    {
+     "name": "app-1.0.0-linux-x64.zip"
+    }
+   ],
+   "portable",
+   "x64",
+   null,
+   "linux"
+  ],
+  "sources": [
+   {
+    "file": "selfupdate.test.js",
+    "test": "selfupdate: the AppImage filter still decides when the picker alone would not"
+   }
+  ]
+ },
+ {
+  "fn": "core.pickAsset",
+  "args": [
+   [
+    {
+     "name": "app-1.0.AppImage"
+    }
+   ],
+   "portable",
+   "x64",
+   null,
+   "linux"
+  ],
+  "sources": [
+   {
+    "file": "pickplatform.test.js",
+    "test": "linux portable: tarballs never needed a platform word and still do not"
+   }
+  ]
+ },
+ {
+  "fn": "core.pickAsset",
+  "args": [
+   [
+    {
+     "name": "App-1.0.dmg"
+    },
+    {
+     "name": "App-1.0-mac.zip"
+    }
+   ],
+   "installer",
+   null,
+   null,
+   "darwin"
+  ],
+  "sources": [
+   {
+    "file": "macextract.test.js",
+    "test": "the .pkg-in-a-disk-image message does not point at a setting that cannot work"
+   }
+  ]
+ },
+ {
+  "fn": "core.pickAsset",
+  "args": [
+   [
+    {
+     "name": "App-1.2.3-arm64.dmg"
+    },
+    {
+     "name": "App-1.2.3-arm64-mac.zip"
+    },
+    {
+     "name": "App-Setup-1.2.3-win-x64.exe"
+    },
+    {
+     "name": "App-1.2.3-linux-x86_64.AppImage"
+    }
+   ],
+   "portable",
+   "arm64",
+   {
+    "$undefined": true
+   },
+   "darwin"
+  ],
+  "sources": [
+   {
+    "file": "pickplatform.test.js",
+    "test": "mac portable: prefers the dmg over the auto-update zip, ignores win/linux"
+   }
+  ]
+ },
+ {
+  "fn": "core.pickAsset",
+  "args": [
+   [
+    {
+     "name": "App-1.2.3-arm64.dmg"
+    },
+    {
+     "name": "App-1.2.3-x64.dmg"
+    }
+   ],
+   "portable",
+   "arm64",
+   {
+    "$undefined": true
+   },
+   "darwin"
+  ],
+  "sources": [
+   {
+    "file": "pickplatform.test.js",
+    "test": "mac portable: picks the matching arch when there is no universal build"
+   }
+  ]
+ },
+ {
+  "fn": "core.pickAsset",
+  "args": [
+   [
+    {
+     "name": "App-1.2.3-arm64.dmg"
+    },
+    {
+     "name": "App-1.2.3-x64.dmg"
+    }
+   ],
+   "portable",
+   "x64",
+   {
+    "$undefined": true
+   },
+   "darwin"
+  ],
+  "sources": [
+   {
+    "file": "pickplatform.test.js",
+    "test": "mac portable: picks the matching arch when there is no universal build"
+   }
+  ]
+ },
+ {
+  "fn": "core.pickAsset",
+  "args": [
+   [
+    {
+     "name": "app-1.2.3-linux-x86_64.tar.xz"
+    },
+    {
+     "name": "app_1.2.3_amd64.deb"
+    }
+   ],
+   "portable",
+   {
+    "$undefined": true
+   },
+   {
+    "$undefined": true
+   },
+   "linux"
+  ],
+  "sources": [
+   {
+    "file": "pickplatform.test.js",
+    "test": "linux portable: falls back to a tarball when there is no AppImage"
+   }
+  ]
+ },
+ {
+  "fn": "core.pickAsset",
+  "args": [
+   [
+    {
+     "name": "App-1.2.3-universal.dmg"
+    },
+    {
+     "name": "App-1.2.3-arm64.dmg"
+    },
+    {
+     "name": "App-1.2.3-x64.dmg"
+    }
+   ],
+   "portable",
+   "arm64",
+   {
+    "$undefined": true
+   },
+   "darwin"
+  ],
+  "sources": [
+   {
+    "file": "pickplatform.test.js",
+    "test": "mac portable: a dedicated arch build beats universal, which beats nothing"
+   }
+  ]
+ },
+ {
+  "fn": "core.pickAsset",
+  "args": [
+   [
+    {
+     "name": "App-1.2.3-universal.dmg"
+    },
+    {
+     "name": "App-1.2.3-arm64.dmg"
+    },
+    {
+     "name": "App-1.2.3-x64.dmg"
+    }
+   ],
+   "portable",
+   "x64",
+   {
+    "$undefined": true
+   },
+   "darwin"
+  ],
+  "sources": [
+   {
+    "file": "pickplatform.test.js",
+    "test": "mac portable: a dedicated arch build beats universal, which beats nothing"
+   }
+  ]
+ },
+ {
+  "fn": "core.pickAsset",
+  "args": [
+   [
+    {
+     "name": "App-1.2.3-universal.dmg"
+    },
+    {
+     "name": "App-1.2.3-x64.dmg"
+    }
+   ],
+   "portable",
+   "arm64",
+   {
+    "$undefined": true
+   },
+   "darwin"
+  ],
+  "sources": [
+   {
+    "file": "pickplatform.test.js",
+    "test": "mac portable: a dedicated arch build beats universal, which beats nothing"
+   }
+  ]
+ },
+ {
+  "fn": "core.pickAsset",
+  "args": [
+   [
+    {
+     "name": "App-1.2.3-universal.dmg"
+    }
+   ],
+   "installer",
+   {
+    "$undefined": true
+   },
+   {
+    "$undefined": true
+   },
+   "darwin"
+  ],
+  "sources": [
+   {
+    "file": "pickplatform.test.js",
+    "test": "mac: a dmg-only release tells an installer entry to switch to Portable"
+   }
+  ]
+ },
+ {
+  "fn": "core.pickAsset",
+  "args": [
+   [
+    {
+     "name": "App-1.2.3-universal.dmg"
+    }
+   ],
+   "portable",
+   "arm64",
+   {
+    "$undefined": true
+   },
+   "darwin"
+  ],
+  "sources": [
+   {
+    "file": "pickplatform.test.js",
+    "test": "mac portable: a dedicated arch build beats universal, which beats nothing"
+   }
+  ]
+ },
+ {
+  "fn": "core.pickAsset",
+  "args": [
+   [
+    {
+     "name": "App-1.2.3-universal.dmg"
+    }
+   ],
+   "portable",
+   "x64",
+   {
+    "$undefined": true
+   },
+   "darwin"
+  ],
+  "sources": [
+   {
+    "file": "pickplatform.test.js",
+    "test": "mac portable: a dedicated arch build beats universal, which beats nothing"
+   }
+  ]
+ },
+ {
+  "fn": "core.pickAsset",
+  "args": [
+   [
+    {
+     "name": "app-1.2.3-x86_64.AppImage"
+    },
+    {
+     "name": "app-1.2.3-aarch64.AppImage"
+    }
+   ],
+   "portable",
+   "arm64",
+   {
+    "$undefined": true
+   },
+   "linux"
+  ],
+  "sources": [
+   {
+    "file": "pickplatform.test.js",
+    "test": "linux portable: matches the machine architecture"
+   }
+  ]
+ },
+ {
+  "fn": "core.pickAsset",
+  "args": [
+   [
+    {
+     "name": "app-1.2.3-x86_64.AppImage"
+    },
+    {
+     "name": "app-1.2.3-aarch64.AppImage"
+    }
+   ],
+   "portable",
+   "x64",
+   {
+    "$undefined": true
+   },
+   "linux"
+  ],
+  "sources": [
+   {
+    "file": "pickplatform.test.js",
+    "test": "linux portable: matches the machine architecture"
+   }
+  ]
+ },
+ {
+  "fn": "core.pickAsset",
+  "args": [
+   [
+    {
+     "name": "app-1.2.3-x86_64.AppImage"
+    },
+    {
+     "name": "app-1.2.3-linux-x64.tar.gz"
+    },
+    {
+     "name": "App-1.2.3-universal.dmg"
+    },
+    {
+     "name": "App-Setup-1.2.3-win-x64.exe"
+    }
+   ],
+   "portable",
+   {
+    "$undefined": true
+   },
+   {
+    "$undefined": true
+   },
+   "linux"
+  ],
+  "sources": [
+   {
+    "file": "pickplatform.test.js",
+    "test": "linux portable: the tarball beats the AppImage, ignores win/mac"
+   }
+  ]
+ },
+ {
+  "fn": "core.pickAsset",
+  "args": [
+   [
+    {
+     "name": "app-1.2.3-x86_64.AppImage"
+    },
+    {
+     "name": "App-Setup-1.2.3-win-x64.exe"
+    }
+   ],
+   "portable",
+   {
+    "$undefined": true
+   },
+   {
+    "$undefined": true
+   },
+   "linux"
+  ],
+  "sources": [
+   {
+    "file": "pickplatform.test.js",
+    "test": "linux portable: an AppImage is still chosen when it is the only option"
+   }
+  ]
+ },
+ {
+  "fn": "core.pickAsset",
+  "args": [
+   [
+    {
+     "name": "app-1.2.3-x86_64.AppImage"
+    }
+   ],
+   "installer",
+   {
+    "$undefined": true
+   },
+   {
+    "$undefined": true
+   },
+   "linux"
+  ],
+  "sources": [
+   {
+    "file": "pickplatform.test.js",
+    "test": "linux: an AppImage-only release tells an installer entry to switch to Portable"
+   }
+  ]
+ },
+ {
+  "fn": "core.pickAsset",
+  "args": [
+   [
+    {
+     "name": "App-1.2.3.pkg"
+    },
+    {
+     "name": "App-1.2.3.dmg"
+    }
+   ],
+   "installer",
+   {
+    "$undefined": true
+   },
+   {
+    "$undefined": true
+   },
+   "darwin"
+  ],
+  "sources": [
+   {
+    "file": "pickplatform.test.js",
+    "test": "mac installer: picks the pkg"
+   }
+  ]
+ },
+ {
+  "fn": "core.pickAsset",
+  "args": [
+   [
+    {
+     "name": "App-Setup-1.2.3.exe"
+    },
+    {
+     "name": "App-1.2.3-win-x64.zip"
+    }
+   ],
+   "portable",
+   {
+    "$undefined": true
+   },
+   {
+    "$undefined": true
+   },
+   "darwin"
+  ],
+  "sources": [
+   {
+    "file": "pickplatform.test.js",
+    "test": "mac: a Windows-only release throws with the macOS label"
+   }
+  ]
+ },
+ {
+  "fn": "core.pickAsset",
+  "args": [
+   [
+    {
+     "name": "App-Setup-1.2.3.exe"
+    },
+    {
+     "name": "App-1.2.3-win-x64.zip"
+    }
+   ],
+   "portable",
+   {
+    "$undefined": true
+   },
+   {
+    "$undefined": true
+   },
+   "linux"
+  ],
+  "sources": [
+   {
+    "file": "pickplatform.test.js",
+    "test": "linux: a Windows-only release throws with the Linux label"
+   }
+  ]
+ },
+ {
+  "fn": "core.pickAsset",
+  "args": [
+   [
+    {
+     "name": "bedrock-panel-arm64.dmg"
+    },
+    {
+     "name": "bedrock-panel-arm64.zip"
+    },
+    {
+     "name": "bedrock-panel-portable.exe"
+    },
+    {
+     "name": "bedrock-panel-setup.exe"
+    },
+    {
+     "name": "bedrock-panel-x86_64.AppImage"
+    },
+    {
+     "name": "bedrock-panel_amd64.deb"
+    }
+   ],
+   "installer",
+   "arm64",
+   null,
+   "darwin"
+  ],
+  "sources": [
+   {
+    "file": "pickplatform.test.js",
+    "test": "the installer lane is unaffected on every platform"
+   }
+  ]
+ },
+ {
+  "fn": "core.pickAsset",
+  "args": [
+   [
+    {
+     "name": "bedrock-panel-arm64.dmg"
+    },
+    {
+     "name": "bedrock-panel-arm64.zip"
+    },
+    {
+     "name": "bedrock-panel-portable.exe"
+    },
+    {
+     "name": "bedrock-panel-setup.exe"
+    },
+    {
+     "name": "bedrock-panel-x86_64.AppImage"
+    },
+    {
+     "name": "bedrock-panel_amd64.deb"
+    }
+   ],
+   "installer",
+   "x64",
+   "deb",
+   "linux"
+  ],
+  "sources": [
+   {
+    "file": "pickplatform.test.js",
+    "test": "the installer lane is unaffected on every platform"
+   }
+  ]
+ },
+ {
+  "fn": "core.pickAsset",
+  "args": [
+   [
+    {
+     "name": "bedrock-panel-arm64.dmg"
+    },
+    {
+     "name": "bedrock-panel-arm64.zip"
+    },
+    {
+     "name": "bedrock-panel-portable.exe"
+    },
+    {
+     "name": "bedrock-panel-setup.exe"
+    },
+    {
+     "name": "bedrock-panel-x86_64.AppImage"
+    },
+    {
+     "name": "bedrock-panel_amd64.deb"
+    }
+   ],
+   "installer",
+   "x64",
+   null,
+   "win32"
+  ],
+  "sources": [
+   {
+    "file": "pickplatform.test.js",
+    "test": "the installer lane is unaffected on every platform"
+   }
+  ]
+ },
+ {
+  "fn": "core.pickAsset",
+  "args": [
+   [
+    {
+     "name": "bedrock-panel-arm64.dmg"
+    },
+    {
+     "name": "bedrock-panel-arm64.zip"
+    },
+    {
+     "name": "bedrock-panel-portable.exe"
+    },
+    {
+     "name": "bedrock-panel-setup.exe"
+    },
+    {
+     "name": "bedrock-panel-x86_64.AppImage"
+    },
+    {
+     "name": "bedrock-panel_amd64.deb"
+    }
+   ],
+   "portable",
+   "arm64",
+   null,
+   "darwin"
+  ],
+  "sources": [
+   {
+    "file": "pickplatform.test.js",
+    "test": "...and on macOS that same pair still resolves to the disk image"
+   }
+  ]
+ },
+ {
+  "fn": "core.pickAsset",
+  "args": [
+   [
+    {
+     "name": "bedrock-panel-arm64.dmg"
+    },
+    {
+     "name": "bedrock-panel-arm64.zip"
+    },
+    {
+     "name": "bedrock-panel-portable.exe"
+    },
+    {
+     "name": "bedrock-panel-setup.exe"
+    },
+    {
+     "name": "bedrock-panel-x86_64.AppImage"
+    },
+    {
+     "name": "bedrock-panel_amd64.deb"
+    }
+   ],
+   "portable",
+   "arm64",
+   null,
+   "linux"
+  ],
+  "sources": [
+   {
+    "file": "pickplatform.test.js",
+    "test": "a .zip paired with a .dmg is never chosen off macOS, even on arm64"
+   }
+  ]
+ },
+ {
+  "fn": "core.pickAsset",
+  "args": [
+   [
+    {
+     "name": "bedrock-panel-arm64.dmg"
+    },
+    {
+     "name": "bedrock-panel-arm64.zip"
+    },
+    {
+     "name": "bedrock-panel-portable.exe"
+    },
+    {
+     "name": "bedrock-panel-setup.exe"
+    },
+    {
+     "name": "bedrock-panel-x86_64.AppImage"
+    },
+    {
+     "name": "bedrock-panel_amd64.deb"
+    }
+   ],
+   "portable",
+   "arm64",
+   null,
+   "win32"
+  ],
+  "sources": [
+   {
+    "file": "pickplatform.test.js",
+    "test": "a .zip paired with a .dmg is never chosen off macOS, even on arm64"
+   }
+  ]
+ },
+ {
+  "fn": "core.pickAsset",
+  "args": [
+   [
+    {
+     "name": "bedrock-panel-arm64.dmg"
+    },
+    {
+     "name": "bedrock-panel-arm64.zip"
+    },
+    {
+     "name": "bedrock-panel-portable.exe"
+    },
+    {
+     "name": "bedrock-panel-setup.exe"
+    },
+    {
+     "name": "bedrock-panel-x86_64.AppImage"
+    },
+    {
+     "name": "bedrock-panel_amd64.deb"
+    }
+   ],
+   "portable",
+   "x64",
+   null,
+   "win32"
+  ],
+  "sources": [
+   {
+    "file": "pickplatform.test.js",
+    "test": "a .zip paired with a .dmg is never chosen off macOS, even on arm64"
+   }
+  ]
+ },
+ {
+  "fn": "core.pickAsset",
+  "args": [
+   [
+    {
+     "name": "git-updater-0.1.7-linux-x64.tar.gz"
+    },
+    {
+     "name": "git-updater-0.1.7-linux-arm64.tar.gz"
+    }
+   ],
+   "portable",
+   "x64",
+   null,
+   "linux"
+  ],
+  "sources": [
+   {
+    "file": "selfupdate.test.js",
+    "test": "selfupdate: its own Linux release picks the tarball, never the AppImage"
+   }
+  ]
+ },
+ {
+  "fn": "core.pickAsset",
+  "args": [
+   [
+    {
+     "name": "git-updater-0.1.7-x64.zip"
+    },
+    {
+     "name": "git-updater-0.1.7-arm64.zip"
+    }
+   ],
+   "portable",
+   "x64",
+   null,
+   "win32"
+  ],
+  "sources": [
+   {
+    "file": "selfupdate.test.js",
+    "test": "selfupdate: Windows and macOS asset choice is unaffected"
+   }
+  ]
+ },
+ {
+  "fn": "core.pickAsset",
+  "args": [
+   [
+    {
+     "name": "git-updater-0.2.0-x64.zip"
+    },
+    {
+     "name": "git-updater-0.2.0-arm64.zip"
+    },
+    {
+     "name": "git-updater-0.2.0-mac-arm64.dmg"
+    },
+    {
+     "name": "git-updater-0.2.0-mac-arm64.zip"
+    },
+    {
+     "name": "git-updater-0.2.0-linux-x64.tar.gz"
+    },
+    {
+     "name": "git-updater-0.2.0-linux-arm64.tar.gz"
+    }
+   ],
+   "portable",
+   "arm64",
+   null,
+   "darwin"
+  ],
+  "sources": [
+   {
+    "file": "pickplatform.test.js",
+    "test": "git-updater's OWN Windows zip has the identical shape and must survive"
+   }
+  ]
+ },
+ {
+  "fn": "core.pickAsset",
+  "args": [
+   [
+    {
+     "name": "git-updater-0.2.0-x64.zip"
+    },
+    {
+     "name": "git-updater-0.2.0-arm64.zip"
+    },
+    {
+     "name": "git-updater-0.2.0-mac-arm64.dmg"
+    },
+    {
+     "name": "git-updater-0.2.0-mac-arm64.zip"
+    },
+    {
+     "name": "git-updater-0.2.0-linux-x64.tar.gz"
+    },
+    {
+     "name": "git-updater-0.2.0-linux-arm64.tar.gz"
+    }
+   ],
+   "portable",
+   "arm64",
+   null,
+   "linux"
+  ],
+  "sources": [
+   {
+    "file": "pickplatform.test.js",
+    "test": "git-updater's OWN Windows zip has the identical shape and must survive"
+   }
+  ]
+ },
+ {
+  "fn": "core.pickAsset",
+  "args": [
+   [
+    {
+     "name": "git-updater-0.2.0-x64.zip"
+    },
+    {
+     "name": "git-updater-0.2.0-arm64.zip"
+    },
+    {
+     "name": "git-updater-0.2.0-mac-arm64.dmg"
+    },
+    {
+     "name": "git-updater-0.2.0-mac-arm64.zip"
+    },
+    {
+     "name": "git-updater-0.2.0-linux-x64.tar.gz"
+    },
+    {
+     "name": "git-updater-0.2.0-linux-arm64.tar.gz"
+    }
+   ],
+   "portable",
+   "arm64",
+   null,
+   "win32"
+  ],
+  "sources": [
+   {
+    "file": "pickplatform.test.js",
+    "test": "git-updater's OWN Windows zip has the identical shape and must survive"
+   }
+  ]
+ },
+ {
+  "fn": "core.pickAsset",
+  "args": [
+   [
+    {
+     "name": "git-updater-0.2.0-x64.zip"
+    },
+    {
+     "name": "git-updater-0.2.0-arm64.zip"
+    },
+    {
+     "name": "git-updater-0.2.0-mac-arm64.dmg"
+    },
+    {
+     "name": "git-updater-0.2.0-mac-arm64.zip"
+    },
+    {
+     "name": "git-updater-0.2.0-linux-x64.tar.gz"
+    },
+    {
+     "name": "git-updater-0.2.0-linux-arm64.tar.gz"
+    }
+   ],
+   "portable",
+   "x64",
+   null,
+   "win32"
+  ],
+  "sources": [
+   {
+    "file": "pickplatform.test.js",
+    "test": "git-updater's OWN Windows zip has the identical shape and must survive"
+   }
+  ]
+ },
+ {
+  "fn": "core.pickAsset",
+  "args": [
+   [
+    {
+     "name": "git-updater-9.9.9-linux-x86_64.AppImage",
+     "browser_download_url": "https://example.invalid/a"
+    }
+   ],
+   "portable",
+   null,
+   null,
+   "linux"
+  ],
+  "sources": [
+   {
+    "file": "selfupdate-appimage.test.js",
+    "test": "prepareUpdate: from an AppImage, replaces the image file and never writes beside the mount"
+   }
+  ]
+ },
+ {
+  "fn": "core.pickAsset",
+  "args": [
+   [
+    {
+     "name": "Godot_v3.5_x11.64.zip"
+    }
+   ],
+   "portable",
+   "x64",
+   null,
+   "linux"
+  ],
+  "sources": [
+   {
+    "file": "pickplatform.test.js",
+    "test": "linux portable: a .zip that does say Linux still counts"
+   }
+  ]
+ },
+ {
+  "fn": "core.pickAsset",
+  "args": [
+   [
+    {
+     "name": "Godot_v4.5-stable_linux.x86_64.zip"
+    },
+    {
+     "name": "Godot_v4.5-stable_win64.exe.zip"
+    }
+   ],
+   "portable",
+   "x64",
+   null,
+   "linux"
+  ],
+  "sources": [
+   {
+    "file": "pickplatform.test.js",
+    "test": "linux portable: a .zip that does say Linux still counts"
+   }
+  ]
+ },
+ {
+  "fn": "core.pickAsset",
+  "args": [
+   [
+    {
+     "name": "Godot_v4.7.2-stable_win64.exe.zip"
+    },
+    {
+     "name": "Godot_v4.7.2-stable_x11.64.zip"
+    },
+    {
+     "name": "Godot_v4.7.2-stable_osx.universal.zip"
+    }
+   ],
+   "portable",
+   {
+    "$undefined": true
+   },
+   {
+    "$undefined": true
+   },
+   "darwin"
+  ],
+  "sources": [
+   {
+    "file": "pickplatform.test.js",
+    "test": "mac portable: godot-style osx universal zip"
+   }
+  ]
+ },
+ {
+  "fn": "core.pickAsset",
+  "args": [
+   [
+    {
+     "name": "npp.8.9.8.Installer.x64.exe"
+    },
+    {
+     "name": "npp.8.9.8.Installer.x64.msi"
+    },
+    {
+     "name": "npp.8.9.8.portable.7z"
+    },
+    {
+     "name": "npp.8.9.8.portable.x64.zip"
+    }
+   ],
+   "portable",
+   "x64",
+   null,
+   "linux"
+  ],
+  "sources": [
+   {
+    "file": "pickplatform.test.js",
+    "test": "linux portable: a .zip must say Linux somewhere to count"
+   }
+  ]
+ },
+ {
+  "fn": "core.pickAsset",
+  "args": [
+   [
+    {
+     "name": "npp.8.9.8.Installer.x64.exe"
+    },
+    {
+     "name": "npp.8.9.8.Installer.x64.msi"
+    },
+    {
+     "name": "npp.8.9.8.portable.7z"
+    },
+    {
+     "name": "npp.8.9.8.portable.x64.zip"
+    }
+   ],
+   "portable",
+   "x64",
+   null,
+   "win32"
+  ],
+  "sources": [
+   {
+    "file": "pickplatform.test.js",
+    "test": "linux portable: a .zip must say Linux somewhere to count"
+   }
+  ]
+ },
+ {
+  "fn": "core.pickAsset",
+  "args": [
+   [
+    {
+     "name": "OBS-Studio-32.2.2-macOS-Apple-dSYMs.tar.xz"
+    },
+    {
+     "name": "OBS-Studio-32.2.2-macOS-Apple.dmg"
+    },
+    {
+     "name": "OBS-Studio-32.2.2-macOS-Intel-dSYMs.tar.xz"
+    },
+    {
+     "name": "OBS-Studio-32.2.2-macOS-Intel.dmg"
+    },
+    {
+     "name": "OBS-Studio-32.2.2-Sources.tar.gz"
+    },
+    {
+     "name": "OBS-Studio-32.2.2-Ubuntu-24.04-x86_64-dbsym.ddeb"
+    },
+    {
+     "name": "OBS-Studio-32.2.2-Ubuntu-24.04-x86_64.deb"
+    },
+    {
+     "name": "OBS-Studio-32.2.2-Ubuntu-26.04-x86_64-dbsym.ddeb"
+    },
+    {
+     "name": "OBS-Studio-32.2.2-Ubuntu-26.04-x86_64.deb"
+    },
+    {
+     "name": "OBS-Studio-32.2.2-Windows-arm64-PDBs.zip"
+    },
+    {
+     "name": "OBS-Studio-32.2.2-Windows-arm64.zip"
+    },
+    {
+     "name": "OBS-Studio-32.2.2-Windows-x64-Installer.exe"
+    },
+    {
+     "name": "OBS-Studio-32.2.2-Windows-x64-PDBs.zip"
+    },
+    {
+     "name": "OBS-Studio-32.2.2-Windows-x64.zip"
+    }
+   ],
+   "installer",
+   "x64",
+   null,
+   "linux",
+   {
+    "id": "ubuntu",
+    "versionId": "22.04"
+   }
+  ],
+  "sources": [
+   {
+    "file": "pickplatform.test.js",
+    "test": "linux installer: picks the package built for THIS Ubuntu release"
+   }
+  ]
+ },
+ {
+  "fn": "core.pickAsset",
+  "args": [
+   [
+    {
+     "name": "OBS-Studio-32.2.2-macOS-Apple-dSYMs.tar.xz"
+    },
+    {
+     "name": "OBS-Studio-32.2.2-macOS-Apple.dmg"
+    },
+    {
+     "name": "OBS-Studio-32.2.2-macOS-Intel-dSYMs.tar.xz"
+    },
+    {
+     "name": "OBS-Studio-32.2.2-macOS-Intel.dmg"
+    },
+    {
+     "name": "OBS-Studio-32.2.2-Sources.tar.gz"
+    },
+    {
+     "name": "OBS-Studio-32.2.2-Ubuntu-24.04-x86_64-dbsym.ddeb"
+    },
+    {
+     "name": "OBS-Studio-32.2.2-Ubuntu-24.04-x86_64.deb"
+    },
+    {
+     "name": "OBS-Studio-32.2.2-Ubuntu-26.04-x86_64-dbsym.ddeb"
+    },
+    {
+     "name": "OBS-Studio-32.2.2-Ubuntu-26.04-x86_64.deb"
+    },
+    {
+     "name": "OBS-Studio-32.2.2-Windows-arm64-PDBs.zip"
+    },
+    {
+     "name": "OBS-Studio-32.2.2-Windows-arm64.zip"
+    },
+    {
+     "name": "OBS-Studio-32.2.2-Windows-x64-Installer.exe"
+    },
+    {
+     "name": "OBS-Studio-32.2.2-Windows-x64-PDBs.zip"
+    },
+    {
+     "name": "OBS-Studio-32.2.2-Windows-x64.zip"
+    }
+   ],
+   "installer",
+   "x64",
+   null,
+   "linux",
+   {
+    "id": "ubuntu",
+    "versionId": "24.04"
+   }
+  ],
+  "sources": [
+   {
+    "file": "pickplatform.test.js",
+    "test": "linux installer: picks the package built for THIS Ubuntu release"
+   }
+  ]
+ },
+ {
+  "fn": "core.pickAsset",
+  "args": [
+   [
+    {
+     "name": "OBS-Studio-32.2.2-macOS-Apple-dSYMs.tar.xz"
+    },
+    {
+     "name": "OBS-Studio-32.2.2-macOS-Apple.dmg"
+    },
+    {
+     "name": "OBS-Studio-32.2.2-macOS-Intel-dSYMs.tar.xz"
+    },
+    {
+     "name": "OBS-Studio-32.2.2-macOS-Intel.dmg"
+    },
+    {
+     "name": "OBS-Studio-32.2.2-Sources.tar.gz"
+    },
+    {
+     "name": "OBS-Studio-32.2.2-Ubuntu-24.04-x86_64-dbsym.ddeb"
+    },
+    {
+     "name": "OBS-Studio-32.2.2-Ubuntu-24.04-x86_64.deb"
+    },
+    {
+     "name": "OBS-Studio-32.2.2-Ubuntu-26.04-x86_64-dbsym.ddeb"
+    },
+    {
+     "name": "OBS-Studio-32.2.2-Ubuntu-26.04-x86_64.deb"
+    },
+    {
+     "name": "OBS-Studio-32.2.2-Windows-arm64-PDBs.zip"
+    },
+    {
+     "name": "OBS-Studio-32.2.2-Windows-arm64.zip"
+    },
+    {
+     "name": "OBS-Studio-32.2.2-Windows-x64-Installer.exe"
+    },
+    {
+     "name": "OBS-Studio-32.2.2-Windows-x64-PDBs.zip"
+    },
+    {
+     "name": "OBS-Studio-32.2.2-Windows-x64.zip"
+    }
+   ],
+   "installer",
+   "x64",
+   null,
+   "linux",
+   {
+    "id": "ubuntu",
+    "versionId": "26.04"
+   }
+  ],
+  "sources": [
+   {
+    "file": "pickplatform.test.js",
+    "test": "linux installer: picks the package built for THIS Ubuntu release"
+   }
+  ]
+ },
+ {
+  "fn": "core.pickAsset",
+  "args": [
+   [
+    {
+     "name": "OBS-Studio-32.2.2-macOS-Apple-dSYMs.tar.xz"
+    },
+    {
+     "name": "OBS-Studio-32.2.2-macOS-Apple.dmg"
+    },
+    {
+     "name": "OBS-Studio-32.2.2-macOS-Intel-dSYMs.tar.xz"
+    },
+    {
+     "name": "OBS-Studio-32.2.2-macOS-Intel.dmg"
+    },
+    {
+     "name": "OBS-Studio-32.2.2-Sources.tar.gz"
+    },
+    {
+     "name": "OBS-Studio-32.2.2-Ubuntu-24.04-x86_64-dbsym.ddeb"
+    },
+    {
+     "name": "OBS-Studio-32.2.2-Ubuntu-24.04-x86_64.deb"
+    },
+    {
+     "name": "OBS-Studio-32.2.2-Ubuntu-26.04-x86_64-dbsym.ddeb"
+    },
+    {
+     "name": "OBS-Studio-32.2.2-Ubuntu-26.04-x86_64.deb"
+    },
+    {
+     "name": "OBS-Studio-32.2.2-Windows-arm64-PDBs.zip"
+    },
+    {
+     "name": "OBS-Studio-32.2.2-Windows-arm64.zip"
+    },
+    {
+     "name": "OBS-Studio-32.2.2-Windows-x64-Installer.exe"
+    },
+    {
+     "name": "OBS-Studio-32.2.2-Windows-x64-PDBs.zip"
+    },
+    {
+     "name": "OBS-Studio-32.2.2-Windows-x64.zip"
+    }
+   ],
+   "installer",
+   "x64",
+   null,
+   "linux",
+   {
+    "id": "ubuntu",
+    "versionId": "28.04"
+   }
+  ],
+  "sources": [
+   {
+    "file": "pickplatform.test.js",
+    "test": "linux installer: picks the package built for THIS Ubuntu release"
+   }
+  ]
+ },
+ {
+  "fn": "core.pickAsset",
+  "args": [
+   [
+    {
+     "name": "OBS-Studio-32.2.2-macOS-Apple-dSYMs.tar.xz"
+    },
+    {
+     "name": "OBS-Studio-32.2.2-macOS-Apple.dmg"
+    },
+    {
+     "name": "OBS-Studio-32.2.2-macOS-Intel-dSYMs.tar.xz"
+    },
+    {
+     "name": "OBS-Studio-32.2.2-macOS-Intel.dmg"
+    },
+    {
+     "name": "OBS-Studio-32.2.2-Sources.tar.gz"
+    },
+    {
+     "name": "OBS-Studio-32.2.2-Ubuntu-24.04-x86_64-dbsym.ddeb"
+    },
+    {
+     "name": "OBS-Studio-32.2.2-Ubuntu-24.04-x86_64.deb"
+    },
+    {
+     "name": "OBS-Studio-32.2.2-Ubuntu-26.04-x86_64-dbsym.ddeb"
+    },
+    {
+     "name": "OBS-Studio-32.2.2-Ubuntu-26.04-x86_64.deb"
+    },
+    {
+     "name": "OBS-Studio-32.2.2-Windows-arm64-PDBs.zip"
+    },
+    {
+     "name": "OBS-Studio-32.2.2-Windows-arm64.zip"
+    },
+    {
+     "name": "OBS-Studio-32.2.2-Windows-x64-Installer.exe"
+    },
+    {
+     "name": "OBS-Studio-32.2.2-Windows-x64-PDBs.zip"
+    },
+    {
+     "name": "OBS-Studio-32.2.2-Windows-x64.zip"
+    }
+   ],
+   "portable",
+   "x64",
+   null,
+   "linux"
+  ],
+  "sources": [
+   {
+    "file": "pickplatform.test.js",
+    "test": "linux portable: a source tarball is never a portable build"
+   }
+  ]
+ },
+ {
+  "fn": "core.pickAsset",
+  "args": [
+   [
+    {
+     "name": "thing.bin",
+     "size": 1000
+    }
+   ],
+   "installer",
+   null,
+   null,
+   {
+    "$undefined": true
+   }
+  ],
+  "sources": [
+   {
+    "file": "assetchoice.test.js",
+    "test": "check: an update with no usable download comes back flagged chooseAsset"
+   }
+  ]
+ },
+ {
+  "fn": "core.pickAsset",
+  "args": [
+   [
+    {
+     "name": "tool-1.0-apple-silicon.dmg"
+    },
+    {
+     "name": "tool-1.0-intel.dmg"
+    }
+   ],
+   "portable",
+   "arm64",
+   {
+    "$undefined": true
+   },
+   "darwin"
+  ],
+  "sources": [
+   {
+    "file": "pickplatform.test.js",
+    "test": "mac portable: apple-silicon and intel spelled out"
+   }
+  ]
+ },
+ {
+  "fn": "core.pickAsset",
+  "args": [
+   [
+    {
+     "name": "tool-1.0-apple-silicon.dmg"
+    },
+    {
+     "name": "tool-1.0-intel.dmg"
+    }
+   ],
+   "portable",
+   "x64",
+   {
+    "$undefined": true
+   },
+   "darwin"
+  ],
+  "sources": [
+   {
+    "file": "pickplatform.test.js",
+    "test": "mac portable: apple-silicon and intel spelled out"
+   }
+  ]
+ },
+ {
+  "fn": "core.pickLaunchFile",
+  "args": [
+   [
+    "app/deep/thing.exe",
+    "main.exe",
+    "redist/vc_redist.exe"
+   ],
+   "zzz",
+   "win32"
+  ],
+  "sources": [
+   {
+    "file": "openapp.test.js",
+    "test": "pickLaunchFile (win): with no name match, the shallowest non-noise exe wins"
+   }
+  ]
+ },
+ {
+  "fn": "core.pickLaunchFile",
+  "args": [
+   [
+    "bin/deskflow",
+    "deskflow",
+    "share/doc/readme.txt"
+   ],
+   "deskflow",
+   "linux"
+  ],
+  "sources": [
+   {
+    "file": "openapp.test.js",
+    "test": "pickLaunchFile (linux): falls back to a top-level extension-less binary"
+   }
+  ]
+ },
+ {
+  "fn": "core.pickLaunchFile",
+  "args": [
+   [
+    "deskflow.AppImage",
+    "README",
+    "lib/thing.so"
+   ],
+   "deskflow",
+   "linux"
+  ],
+  "sources": [
+   {
+    "file": "openapp.test.js",
+    "test": "pickLaunchFile (linux): prefers an AppImage"
+   }
+  ]
+ },
+ {
+  "fn": "core.pickLaunchFile",
+  "args": [
+   [
+    "Extra/Helper.app/Contents/x",
+    "Main.app/Contents/y"
+   ],
+   "nomatch",
+   "darwin"
+  ],
+  "sources": [
+   {
+    "file": "openapp.test.js",
+    "test": "pickLaunchFile (mac): shallowest .app wins when several are present"
+   }
+  ]
+ },
+ {
+  "fn": "core.pickLaunchFile",
+  "args": [
+   [
+    "license.txt",
+    "readme.txt",
+    "updater/LICENSE",
+    "updater/README",
+    "notepad++.exe"
+   ],
+   "notepad-plus-plus",
+   "linux"
+  ],
+  "sources": [
+   {
+    "file": "openapp.test.js",
+    "test": "launch file: an extension-less document is not a program"
+   }
+  ]
+ },
+ {
+  "fn": "core.pickLaunchFile",
+  "args": [
+   [
+    "LICENSE",
+    "brave",
+    "chrome_crashpad_handler"
+   ],
+   "brave-browser",
+   "linux"
+  ],
+  "sources": [
+   {
+    "file": "openapp.test.js",
+    "test": "launch file: the execute bit decides when the caller can check it"
+   }
+  ]
+ },
+ {
+  "fn": "core.pickLaunchFile",
+  "args": [
+   [
+    "readme.txt",
+    "data.bin"
+   ],
+   "foo",
+   "win32"
+  ],
+  "sources": [
+   {
+    "file": "openapp.test.js",
+    "test": "pickLaunchFile (win): no exe at all -> null"
+   }
+  ]
+ },
+ {
+  "fn": "core.pickLaunchFile",
+  "args": [
+   [
+    "ShareX.app/Contents/Info.plist",
+    "ShareX.app/Contents/MacOS/ShareX",
+    "ShareX.app/Contents/Resources/icon.icns"
+   ],
+   "ShareX",
+   "darwin"
+  ],
+  "sources": [
+   {
+    "file": "openapp.test.js",
+    "test": "pickLaunchFile (mac): resolves the .app bundle dir from its many members"
+   }
+  ]
+ },
+ {
+  "fn": "core.pickLaunchFile",
+  "args": [
+   [
+    "ShareX.exe",
+    "unins000.exe",
+    "vc_redist.x64.exe",
+    "ShareX.CrashHandler.exe",
+    "ffmpeg.exe"
+   ],
+   "ShareX",
+   "win32"
+  ],
+  "sources": [
+   {
+    "file": "openapp.test.js",
+    "test": "pickLaunchFile (win): prefers the app-named exe over bundled noise"
+   }
+  ]
+ },
+ {
+  "fn": "core.pickLaunchFile",
+  "args": [
+   [
+    "tools/ffmpeg.exe",
+    "bin/notepad++.exe",
+    "setup.exe"
+   ],
+   "notepad-plus-plus",
+   "win32"
+  ],
+  "sources": [
+   {
+    "file": "openapp.test.js",
+    "test": "pickLaunchFile (win): a name match wins even when nested deeper"
+   }
+  ]
+ },
+ {
+  "fn": "core.pickLaunchFile",
+  "args": [
+   [
+    "unins000.exe"
+   ],
+   "foo",
+   "win32"
+  ],
+  "sources": [
+   {
+    "file": "openapp.test.js",
+    "test": "pickLaunchFile (win): falls back to noise-only when nothing else exists"
+   }
+  ]
+ },
+ {
+  "fn": "core.pickLaunchFile",
+  "args": [
+   [],
+   "foo",
+   "win32"
+  ],
+  "sources": [
+   {
+    "file": "openapp.test.js",
+    "test": "pickLaunchFile: empty/missing manifest -> null"
+   }
+  ]
+ },
+ {
+  "fn": "core.pickLaunchFile",
+  "args": [
+   {
+    "$undefined": true
+   },
+   "foo",
+   "win32"
+  ],
+  "sources": [
+   {
+    "file": "openapp.test.js",
+    "test": "pickLaunchFile: empty/missing manifest -> null"
+   }
+  ]
+ },
+ {
+  "fn": "core.pickWindowsAsset",
+  "args": [
+   [
+    {
+     "name": "7z2602-x64.exe"
+    },
+    {
+     "name": "7z2602-arm64.exe"
+    },
+    {
+     "name": "7z2602-x64.msi"
+    },
+    {
+     "name": "7z2602.exe"
+    }
+   ],
+   "installer",
+   "x64"
+  ],
+  "sources": [
+   {
+    "file": "pickwindows.test.js",
+    "test": "installer: prefers the x64 .msi (silent-installable) over exe/arm"
+   }
+  ]
+ },
+ {
+  "fn": "core.pickWindowsAsset",
+  "args": [
+   [
+    {
+     "name": "7z2602-x64.exe"
+    },
+    {
+     "name": "7z2602-x64.msi"
+    }
+   ],
+   "installer",
+   "x64",
+   "exe"
+  ],
+  "sources": [
+   {
+    "file": "pickwindows.test.js",
+    "test": "installer: matches the existing install flavor (exe-installed avoids the msi)"
+   }
+  ]
+ },
+ {
+  "fn": "core.pickWindowsAsset",
+  "args": [
+   [
+    {
+     "name": "7z2602-x64.exe"
+    },
+    {
+     "name": "7z2602-x64.msi"
+    }
+   ],
+   "installer",
+   "x64",
+   "msi"
+  ],
+  "sources": [
+   {
+    "file": "pickwindows.test.js",
+    "test": "installer: matches the existing install flavor (exe-installed avoids the msi)"
+   }
+  ]
+ },
+ {
+  "fn": "core.pickWindowsAsset",
+  "args": [
+   [
+    {
+     "name": "7z2602-x64.exe"
+    },
+    {
+     "name": "7z2602-x64.msi"
+    }
+   ],
+   "installer",
+   "x64",
+   null
+  ],
+  "sources": [
+   {
+    "file": "pickwindows.test.js",
+    "test": "installer: matches the existing install flavor (exe-installed avoids the msi)"
+   }
+  ]
+ },
+ {
+  "fn": "core.pickWindowsAsset",
+  "args": [
+   [
+    {
+     "name": "app-1.0-win-x64.zip"
+    },
+    {
+     "name": "app-1.0-win-arm64.zip"
+    }
+   ],
+   "portable",
+   "arm64"
+  ],
+  "sources": [
+   {
+    "file": "hardening.test.js",
+    "test": "pickWindowsAsset: on arm64 machine prefers the arm64 build"
+   }
+  ]
+ },
+ {
+  "fn": "core.pickWindowsAsset",
+  "args": [
+   [
+    {
+     "name": "app-1.0-win-x64.zip"
+    },
+    {
+     "name": "app-1.0-win-arm64.zip"
+    }
+   ],
+   "portable",
+   "x64"
+  ],
+  "sources": [
+   {
+    "file": "hardening.test.js",
+    "test": "pickWindowsAsset: on arm64 machine prefers the arm64 build"
+   }
+  ]
+ },
+ {
+  "fn": "core.pickWindowsAsset",
+  "args": [
+   [
+    {
+     "name": "app-2.0-win-x64.7z"
+    },
+    {
+     "name": "app-2.0-linux.tar.gz"
+    }
+   ],
+   "portable",
+   "x64"
+  ],
+  "sources": [
+   {
+    "file": "pickwindows.test.js",
+    "test": "portable: accepts a .7z when that is the Windows build"
+   }
+  ]
+ },
+ {
+  "fn": "core.pickWindowsAsset",
+  "args": [
+   [
+    {
+     "name": "bitwarden-2026.8.0-x64.nsis.7z"
+    },
+    {
+     "name": "bitwarden-2026.8.0-arm64.nsis.7z"
+    },
+    {
+     "name": "Bitwarden-Installer-2026.8.0.exe"
+    },
+    {
+     "name": "Bitwarden-Portable-2026.8.0.exe"
+    }
+   ],
+   "portable",
+   "x64"
+  ],
+  "sources": [
+   {
+    "file": "pickwindows.test.js",
+    "test": "portable: picks the vendor Portable build over an NSIS update payload"
+   }
+  ]
+ },
+ {
+  "fn": "core.pickWindowsAsset",
+  "args": [
+   [
+    {
+     "name": "deskflow-1.26.0-windows-x64.zip"
+    },
+    {
+     "name": "deskflow-1.26.0-linux-x64.deb"
+    },
+    {
+     "name": "deskflow-1.26.0.dmg"
+    }
+   ],
+   "portable",
+   "x64"
+  ],
+  "sources": [
+   {
+    "file": "pickwindows.test.js",
+    "test": "portable: deskflow-style windows zip"
+   }
+  ]
+ },
+ {
+  "fn": "core.pickWindowsAsset",
+  "args": [
+   [
+    {
+     "name": "Godot_v4.7.2-stable_win64.exe.zip"
+    },
+    {
+     "name": "Godot_v4.7.2-stable_mono_win64.zip"
+    },
+    {
+     "name": "Godot_v4.7.2-stable_x11.64.zip"
+    },
+    {
+     "name": "Godot_v4.7.2-stable_osx.universal.zip"
+    },
+    {
+     "name": "Godot_v4.7.2-stable_web_editor.zip"
+    }
+   ],
+   "installer",
+   "x64"
+  ],
+  "sources": [
+   {
+    "file": "pickwindows.test.js",
+    "test": "godot-style release: portable picks the win64 exe.zip; installer suggests Portable"
+   }
+  ]
+ },
+ {
+  "fn": "core.pickWindowsAsset",
+  "args": [
+   [
+    {
+     "name": "Godot_v4.7.2-stable_win64.exe.zip"
+    },
+    {
+     "name": "Godot_v4.7.2-stable_mono_win64.zip"
+    },
+    {
+     "name": "Godot_v4.7.2-stable_x11.64.zip"
+    },
+    {
+     "name": "Godot_v4.7.2-stable_osx.universal.zip"
+    },
+    {
+     "name": "Godot_v4.7.2-stable_web_editor.zip"
+    }
+   ],
+   "portable",
+   "x64"
+  ],
+  "sources": [
+   {
+    "file": "pickwindows.test.js",
+    "test": "godot-style release: portable picks the win64 exe.zip; installer suggests Portable"
+   }
+  ]
+ },
+ {
+  "fn": "core.pickWindowsAsset",
+  "args": [
+   [
+    {
+     "name": "open-quake-0.7.1-portable.exe"
+    },
+    {
+     "name": "open-quake-0.7.1-setup.exe"
+    }
+   ],
+   "installer",
+   "x64"
+  ],
+  "sources": [
+   {
+    "file": "pickwindows.test.js",
+    "test": "installer: picks the setup .exe over the portable .exe"
+   }
+  ]
+ },
+ {
+  "fn": "core.pickWindowsAsset",
+  "args": [
+   [
+    {
+     "name": "open-quake-0.7.1-portable.exe"
+    },
+    {
+     "name": "open-quake-0.7.1-setup.exe"
+    }
+   ],
+   "portable",
+   "x64"
+  ],
+  "sources": [
+   {
+    "file": "pickwindows.test.js",
+    "test": "portable: picks the portable .exe over the setup .exe"
+   }
+  ]
+ },
+ {
+  "fn": "core.pickWindowsAsset",
+  "args": [
+   [
+    {
+     "name": "ShareX-21.0.0-portable-x64.zip"
+    },
+    {
+     "name": "ShareX-21.0.0-portable-arm64.zip"
+    },
+    {
+     "name": "ShareX-21.0.0-setup-x64.exe"
+    },
+    {
+     "name": "ShareX-21.0.0-linux.tar.gz"
+    }
+   ],
+   "portable",
+   "x64"
+  ],
+  "sources": [
+   {
+    "file": "pickwindows.test.js",
+    "test": "portable: picks the Windows x64 zip, not arm/linux/mac"
+   }
+  ]
+ },
+ {
+  "fn": "core.pickWindowsAsset",
+  "args": [
+   [
+    {
+     "name": "ShareX-21.0.0-setup-x64.exe"
+    },
+    {
+     "name": "ShareX-21.0.0-portable-x64.zip"
+    }
+   ],
+   "installer",
+   "x64"
+  ],
+  "sources": [
+   {
+    "file": "pickwindows.test.js",
+    "test": "installer: falls back to .exe when there is no .msi"
+   }
+  ]
+ },
+ {
+  "fn": "core.pickWindowsAsset",
+  "args": [
+   [
+    {
+     "name": "tool-linux.tar.gz"
+    },
+    {
+     "name": "tool-macos.dmg"
+    }
+   ],
+   "portable",
+   "x64"
+  ],
+  "sources": [
+   {
+    "file": "pickwindows.test.js",
+    "test": "throws when no Windows asset of the requested type exists"
+   }
+  ]
+ },
+ {
+  "fn": "core.planRelocations",
+  "args": [
+   {
+    "portableRoot": "C:/Apps",
+    "categories": [
+     {
+      "name": "Games",
+      "dir": "C:/Games"
+     }
+    ],
+    "repos": [
+     {
+      "owner": "o",
+      "repo": "r",
+      "type": "installer"
+     }
+    ]
+   },
+   {
+    "portableRoot": "C:/Apps",
+    "categories": [
+     {
+      "name": "Games",
+      "dir": "C:/Games"
+     }
+    ],
+    "repos": [
+     {
+      "owner": "o",
+      "repo": "r",
+      "type": "installer",
+      "category": "Games"
+     },
+     {
+      "owner": "TeeJS",
+      "repo": "open-quake",
+      "type": "portable",
+      "category": "Games"
+     }
+    ]
+   },
+   "win32"
+  ],
+  "sources": [
+   {
+    "file": "categories.test.js",
+    "test": "installer apps and new apps never move"
+   }
+  ]
+ },
+ {
+  "fn": "core.planRelocations",
+  "args": [
+   {
+    "portableRoot": "C:/Apps",
+    "categories": [
+     {
+      "name": "Games",
+      "dir": "C:/Games"
+     }
+    ],
+    "repos": [
+     {
+      "owner": "TeeJS",
+      "repo": "open-quake",
+      "type": "portable",
+      "category": "Games",
+      "install": {
+       "dir": "E:/Quake"
+      }
+     }
+    ]
+   },
+   {
+    "portableRoot": "C:/Apps",
+    "categories": [
+     {
+      "name": "Games",
+      "dir": "C:/Games"
+     }
+    ],
+    "repos": [
+     {
+      "owner": "TeeJS",
+      "repo": "open-quake",
+      "type": "portable",
+      "category": "Games"
+     }
+    ]
+   },
+   "win32"
+  ],
+  "sources": [
+   {
+    "file": "categories.test.js",
+    "test": "clearing an app's own folder moves it back to the default"
+   }
+  ]
+ },
+ {
+  "fn": "core.planRelocations",
+  "args": [
+   {
+    "portableRoot": "C:/Apps",
+    "categories": [
+     {
+      "name": "Games",
+      "dir": "C:/Games"
+     }
+    ],
+    "repos": [
+     {
+      "owner": "TeeJS",
+      "repo": "open-quake",
+      "type": "portable",
+      "category": "Games"
+     }
+    ]
+   },
+   {
+    "portableRoot": "C:/Apps",
+    "categories": [
+     {
+      "name": "Games",
+      "dir": "C:/Games"
+     }
+    ],
+    "repos": [
+     {
+      "owner": "TeeJS",
+      "repo": "open-quake",
+      "type": "portable",
+      "category": "Games",
+      "install": {
+       "dir": "C:/Games/open-quake"
+      }
+     }
+    ]
+   },
+   "win32"
+  ],
+  "sources": [
+   {
+    "file": "categories.test.js",
+    "test": "a folder just set to the default location is kept, and nothing moves"
+   }
+  ]
+ },
+ {
+  "fn": "core.planRelocations",
+  "args": [
+   {
+    "portableRoot": "C:/Apps",
+    "categories": [
+     {
+      "name": "Games",
+      "dir": "C:/Games"
+     }
+    ],
+    "repos": [
+     {
+      "owner": "TeeJS",
+      "repo": "open-quake",
+      "type": "portable",
+      "category": "Games"
+     }
+    ]
+   },
+   {
+    "portableRoot": "C:/Apps",
+    "categories": [
+     {
+      "name": "Games",
+      "dir": "C:/Games"
+     }
+    ],
+    "repos": [
+     {
+      "owner": "TeeJS",
+      "repo": "open-quake",
+      "type": "portable"
+     }
+    ]
+   },
+   "win32"
+  ],
+  "sources": [
+   {
+    "file": "categories.test.js",
+    "test": "taking an app out of a category moves it back to portableRoot"
+   }
+  ]
+ },
+ {
+  "fn": "core.planRelocations",
+  "args": [
+   {
+    "portableRoot": "C:/Apps",
+    "categories": [
+     {
+      "name": "Games",
+      "dir": "C:/Games"
+     }
+    ],
+    "repos": [
+     {
+      "owner": "TeeJS",
+      "repo": "open-quake",
+      "type": "portable",
+      "category": "Games"
+     }
+    ]
+   },
+   {
+    "portableRoot": "C:/Apps",
+    "categories": [
+     {
+      "name": "Games",
+      "dir": "c:\\games\\"
+     }
+    ],
+    "repos": [
+     {
+      "owner": "TeeJS",
+      "repo": "open-quake",
+      "type": "portable",
+      "category": "Games"
+     }
+    ]
+   },
+   "win32"
+  ],
+  "sources": [
+   {
+    "file": "categories.test.js",
+    "test": "the same folder spelled differently on Windows is not a move"
+   }
+  ]
+ },
+ {
+  "fn": "core.planRelocations",
+  "args": [
+   {
+    "portableRoot": "C:/Apps",
+    "categories": [
+     {
+      "name": "Games",
+      "dir": "C:/Games"
+     }
+    ],
+    "repos": [
+     {
+      "owner": "TeeJS",
+      "repo": "open-quake",
+      "type": "portable",
+      "category": "Games"
+     }
+    ]
+   },
+   {
+    "portableRoot": "C:/Apps",
+    "categories": [
+     {
+      "name": "Games",
+      "dir": "D:/Games"
+     }
+    ],
+    "repos": [
+     {
+      "owner": "TeeJS",
+      "repo": "open-quake",
+      "type": "portable",
+      "category": "Games"
+     }
+    ]
+   },
+   "win32"
+  ],
+  "sources": [
+   {
+    "file": "categories.test.js",
+    "test": "changing a category's folder moves its apps"
+   }
+  ]
+ },
+ {
+  "fn": "core.planRelocations",
+  "args": [
+   {
+    "portableRoot": "C:/Apps",
+    "categories": [
+     {
+      "name": "Games",
+      "dir": "C:/Games"
+     }
+    ],
+    "repos": [
+     {
+      "owner": "TeeJS",
+      "repo": "open-quake",
+      "type": "portable",
+      "install": {
+       "dir": "C:/Apps/open-quake"
+      }
+     }
+    ]
+   },
+   {
+    "portableRoot": "C:/Apps",
+    "categories": [
+     {
+      "name": "Games",
+      "dir": "C:/Games"
+     }
+    ],
+    "repos": [
+     {
+      "owner": "TeeJS",
+      "repo": "open-quake",
+      "type": "portable",
+      "category": "Games",
+      "install": {
+       "dir": "C:/Apps/open-quake"
+      }
+     }
+    ]
+   },
+   "win32"
+  ],
+  "sources": [
+   {
+    "file": "categories.test.js",
+    "test": "an install.dir that only repeats the old default is dropped and the app follows its category"
+   }
+  ]
+ },
+ {
+  "fn": "core.planRelocations",
+  "args": [
+   {
+    "portableRoot": "C:/Apps",
+    "categories": [
+     {
+      "name": "Games",
+      "dir": "C:/Games"
+     }
+    ],
+    "repos": [
+     {
+      "owner": "TeeJS",
+      "repo": "open-quake",
+      "type": "portable",
+      "install": {
+       "dir": "E:/Quake"
+      }
+     }
+    ]
+   },
+   {
+    "portableRoot": "C:/Apps",
+    "categories": [
+     {
+      "name": "Games",
+      "dir": "C:/Games"
+     }
+    ],
+    "repos": [
+     {
+      "owner": "TeeJS",
+      "repo": "open-quake",
+      "type": "portable",
+      "category": "Games",
+      "install": {
+       "dir": "E:/Quake"
+      }
+     }
+    ]
+   },
+   "win32"
+  ],
+  "sources": [
+   {
+    "file": "categories.test.js",
+    "test": "a hand-set install.dir is left alone"
+   }
+  ]
+ },
+ {
+  "fn": "core.planRelocations",
+  "args": [
+   {
+    "portableRoot": "C:/Apps",
+    "categories": [
+     {
+      "name": "Games",
+      "dir": "C:/Games"
+     }
+    ],
+    "repos": [
+     {
+      "owner": "TeeJS",
+      "repo": "open-quake",
+      "type": "portable",
+      "install": {
+       "dir": "E:/Quake"
+      }
+     }
+    ]
+   },
+   {
+    "portableRoot": "C:/Apps",
+    "categories": [
+     {
+      "name": "Games",
+      "dir": "C:/Games"
+     }
+    ],
+    "repos": [
+     {
+      "owner": "TeeJS",
+      "repo": "open-quake",
+      "type": "portable",
+      "install": {
+       "dir": "F:/Quake"
+      }
+     }
+    ]
+   },
+   "win32"
+  ],
+  "sources": [
+   {
+    "file": "categories.test.js",
+    "test": "changing an app's own folder moves it from the old one"
+   }
+  ]
+ },
+ {
+  "fn": "core.planRelocations",
+  "args": [
+   {
+    "portableRoot": "C:/Apps",
+    "categories": [
+     {
+      "name": "Games",
+      "dir": "C:/Games"
+     }
+    ],
+    "repos": [
+     {
+      "owner": "TeeJS",
+      "repo": "open-quake",
+      "type": "portable"
+     }
+    ]
+   },
+   {
+    "portableRoot": "C:/Apps",
+    "categories": [
+     {
+      "name": "Games",
+      "dir": "C:/Games"
+     }
+    ],
+    "repos": [
+     {
+      "owner": "TeeJS",
+      "repo": "open-quake",
+      "type": "portable",
+      "category": "Games"
+     }
+    ]
+   },
+   "win32"
+  ],
+  "sources": [
+   {
+    "file": "categories.test.js",
+    "test": "moving an app into a category plans a folder move"
+   }
+  ]
+ },
+ {
+  "fn": "core.planRelocations",
+  "args": [
+   {
+    "portableRoot": "C:/Apps",
+    "categories": [
+     {
+      "name": "Games",
+      "dir": "C:/Games"
+     }
+    ],
+    "repos": [
+     {
+      "owner": "TeeJS",
+      "repo": "open-quake",
+      "type": "portable"
+     }
+    ]
+   },
+   {
+    "portableRoot": "C:/Apps",
+    "categories": [
+     {
+      "name": "Games",
+      "dir": "C:/Games"
+     }
+    ],
+    "repos": [
+     {
+      "owner": "TeeJS",
+      "repo": "open-quake",
+      "type": "portable",
+      "install": {
+       "dir": "E:/Quake"
+      }
+     }
+    ]
+   },
+   "win32"
+  ],
+  "sources": [
+   {
+    "file": "categories.test.js",
+    "test": "setting an app its own folder moves it there"
+   }
+  ]
+ },
+ {
+  "fn": "core.planRelocations",
+  "args": [
+   {
+    "portableRoot": "C:/Apps",
+    "categories": [
+     {
+      "name": "Games",
+      "dir": "C:/Games"
+     }
+    ],
+    "repos": [
+     {
+      "owner": "TeeJS",
+      "repo": "open-quake",
+      "type": "portable"
+     }
+    ]
+   },
+   {
+    "portableRoot": "D:/Apps",
+    "categories": [
+     {
+      "name": "Games",
+      "dir": "C:/Games"
+     }
+    ],
+    "repos": [
+     {
+      "owner": "TeeJS",
+      "repo": "open-quake",
+      "type": "portable"
+     }
+    ]
+   },
+   "win32"
+  ],
+  "sources": [
+   {
+    "file": "categories.test.js",
+    "test": "a plain portableRoot change moves nothing"
+   }
+  ]
+ },
+ {
+  "fn": "core.portableRootFor",
+  "args": [
+   {
+    "portableRoot": "/tmp/gu-runner-XXXXXX",
+    "repos": [
+     {
+      "owner": "acme",
+      "repo": "widget",
+      "type": "portable",
+      "asset": "payload.zip",
+      "install": {
+       "dir": "/tmp/gu-runner-XXXXXX/widget"
+      }
+     }
+    ]
+   },
+   {
+    "owner": "acme",
+    "repo": "widget",
+    "type": "portable",
+    "asset": "payload.zip",
+    "install": {
+     "dir": "/tmp/gu-runner-XXXXXX/widget"
+    }
+   }
+  ],
+  "sources": [
+   {
+    "file": "runner.test.js",
+    "test": "runner: a hand-installed portable (OS inventory) at latest reads as current, not a reinstall"
+   },
+   {
+    "file": "runner.test.js",
+    "test": "runner: a licence-agreement dmg is opened for the user to accept, not dead-ended"
+   },
+   {
+    "file": "runner.test.js",
+    "test": "runner: a licence-agreement dmg still dead-ends cleanly when there is no way to open it"
+   },
+   {
+    "file": "runner.test.js",
+    "test": "runner: an app already running is refused before anything is downloaded"
+   },
+   {
+    "file": "runner.test.js",
+    "test": "runner: an app launched DURING the download is not overwritten"
+   },
+   {
+    "file": "runner.test.js",
+    "test": "runner: an app that stays closed throughout is updated normally"
+   }
+  ]
+ },
+ {
+  "fn": "core.portableRootFor",
+  "args": [
+   {
+    "repos": [
+     {
+      "owner": "o",
+      "repo": "r",
+      "type": "installer"
+     }
+    ]
+   },
+   {
+    "owner": "o",
+    "repo": "r",
+    "type": "installer"
+   }
+  ],
+  "sources": [
+   {
+    "file": "assetchoice.test.js",
+    "test": "check: an update with no usable download comes back flagged chooseAsset"
+   }
+  ]
+ },
+ {
+  "fn": "core.resolveAsset",
+  "args": [
+   {
+    "owner": "acme",
+    "repo": "widget",
+    "type": "portable",
+    "asset": "payload.zip",
+    "install": {
+     "dir": "/tmp/gu-runner-XXXXXX/widget"
+    }
+   },
+   [
+    {
+     "name": "payload.zip",
+     "browser_download_url": "https://example.invalid/payload.zip"
+    }
+   ],
+   null,
+   null,
+   null
+  ],
+  "sources": [
+   {
+    "file": "runner.test.js",
+    "test": "runner: a licence-agreement dmg is opened for the user to accept, not dead-ended"
+   },
+   {
+    "file": "runner.test.js",
+    "test": "runner: a licence-agreement dmg still dead-ends cleanly when there is no way to open it"
+   },
+   {
+    "file": "runner.test.js",
+    "test": "runner: an app already running is refused before anything is downloaded"
+   },
+   {
+    "file": "runner.test.js",
+    "test": "runner: an app launched DURING the download is not overwritten"
+   },
+   {
+    "file": "runner.test.js",
+    "test": "runner: an app that stays closed throughout is updated normally"
+   }
+  ]
+ },
+ {
+  "fn": "core.resolveAsset",
+  "args": [
+   {
+    "owner": "o",
+    "repo": "r",
+    "type": "installer"
+   },
+   [
+    {
+     "name": "thing.bin",
+     "size": 1000
+    }
+   ],
+   null,
+   null,
+   null
+  ],
+  "sources": [
+   {
+    "file": "assetchoice.test.js",
+    "test": "check: an update with no usable download comes back flagged chooseAsset"
+   }
+  ]
+ },
+ {
+  "fn": "core.resolveAsset",
+  "args": [
+   {
+    "type": "installer",
+    "asset": "obs-*-noble.deb"
+   },
+   [
+    {
+     "name": "OBS-Studio-32.2.2-Ubuntu-24.04-x86_64.deb",
+     "size": 1000
+    },
+    {
+     "name": "OBS-Studio-32.2.2-Ubuntu-26.04-x86_64.deb",
+     "size": 1000
+    },
+    {
+     "name": "OBS-Studio-32.2.2-Sources.tar.gz",
+     "size": 1000
+    },
+    {
+     "name": "OBS-Studio-32.2.2-Windows.zip",
+     "size": 1000
+    },
+    {
+     "name": "SHA256SUMS",
+     "size": 1000
+    },
+    {
+     "name": "OBS-Studio-32.2.2-Ubuntu-24.04-x86_64.deb.sha256",
+     "size": 1000
+    }
+   ],
+   null,
+   "linux",
+   null
+  ],
+  "sources": [
+   {
+    "file": "assetchoice.test.js",
+    "test": "resolve: a pattern that stopped matching asks for a choice"
+   }
+  ]
+ },
+ {
+  "fn": "core.resolveAsset",
+  "args": [
+   {
+    "type": "installer",
+    "asset": "OBS-Studio-*-Ubuntu-24.04-x86_64.deb"
+   },
+   [
+    {
+     "name": "OBS-Studio-32.2.2-Ubuntu-24.04-x86_64.deb",
+     "size": 1000
+    },
+    {
+     "name": "OBS-Studio-32.2.2-Ubuntu-26.04-x86_64.deb",
+     "size": 1000
+    },
+    {
+     "name": "OBS-Studio-32.2.2-Sources.tar.gz",
+     "size": 1000
+    },
+    {
+     "name": "OBS-Studio-32.2.2-Windows.zip",
+     "size": 1000
+    },
+    {
+     "name": "SHA256SUMS",
+     "size": 1000
+    },
+    {
+     "name": "OBS-Studio-32.2.2-Ubuntu-24.04-x86_64.deb.sha256",
+     "size": 1000
+    }
+   ],
+   null,
+   "linux",
+   {
+    "id": "ubuntu",
+    "versionId": "26.04"
+   }
+  ],
+  "sources": [
+   {
+    "file": "assetchoice.test.js",
+    "test": "resolve: a saved pattern wins over auto-pick"
+   }
+  ]
+ },
+ {
+  "fn": "core.resolveAsset",
+  "args": [
+   {
+    "type": "portable"
+   },
+   [
+    {
+     "name": "app_1.0_amd64.deb",
+     "size": 1000
+    }
+   ],
+   null,
+   "linux",
+   null
+  ],
+  "sources": [
+   {
+    "file": "assetchoice.test.js",
+    "test": "resolve: \"ships the other type\" keeps its own fix, not the chooser"
+   }
+  ]
+ },
+ {
+  "fn": "core.resolveAsset",
+  "args": [
+   {
+    "type": "portable"
+   },
+   [
+    {
+     "name": "thing.bin",
+     "size": 1000
+    }
+   ],
+   null,
+   "linux",
+   null
+  ],
+  "sources": [
+   {
+    "file": "assetchoice.test.js",
+    "test": "resolve: nothing usable for this platform asks for a choice"
+   }
+  ]
+ },
+ {
+  "fn": "core.resolvePortableDir",
+  "args": [
+   "/home/me/Apps",
+   "ShareX"
+  ],
+  "sources": [
+   {
+    "file": "categories.test.js",
+    "test": "a backslash folder gets a backslash before the repo name"
+   }
+  ]
+ },
+ {
+  "fn": "core.resolvePortableDir",
+  "args": [
+   "C:/Apps/",
+   "fd"
+  ],
+  "sources": [
+   {
+    "file": "portableroot.test.js",
+    "test": "trailing slash on portableRoot is not doubled"
+   }
+  ]
+ },
+ {
+  "fn": "core.resolvePortableDir",
+  "args": [
+   "C:\\Apps\\",
+   "fd"
+  ],
+  "sources": [
+   {
+    "file": "portableroot.test.js",
+    "test": "trailing slash on portableRoot is not doubled"
+   }
+  ]
+ },
+ {
+  "fn": "core.resolvePortableDir",
+  "args": [
+   "E:\\Games\\Recomps\\",
+   "quiver-launcher"
+  ],
+  "sources": [
+   {
+    "file": "categories.test.js",
+    "test": "a backslash folder gets a backslash before the repo name"
+   }
+  ]
+ },
+ {
+  "fn": "core.validateCategories",
+  "args": [
+   {
+    "categories": [
+     {
+      "dir": "C:/x"
+     }
+    ],
+    "repos": []
+   }
+  ],
+  "sources": [
+   {
+    "file": "categories.test.js",
+    "test": "categories need a name, a folder, and unique names"
+   }
+  ]
+ },
+ {
+  "fn": "core.validateCategories",
+  "args": [
+   {
+    "categories": [
+     {
+      "name": "Games",
+      "dir": "C:/a"
+     },
+     {
+      "name": "GAMES",
+      "dir": "C:/b"
+     }
+    ],
+    "repos": []
+   }
+  ],
+  "sources": [
+   {
+    "file": "categories.test.js",
+    "test": "categories need a name, a folder, and unique names"
+   }
+  ]
+ },
+ {
+  "fn": "core.validateCategories",
+  "args": [
+   {
+    "categories": [
+     {
+      "name": "Games"
+     }
+    ],
+    "repos": []
+   }
+  ],
+  "sources": [
+   {
+    "file": "categories.test.js",
+    "test": "categories need a name, a folder, and unique names"
+   }
+  ]
+ },
+ {
+  "fn": "core.validateConfig",
+  "args": [
+   {
+    "categories": [
+     {
+      "name": "Games",
+      "dir": "D:/Games/"
+     }
+    ],
+    "repos": [
+     {
+      "owner": "TeeJS",
+      "repo": "open-quake",
+      "type": "portable",
+      "category": "Games"
+     }
+    ]
+   }
+  ],
+  "sources": [
+   {
+    "file": "categories.test.js",
+    "test": "a category folder works without a portableRoot"
+   }
+  ]
+ },
+ {
+  "fn": "core.validateConfig",
+  "args": [
+   {
+    "portableRoot": "C:/Apps",
+    "categories": [
+     {
+      "name": "Games",
+      "dir": "C:/Games"
+     }
+    ],
+    "repos": [
+     {
+      "owner": "TeeJS",
+      "repo": "open-quake",
+      "type": "portable",
+      "category": "Games",
+      "install": {
+       "dir": "E:/Quake"
+      }
+     }
+    ]
+   }
+  ],
+  "sources": [
+   {
+    "file": "categories.test.js",
+    "test": "explicit install.dir still wins over a category"
+   }
+  ]
+ },
+ {
+  "fn": "core.validateConfig",
+  "args": [
+   {
+    "portableRoot": "C:/Apps",
+    "categories": [
+     {
+      "name": "Games",
+      "dir": "C:/Games"
+     }
+    ],
+    "repos": [
+     {
+      "owner": "TeeJS",
+      "repo": "open-quake",
+      "type": "portable",
+      "category": "Games"
+     },
+     {
+      "owner": "ShareX",
+      "repo": "ShareX",
+      "type": "portable"
+     }
+    ]
+   }
+  ],
+  "sources": [
+   {
+    "file": "categories.test.js",
+    "test": "a portable app in a category installs under that category folder"
+   }
+  ]
+ },
+ {
+  "fn": "core.validateConfig",
+  "args": [
+   {
+    "portableRoot": "C:/Apps",
+    "categories": [
+     {
+      "name": "Games",
+      "dir": "C:/Games"
+     }
+    ],
+    "repos": [
+     {
+      "owner": "TeeJS",
+      "repo": "open-quake",
+      "type": "portable",
+      "category": "games"
+     }
+    ]
+   }
+  ],
+  "sources": [
+   {
+    "file": "categories.test.js",
+    "test": "category names match case-insensitively"
+   }
+  ]
+ },
+ {
+  "fn": "core.validateConfig",
+  "args": [
+   {
+    "portableRoot": "C:/Apps",
+    "categories": [
+     {
+      "name": "Games",
+      "dir": "C:/Games"
+     }
+    ],
+    "repos": [
+     {
+      "owner": "TeeJS",
+      "repo": "open-quake",
+      "type": "portable",
+      "category": "Tools"
+     }
+    ]
+   }
+  ],
+  "sources": [
+   {
+    "file": "categories.test.js",
+    "test": "an undefined category is rejected"
+   }
+  ]
+ },
+ {
+  "fn": "core.validateConfig",
+  "args": [
+   {
+    "portableRoot": "C:/PortableApps",
+    "repos": [
+     {
+      "owner": "o",
+      "repo": "r",
+      "type": "portable",
+      "asset": "*.zip",
+      "install": {
+       "dir": "D:/Custom"
+      }
+     }
+    ]
+   }
+  ],
+  "sources": [
+   {
+    "file": "portableroot.test.js",
+    "test": "explicit install.dir is preserved over portableRoot"
+   }
+  ]
+ },
+ {
+  "fn": "core.validateConfig",
+  "args": [
+   {
+    "portableRoot": "C:/PortableApps",
+    "repos": [
+     {
+      "owner": "ShareX",
+      "repo": "ShareX",
+      "type": "portable",
+      "asset": "*.zip"
+     }
+    ]
+   }
+  ],
+  "sources": [
+   {
+    "file": "portableroot.test.js",
+    "test": "portable entry with no install.dir defaults to portableRoot/<repo>"
+   }
+  ]
+ },
+ {
+  "fn": "core.validateConfig",
+  "args": [
+   {
+    "repos": [
+     {
+      "owner": "bitwarden",
+      "repo": "clients",
+      "type": "installer",
+      "asset": "*.exe",
+      "tagPrefix": "desktop-v"
+     }
+    ]
+   }
+  ],
+  "sources": [
+   {
+    "file": "core.test.js",
+    "test": "validateConfig: accepts a tagPrefix override"
+   }
+  ]
+ },
+ {
+  "fn": "core.validateConfig",
+  "args": [
+   {
+    "repos": [
+     {
+      "owner": "o",
+      "repo": "r",
+      "type": "installer",
+      "asset": "*",
+      "install": {
+       "kind": "wix"
+      }
+     }
+    ]
+   }
+  ],
+  "sources": [
+   {
+    "file": "core.test.js",
+    "test": "validateConfig: rejects bad type / missing fields / bad kind"
+   }
+  ]
+ },
+ {
+  "fn": "core.validateConfig",
+  "args": [
+   {
+    "repos": [
+     {
+      "owner": "o",
+      "repo": "r",
+      "type": "installer",
+      "asset": "*",
+      "tagPrefix": ""
+     }
+    ]
+   }
+  ],
+  "sources": [
+   {
+    "file": "core.test.js",
+    "test": "validateConfig: rejects bad type / missing fields / bad kind"
+   }
+  ]
+ },
+ {
+  "fn": "core.validateConfig",
+  "args": [
+   {
+    "repos": [
+     {
+      "owner": "o",
+      "repo": "r",
+      "type": "installer",
+      "asset": "/(/"
+     }
+    ]
+   }
+  ],
+  "sources": [
+   {
+    "file": "assetchoice.test.js",
+    "test": "validateConfig: rejects an invalid asset pattern"
+   }
+  ]
+ },
+ {
+  "fn": "core.validateConfig",
+  "args": [
+   {
+    "repos": [
+     {
+      "owner": "o",
+      "repo": "r",
+      "type": "portable",
+      "asset": "*.zip",
+      "install": {
+       "dir": "C:/x"
+      }
+     },
+     {
+      "owner": "o",
+      "repo": "s",
+      "type": "installer",
+      "asset": "*.exe",
+      "install": {
+       "kind": "nsis"
+      }
+     }
+    ]
+   }
+  ],
+  "sources": [
+   {
+    "file": "core.test.js",
+    "test": "validateConfig: accepts a good config"
+   }
+  ]
+ },
+ {
+  "fn": "core.validateConfig",
+  "args": [
+   {
+    "repos": [
+     {
+      "owner": "o",
+      "repo": "r",
+      "type": "portable",
+      "asset": "*.zip"
+     }
+    ]
+   }
+  ],
+  "sources": [
+   {
+    "file": "portableroot.test.js",
+    "test": "portable with neither install.dir nor portableRoot throws"
+   }
+  ]
+ },
+ {
+  "fn": "core.validateConfig",
+  "args": [
+   {
+    "repos": [
+     {
+      "owner": "o",
+      "repo": "r",
+      "type": "portable",
+      "asset": "*",
+      "install": {}
+     }
+    ]
+   }
+  ],
+  "sources": [
+   {
+    "file": "core.test.js",
+    "test": "validateConfig: rejects bad type / missing fields / bad kind"
+   }
+  ]
+ },
+ {
+  "fn": "core.validateConfig",
+  "args": [
+   {
+    "repos": [
+     {
+      "owner": "o",
+      "repo": "r",
+      "type": "weird",
+      "asset": "*",
+      "install": {}
+     }
+    ]
+   }
+  ],
+  "sources": [
+   {
+    "file": "core.test.js",
+    "test": "validateConfig: rejects bad type / missing fields / bad kind"
+   }
+  ]
+ },
+ {
+  "fn": "core.validateConfig",
+  "args": [
+   {}
+  ],
+  "sources": [
+   {
+    "file": "core.test.js",
+    "test": "validateConfig: rejects bad type / missing fields / bad kind"
+   }
+  ]
+ },
+ {
+  "fn": "detect.nameMatches",
+  "args": [
+   "---",
+   "bedrock-panel",
+   "linux"
+  ],
+  "sources": [
+   {
+    "file": "detect.test.js",
+    "test": "nameMatches: survives empty and junk input"
+   }
+  ]
+ },
+ {
+  "fn": "detect.nameMatches",
+  "args": [
+   "",
+   "bedrock-panel",
+   "linux"
+  ],
+  "sources": [
+   {
+    "file": "detect.test.js",
+    "test": "nameMatches: survives empty and junk input"
+   }
+  ]
+ },
+ {
+  "fn": "detect.nameMatches",
+  "args": [
+   "7-Zip 26.02 (x64 edition)",
+   "7zip",
+   "win32"
+  ],
+  "sources": [
+   {
+    "file": "detect.test.js",
+    "test": "nameMatches: a human-facing name rarely spells the repo name"
+   }
+  ]
+ },
+ {
+  "fn": "detect.nameMatches",
+  "args": [
+   "7zip",
+   "7zip",
+   "linux"
+  ],
+  "sources": [
+   {
+    "file": "detect.test.js",
+    "test": "nameMatches: a Linux package name matches itself, or carries a packaging suffix"
+   }
+  ]
+ },
+ {
+  "fn": "detect.nameMatches",
+  "args": [
+   "act",
+   "act",
+   "linux"
+  ],
+  "sources": [
+   {
+    "file": "detect.test.js",
+    "test": "nameMatches: two-letter names still match themselves"
+   }
+  ]
+ },
+ {
+  "fn": "detect.nameMatches",
+  "args": [
+   "at",
+   "catalina",
+   "linux"
+  ],
+  "sources": [
+   {
+    "file": "detect.test.js",
+    "test": "nameMatches: a letter run that is not a token is not a match"
+   }
+  ]
+ },
+ {
+  "fn": "detect.nameMatches",
+  "args": [
+   "bc",
+   "libbcrypt",
+   "linux"
+  ],
+  "sources": [
+   {
+    "file": "detect.test.js",
+    "test": "nameMatches: a letter run that is not a token is not a match"
+   }
+  ]
+ },
+ {
+  "fn": "detect.nameMatches",
+  "args": [
+   "bedrock-panel",
+   "bedrock-panel",
+   "linux"
+  ],
+  "sources": [
+   {
+    "file": "detect.test.js",
+    "test": "nameMatches: a Linux package name matches itself, or carries a packaging suffix"
+   }
+  ]
+ },
+ {
+  "fn": "detect.nameMatches",
+  "args": [
+   "bedrock-panel",
+   {
+    "$undefined": true
+   },
+   "linux"
+  ],
+  "sources": [
+   {
+    "file": "detect.test.js",
+    "test": "nameMatches: survives empty and junk input"
+   }
+  ]
+ },
+ {
+  "fn": "detect.nameMatches",
+  "args": [
+   "brave-studio",
+   "obs-studio",
+   "linux"
+  ],
+  "sources": [
+   {
+    "file": "detect.test.js",
+    "test": "nameMatches: a token match must be CONTIGUOUS and cover the whole other name"
+   }
+  ]
+ },
+ {
+  "fn": "detect.nameMatches",
+  "args": [
+   "Brave",
+   "brave-browser",
+   "win32"
+  ],
+  "sources": [
+   {
+    "file": "detect.test.js",
+    "test": "nameMatches: a human-facing name rarely spells the repo name"
+   },
+   {
+    "file": "detect.test.js",
+    "test": "nameMatches: on Linux only the NEEDLE may be the shorter side"
+   }
+  ]
+ },
+ {
+  "fn": "detect.nameMatches",
+  "args": [
+   "Claude.app",
+   "claude",
+   "darwin"
+  ],
+  "sources": [
+   {
+    "file": "detect.test.js",
+    "test": "nameMatches: a human-facing name rarely spells the repo name"
+   }
+  ]
+ },
+ {
+  "fn": "detect.nameMatches",
+  "args": [
+   "code",
+   "vscode-insiders",
+   "linux"
+  ],
+  "sources": [
+   {
+    "file": "detect.test.js",
+    "test": "nameMatches: on Linux only the NEEDLE may be the shorter side"
+   }
+  ]
+ },
+ {
+  "fn": "detect.nameMatches",
+  "args": [
+   "e",
+   "ed",
+   "linux"
+  ],
+  "sources": [
+   {
+    "file": "detect.test.js",
+    "test": "nameMatches: two-letter names still match themselves"
+   }
+  ]
+ },
+ {
+  "fn": "detect.nameMatches",
+  "args": [
+   "ed",
+   "bedrock-panel",
+   "linux"
+  ],
+  "sources": [
+   {
+    "file": "detect.test.js",
+    "test": "nameMatches: a letter run that is not a token is not a match"
+   }
+  ]
+ },
+ {
+  "fn": "detect.nameMatches",
+  "args": [
+   "ed",
+   "bedrock-panel",
+   "win32"
+  ],
+  "sources": [
+   {
+    "file": "detect.test.js",
+    "test": "nameMatches: a letter run that is not a token is not a match"
+   }
+  ]
+ },
+ {
+  "fn": "detect.nameMatches",
+  "args": [
+   "Git version 2.53.0",
+   "git",
+   "win32"
+  ],
+  "sources": [
+   {
+    "file": "detect.test.js",
+    "test": "nameMatches: a human-facing name rarely spells the repo name"
+   }
+  ]
+ },
+ {
+  "fn": "detect.nameMatches",
+  "args": [
+   "git",
+   "git-updater",
+   "linux"
+  ],
+  "sources": [
+   {
+    "file": "detect.test.js",
+    "test": "nameMatches: on Linux only the NEEDLE may be the shorter side"
+   }
+  ]
+ },
+ {
+  "fn": "detect.nameMatches",
+  "args": [
+   "iw",
+   "kiwix",
+   "linux"
+  ],
+  "sources": [
+   {
+    "file": "detect.test.js",
+    "test": "nameMatches: a letter run that is not a token is not a match"
+   }
+  ]
+ },
+ {
+  "fn": "detect.nameMatches",
+  "args": [
+   "joplin-desktop",
+   "joplin",
+   "linux"
+  ],
+  "sources": [
+   {
+    "file": "detect.test.js",
+    "test": "nameMatches: a Linux package name matches itself, or carries a packaging suffix"
+   }
+  ]
+ },
+ {
+  "fn": "detect.nameMatches",
+  "args": [
+   "libtesseract5",
+   "tesseract",
+   "linux"
+  ],
+  "sources": [
+   {
+    "file": "detect.test.js",
+    "test": "nameMatches: a letter run that is not a token is not a match"
+   }
+  ]
+ },
+ {
+  "fn": "detect.nameMatches",
+  "args": [
+   "Mozilla Firefox",
+   "firefox",
+   "win32"
+  ],
+  "sources": [
+   {
+    "file": "detect.test.js",
+    "test": "nameMatches: a human-facing name rarely spells the repo name"
+   }
+  ]
+ },
+ {
+  "fn": "detect.nameMatches",
+  "args": [
+   "Notepad++",
+   "notepad-plus-plus",
+   "win32"
+  ],
+  "sources": [
+   {
+    "file": "detect.test.js",
+    "test": "nameMatches: a human-facing name rarely spells the repo name"
+   }
+  ]
+ },
+ {
+  "fn": "detect.nameMatches",
+  "args": [
+   "OBS Studio.app",
+   "obs-studio",
+   "darwin"
+  ],
+  "sources": [
+   {
+    "file": "detect.test.js",
+    "test": "nameMatches: a human-facing name rarely spells the repo name"
+   }
+  ]
+ },
+ {
+  "fn": "detect.nameMatches",
+  "args": [
+   "OBS Studio",
+   "obs-studio-portable",
+   "darwin"
+  ],
+  "sources": [
+   {
+    "file": "detect.test.js",
+    "test": "nameMatches: on Linux only the NEEDLE may be the shorter side"
+   }
+  ]
+ },
+ {
+  "fn": "detect.nameMatches",
+  "args": [
+   "OBS Studio",
+   "obs-studio",
+   "linux"
+  ],
+  "sources": [
+   {
+    "file": "detect.test.js",
+    "test": "nameMatches: a Linux package name matches itself, or carries a packaging suffix"
+   }
+  ]
+ },
+ {
+  "fn": "detect.nameMatches",
+  "args": [
+   "obs-studio-32.2.2",
+   "obs-studio",
+   "linux"
+  ],
+  "sources": [
+   {
+    "file": "detect.test.js",
+    "test": "nameMatches: a token match must be CONTIGUOUS and cover the whole other name"
+   }
+  ]
+ },
+ {
+  "fn": "detect.nameMatches",
+  "args": [
+   "obs-studio",
+   "obs-studio",
+   "linux"
+  ],
+  "sources": [
+   {
+    "file": "detect.test.js",
+    "test": "nameMatches: a Linux package name matches itself, or carries a packaging suffix"
+   }
+  ]
+ },
+ {
+  "fn": "detect.nameMatches",
+  "args": [
+   "obs-tools-studio",
+   "obs-studio",
+   "linux"
+  ],
+  "sources": [
+   {
+    "file": "detect.test.js",
+    "test": "nameMatches: a token match must be CONTIGUOUS and cover the whole other name"
+   }
+  ]
+ },
+ {
+  "fn": "detect.nameMatches",
+  "args": [
+   "uv",
+   "uv",
+   "linux"
+  ],
+  "sources": [
+   {
+    "file": "detect.test.js",
+    "test": "nameMatches: two-letter names still match themselves"
+   }
+  ]
+ },
+ {
+  "fn": "detect.nameMatches",
+  "args": [
+   null,
+   "bedrock-panel",
+   "linux"
+  ],
+  "sources": [
+   {
+    "file": "detect.test.js",
+    "test": "nameMatches: survives empty and junk input"
+   }
+  ]
+ },
+ {
+  "fn": "platform/appfilter.isInstalledAppPath",
+  "args": [
+   "",
+   [
+    "/Applications",
+    "/Users/example/Applications"
+   ]
+  ],
+  "sources": [
+   {
+    "file": "appfilter.test.js",
+    "test": "appfilter: rejects a path that merely looks like a bundle"
+   }
+  ]
+ },
+ {
+  "fn": "platform/appfilter.isInstalledAppPath",
+  "args": [
+   "/Applications/Claude.app",
+   [
+    "/Applications",
+    "/Users/example/Applications"
+   ]
+  ],
+  "sources": [
+   {
+    "file": "appfilter.test.js",
+    "test": "appfilter: the version pinned by a stale copy is exactly what this prevents"
+   }
+  ]
+ },
+ {
+  "fn": "platform/appfilter.isInstalledAppPath",
+  "args": [
+   "/Applications/Docker.app",
+   [
+    "/Applications",
+    "/Users/example/Applications"
+   ]
+  ],
+  "sources": [
+   {
+    "file": "appfilter.test.js",
+    "test": "appfilter: accepts an app installed where apps are installed"
+   }
+  ]
+ },
+ {
+  "fn": "platform/appfilter.isInstalledAppPath",
+  "args": [
+   "/Applications/Foo.app/Contents/Library/LoginItems/FooHelper.app",
+   [
+    "/Applications",
+    "/Users/example/Applications"
+   ]
+  ],
+  "sources": [
+   {
+    "file": "appfilter.test.js",
+    "test": "appfilter: rejects a helper nested inside another bundle, at any depth"
+   }
+  ]
+ },
+ {
+  "fn": "platform/appfilter.isInstalledAppPath",
+  "args": [
+   "/Applications/NotAnApp",
+   [
+    "/Applications",
+    "/Users/example/Applications"
+   ]
+  ],
+  "sources": [
+   {
+    "file": "appfilter.test.js",
+    "test": "appfilter: rejects a path that merely looks like a bundle"
+   }
+  ]
+ },
+ {
+  "fn": "platform/appfilter.isInstalledAppPath",
+  "args": [
+   "/Applications/Setapp/CleanShot X.app",
+   [
+    "/Applications",
+    "/Users/example/Applications"
+   ]
+  ],
+  "sources": [
+   {
+    "file": "appfilter.test.js",
+    "test": "appfilter: accepts one level of vendor subfolder, and only one"
+   }
+  ]
+ },
+ {
+  "fn": "platform/appfilter.isInstalledAppPath",
+  "args": [
+   "/Applications/TestGUI.app.in",
+   [
+    "/Applications",
+    "/Users/example/Applications"
+   ]
+  ],
+  "sources": [
+   {
+    "file": "appfilter.test.js",
+    "test": "appfilter: rejects a path that merely looks like a bundle"
+   }
+  ]
+ },
+ {
+  "fn": "platform/appfilter.isInstalledAppPath",
+  "args": [
+   "/Applications/Utilities/Foo.app/Contents/XPCServices/Bar.app",
+   [
+    "/Applications",
+    "/Users/example/Applications"
+   ]
+  ],
+  "sources": [
+   {
+    "file": "appfilter.test.js",
+    "test": "appfilter: rejects a helper nested inside another bundle, at any depth"
+   }
+  ]
+ },
+ {
+  "fn": "platform/appfilter.isInstalledAppPath",
+  "args": [
+   "/Applications/Utilities/Terminal.app",
+   [
+    "/Applications",
+    "/Users/example/Applications"
+   ]
+  ],
+  "sources": [
+   {
+    "file": "appfilter.test.js",
+    "test": "appfilter: accepts one level of vendor subfolder, and only one"
+   }
+  ]
+ },
+ {
+  "fn": "platform/appfilter.isInstalledAppPath",
+  "args": [
+   "/Applications/Vendor/Suite/Thing.app",
+   [
+    "/Applications",
+    "/Users/example/Applications"
+   ]
+  ],
+  "sources": [
+   {
+    "file": "appfilter.test.js",
+    "test": "appfilter: accepts one level of vendor subfolder, and only one"
+   }
+  ]
+ },
+ {
+  "fn": "platform/appfilter.isInstalledAppPath",
+  "args": [
+   "/Library/Application Support/Script Editor/Templates/Droplets/Droplet.app",
+   [
+    "/Applications",
+    "/Users/example/Applications"
+   ]
+  ],
+  "sources": [
+   {
+    "file": "appfilter.test.js",
+    "test": "appfilter: rejects bundles that are not installed applications"
+   }
+  ]
+ },
+ {
+  "fn": "platform/appfilter.isInstalledAppPath",
+  "args": [
+   "/System/Library/CoreServices/Finder.app/Contents/Applications/AirDrop.app",
+   [
+    "/Applications",
+    "/Users/example/Applications"
+   ]
+  ],
+  "sources": [
+   {
+    "file": "appfilter.test.js",
+    "test": "appfilter: rejects a helper nested inside another bundle, at any depth"
+   }
+  ]
+ },
+ {
+  "fn": "platform/appfilter.isInstalledAppPath",
+  "args": [
+   "/Users/example/Applications/Some Tool.app",
+   [
+    "/Applications",
+    "/Users/example/Applications"
+   ]
+  ],
+  "sources": [
+   {
+    "file": "appfilter.test.js",
+    "test": "appfilter: accepts an app installed where apps are installed"
+   }
+  ]
+ },
+ {
+  "fn": "platform/appfilter.isInstalledAppPath",
+  "args": [
+   "/Users/example/github/bedrock-panel/dist/mac-arm64/Bedrock Panel.app",
+   [
+    "/Applications",
+    "/Users/example/Applications"
+   ]
+  ],
+  "sources": [
+   {
+    "file": "appfilter.test.js",
+    "test": "appfilter: rejects bundles that are not installed applications"
+   }
+  ]
+ },
+ {
+  "fn": "platform/appfilter.isInstalledAppPath",
+  "args": [
+   "/Users/example/github/bedrock-panel/node_modules/electron/dist/Electron.app",
+   [
+    "/Applications",
+    "/Users/example/Applications"
+   ]
+  ],
+  "sources": [
+   {
+    "file": "appfilter.test.js",
+    "test": "appfilter: rejects bundles that are not installed applications"
+   }
+  ]
+ },
+ {
+  "fn": "platform/appfilter.isInstalledAppPath",
+  "args": [
+   "/Users/example/Library/Application Support/Claude/claude-code/2.1.266/Claude.app",
+   [
+    "/Applications",
+    "/Users/example/Applications"
+   ]
+  ],
+  "sources": [
+   {
+    "file": "appfilter.test.js",
+    "test": "appfilter: rejects bundles that are not installed applications"
+   },
+   {
+    "file": "appfilter.test.js",
+    "test": "appfilter: the version pinned by a stale copy is exactly what this prevents"
+   }
+  ]
+ },
+ {
+  "fn": "platform/appfilter.isInstalledAppPath",
+  "args": [
+   null,
+   [
+    "/Applications",
+    "/Users/example/Applications"
+   ]
+  ],
+  "sources": [
+   {
+    "file": "appfilter.test.js",
+    "test": "appfilter: rejects a path that merely looks like a bundle"
+   }
+  ]
+ },
+ {
+  "fn": "platform/assets.linuxReleaseScore",
+  "args": [
+   "App-1.0-amd64.deb",
+   {
+    "id": "ubuntu",
+    "versionId": "26.04"
+   }
+  ],
+  "sources": [
+   {
+    "file": "pickplatform.test.js",
+    "test": "linuxReleaseScore: release tokens, however the vendor spells them"
+   }
+  ]
+ },
+ {
+  "fn": "platform/assets.linuxReleaseScore",
+  "args": [
+   "App-1.0-opensuse-15.6.rpm",
+   {
+    "id": "opensuse",
+    "versionId": "15.6"
+   }
+  ],
+  "sources": [
+   {
+    "file": "pickplatform.test.js",
+    "test": "linuxReleaseScore: release tokens, however the vendor spells them"
+   }
+  ]
+ },
+ {
+  "fn": "platform/assets.linuxReleaseScore",
+  "args": [
+   "App-1.0-Ubuntu-26.04.deb",
+   {
+    "id": "fedora",
+    "versionId": "42"
+   }
+  ],
+  "sources": [
+   {
+    "file": "pickplatform.test.js",
+    "test": "linuxReleaseScore: release tokens, however the vendor spells them"
+   }
+  ]
+ },
+ {
+  "fn": "platform/assets.linuxReleaseScore",
+  "args": [
+   "App-1.0-Ubuntu-26.04.deb",
+   null
+  ],
+  "sources": [
+   {
+    "file": "pickplatform.test.js",
+    "test": "linuxReleaseScore: release tokens, however the vendor spells them"
+   }
+  ]
+ },
+ {
+  "fn": "platform/assets.linuxReleaseScore",
+  "args": [
+   "App-1.0-ubuntu2404.deb",
+   {
+    "id": "ubuntu",
+    "versionId": "24.04"
+   }
+  ],
+  "sources": [
+   {
+    "file": "pickplatform.test.js",
+    "test": "linuxReleaseScore: release tokens, however the vendor spells them"
+   }
+  ]
+ },
+ {
+  "fn": "platform/assets.linuxReleaseScore",
+  "args": [
+   "OBS-32.2.2-Ubuntu-24.04-x86_64.deb",
+   {
+    "id": "ubuntu",
+    "versionId": "26.04"
+   }
+  ],
+  "sources": [
+   {
+    "file": "pickplatform.test.js",
+    "test": "linuxReleaseScore: release tokens, however the vendor spells them"
+   }
+  ]
+ },
+ {
+  "fn": "platform/assets.linuxReleaseScore",
+  "args": [
+   "OBS-32.2.2-Ubuntu-26.04-x86_64.deb",
+   {
+    "id": "ubuntu",
+    "versionId": "24.04"
+   }
+  ],
+  "sources": [
+   {
+    "file": "pickplatform.test.js",
+    "test": "linuxReleaseScore: release tokens, however the vendor spells them"
+   }
+  ]
+ },
+ {
+  "fn": "platform/assets.linuxReleaseScore",
+  "args": [
+   "OBS-32.2.2-Ubuntu-26.04-x86_64.deb",
+   {
+    "id": "ubuntu",
+    "versionId": "26.04"
+   }
+  ],
+  "sources": [
+   {
+    "file": "pickplatform.test.js",
+    "test": "linuxReleaseScore: release tokens, however the vendor spells them"
+   }
+  ]
+ },
+ {
+  "fn": "platform/assets.macCompanionZips",
+  "args": [
+   [
+    "Foo-arm64.dmg",
+    "Foo-arm64.zip"
+   ]
+  ],
+  "sources": [
+   {
+    "file": "pickplatform.test.js",
+    "test": "macCompanionZips pairs on the stem and nothing else"
+   }
+  ]
+ },
+ {
+  "fn": "platform/assets.macCompanionZips",
+  "args": [
+   [
+    "Foo-arm64.zip"
+   ]
+  ],
+  "sources": [
+   {
+    "file": "pickplatform.test.js",
+    "test": "macCompanionZips pairs on the stem and nothing else"
+   }
+  ]
+ },
+ {
+  "fn": "platform/assets.macCompanionZips",
+  "args": [
+   [
+    "Foo-mac-arm64.dmg",
+    "Foo-arm64.zip"
+   ]
+  ],
+  "sources": [
+   {
+    "file": "pickplatform.test.js",
+    "test": "macCompanionZips pairs on the stem and nothing else"
+   }
+  ]
+ },
+ {
+  "fn": "platform/assets.macCompanionZips",
+  "args": [
+   []
+  ],
+  "sources": [
+   {
+    "file": "pickplatform.test.js",
+    "test": "macCompanionZips pairs on the stem and nothing else"
+   }
+  ]
+ },
+ {
+  "fn": "platform/linux.cleanDebVersion",
+  "args": [
+   "1.2.3-1"
+  ],
+  "sources": [
+   {
+    "file": "platform.test.js",
+    "test": "linux: debian versions lose the epoch and the distro revision"
+   }
+  ]
+ },
+ {
+  "fn": "platform/linux.cleanDebVersion",
+  "args": [
+   "1.2.3"
+  ],
+  "sources": [
+   {
+    "file": "platform.test.js",
+    "test": "linux: debian versions lose the epoch and the distro revision"
+   }
+  ]
+ },
+ {
+  "fn": "platform/linux.cleanDebVersion",
+  "args": [
+   "1.2.3~rc1-1"
+  ],
+  "sources": [
+   {
+    "file": "platform.test.js",
+    "test": "linux: debian versions lose the epoch and the distro revision"
+   }
+  ]
+ },
+ {
+  "fn": "platform/linux.cleanDebVersion",
+  "args": [
+   "2:1.2.3-1ubuntu2"
+  ],
+  "sources": [
+   {
+    "file": "platform.test.js",
+    "test": "linux: debian versions lose the epoch and the distro revision"
+   }
+  ]
+ },
+ {
+  "fn": "platform/linux.parseDpkg",
+  "args": [
+   ""
+  ],
+  "sources": [
+   {
+    "file": "platform.test.js",
+    "test": "linux: an absent package manager contributes nothing, it does not throw"
+   }
+  ]
+ },
+ {
+  "fn": "platform/linux.parseDpkg",
+  "args": [
+   "ii \tnotepadqq\t2.0.0-1build3\nii \tfirefox\t2:140.0-1\nrc \tremoved-but-configured\t1.0-1\niU \thalf-configured\t3.0-1\nbroken\n"
+  ],
+  "sources": [
+   {
+    "file": "platform.test.js",
+    "test": "linux: parses dpkg-query output and keeps only installed packages"
+   }
+  ]
+ },
+ {
+  "fn": "platform/linux.parseExec",
+  "args": [
+   ""
+  ],
+  "sources": [
+   {
+    "file": "linuxlaunch.test.js",
+    "test": "exec: an empty or missing Exec line yields nothing to run"
+   }
+  ]
+ },
+ {
+  "fn": "platform/linux.parseExec",
+  "args": [
+   "\"/opt/my app/run\" --safe %f"
+  ],
+  "sources": [
+   {
+    "file": "linuxlaunch.test.js",
+    "test": "exec: a quoted path with spaces stays one argument"
+   }
+  ]
+ },
+ {
+  "fn": "platform/linux.parseExec",
+  "args": [
+   "%U"
+  ],
+  "sources": [
+   {
+    "file": "linuxlaunch.test.js",
+    "test": "exec: an empty or missing Exec line yields nothing to run"
+   }
+  ]
+ },
+ {
+  "fn": "platform/linux.parseExec",
+  "args": [
+   "gimp-2.10 %F"
+  ],
+  "sources": [
+   {
+    "file": "linuxlaunch.test.js",
+    "test": "exec: field codes are dropped, not passed to the program"
+   }
+  ]
+ },
+ {
+  "fn": "platform/linux.parseExec",
+  "args": [
+   "obs --startstreaming %U"
+  ],
+  "sources": [
+   {
+    "file": "linuxlaunch.test.js",
+    "test": "exec: field codes are dropped, not passed to the program"
+   }
+  ]
+ },
+ {
+  "fn": "platform/linux.parseExec",
+  "args": [
+   "obs"
+  ],
+  "sources": [
+   {
+    "file": "linuxlaunch.test.js",
+    "test": "exec: field codes are dropped, not passed to the program"
+   }
+  ]
+ },
+ {
+  "fn": "platform/linux.parseExec",
+  "args": [
+   {
+    "$undefined": true
+   }
+  ],
+  "sources": [
+   {
+    "file": "linuxlaunch.test.js",
+    "test": "exec: an empty or missing Exec line yields nothing to run"
+   }
+  ]
+ },
+ {
+  "fn": "platform/linux.parseFlatpak",
+  "args": [
+   ""
+  ],
+  "sources": [
+   {
+    "file": "platform.test.js",
+    "test": "linux: an absent package manager contributes nothing, it does not throw"
+   }
+  ]
+ },
+ {
+  "fn": "platform/linux.parseFlatpak",
+  "args": [
+   "OBS Studio\t31.0.2\nGIMP\t3.0.4\n"
+  ],
+  "sources": [
+   {
+    "file": "platform.test.js",
+    "test": "linux: parses flatpak and snap listings"
+   }
+  ]
+ },
+ {
+  "fn": "platform/linux.parseRpm",
+  "args": [
+   ""
+  ],
+  "sources": [
+   {
+    "file": "platform.test.js",
+    "test": "linux: an absent package manager contributes nothing, it does not throw"
+   }
+  ]
+ },
+ {
+  "fn": "platform/linux.parseRpm",
+  "args": [
+   "obs-studio\t31.0.2\ngpg-pubkey\t(none)\n"
+  ],
+  "sources": [
+   {
+    "file": "platform.test.js",
+    "test": "linux: parses rpm output and skips (none) versions"
+   }
+  ]
+ },
+ {
+  "fn": "platform/linux.parseSnap",
+  "args": [
+   ""
+  ],
+  "sources": [
+   {
+    "file": "platform.test.js",
+    "test": "linux: an absent package manager contributes nothing, it does not throw"
+   }
+  ]
+ },
+ {
+  "fn": "platform/linux.parseSnap",
+  "args": [
+   "Name       Version   Rev    Tracking       Publisher   Notes\ncode       1.98.2    174    latest/stable  vscode✓     classic\n"
+  ],
+  "sources": [
+   {
+    "file": "platform.test.js",
+    "test": "linux: parses flatpak and snap listings"
+   }
+  ]
+ },
+ {
+  "fn": "platform/linux.parseSnap",
+  "args": [
+   "No snaps are installed yet.\n"
+  ],
+  "sources": [
+   {
+    "file": "platform.test.js",
+    "test": "linux: parses flatpak and snap listings"
+   }
+  ]
+ },
+ {
+  "fn": "platform/linux.pickLaunchPath",
+  "args": [
+   [
+    "/usr/lib/x86_64-linux-gnu/libobs.so.0",
+    "/usr/share/doc/libobs/NEWS"
+   ],
+   "libobs"
+  ],
+  "sources": [
+   {
+    "file": "linuxlaunch.test.js",
+    "test": "launch path: a package owning nothing launchable resolves to nothing"
+   }
+  ]
+ },
+ {
+  "fn": "platform/linux.pickLaunchPath",
+  "args": [
+   [
+    "/usr/local/bin/obs",
+    "/usr/local/bin/obs-ffmpeg-mux",
+    "/usr/local/bin/obs-nvenc-test",
+    "/usr/local/lib/obs-plugins/obs-x264.so",
+    "/usr/local/share/obs/obs-studio/themes/Yami.ovt"
+   ],
+   "obs-studio"
+  ],
+  "sources": [
+   {
+    "file": "linuxlaunch.test.js",
+    "test": "launch path: helper binaries never win over the app"
+   }
+  ]
+ },
+ {
+  "fn": "platform/linux.pickLaunchPath",
+  "args": [
+   [
+    "/usr/local/bin/obs",
+    "/usr/local/bin/obs-ffmpeg-mux",
+    "/usr/local/bin/obs-nvenc-test",
+    "/usr/local/share/applications/com.obsproject.Studio.desktop",
+    "/usr/local/lib/obs-plugins/obs-x264.so",
+    "/usr/local/share/obs/obs-studio/themes/Yami.ovt"
+   ],
+   "obs-studio"
+  ],
+  "sources": [
+   {
+    "file": "linuxlaunch.test.js",
+    "test": "launch path: a reverse-DNS desktop id still matches its package"
+   },
+   {
+    "file": "linuxlaunch.test.js",
+    "test": "launch path: the desktop entry wins over the bare executable"
+   }
+  ]
+ },
+ {
+  "fn": "platform/linux.pickLaunchPath",
+  "args": [
+   [],
+   "anything"
+  ],
+  "sources": [
+   {
+    "file": "linuxlaunch.test.js",
+    "test": "launch path: a package owning nothing launchable resolves to nothing"
+   }
+  ]
+ },
+ {
+  "fn": "platform/mac.mountFailure",
+  "args": [
+   {
+    "code": 1,
+    "err": ""
+   }
+  ],
+  "sources": [
+   {
+    "file": "macextract.test.js",
+    "test": "mountFailure: no stderr falls back to the exit code, and a timeout says timeout"
+   }
+  ]
+ },
+ {
+  "fn": "platform/mac.mountFailure",
+  "args": [
+   {
+    "code": 1,
+    "err": "hdiutil: attach failed - attach canceled"
+   },
+   true
+  ],
+  "sources": [
+   {
+    "file": "macextract.test.js",
+    "test": "mountFailure: a known licence agreement is stated, not guessed at"
+   }
+  ]
+ },
+ {
+  "fn": "platform/mac.mountFailure",
+  "args": [
+   {
+    "code": 1,
+    "err": "hdiutil: attach failed - boom"
+   },
+   false
+  ],
+  "sources": [
+   {
+    "file": "macextract.test.js",
+    "test": "mountFailure: an unknown cause is not dressed up as a licence agreement"
+   }
+  ]
+ },
+ {
+  "fn": "platform/mac.mountFailure",
+  "args": [
+   {
+    "code": 1,
+    "err": "hdiutil: attach failed - image not recognized"
+   },
+   false
+  ],
+  "sources": [
+   {
+    "file": "macextract.test.js",
+    "test": "mountFailure: without a licence agreement it still quotes hdiutil, and does not guess one"
+   }
+  ]
+ },
+ {
+  "fn": "platform/mac.mountFailure",
+  "args": [
+   {
+    "code": 1,
+    "err": "hdiutil: attach failed - not recognized\n"
+   }
+  ],
+  "sources": [
+   {
+    "file": "macextract.test.js",
+    "test": "mountFailure: quotes hdiutil's own reason instead of guessing a licence agreement"
+   }
+  ]
+ },
+ {
+  "fn": "platform/mac.mountFailure",
+  "args": [
+   {
+    "code": 1,
+    "err": "hdiutil: attach failed - Resource temporarily unavailable\n"
+   }
+  ],
+  "sources": [
+   {
+    "file": "macextract.test.js",
+    "test": "mountFailure: a real transient failure is reported as itself"
+   }
+  ]
+ },
+ {
+  "fn": "platform/mac.mountFailure",
+  "args": [
+   {
+    "code": null,
+    "err": "",
+    "timedOut": true
+   },
+   true
+  ],
+  "sources": [
+   {
+    "file": "macextract.test.js",
+    "test": "mountFailure: a timeout outranks a licence agreement"
+   }
+  ]
+ },
+ {
+  "fn": "platform/mac.mountFailure",
+  "args": [
+   {
+    "code": null,
+    "err": "",
+    "timedOut": true
+   }
+  ],
+  "sources": [
+   {
+    "file": "macextract.test.js",
+    "test": "mountFailure: no stderr falls back to the exit code, and a timeout says timeout"
+   }
+  ]
+ },
+ {
+  "fn": "platform/mac.mountFailure",
+  "args": [
+   {
+    "code": null,
+    "err": ""
+   }
+  ],
+  "sources": [
+   {
+    "file": "macextract.test.js",
+    "test": "mountFailure: no stderr falls back to the exit code, and a timeout says timeout"
+   }
+  ]
+ },
+ {
+  "fn": "platform/mac.parseInfoPlistXml",
+  "args": [
+   "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<plist version=\"1.0\">\n<dict>\n  <key>CFBundleName</key>\n  <string>Example</string>\n  <key>CFBundleShortVersionString</key>\n  <string>3.4.5</string>\n  <key>CFBundleVersion</key>\n  <string>3405</string>\n</dict>\n</plist>"
+  ],
+  "sources": [
+   {
+    "file": "platform.test.js",
+    "test": "mac: reads CFBundleShortVersionString from an XML Info.plist"
+   }
+  ]
+ },
+ {
+  "fn": "platform/mac.parseInfoPlistXml",
+  "args": [
+   "<dict></dict>"
+  ],
+  "sources": [
+   {
+    "file": "platform.test.js",
+    "test": "mac: falls back to CFBundleVersion when there is no short version"
+   }
+  ]
+ },
+ {
+  "fn": "platform/mac.parseInfoPlistXml",
+  "args": [
+   "<dict><key>CFBundleVersion</key><string>2026.1</string></dict>"
+  ],
+  "sources": [
+   {
+    "file": "platform.test.js",
+    "test": "mac: falls back to CFBundleVersion when there is no short version"
+   }
+  ]
+ },
+ {
+  "fn": "platform/mac.parsePs",
+  "args": [
+   "  123 /Applications/ShareX.app/Contents/MacOS/ShareX\n    7 /usr/sbin/cfprefsd\n"
+  ],
+  "sources": [
+   {
+    "file": "platform.test.js",
+    "test": "mac: ps output reduces the executable path to its basename"
+   }
+  ]
+ },
+ {
+  "fn": "platform/mac.parseSystemProfiler",
+  "args": [
+   "",
+   [
+    "/Applications",
+    "/Users/example/Applications"
+   ]
+  ],
+  "sources": [
+   {
+    "file": "platform.test.js",
+    "test": "mac: malformed system_profiler output yields nothing rather than throwing"
+   }
+  ]
+ },
+ {
+  "fn": "platform/mac.parseSystemProfiler",
+  "args": [
+   "{\"SPApplicationsDataType\":[{\"_name\":\"Bitwarden\",\"version\":\"2026.8.0\",\"path\":\"/Applications/Bitwarden.app\",\"obtained_from\":\"mac_app_store\"},{\"_name\":\"Safari\",\"version\":\"26.0\",\"path\":\"/Applications/Safari.app\",\"obtained_from\":\"apple\"},{\"_name\":\"Legacy\",\"version\":\"1.0\",\"path\":\"/Applications/Legacy.app\",\"obtained_from\":\"apple_sw\"},{\"_name\":\"Docker\",\"version\":\"4.90.0\",\"path\":\"/Applications/Docker.app\",\"obtained_from\":\"identified_developer\"},{\"_name\":\"Deskflow\",\"version\":\"1.26.0.0\",\"path\":\"/Applications/Deskflow.app\",\"obtained_from\":\"unknown\"}]}",
+   [
+    "/Applications",
+    "/Users/example/Applications"
+   ]
+  ],
+  "sources": [
+   {
+    "file": "platform.test.js",
+    "test": "parseSystemProfiler: App Store apps are excluded, like Apple's own"
+   }
+  ]
+ },
+ {
+  "fn": "platform/mac.parseSystemProfiler",
+  "args": [
+   "{\"SPApplicationsDataType\":[{\"_name\":\"ShareX\",\"version\":\"21.0.0\",\"path\":\"/Applications/ShareX.app\",\"obtained_from\":\"identified_developer\"},{\"_name\":\"Safari\",\"version\":\"19.0\",\"path\":\"/Applications/Safari.app\",\"obtained_from\":\"apple\"},{\"_name\":\"Console\",\"version\":\"1.0\",\"path\":\"/Applications/Utilities/Console.app\",\"obtained_from\":\"apple_sw\"},{\"_name\":\"No Version\",\"path\":\"/Applications/NoVersion.app\",\"obtained_from\":\"unknown\"},{\"_name\":\"Electron\",\"version\":\"44.3.0\",\"path\":\"/Users/example/p/node_modules/electron/dist/Electron.app\",\"obtained_from\":\"unknown\"},{\"_name\":\"Bedrock Panel\",\"version\":\"9.9.9\",\"path\":\"/Users/example/p/dist/mac-arm64/Bedrock Panel.app\",\"obtained_from\":\"unknown\"}]}",
+   [
+    "/Applications",
+    "/Users/example/Applications"
+   ]
+  ],
+  "sources": [
+   {
+    "file": "platform.test.js",
+    "test": "mac: parses system_profiler json, skipping Apple apps and non-installed bundles"
+   }
+  ]
+ },
+ {
+  "fn": "platform/mac.parseSystemProfiler",
+  "args": [
+   "not json at all",
+   [
+    "/Applications",
+    "/Users/example/Applications"
+   ]
+  ],
+  "sources": [
+   {
+    "file": "platform.test.js",
+    "test": "mac: malformed system_profiler output yields nothing rather than throwing"
+   }
+  ]
+ },
+ {
+  "fn": "platform/win.cleanIconPath",
+  "args": [
+   ""
+  ],
+  "sources": [
+   {
+    "file": "openapp.test.js",
+    "test": "cleanIconPath: strips the trailing icon index and quotes"
+   }
+  ]
+ },
+ {
+  "fn": "platform/win.cleanIconPath",
+  "args": [
+   "\"C:\\Program Files\\App\\app.exe\",0"
+  ],
+  "sources": [
+   {
+    "file": "openapp.test.js",
+    "test": "cleanIconPath: strips the trailing icon index and quotes"
+   }
+  ]
+ },
+ {
+  "fn": "platform/win.cleanIconPath",
+  "args": [
+   "C:\\App\\app.exe,-15"
+  ],
+  "sources": [
+   {
+    "file": "openapp.test.js",
+    "test": "cleanIconPath: strips the trailing icon index and quotes"
+   }
+  ]
+ },
+ {
+  "fn": "platform/win.cleanIconPath",
+  "args": [
+   "C:\\App\\app.exe"
+  ],
+  "sources": [
+   {
+    "file": "openapp.test.js",
+    "test": "cleanIconPath: strips the trailing icon index and quotes"
+   }
+  ]
+ },
+ {
+  "fn": "platform/win.parseHive",
+  "args": [
+   "HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\{23170F69-40C1-2702-2602-000001000000}\r\n    DisplayName    REG_SZ    7-Zip 26.02 (x64 edition)\r\n    DisplayVersion    REG_SZ    26.02\r\n    UninstallString    REG_SZ    MsiExec.exe /X{23170F69-40C1-2702-2602-000001000000}\r\n\r\nHKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\Notepad++\r\n    DisplayName    REG_SZ    Notepad++ (64-bit x64)\r\n    DisplayVersion    REG_SZ    8.7.1\r\n    UninstallString    REG_SZ    C:\\Program Files\\Notepad++\\uninstall.exe\r\n\r\nHKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\NoVersion\r\n    DisplayName    REG_SZ    Something Without A Version\r\n"
+  ],
+  "sources": [
+   {
+    "file": "platform.test.js",
+    "test": "win: MsiExec in the uninstall string means the msi flavor"
+   },
+   {
+    "file": "platform.test.js",
+    "test": "win: parses the uninstall registry, dropping entries with no version"
+   }
+  ]
+ },
+ {
+  "fn": "platform/win.parseHive",
+  "args": [
+   "HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\ShareX\r\n    DisplayName    REG_SZ    ShareX\r\n    DisplayVersion    REG_SZ    16.0.1\r\n    DisplayIcon    REG_SZ    \"C:\\Program Files\\ShareX\\ShareX.exe\",0\r\n    InstallLocation    REG_SZ    C:\\Program Files\\ShareX\\\r\n    UninstallString    REG_SZ    \"C:\\Program Files\\ShareX\\unins000.exe\"\r\n\r\nHKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\IconIsUninstaller\r\n    DisplayName    REG_SZ    OddApp\r\n    DisplayVersion    REG_SZ    2.0\r\n    DisplayIcon    REG_SZ    C:\\OddApp\\unins000.exe,0\r\n    InstallLocation    REG_SZ    C:\\OddApp\r\n\r\nHKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\IconIsIco\r\n    DisplayName    REG_SZ    IcoApp\r\n    DisplayVersion    REG_SZ    3.0\r\n    DisplayIcon    REG_SZ    C:\\IcoApp\\app.ico\r\n"
+  ],
+  "sources": [
+   {
+    "file": "openapp.test.js",
+    "test": "parseHive: captures a real exe DisplayIcon as path and InstallLocation as location"
+   },
+   {
+    "file": "openapp.test.js",
+    "test": "parseHive: rejects an uninstaller or a non-exe DisplayIcon as a launch path"
+   }
+  ]
+ },
+ {
+  "fn": "platform/win.parseHive",
+  "args": [
+   "HKLM\\...\\Plain\r\n    DisplayName    REG_SZ    Plain\r\n    DisplayVersion    REG_SZ    1.0\r\n    UninstallString    REG_SZ    MsiExec.exe /X{GUID}\r\n"
+  ],
+  "sources": [
+   {
+    "file": "openapp.test.js",
+    "test": "parseHive: entries with no icon/location stay exactly as before (no extra keys)"
+   }
+  ]
+ },
+ {
+  "fn": "platform/win.parseTasklist",
+  "args": [
+   "\"notepad++.exe\",\"1234\",\"Console\",\"1\",\"12,345 K\"\r\n\"ShareX.exe\",\"99\",\"Console\",\"1\",\"1 K\"\r\n"
+  ],
+  "sources": [
+   {
+    "file": "platform.test.js",
+    "test": "win: parses tasklist csv"
+   }
+  ]
+ },
+ {
+  "fn": "runner.retypeIfUnavailable",
+  "args": [
+   {
+    "owner": "acme",
+    "repo": "widget",
+    "type": "installer",
+    "asset": "*.AppImage"
+   },
+   {
+    "tag_name": "v1.2.3",
+    "assets": [
+     {
+      "name": "widget-x86_64.AppImage"
+     }
+    ]
+   },
+   "/apps"
+  ],
+  "sources": [
+   {
+    "file": "retype.test.js",
+    "test": "retype: a hand-pinned asset pattern is respected rather than overridden"
+   }
+  ]
+ },
+ {
+  "fn": "runner.retypeIfUnavailable",
+  "args": [
+   {
+    "owner": "acme",
+    "repo": "widget",
+    "type": "installer",
+    "install": {
+     "dir": "/custom/place"
+    }
+   },
+   {
+    "tag_name": "v1.2.3",
+    "assets": [
+     {
+      "name": "widget-x86_64.AppImage"
+     }
+    ]
+   },
+   "/apps",
+   "linux"
+  ],
+  "sources": [
+   {
+    "file": "retype.test.js",
+    "test": "retype: an explicit install.dir is preferred over the portable root"
+   }
+  ]
+ },
+ {
+  "fn": "runner.retypeIfUnavailable",
+  "args": [
+   {
+    "owner": "acme",
+    "repo": "widget",
+    "type": "installer"
+   },
+   {
+    "tag_name": "v1.2.3",
+    "assets": [
+     {
+      "name": "Source code (tar.gz)"
+     }
+    ]
+   },
+   "/apps"
+  ],
+  "sources": [
+   {
+    "file": "retype.test.js",
+    "test": "retype: a release with nothing usable at all stays an error, it is not retyped"
+   }
+  ]
+ },
+ {
+  "fn": "runner.retypeIfUnavailable",
+  "args": [
+   {
+    "owner": "acme",
+    "repo": "widget",
+    "type": "installer"
+   },
+   {
+    "tag_name": "v1.2.3",
+    "assets": [
+     {
+      "name": "widget_1.2.3_amd64.deb"
+     }
+    ]
+   },
+   "/apps"
+  ],
+  "sources": [
+   {
+    "file": "retype.test.js",
+    "test": "retype: an entry whose repo does ship a package is left alone"
+   }
+  ]
+ },
+ {
+  "fn": "runner.retypeIfUnavailable",
+  "args": [
+   {
+    "owner": "acme",
+    "repo": "widget",
+    "type": "installer"
+   },
+   {
+    "tag_name": "v1.2.3",
+    "assets": [
+     {
+      "name": "widget-1.2.3-linux-x86_64.AppImage"
+     }
+    ]
+   },
+   "/apps",
+   "linux"
+  ],
+  "sources": [
+   {
+    "file": "retype.test.js",
+    "test": "retype: the disclosure names the consequence, not just the new type"
+   }
+  ]
+ },
+ {
+  "fn": "runner.retypeIfUnavailable",
+  "args": [
+   {
+    "owner": "acme",
+    "repo": "widget",
+    "type": "installer"
+   },
+   {
+    "tag_name": "v1.2.3",
+    "assets": [
+     {
+      "name": "widget-1.2.3-linux-x86_64.AppImage"
+     }
+    ]
+   },
+   "/home/example/Apps",
+   "linux"
+  ],
+  "sources": [
+   {
+    "file": "retype.test.js",
+    "test": "retype: an installer entry whose repo ships only portable builds becomes portable"
+   }
+  ]
+ },
+ {
+  "fn": "runner.retypeIfUnavailable",
+  "args": [
+   {
+    "owner": "acme",
+    "repo": "widget",
+    "type": "installer"
+   },
+   {
+    "tag_name": "v1.2.3",
+    "assets": [
+     {
+      "name": "widget-x86_64.AppImage"
+     }
+    ]
+   },
+   ""
+  ],
+  "sources": [
+   {
+    "file": "retype.test.js",
+    "test": "retype: with no portable folder configured the existing clear error stands"
+   }
+  ]
+ },
+ {
+  "fn": "runner.retypeIfUnavailable",
+  "args": [
+   {
+    "owner": "acme",
+    "repo": "widget",
+    "type": "portable",
+    "asset": "*.tar.gz",
+    "install": {
+     "dir": "/apps/obs"
+    }
+   },
+   {
+    "tag_name": "v1.2.3",
+    "assets": [
+     {
+      "name": "OBS-Studio-32.2.2-macOS-Apple.dmg"
+     },
+     {
+      "name": "OBS-Studio-32.2.2-Sources.tar.gz"
+     },
+     {
+      "name": "OBS-Studio-32.2.2-Ubuntu-24.04-x86_64.deb"
+     },
+     {
+      "name": "OBS-Studio-32.2.2-Ubuntu-26.04-x86_64.deb"
+     },
+     {
+      "name": "OBS-Studio-32.2.2-Windows-x64.zip"
+     }
+    ]
+   },
+   "/apps",
+   "linux"
+  ],
+  "sources": [
+   {
+    "file": "retype.test.js",
+    "test": "retype: a hand-pinned asset pattern is respected in this direction too"
+   }
+  ]
+ },
+ {
+  "fn": "runner.retypeIfUnavailable",
+  "args": [
+   {
+    "owner": "acme",
+    "repo": "widget",
+    "type": "portable",
+    "install": {
+     "dir": "/apps/app"
+    }
+   },
+   {
+    "tag_name": "v1.2.3",
+    "assets": [
+     {
+      "name": "App-1.0-Windows-x64.zip"
+     },
+     {
+      "name": "App-1.0-Windows-x64-Installer.exe"
+     }
+    ]
+   },
+   "/apps",
+   "linux"
+  ],
+  "sources": [
+   {
+    "file": "retype.test.js",
+    "test": "retype: a release with no Linux build at all stays an error"
+   }
+  ]
+ },
+ {
+  "fn": "runner.retypeIfUnavailable",
+  "args": [
+   {
+    "owner": "acme",
+    "repo": "widget",
+    "type": "portable",
+    "install": {
+     "dir": "/apps/obs"
+    }
+   },
+   {
+    "tag_name": "v1.2.3",
+    "assets": [
+     {
+      "name": "OBS-Studio-32.2.2-macOS-Apple.dmg"
+     },
+     {
+      "name": "OBS-Studio-32.2.2-Sources.tar.gz"
+     },
+     {
+      "name": "OBS-Studio-32.2.2-Ubuntu-24.04-x86_64.deb"
+     },
+     {
+      "name": "OBS-Studio-32.2.2-Ubuntu-26.04-x86_64.deb"
+     },
+     {
+      "name": "OBS-Studio-32.2.2-Windows-x64.zip"
+     }
+    ]
+   },
+   "/apps",
+   "linux"
+  ],
+  "sources": [
+   {
+    "file": "retype.test.js",
+    "test": "retype: a portable entry whose repo ships only a package becomes an installer"
+   },
+   {
+    "file": "retype.test.js",
+    "test": "retype: a source tarball does not count as a portable build"
+   },
+   {
+    "file": "retype.test.js",
+    "test": "retype: switching to Installer discloses root and system-wide, not just the type"
+   },
+   {
+    "file": "retype.test.js",
+    "test": "retype: the portable folder survives the switch to installer"
+   }
+  ]
+ },
+ {
+  "fn": "runner.retypeIfUnavailable",
+  "args": [
+   {
+    "owner": "acme",
+    "repo": "widget",
+    "type": "portable",
+    "install": {
+     "dir": "/apps/widget"
+    }
+   },
+   {
+    "tag_name": "v1.2.3",
+    "assets": [
+     {
+      "name": "widget-x86_64.AppImage"
+     }
+    ]
+   },
+   "/apps"
+  ],
+  "sources": [
+   {
+    "file": "retype.test.js",
+    "test": "retype: a portable entry whose repo does ship a portable build is left alone"
+   }
+  ]
+ },
+ {
+  "fn": "runner.retypeIfUnavailable",
+  "args": [
+   {
+    "owner": "acme",
+    "repo": "widget",
+    "type": "portable",
+    "install": {
+     "dir": "C:\\Apps\\obs"
+    }
+   },
+   {
+    "tag_name": "v1.2.3",
+    "assets": [
+     {
+      "name": "OBS-Studio-32.2.2-macOS-Apple.dmg"
+     },
+     {
+      "name": "OBS-Studio-32.2.2-Sources.tar.gz"
+     },
+     {
+      "name": "OBS-Studio-32.2.2-Ubuntu-24.04-x86_64.deb"
+     },
+     {
+      "name": "OBS-Studio-32.2.2-Ubuntu-26.04-x86_64.deb"
+     },
+     {
+      "name": "OBS-Studio-32.2.2-Windows-x64.zip"
+     }
+    ]
+   },
+   "C:\\Apps",
+   "win32"
+  ],
+  "sources": [
+   {
+    "file": "retype.test.js",
+    "test": "retype: on Windows the same entry needs no correction"
+   }
+  ]
+ },
+ {
+  "fn": "selfupdate.appImageAsset",
+  "args": [
+   [
+    {
+     "name": "git-updater-0.3.1-linux-x64.tar.gz"
+    },
+    {
+     "name": "git-updater-0.3.1-linux-x86_64.AppImage"
+    }
+   ]
+  ],
+  "sources": [
+   {
+    "file": "selfupdate-appimage.test.js",
+    "test": "appImageAsset: picks the AppImage, never the tarball"
+   }
+  ]
+ },
+ {
+  "fn": "selfupdate.appImageAsset",
+  "args": [
+   [
+    {
+     "name": "x.tar.gz"
+    }
+   ]
+  ],
+  "sources": [
+   {
+    "file": "selfupdate-appimage.test.js",
+    "test": "appImageAsset: picks the AppImage, never the tarball"
+   }
+  ]
+ },
+ {
+  "fn": "selfupdate.layout",
+  "args": [
+   "/opt/git-updater/app-0.1.6/git-updater"
+  ],
+  "sources": [
+   {
+    "file": "selfupdate.test.js",
+    "test": "layout: launcher at root vs a versioned copy"
+   }
+  ]
+ },
+ {
+  "fn": "selfupdate.layout",
+  "args": [
+   "/opt/git-updater/git-updater"
+  ],
+  "sources": [
+   {
+    "file": "selfupdate.test.js",
+    "test": "layout: launcher at root vs a versioned copy"
+   }
+  ]
+ },
+ {
+  "fn": "selfupdate.relaunchEnv",
+  "args": [
+   {
+    "APPDIR": "/tmp/.mount_abc",
+    "APPIMAGE": "/home/u/git-updater.AppImage",
+    "ARGV0": "git-updater",
+    "OWD": "/home/u",
+    "LD_LIBRARY_PATH": "/tmp/.mount_abc/usr/lib:/opt/lib",
+    "XDG_DATA_DIRS": "/tmp/.mount_abc/usr/share",
+    "PATH": "/tmp/.mount_abc:/usr/bin",
+    "HOME": "/home/u"
+   }
+  ],
+  "sources": [
+   {
+    "file": "selfupdate-appimage.test.js",
+    "test": "relaunchEnv: drops the AppImage runtime vars and paths into the old mount"
+   }
+  ]
+ },
+ {
+  "fn": "selfupdate.selfUpdateAssets",
+  "args": [
+   [
+    {
+     "name": "app-1.0.0-x86_64.AppImage"
+    },
+    {
+     "name": "app-1.0.0-linux-x64.zip"
+    }
+   ]
+  ],
+  "sources": [
+   {
+    "file": "selfupdate.test.js",
+    "test": "selfupdate: the AppImage filter still decides when the picker alone would not"
+   }
+  ]
+ },
+ {
+  "fn": "selfupdate.selfUpdateAssets",
+  "args": [
+   [
+    {
+     "name": "git-updater-0.1.7-linux-x64.AppImage"
+    },
+    {
+     "name": "git-updater-0.1.7-linux-arm64.AppImage"
+    },
+    {
+     "name": "git-updater-0.1.7-linux-x64.tar.gz"
+    },
+    {
+     "name": "git-updater-0.1.7-linux-arm64.tar.gz"
+    }
+   ]
+  ],
+  "sources": [
+   {
+    "file": "selfupdate.test.js",
+    "test": "selfupdate: its own Linux release picks the tarball, never the AppImage"
+   }
+  ]
+ },
+ {
+  "fn": "selfupdate.selfUpdateAssets",
+  "args": [
+   [
+    {
+     "name": "git-updater-0.1.7-x64.zip"
+    },
+    {
+     "name": "git-updater-0.1.7-arm64.zip"
+    }
+   ]
+  ],
+  "sources": [
+   {
+    "file": "selfupdate.test.js",
+    "test": "selfupdate: Windows and macOS asset choice is unaffected"
+   }
+  ]
+ },
+ {
+  "fn": "selfupdate.selfUpdateAssets",
+  "args": [
+   [
+    {
+     "name": "git-updater-9.9.9-linux-x64.AppImage"
+    }
+   ]
+  ],
+  "sources": [
+   {
+    "file": "selfupdate.test.js",
+    "test": "selfupdate: a release with nothing but AppImages is left to the picker to report"
+   }
+  ]
+ },
+ {
+  "fn": "selfupdate.waitPidArg",
+  "args": [
+   [
+    "x",
+    "--wait-pid",
+    "4242"
+   ]
+  ],
+  "sources": [
+   {
+    "file": "selfupdate.test.js",
+    "test": "waitPidArg: parses --wait-pid, null otherwise"
+   }
+  ]
+ },
+ {
+  "fn": "selfupdate.waitPidArg",
+  "args": [
+   [
+    "x",
+    "--wait-pid",
+    "nope"
+   ]
+  ],
+  "sources": [
+   {
+    "file": "selfupdate.test.js",
+    "test": "waitPidArg: parses --wait-pid, null otherwise"
+   }
+  ]
+ },
+ {
+  "fn": "selfupdate.waitPidArg",
+  "args": [
+   [
+    "x"
+   ]
+  ],
+  "sources": [
+   {
+    "file": "selfupdate.test.js",
+    "test": "waitPidArg: parses --wait-pid, null otherwise"
+   }
+  ]
+ },
+ {
+  "fn": "tar.safeLinkTarget",
+  "args": [
+   "/tmp/stage",
+   "/tmp/stage/Contents/MacOS",
+   "../../../../etc/passwd"
+  ],
+  "sources": [
+   {
+    "file": "extract.test.js",
+    "test": "safeLinkTarget: upward inside the root resolves, escaping and absolute do not"
+   }
+  ]
+ },
+ {
+  "fn": "tar.safeLinkTarget",
+  "args": [
+   "/tmp/stage",
+   "/tmp/stage/Contents/MacOS",
+   "../Frameworks/libfoo.dylib"
+  ],
+  "sources": [
+   {
+    "file": "extract.test.js",
+    "test": "safeLinkTarget: upward inside the root resolves, escaping and absolute do not"
+   }
+  ]
+ },
+ {
+  "fn": "tar.safeLinkTarget",
+  "args": [
+   "/tmp/stage",
+   "/tmp/stage/Contents/MacOS",
+   ""
+  ],
+  "sources": [
+   {
+    "file": "extract.test.js",
+    "test": "safeLinkTarget: upward inside the root resolves, escaping and absolute do not"
+   }
+  ]
+ },
+ {
+  "fn": "tar.safeLinkTarget",
+  "args": [
+   "/tmp/stage",
+   "/tmp/stage/Contents/MacOS",
+   "/etc/passwd"
+  ],
+  "sources": [
+   {
+    "file": "extract.test.js",
+    "test": "safeLinkTarget: upward inside the root resolves, escaping and absolute do not"
+   }
+  ]
+ },
+ {
+  "fn": "tar.safeLinkTarget",
+  "args": [
+   "/tmp/stage",
+   "/tmp/stage/Contents/MacOS",
+   "sibling.dylib"
+  ],
+  "sources": [
+   {
+    "file": "extract.test.js",
+    "test": "safeLinkTarget: upward inside the root resolves, escaping and absolute do not"
+   }
+  ]
+ }
+]

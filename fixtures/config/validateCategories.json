@@ -1,0 +1,321 @@
+{
+  "cases": [
+    {
+      "error": { "message": "categories[0]: \"name\" is required" },
+      "input": {
+        "config": {
+          "categories": [
+            { "dir": "C:/x" }
+          ],
+          "repos": []
+        }
+      },
+      "name": "categories need a name, a folder, and unique names",
+      "sources": ["categories.test.js"]
+    },
+    {
+      "error": { "message": "category \"GAMES\" is defined twice" },
+      "input": {
+        "config": {
+          "categories": [
+            { "dir": "C:/a", "name": "Games" },
+            { "dir": "C:/b", "name": "GAMES" }
+          ],
+          "repos": []
+        }
+      },
+      "name": "categories need a name, a folder, and unique names #2",
+      "sources": ["categories.test.js"]
+    },
+    {
+      "error": { "message": "category \"Games\" needs a folder (\"dir\")" },
+      "input": {
+        "config": {
+          "categories": [
+            { "name": "Games" }
+          ],
+          "repos": []
+        }
+      },
+      "name": "categories need a name, a folder, and unique names #3",
+      "sources": ["categories.test.js"]
+    },
+    {
+      "input": {
+        "config": {
+          "categories": [
+            { "dir": "C:/Games", "name": "Games" }
+          ],
+          "portableRoot": "C:/Apps",
+          "repos": [
+            { "category": "Games", "owner": "o", "repo": "r", "type": "portable" }
+          ]
+        }
+      },
+      "name": "categories: a valid one with a portable app",
+      "output": null,
+      "sources": []
+    },
+    {
+      "input": {
+        "config": {
+          "categories": [
+            { "dir": "C:/Games", "name": " Games " }
+          ],
+          "portableRoot": "C:/Apps",
+          "repos": [
+            { "category": "gAMES", "owner": "o", "repo": "r", "type": "portable" }
+          ]
+        }
+      },
+      "name": "categories: lookup trims and folds case",
+      "output": null,
+      "sources": []
+    },
+    {
+      "input": {
+        "config": {
+          "categories": [
+            { "dir": "C:/Games", "name": "Games" }
+          ],
+          "portableRoot": "C:/Apps",
+          "repos": [
+            { "category": " games ", "owner": "o", "repo": "r", "type": "portable" }
+          ]
+        }
+      },
+      "name": "categories: app category with surrounding spaces",
+      "output": null,
+      "sources": []
+    },
+    {
+      "input": {
+        "config": {
+          "categories": [
+            { "dir": "C:/Tools", "name": "Tools" }
+          ],
+          "repos": [
+            { "category": "Tools", "owner": "o", "repo": "r", "type": "installer" }
+          ]
+        }
+      },
+      "name": "categories: an installer app may name a category",
+      "output": null,
+      "sources": []
+    },
+    {
+      "error": { "message": "repos[0]: category \"Tools\" is not defined in \"categories\"" },
+      "input": {
+        "config": {
+          "categories": [
+            { "dir": "C:/Games", "name": "Games" }
+          ],
+          "repos": [
+            { "category": "Tools", "owner": "o", "repo": "r", "type": "installer" }
+          ]
+        }
+      },
+      "name": "categories: undefined category on an app",
+      "sources": []
+    },
+    {
+      "error": { "message": "repos[0]: category \"\" is not defined in \"categories\"" },
+      "input": {
+        "config": {
+          "categories": [
+            { "dir": "C:/Games", "name": "Games" }
+          ],
+          "repos": [
+            { "category": "", "owner": "o", "repo": "r", "type": "installer" }
+          ]
+        }
+      },
+      "name": "categories: an empty-string category is an error",
+      "sources": []
+    },
+    {
+      "input": {
+        "config": {
+          "categories": [
+            { "dir": "C:/Games", "name": "Games" }
+          ],
+          "repos": [
+            { "category": null, "owner": "o", "repo": "r", "type": "installer" }
+          ]
+        }
+      },
+      "name": "categories: a null category is ignored",
+      "output": null,
+      "sources": []
+    },
+    {
+      "error": { "message": "repos[0]: category \"5\" is not defined in \"categories\"" },
+      "input": {
+        "config": {
+          "categories": [
+            { "dir": "C:/Games", "name": "Games" }
+          ],
+          "repos": [
+            { "category": 5, "owner": "o", "repo": "r", "type": "installer" }
+          ]
+        }
+      },
+      "name": "categories: a numeric category is an error",
+      "sources": []
+    },
+    {
+      "error": { "message": "config: \"categories\" must be an array" },
+      "input": {
+        "config": {
+          "categories": {},
+          "repos": []
+        }
+      },
+      "name": "categories: not an array",
+      "sources": []
+    },
+    {
+      "input": {
+        "config": { "categories": null, "repos": [] }
+      },
+      "name": "categories: null is accepted",
+      "output": null,
+      "sources": []
+    },
+    {
+      "error": { "message": "categories[0]: \"name\" is required" },
+      "input": {
+        "config": {
+          "categories": [
+            { "dir": "C:/x", "name": "   " }
+          ],
+          "repos": []
+        }
+      },
+      "name": "categories: blank name",
+      "sources": []
+    },
+    {
+      "error": { "message": "categories[0]: \"name\" is required" },
+      "input": {
+        "config": {
+          "categories": [
+            { "dir": "C:/x", "name": 5 }
+          ],
+          "repos": []
+        }
+      },
+      "name": "categories: numeric name",
+      "sources": []
+    },
+    {
+      "error": { "message": "category \"Games\" needs a folder (\"dir\")" },
+      "input": {
+        "config": {
+          "categories": [
+            { "dir": " ", "name": "Games" }
+          ],
+          "repos": []
+        }
+      },
+      "name": "categories: blank dir",
+      "sources": []
+    },
+    {
+      "error": { "message": "categories[0]: \"name\" is required" },
+      "input": {
+        "config": { "categories": [null], "repos": [] }
+      },
+      "name": "categories: null entry",
+      "sources": []
+    },
+    {
+      "error": { "message": "category \" games \" is defined twice" },
+      "input": {
+        "config": {
+          "categories": [
+            { "dir": "C:/a", "name": "Games" },
+            { "dir": "C:/b", "name": " games " }
+          ],
+          "repos": []
+        }
+      },
+      "name": "categories: duplicate names differing in spaces",
+      "sources": []
+    },
+    {
+      "input": {
+        "config": {
+          "categories": [
+            { "dir": "D:/Games/", "name": "Games" }
+          ],
+          "repos": [
+            { "category": "Games", "owner": "o", "repo": "r", "type": "portable" }
+          ]
+        }
+      },
+      "name": "categories: a category folder works without portableRoot",
+      "output": null,
+      "sources": []
+    },
+    {
+      "input": {
+        "config": {
+          "categories": [
+            { "dir": "C:/Games", "name": "Games" }
+          ],
+          "repos": [
+            {
+              "category": "Games",
+              "install": { "dir": "E:/Quake" },
+              "owner": "o",
+              "repo": "r",
+              "type": "portable"
+            }
+          ]
+        }
+      },
+      "name": "categories: explicit install.dir beats the category",
+      "output": null,
+      "sources": []
+    },
+    {
+      "error": { "message": "category \"Games\" needs a folder (\"dir\")" },
+      "input": {
+        "config": {
+          "categories": [
+            { "name": "Games" }
+          ],
+          "repos": [
+            { "owner": "", "repo": "r", "type": "wrong" }
+          ]
+        }
+      },
+      "name": "categories: validated before the repos, so a category error wins over a repo error",
+      "sources": []
+    },
+    {
+      "error": { "message": "repos[0]: category \"Nope\" is not defined in \"categories\"" },
+      "input": {
+        "config": {
+          "categories": [
+            { "dir": "C:/Games", "name": "Games" }
+          ],
+          "repos": [
+            { "category": "Nope", "owner": "o", "repo": "a", "type": "installer" },
+            { "owner": "o", "repo": "b", "type": "wrong" }
+          ]
+        }
+      },
+      "name": "categories: a category error on a repo is reported before type errors in later repos",
+      "sources": []
+    }
+  ],
+  "function": "core.validateCategories",
+  "notes": "Pure check, no mutation. output is null on success (the function returns nothing); an error carries the message.",
+  "source": "src/core.js",
+  "spec": {
+    "commit": "e91c02d232be844b01e99edc4f7f6cd07c21c01e",
+    "repo": "https://github.com/PlayingKarrde/git-updater"
+  }
+}

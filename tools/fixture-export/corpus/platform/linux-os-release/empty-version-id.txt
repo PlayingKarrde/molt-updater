@@ -1,0 +1,5 @@
+# comment
+OS_ID=wrong
+ID_LIKE=debian
+VERSION_ID=
+ID=ubuntu

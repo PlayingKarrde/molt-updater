@@ -1,0 +1,352 @@
+{
+  "cases": [
+    {
+      "input": {
+        "assets": ["payload.zip"],
+        "flavor": null,
+        "host": null,
+        "platform": "win32",
+        "repo": {
+          "asset": "payload.zip",
+          "install": { "dir": "/tmp/gu-runner-XXXXXX/widget" },
+          "owner": "acme",
+          "repo": "widget",
+          "type": "portable"
+        }
+      },
+      "name": "runner: a licence-agreement dmg is opened for the user to accept, not dead-ended [win32]",
+      "output": "payload.zip",
+      "sources": ["runner.test.js"]
+    },
+    {
+      "input": {
+        "assets": ["payload.zip"],
+        "flavor": null,
+        "host": null,
+        "platform": "darwin",
+        "repo": {
+          "asset": "payload.zip",
+          "install": { "dir": "/tmp/gu-runner-XXXXXX/widget" },
+          "owner": "acme",
+          "repo": "widget",
+          "type": "portable"
+        }
+      },
+      "name": "runner: a licence-agreement dmg is opened for the user to accept, not dead-ended [darwin]",
+      "output": "payload.zip",
+      "sources": ["runner.test.js"]
+    },
+    {
+      "input": {
+        "assets": ["payload.zip"],
+        "flavor": null,
+        "host": null,
+        "platform": "linux",
+        "repo": {
+          "asset": "payload.zip",
+          "install": { "dir": "/tmp/gu-runner-XXXXXX/widget" },
+          "owner": "acme",
+          "repo": "widget",
+          "type": "portable"
+        }
+      },
+      "name": "runner: a licence-agreement dmg is opened for the user to accept, not dead-ended [linux]",
+      "output": "payload.zip",
+      "sources": ["runner.test.js"]
+    },
+    {
+      "error": { "chooseAsset": true, "message": "no Windows installer asset in release. Assets: thing.bin" },
+      "input": {
+        "arch": "x64",
+        "assets": ["thing.bin"],
+        "flavor": null,
+        "host": null,
+        "platform": "win32",
+        "repo": { "owner": "o", "repo": "r", "type": "installer" }
+      },
+      "name": "check: an update with no usable download comes back flagged chooseAsset [win32/x64]",
+      "sources": ["assetchoice.test.js"]
+    },
+    {
+      "error": { "chooseAsset": true, "message": "no Windows installer asset in release. Assets: thing.bin" },
+      "input": {
+        "arch": "arm64",
+        "assets": ["thing.bin"],
+        "flavor": null,
+        "host": null,
+        "platform": "win32",
+        "repo": { "owner": "o", "repo": "r", "type": "installer" }
+      },
+      "name": "check: an update with no usable download comes back flagged chooseAsset [win32/arm64]",
+      "sources": ["assetchoice.test.js"]
+    },
+    {
+      "error": { "chooseAsset": true, "message": "no Windows installer asset in release. Assets: thing.bin" },
+      "input": {
+        "arch": "ia32",
+        "assets": ["thing.bin"],
+        "flavor": null,
+        "host": null,
+        "platform": "win32",
+        "repo": { "owner": "o", "repo": "r", "type": "installer" }
+      },
+      "name": "check: an update with no usable download comes back flagged chooseAsset [win32/ia32]",
+      "sources": ["assetchoice.test.js"]
+    },
+    {
+      "error": { "chooseAsset": true, "message": "no macOS installer asset in release. Assets: thing.bin" },
+      "input": {
+        "arch": "x64",
+        "assets": ["thing.bin"],
+        "flavor": null,
+        "host": null,
+        "platform": "darwin",
+        "repo": { "owner": "o", "repo": "r", "type": "installer" }
+      },
+      "name": "check: an update with no usable download comes back flagged chooseAsset [darwin/x64]",
+      "sources": ["assetchoice.test.js"]
+    },
+    {
+      "error": { "chooseAsset": true, "message": "no macOS installer asset in release. Assets: thing.bin" },
+      "input": {
+        "arch": "arm64",
+        "assets": ["thing.bin"],
+        "flavor": null,
+        "host": null,
+        "platform": "darwin",
+        "repo": { "owner": "o", "repo": "r", "type": "installer" }
+      },
+      "name": "check: an update with no usable download comes back flagged chooseAsset [darwin/arm64]",
+      "sources": ["assetchoice.test.js"]
+    },
+    {
+      "error": { "chooseAsset": true, "message": "no Linux installer asset in release. Assets: thing.bin" },
+      "input": {
+        "arch": "x64",
+        "assets": ["thing.bin"],
+        "flavor": null,
+        "host": null,
+        "platform": "linux",
+        "repo": { "owner": "o", "repo": "r", "type": "installer" }
+      },
+      "name": "check: an update with no usable download comes back flagged chooseAsset [linux/x64]",
+      "sources": ["assetchoice.test.js"]
+    },
+    {
+      "error": { "chooseAsset": true, "message": "no Linux installer asset in release. Assets: thing.bin" },
+      "input": {
+        "arch": "arm64",
+        "assets": ["thing.bin"],
+        "flavor": null,
+        "host": null,
+        "platform": "linux",
+        "repo": { "owner": "o", "repo": "r", "type": "installer" }
+      },
+      "name": "check: an update with no usable download comes back flagged chooseAsset [linux/arm64]",
+      "sources": ["assetchoice.test.js"]
+    },
+    {
+      "error": { "chooseAsset": true, "message": "no Linux installer asset in release. Assets: thing.bin" },
+      "input": {
+        "arch": "ia32",
+        "assets": ["thing.bin"],
+        "flavor": null,
+        "host": null,
+        "platform": "linux",
+        "repo": { "owner": "o", "repo": "r", "type": "installer" }
+      },
+      "name": "check: an update with no usable download comes back flagged chooseAsset [linux/ia32]",
+      "sources": ["assetchoice.test.js"]
+    },
+    {
+      "error": {
+        "chooseAsset": true,
+        "message": "no asset matched \"obs-*-noble.deb\". Available: OBS-Studio-32.2.2-Ubuntu-24.04-x86_64.deb, OBS-Studio-32.2.2-Ubuntu-26.04-x86_64.deb, OBS-Studio-32.2.2-Sources.tar.gz, OBS-Studio-32.2.2-Windows.zip, SHA256SUMS, OBS-Studio-32.2.2-Ubuntu-24.04-x86_64.deb.sha256"
+      },
+      "input": {
+        "assets": [
+          "OBS-Studio-32.2.2-Ubuntu-24.04-x86_64.deb",
+          "OBS-Studio-32.2.2-Ubuntu-26.04-x86_64.deb",
+          "OBS-Studio-32.2.2-Sources.tar.gz",
+          "OBS-Studio-32.2.2-Windows.zip",
+          "SHA256SUMS",
+          "OBS-Studio-32.2.2-Ubuntu-24.04-x86_64.deb.sha256"
+        ],
+        "flavor": null,
+        "host": null,
+        "platform": "linux",
+        "repo": { "asset": "obs-*-noble.deb", "type": "installer" }
+      },
+      "name": "resolve: a pattern that stopped matching asks for a choice [linux]",
+      "sources": ["assetchoice.test.js"]
+    },
+    {
+      "input": {
+        "assets": [
+          "OBS-Studio-32.2.2-Ubuntu-24.04-x86_64.deb",
+          "OBS-Studio-32.2.2-Ubuntu-26.04-x86_64.deb",
+          "OBS-Studio-32.2.2-Sources.tar.gz",
+          "OBS-Studio-32.2.2-Windows.zip",
+          "SHA256SUMS",
+          "OBS-Studio-32.2.2-Ubuntu-24.04-x86_64.deb.sha256"
+        ],
+        "flavor": null,
+        "host": { "id": "ubuntu", "versionId": "26.04" },
+        "platform": "linux",
+        "repo": { "asset": "OBS-Studio-*-Ubuntu-24.04-x86_64.deb", "type": "installer" }
+      },
+      "name": "resolve: a saved pattern wins over auto-pick [linux]",
+      "output": "OBS-Studio-32.2.2-Ubuntu-24.04-x86_64.deb",
+      "sources": ["assetchoice.test.js"]
+    },
+    {
+      "error": { "message": "this app only ships an installer — Edit the app and change its type to Installer" },
+      "input": {
+        "arch": "x64",
+        "assets": ["app_1.0_amd64.deb"],
+        "flavor": null,
+        "host": null,
+        "platform": "linux",
+        "repo": { "type": "portable" }
+      },
+      "name": "resolve: \"ships the other type\" keeps its own fix, not the chooser [linux/x64]",
+      "sources": ["assetchoice.test.js"]
+    },
+    {
+      "error": { "message": "this app only ships an installer — Edit the app and change its type to Installer" },
+      "input": {
+        "arch": "arm64",
+        "assets": ["app_1.0_amd64.deb"],
+        "flavor": null,
+        "host": null,
+        "platform": "linux",
+        "repo": { "type": "portable" }
+      },
+      "name": "resolve: \"ships the other type\" keeps its own fix, not the chooser [linux/arm64]",
+      "sources": ["assetchoice.test.js"]
+    },
+    {
+      "error": { "message": "this app only ships an installer — Edit the app and change its type to Installer" },
+      "input": {
+        "arch": "ia32",
+        "assets": ["app_1.0_amd64.deb"],
+        "flavor": null,
+        "host": null,
+        "platform": "linux",
+        "repo": { "type": "portable" }
+      },
+      "name": "resolve: \"ships the other type\" keeps its own fix, not the chooser [linux/ia32]",
+      "sources": ["assetchoice.test.js"]
+    },
+    {
+      "error": { "chooseAsset": true, "message": "no Linux portable asset in release. Assets: thing.bin" },
+      "input": {
+        "arch": "x64",
+        "assets": ["thing.bin"],
+        "flavor": null,
+        "host": null,
+        "platform": "linux",
+        "repo": { "type": "portable" }
+      },
+      "name": "resolve: nothing usable for this platform asks for a choice [linux/x64]",
+      "sources": ["assetchoice.test.js"]
+    },
+    {
+      "error": { "chooseAsset": true, "message": "no Linux portable asset in release. Assets: thing.bin" },
+      "input": {
+        "arch": "arm64",
+        "assets": ["thing.bin"],
+        "flavor": null,
+        "host": null,
+        "platform": "linux",
+        "repo": { "type": "portable" }
+      },
+      "name": "resolve: nothing usable for this platform asks for a choice [linux/arm64]",
+      "sources": ["assetchoice.test.js"]
+    },
+    {
+      "error": { "chooseAsset": true, "message": "no Linux portable asset in release. Assets: thing.bin" },
+      "input": {
+        "arch": "ia32",
+        "assets": ["thing.bin"],
+        "flavor": null,
+        "host": null,
+        "platform": "linux",
+        "repo": { "type": "portable" }
+      },
+      "name": "resolve: nothing usable for this platform asks for a choice [linux/ia32]",
+      "sources": ["assetchoice.test.js"]
+    },
+    {
+      "input": {
+        "assets": ["a-1.0-linux-x86_64.AppImage", "a-1.0-linux-aarch64.AppImage"],
+        "flavor": null,
+        "host": null,
+        "platform": "linux",
+        "repo": { "asset": "*-linux-x86_64.AppImage", "type": "portable" }
+      },
+      "name": "a repo with a saved pattern ignores type and arch",
+      "output": "a-1.0-linux-x86_64.AppImage"
+    },
+    {
+      "error": {
+        "chooseAsset": true,
+        "message": "pattern \"*.AppImage\" matched 2 assets (a-1.0-x86_64.AppImage, a-1.0-aarch64.AppImage); tighten it"
+      },
+      "input": {
+        "assets": ["a-1.0-x86_64.AppImage", "a-1.0-aarch64.AppImage"],
+        "flavor": null,
+        "host": null,
+        "platform": "linux",
+        "repo": { "asset": "*.AppImage", "type": "portable" }
+      },
+      "name": "a saved pattern matching two assets asks for a choice"
+    },
+    {
+      "input": {
+        "assets": ["a-1.2.3-setup.exe", "a-1.2.3.zip"],
+        "flavor": null,
+        "host": null,
+        "platform": "win32",
+        "repo": { "asset": "/setup\\.exe$/", "type": "installer" }
+      },
+      "name": "a saved regex pattern",
+      "output": "a-1.2.3-setup.exe"
+    },
+    {
+      "error": {
+        "chooseAsset": true,
+        "message": "Invalid regular expression: /(/: Unterminated group",
+        "messageIsEngineSpecific": true,
+        "type": "SyntaxError"
+      },
+      "input": {
+        "assets": ["a.exe"],
+        "flavor": null,
+        "host": null,
+        "platform": "win32",
+        "repo": { "asset": "/(/", "type": "installer" }
+      },
+      "name": "an invalid saved regex surfaces the regex error without chooseAsset"
+    },
+    {
+      "input": {
+        "arch": "x64",
+        "assets": ["a-linux-x64.tar.gz"],
+        "flavor": null,
+        "host": null,
+        "platform": "linux",
+        "repo": { "asset": "", "type": "portable" }
+      },
+      "name": "an empty saved pattern is falsy, so auto-pick runs",
+      "output": "a-linux-x64.tar.gz"
+    }
+  ],
+  "function": "core.resolveAsset",
+  "notes": "input: { repo: { type, asset? }, assets, flavor, platform, host, arch }. resolveAsset has NO arch parameter: it reads process.arch when repo.asset is absent, so the exporter overrides process.arch with `arch`. Ports must take arch explicitly. When repo.asset is set, arch is irrelevant and omitted. error.chooseAsset is the flag that offers the chooser.",
+  "source": "src/core.js",
+  "spec": {
+    "commit": "e91c02d232be844b01e99edc4f7f6cd07c21c01e",
+    "repo": "https://github.com/PlayingKarrde/git-updater"
+  }
+}

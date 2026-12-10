@@ -1,0 +1,679 @@
+{
+ "_doc": "Hand-written pickAsset probes for shapes no real release or test covers: tie-breaks, odd platform/arch values, empty and null lists, odd types. Each call is fully pinned.",
+ "pick": [
+  {
+   "name": "tie on score and length: the first asset wins",
+   "assets": [
+    "a-linux-x64.tar.gz",
+    "b-linux-x64.tar.gz"
+   ],
+   "type": "portable",
+   "arch": "x64",
+   "flavor": null,
+   "platform": "linux",
+   "host": null
+  },
+  {
+   "name": "tie on score: the SHORTER name wins even when listed second",
+   "assets": [
+    "tool-linux-x64-extra-long-name.tar.gz",
+    "tool-linux-x64.tar.gz"
+   ],
+   "type": "portable",
+   "arch": "x64",
+   "flavor": null,
+   "platform": "linux",
+   "host": null
+  },
+  {
+   "name": "empty asset list",
+   "assets": [],
+   "type": "portable",
+   "arch": "x64",
+   "flavor": null,
+   "platform": "linux",
+   "host": null
+  },
+  {
+   "name": "empty asset list, installer",
+   "assets": [],
+   "type": "installer",
+   "arch": "arm64",
+   "flavor": null,
+   "platform": "win32",
+   "host": null
+  },
+  {
+   "name": "null asset list",
+   "assets": null,
+   "type": "portable",
+   "arch": "x64",
+   "flavor": null,
+   "platform": "darwin",
+   "host": null
+  },
+  {
+   "name": "an unknown type is scored as portable",
+   "assets": [
+    "app-win-x64.zip",
+    "app-setup-x64.exe"
+   ],
+   "type": "weird",
+   "arch": "x64",
+   "flavor": null,
+   "platform": "win32",
+   "host": null
+  },
+  {
+   "name": "an unknown platform (freebsd) uses the Linux table",
+   "assets": [
+    "app-1.0-linux-x64.tar.gz",
+    "app-1.0-win-x64.zip"
+   ],
+   "type": "portable",
+   "arch": "x64",
+   "flavor": null,
+   "platform": "freebsd",
+   "host": null
+  },
+  {
+   "name": "an unknown platform (aix) uses the Linux table, installer",
+   "assets": [
+    "app_1.0_amd64.deb",
+    "app-1.0.x86_64.rpm"
+   ],
+   "type": "installer",
+   "arch": "x64",
+   "flavor": "rpm",
+   "platform": "aix",
+   "host": null
+  },
+  {
+   "name": "an unknown arch (riscv64) is treated like x64 on Linux",
+   "assets": [
+    "app-linux-x64.tar.gz",
+    "app-linux-arm64.tar.gz"
+   ],
+   "type": "portable",
+   "arch": "riscv64",
+   "flavor": null,
+   "platform": "linux",
+   "host": null
+  },
+  {
+   "name": "an unknown arch (arm) is treated like x64 on Windows",
+   "assets": [
+    "app-win-x64.zip",
+    "app-win-arm64.zip"
+   ],
+   "type": "portable",
+   "arch": "arm",
+   "flavor": null,
+   "platform": "win32",
+   "host": null
+  },
+  {
+   "name": "ia32 on macOS falls into the x64 branch",
+   "assets": [
+    "App-1.0-x64.dmg",
+    "App-1.0-arm64.dmg"
+   ],
+   "type": "portable",
+   "arch": "ia32",
+   "flavor": null,
+   "platform": "darwin",
+   "host": null
+  },
+  {
+   "name": "ia32 on Windows prefers the 32-bit build",
+   "assets": [
+    "app-win-x86.zip",
+    "app-win-x64.zip"
+   ],
+   "type": "portable",
+   "arch": "ia32",
+   "flavor": null,
+   "platform": "win32",
+   "host": null
+  },
+  {
+   "name": "ia32 on Linux rejects x64 and arm",
+   "assets": [
+    "app-linux-x86_64.tar.gz",
+    "app-linux-i686.tar.gz"
+   ],
+   "type": "portable",
+   "arch": "ia32",
+   "flavor": null,
+   "platform": "linux",
+   "host": null
+  },
+  {
+   "name": "flatpak flavour on Linux behaves like no flavour",
+   "assets": [
+    "app_1.0_amd64.deb",
+    "app-1.0.x86_64.rpm"
+   ],
+   "type": "installer",
+   "arch": "x64",
+   "flavor": "flatpak",
+   "platform": "linux",
+   "host": null
+  },
+  {
+   "name": "snap flavour on Linux behaves like no flavour",
+   "assets": [
+    "app-1.0.x86_64.rpm",
+    "app_1.0_amd64.deb"
+   ],
+   "type": "installer",
+   "arch": "x64",
+   "flavor": "snap",
+   "platform": "linux",
+   "host": null
+  },
+  {
+   "name": "a flavour is ignored for portable picks",
+   "assets": [
+    "app-win-x64.zip",
+    "app-win-x64.7z"
+   ],
+   "type": "portable",
+   "arch": "x64",
+   "flavor": "msi",
+   "platform": "win32",
+   "host": null
+  },
+  {
+   "name": "msi flavour penalises exe on Windows",
+   "assets": [
+    "setup-x64.exe",
+    "setup-x64.msi"
+   ],
+   "type": "installer",
+   "arch": "x64",
+   "flavor": "msi",
+   "platform": "win32",
+   "host": null
+  },
+  {
+   "name": "exe flavour penalises msi on Windows",
+   "assets": [
+    "setup-x64.exe",
+    "setup-x64.msi"
+   ],
+   "type": "installer",
+   "arch": "x64",
+   "flavor": "exe",
+   "platform": "win32",
+   "host": null
+  },
+  {
+   "name": "an unrecognised flavour on Windows is treated as msi/none",
+   "assets": [
+    "setup-x64.exe",
+    "setup-x64.msi"
+   ],
+   "type": "installer",
+   "arch": "x64",
+   "flavor": "app",
+   "platform": "win32",
+   "host": null
+  },
+  {
+   "name": "extension match is case-insensitive",
+   "assets": [
+    "APP-WIN-X64.ZIP",
+    "app-linux.tar.gz"
+   ],
+   "type": "portable",
+   "arch": "x64",
+   "flavor": null,
+   "platform": "win32",
+   "host": null
+  },
+  {
+   "name": "host with versionId but no id is ignored",
+   "assets": [
+    "a-Ubuntu-24.04.deb",
+    "a-Ubuntu-26.04.deb"
+   ],
+   "type": "installer",
+   "arch": "x64",
+   "flavor": null,
+   "platform": "linux",
+   "host": {
+    "id": "",
+    "versionId": "26.04"
+   }
+  },
+  {
+   "name": "host release is ignored on Windows and macOS",
+   "assets": [
+    "a-Ubuntu-24.04-win-x64.zip",
+    "b-Ubuntu-26.04-win-x64.zip"
+   ],
+   "type": "portable",
+   "arch": "x64",
+   "flavor": null,
+   "platform": "win32",
+   "host": {
+    "id": "ubuntu",
+    "versionId": "26.04"
+   }
+  },
+  {
+   "name": "host with a minor-less versionId",
+   "assets": [
+    "a-Ubuntu-24.04.deb",
+    "a-Ubuntu-26.04.deb"
+   ],
+   "type": "installer",
+   "arch": "x64",
+   "flavor": null,
+   "platform": "linux",
+   "host": {
+    "id": "ubuntu",
+    "versionId": "26"
+   }
+  },
+  {
+   "name": "host versionId that is not numeric",
+   "assets": [
+    "a-Ubuntu-24.04.deb",
+    "a-Ubuntu-26.04.deb"
+   ],
+   "type": "installer",
+   "arch": "x64",
+   "flavor": null,
+   "platform": "linux",
+   "host": {
+    "id": "ubuntu",
+    "versionId": "rolling"
+   }
+  },
+  {
+   "name": "a .zip needs a platform word on Linux (gnu)",
+   "assets": [
+    "tool-gnu-x64.zip",
+    "tool-x64.zip"
+   ],
+   "type": "portable",
+   "arch": "x64",
+   "flavor": null,
+   "platform": "linux",
+   "host": null
+  },
+  {
+   "name": "mac companion zip is kept on macOS",
+   "assets": [
+    "Foo-arm64.dmg",
+    "Foo-arm64.zip"
+   ],
+   "type": "portable",
+   "arch": "arm64",
+   "flavor": null,
+   "platform": "darwin",
+   "host": null
+  },
+  {
+   "name": "mac companion zip is dropped on Linux so the other zip-less asset wins",
+   "assets": [
+    "Foo-arm64.dmg",
+    "Foo-arm64.zip",
+    "foo-linux-arm64.tar.gz"
+   ],
+   "type": "portable",
+   "arch": "arm64",
+   "flavor": null,
+   "platform": "linux",
+   "host": null
+  },
+  {
+   "name": "mac companion zip stem match is case-insensitive",
+   "assets": [
+    "Foo-arm64.DMG",
+    "foo-ARM64.zip",
+    "foo-win-arm64.7z"
+   ],
+   "type": "portable",
+   "arch": "arm64",
+   "flavor": null,
+   "platform": "win32",
+   "host": null
+  },
+  {
+   "name": "debug symbols never win on Linux",
+   "assets": [
+    "a-linux-x64-dbsym.tar.gz",
+    "a-linux-x64-debuginfo.tar.gz",
+    "a-linux-x64.tar.gz"
+   ],
+   "type": "portable",
+   "arch": "x64",
+   "flavor": null,
+   "platform": "linux",
+   "host": null
+  },
+  {
+   "name": "darwin is a reject word on Windows even inside a longer name",
+   "assets": [
+    "app-darwin-x64.zip",
+    "app-x64.zip"
+   ],
+   "type": "portable",
+   "arch": "x64",
+   "flavor": null,
+   "platform": "win32",
+   "host": null
+  },
+  {
+   "name": "reject needs a separator: 'macro' is not 'mac'",
+   "assets": [
+    "app-macro-win-x64.zip"
+   ],
+   "type": "portable",
+   "arch": "x64",
+   "flavor": null,
+   "platform": "win32",
+   "host": null
+  },
+  {
+   "name": "installer and portable words both present",
+   "assets": [
+    "app-portable-setup-x64.exe"
+   ],
+   "type": "portable",
+   "arch": "x64",
+   "flavor": null,
+   "platform": "win32",
+   "host": null
+  },
+  {
+   "name": "name with spaces and parentheses (GitHub source archive style)",
+   "assets": [
+    "Source code (zip)",
+    "Source code (tar.gz)"
+   ],
+   "type": "portable",
+   "arch": "x64",
+   "flavor": null,
+   "platform": "linux",
+   "host": null
+  },
+  {
+   "name": "rpm flavour with only a .deb still picks the .deb",
+   "assets": [
+    "app_1.0_amd64.deb"
+   ],
+   "type": "installer",
+   "arch": "x64",
+   "flavor": "rpm",
+   "platform": "linux",
+   "host": null
+  },
+  {
+   "name": "deb flavour with only an .rpm still picks the .rpm",
+   "assets": [
+    "app-1.0.x86_64.rpm"
+   ],
+   "type": "installer",
+   "arch": "x64",
+   "flavor": "deb",
+   "platform": "linux",
+   "host": null
+  },
+  {
+   "name": "rpm flavour prefers the .rpm when both exist",
+   "assets": [
+    "app_1.0_amd64.deb",
+    "app-1.0.x86_64.rpm"
+   ],
+   "type": "installer",
+   "arch": "x64",
+   "flavor": "rpm",
+   "platform": "linux",
+   "host": null
+  },
+  {
+   "name": "deb flavour prefers the .deb when both exist",
+   "assets": [
+    "app_1.0_amd64.deb",
+    "app-1.0.x86_64.rpm"
+   ],
+   "type": "installer",
+   "arch": "x64",
+   "flavor": "deb",
+   "platform": "linux",
+   "host": null
+  }
+ ],
+ "patterns": [
+  "*",
+  "?",
+  "*.zip",
+  "*.ZIP",
+  "*-win-x64.zip",
+  "app-*-win-x64.zip",
+  "*linux*",
+  "*.tar.gz",
+  "*.tar.*",
+  "*.AppImage",
+  "*x86_64*.AppImage",
+  "*.deb",
+  "*_amd64.deb",
+  "*.rpm",
+  "*.dmg",
+  "*universal*",
+  "*portable*",
+  "*-setup*.exe",
+  "*Setup*",
+  "*.exe",
+  "*.msi",
+  "*-x64.msi",
+  "*.sha256",
+  "*.sig",
+  "app-?.?.?-linux.tar.gz",
+  "app-*",
+  "Source code*",
+  "/\\.deb$/",
+  "/x86_64.*\\.AppImage$/",
+  "/^(?!.*arm).*linux.*\\.tar\\.gz$/",
+  "/win/",
+  "/WIN/",
+  "/\\.(zip|7z)$/",
+  "/\\.zip$|\\.7z$/",
+  "/./",
+  "/^$/",
+  "//",
+  "/",
+  "/(/",
+  "*(*",
+  "a.b",
+  "a+b",
+  "a[b]",
+  "a{1}",
+  "a|b",
+  "^a$"
+ ],
+ "patternNames": [
+  "app-1.2.3-win-x64.zip",
+  "APP-1.2.3-WIN-X64.ZIP",
+  "app-1.2.3-linux.tar.gz",
+  "app-1.2.3-linux-x86_64.AppImage",
+  "app_1.2.3_amd64.deb",
+  "app-1.2.3.x86_64.rpm",
+  "app-1.2.3-universal.dmg",
+  "app-1.2.3-portable.exe",
+  "app-1.2.3-setup.exe",
+  "App Setup 1.2.3.exe",
+  "app-x64.msi",
+  "app-1.2.3.tar.gz.sha256",
+  "checksums.sig",
+  "a.b",
+  "aXb",
+  "a+b",
+  "a[b]",
+  "ab",
+  "a{1}",
+  "a|b",
+  "^a$",
+  "a",
+  "(",
+  "x(y)z",
+  "app-1.2.3",
+  "app-1-2-3-linux.tar.gz",
+  "Source code (zip)",
+  "Source code (tar.gz)",
+  "app-1.2.3-arm64.tar.gz",
+  "line\nbreak.zip",
+  "",
+  "ÄÖÜ.zip",
+  "app-1.2.3-win-x64.zip.blockmap"
+ ],
+ "patternFor": [
+  {
+   "name": "tool-v1.2.3-linux.tar.gz",
+   "tag": "v1.2.3"
+  },
+  {
+   "name": "tool-1.2.3-linux.tar.gz",
+   "tag": "v1.2.3"
+  },
+  {
+   "name": "tool-v1.2.3-linux.tar.gz",
+   "tag": "1.2.3"
+  },
+  {
+   "name": "tool-1.2.3-1.2.3.tar.gz",
+   "tag": "1.2.3"
+  },
+  {
+   "name": "TOOL-1.2.3.tar.gz",
+   "tag": "v1.2.3"
+  },
+  {
+   "name": "tool-V1.2.3.tar.gz",
+   "tag": "v1.2.3"
+  },
+  {
+   "name": "tool.tar.gz",
+   "tag": ""
+  },
+  {
+   "name": "tool.tar.gz",
+   "tag": null
+  },
+  {
+   "name": "tool-12.tar.gz",
+   "tag": "12"
+  },
+  {
+   "name": "tool-1.2.tar.gz",
+   "tag": "1.2"
+  },
+  {
+   "name": "tool-123.tar.gz",
+   "tag": "123"
+  },
+  {
+   "name": "tool-1.2.3+meta.tar.gz",
+   "tag": "1.2.3+meta"
+  },
+  {
+   "name": "Audacity-4.0.2-win-x64.zip",
+   "tag": "Audacity-4.0.2"
+  },
+  {
+   "name": "audacity-win-4.0.2-64bit.exe",
+   "tag": "Audacity-4.0.2"
+  },
+  {
+   "name": "qbittorrent_5.3.1_x64_setup.exe",
+   "tag": "release-5.3.1"
+  },
+  {
+   "name": "bitwarden-2026.11.0-x64.nsis.7z",
+   "tag": "desktop-v2026.11.0"
+  },
+  {
+   "name": "Godot_v4.8-stable_linux.x86_64.zip",
+   "tag": "4.8-stable"
+  },
+  {
+   "name": "OpenJDK21U-jdk_x64_linux_hotspot_21.0.13_2.tar.gz",
+   "tag": "jdk-21.0.13.1+2"
+  },
+  {
+   "name": "app-*.zip",
+   "tag": "1.0.0"
+  },
+  {
+   "name": "app-?.zip",
+   "tag": "1.0.0"
+  },
+  {
+   "name": "/weird/",
+   "tag": "1.0.0"
+  },
+  {
+   "name": "/",
+   "tag": "1.0.0"
+  },
+  {
+   "name": "a.b[1.0.0].zip",
+   "tag": "1.0.0"
+  },
+  {
+   "name": "tool-1.0.0.zip",
+   "tag": "1.0.0",
+   "names": [
+    "tool-1.0.0.zip"
+   ]
+  },
+  {
+   "name": "tool-1.0.0.zip",
+   "tag": "1.0.0",
+   "names": [
+    "tool-1.0.0.zip",
+    "tool-2.0.0.zip"
+   ]
+  },
+  {
+   "name": "tool-1.0.0.zip",
+   "tag": "1.0.0",
+   "names": []
+  },
+  {
+   "name": "tool-1.0.0.zip",
+   "tag": "1.0.0",
+   "names": [
+    "other.zip"
+   ]
+  },
+  {
+   "name": "tool-1.0.0-win.zip",
+   "tag": "1.0.0",
+   "names": [
+    "tool-1.0.0-win.zip",
+    "tool-1.0.0-linux.zip",
+    "tool-1.0.0-mac.zip"
+   ]
+  },
+  {
+   "name": "tool-1.0.0-1.0.0.zip",
+   "tag": "1.0.0",
+   "names": [
+    "tool-1.0.0-1.0.0.zip"
+   ]
+  },
+  {
+   "name": "Tool-1.0.0.zip",
+   "tag": "1.0.0",
+   "names": [
+    "tool-1.0.0.zip",
+    "Tool-1.0.0.zip"
+   ]
+  }
+ ]
+}

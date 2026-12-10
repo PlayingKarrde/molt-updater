@@ -1,0 +1,110 @@
+{
+  "cases": [
+    {
+      "input": {
+        "text": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<plist version=\"1.0\">\n<dict>\n  <key>CFBundleName</key>\n  <string>Example</string>\n  <key>CFBundleShortVersionString</key>\n  <string>3.4.5</string>\n  <key>CFBundleVersion</key>\n  <string>3405</string>\n</dict>\n</plist>"
+      },
+      "name": "test: mac: reads CFBundleShortVersionString from an XML Info.plist",
+      "output": "3.4.5",
+      "sources": ["platform.test.js"]
+    },
+    {
+      "input": { "text": "<dict></dict>" },
+      "name": "test: mac: falls back to CFBundleVersion when there is no short version",
+      "output": null,
+      "sources": ["platform.test.js"]
+    },
+    {
+      "input": { "text": "<dict><key>CFBundleVersion</key><string>2026.1</string></dict>" },
+      "name": "test: mac: falls back to CFBundleVersion when there is no short version #2",
+      "output": "2026.1",
+      "sources": ["platform.test.js"]
+    },
+    {
+      "input": {
+        "corpusFile": "corpus/platform/mac-plist/empty-short-falls-back.plist",
+        "text": "<plist version=\"1.0\"><dict>\n<key>CFBundleShortVersionString</key>\n<string></string>\n<key>CFBundleVersion</key>\n<string>  12.3  </string>\n</dict></plist>\n"
+      },
+      "name": "corpus: empty-short-falls-back",
+      "output": "12.3",
+      "sources": []
+    },
+    {
+      "input": { "corpusFile": "corpus/platform/mac-plist/empty.plist", "text": "" },
+      "name": "corpus: empty",
+      "output": null,
+      "sources": []
+    },
+    {
+      "input": {
+        "corpusFile": "corpus/platform/mac-plist/key-case-insensitive.plist",
+        "text": "<plist version=\"1.0\"><dict><key>cfbundleshortversionstring</key><string>5.6.7</string></dict></plist>\n"
+      },
+      "name": "corpus: key-case-insensitive",
+      "output": "5.6.7",
+      "sources": []
+    },
+    {
+      "input": {
+        "corpusFile": "corpus/platform/mac-plist/neither-key.plist",
+        "text": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<plist version=\"1.0\"><dict><key>CFBundleName</key><string>NoVersion</string></dict></plist>\n"
+      },
+      "name": "corpus: neither-key",
+      "output": null,
+      "sources": []
+    },
+    {
+      "input": {
+        "corpusFile": "corpus/platform/mac-plist/non-string-value.plist",
+        "text": "<plist version=\"1.0\"><dict><key>CFBundleShortVersionString</key><integer>5</integer><key>CFBundleVersion</key><string>6</string></dict></plist>\n"
+      },
+      "name": "corpus: non-string-value",
+      "output": "6",
+      "sources": []
+    },
+    {
+      "input": {
+        "corpusFile": "corpus/platform/mac-plist/only-bundle-version.plist",
+        "text": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<plist version=\"1.0\"><dict><key>CFBundleVersion</key><string>2026.1</string></dict></plist>\n"
+      },
+      "name": "corpus: only-bundle-version",
+      "output": "2026.1",
+      "sources": []
+    },
+    {
+      "input": {
+        "corpusFile": "corpus/platform/mac-plist/short-version-in-nested-dict.plist",
+        "text": "<plist version=\"1.0\"><dict><key>Nested</key><dict><key>CFBundleShortVersionString</key><string>9.9</string></dict><key>CFBundleShortVersionString</key><string>1.1</string></dict></plist>\n"
+      },
+      "name": "corpus: short-version-in-nested-dict",
+      "output": "9.9",
+      "sources": []
+    },
+    {
+      "input": {
+        "corpusFile": "corpus/platform/mac-plist/typical-short-and-build.plist",
+        "text": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<!DOCTYPE plist PUBLIC \"-//Apple//DTD PLIST 1.0//EN\" \"http://www.apple.com/DTDs/PropertyList-1.0.dtd\">\n<plist version=\"1.0\">\n<dict>\n\t<key>CFBundleDevelopmentRegion</key>\n\t<string>en</string>\n\t<key>CFBundleName</key>\n\t<string>zoom.us</string>\n\t<key>CFBundleShortVersionString</key>\n\t<string>7.1.5</string>\n\t<key>CFBundleVersion</key>\n\t<string>84650</string>\n</dict>\n</plist>\n"
+      },
+      "name": "corpus: typical-short-and-build",
+      "output": "7.1.5",
+      "sources": []
+    },
+    {
+      "input": {
+        "corpusFile": "corpus/platform/mac-plist/whitespace-short-version.plist",
+        "text": "<plist version=\"1.0\"><dict><key>CFBundleShortVersionString</key><string>   </string><key>CFBundleVersion</key><string>8</string></dict></plist>\n"
+      },
+      "name": "corpus: whitespace-short-version",
+      "output": "8",
+      "sources": []
+    }
+  ],
+  "emptyOutputs": "the input holds no row the parser accepts; the case name says what the input is",
+  "function": "platform/mac.parseInfoPlistXml",
+  "notes": "Reads CFBundleShortVersionString, else CFBundleVersion, from XML plist text with a regular expression (case-insensitive key, whitespace allowed between key and string). output: the trimmed string or null. Binary plists never reach this function.",
+  "source": "src/platform/mac.js",
+  "spec": {
+    "commit": "e91c02d232be844b01e99edc4f7f6cd07c21c01e",
+    "repo": "https://github.com/PlayingKarrde/git-updater"
+  }
+}

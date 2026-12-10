@@ -1,0 +1,14 @@
+{
+  "owner": "TeeJS",
+  "repo": "plezy",
+  "tag": "2.15.0",
+  "prerelease": false,
+  "assets": [
+    "plezy-android-arm64-v8a.apk",
+    "plezy-android-armeabi-v7a.apk",
+    "plezy-android-x86_64.apk",
+    "plezy-windows-arm64-portable.zip",
+    "plezy-windows-installer.exe",
+    "plezy-windows-x64-portable.zip"
+  ]
+}

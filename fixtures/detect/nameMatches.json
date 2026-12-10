@@ -1,0 +1,2183 @@
+{
+  "cases": [
+    {
+      "input": { "name": "---", "needle": "bedrock-panel", "platform": "win32" },
+      "name": "\"---\" ~ \"bedrock-panel\" [win32]",
+      "output": false,
+      "sources": ["detect.test.js"]
+    },
+    {
+      "input": { "name": "---", "needle": "bedrock-panel", "platform": "darwin" },
+      "name": "\"---\" ~ \"bedrock-panel\" [darwin]",
+      "output": false,
+      "sources": ["detect.test.js"]
+    },
+    {
+      "input": { "name": "---", "needle": "bedrock-panel", "platform": "linux" },
+      "name": "\"---\" ~ \"bedrock-panel\" [linux]",
+      "output": false,
+      "sources": ["detect.test.js"]
+    },
+    {
+      "input": { "name": "", "needle": "bedrock-panel", "platform": "win32" },
+      "name": "\"\" ~ \"bedrock-panel\" [win32]",
+      "output": false,
+      "sources": ["detect.test.js"]
+    },
+    {
+      "input": { "name": "", "needle": "bedrock-panel", "platform": "darwin" },
+      "name": "\"\" ~ \"bedrock-panel\" [darwin]",
+      "output": false,
+      "sources": ["detect.test.js"]
+    },
+    {
+      "input": { "name": "", "needle": "bedrock-panel", "platform": "linux" },
+      "name": "\"\" ~ \"bedrock-panel\" [linux]",
+      "output": false,
+      "sources": ["detect.test.js"]
+    },
+    {
+      "input": { "name": "7-Zip 26.02 (x64 edition)", "needle": "7zip", "platform": "win32" },
+      "name": "\"7-Zip 26.02 (x64 edition)\" ~ \"7zip\" [win32]",
+      "output": true,
+      "sources": ["detect.test.js"]
+    },
+    {
+      "input": { "name": "7-Zip 26.02 (x64 edition)", "needle": "7zip", "platform": "darwin" },
+      "name": "\"7-Zip 26.02 (x64 edition)\" ~ \"7zip\" [darwin]",
+      "output": true,
+      "sources": ["detect.test.js"]
+    },
+    {
+      "input": { "name": "7-Zip 26.02 (x64 edition)", "needle": "7zip", "platform": "linux" },
+      "name": "\"7-Zip 26.02 (x64 edition)\" ~ \"7zip\" [linux]",
+      "output": true,
+      "sources": ["detect.test.js"]
+    },
+    {
+      "input": { "name": "7zip", "needle": "7zip", "platform": "win32" },
+      "name": "\"7zip\" ~ \"7zip\" [win32]",
+      "output": true,
+      "sources": ["detect.test.js"]
+    },
+    {
+      "input": { "name": "7zip", "needle": "7zip", "platform": "darwin" },
+      "name": "\"7zip\" ~ \"7zip\" [darwin]",
+      "output": true,
+      "sources": ["detect.test.js"]
+    },
+    {
+      "input": { "name": "7zip", "needle": "7zip", "platform": "linux" },
+      "name": "\"7zip\" ~ \"7zip\" [linux]",
+      "output": true,
+      "sources": ["detect.test.js"]
+    },
+    {
+      "input": { "name": "act", "needle": "act", "platform": "win32" },
+      "name": "\"act\" ~ \"act\" [win32]",
+      "output": true,
+      "sources": ["detect.test.js"]
+    },
+    {
+      "input": { "name": "act", "needle": "act", "platform": "darwin" },
+      "name": "\"act\" ~ \"act\" [darwin]",
+      "output": true,
+      "sources": ["detect.test.js"]
+    },
+    {
+      "input": { "name": "act", "needle": "act", "platform": "linux" },
+      "name": "\"act\" ~ \"act\" [linux]",
+      "output": true,
+      "sources": ["detect.test.js"]
+    },
+    {
+      "input": { "name": "at", "needle": "catalina", "platform": "win32" },
+      "name": "\"at\" ~ \"catalina\" [win32]",
+      "output": false,
+      "sources": ["detect.test.js"]
+    },
+    {
+      "input": { "name": "at", "needle": "catalina", "platform": "darwin" },
+      "name": "\"at\" ~ \"catalina\" [darwin]",
+      "output": false,
+      "sources": ["detect.test.js"]
+    },
+    {
+      "input": { "name": "at", "needle": "catalina", "platform": "linux" },
+      "name": "\"at\" ~ \"catalina\" [linux]",
+      "output": false,
+      "sources": ["detect.test.js"]
+    },
+    {
+      "input": { "name": "bc", "needle": "libbcrypt", "platform": "win32" },
+      "name": "\"bc\" ~ \"libbcrypt\" [win32]",
+      "output": false,
+      "sources": ["detect.test.js"]
+    },
+    {
+      "input": { "name": "bc", "needle": "libbcrypt", "platform": "darwin" },
+      "name": "\"bc\" ~ \"libbcrypt\" [darwin]",
+      "output": false,
+      "sources": ["detect.test.js"]
+    },
+    {
+      "input": { "name": "bc", "needle": "libbcrypt", "platform": "linux" },
+      "name": "\"bc\" ~ \"libbcrypt\" [linux]",
+      "output": false,
+      "sources": ["detect.test.js"]
+    },
+    {
+      "input": { "name": "bedrock-panel", "needle": "bedrock-panel", "platform": "win32" },
+      "name": "\"bedrock-panel\" ~ \"bedrock-panel\" [win32]",
+      "output": true,
+      "sources": ["detect.test.js"]
+    },
+    {
+      "input": { "name": "bedrock-panel", "needle": "bedrock-panel", "platform": "darwin" },
+      "name": "\"bedrock-panel\" ~ \"bedrock-panel\" [darwin]",
+      "output": true,
+      "sources": ["detect.test.js"]
+    },
+    {
+      "input": { "name": "bedrock-panel", "needle": "bedrock-panel", "platform": "linux" },
+      "name": "\"bedrock-panel\" ~ \"bedrock-panel\" [linux]",
+      "output": true,
+      "sources": ["detect.test.js"]
+    },
+    {
+      "input": { "name": "bedrock-panel", "platform": "win32" },
+      "name": "\"bedrock-panel\" ~ undefined [win32]",
+      "output": false,
+      "sources": ["detect.test.js"]
+    },
+    {
+      "input": { "name": "bedrock-panel", "platform": "darwin" },
+      "name": "\"bedrock-panel\" ~ undefined [darwin]",
+      "output": false,
+      "sources": ["detect.test.js"]
+    },
+    {
+      "input": { "name": "bedrock-panel", "platform": "linux" },
+      "name": "\"bedrock-panel\" ~ undefined [linux]",
+      "output": false,
+      "sources": ["detect.test.js"]
+    },
+    {
+      "input": { "name": "brave-studio", "needle": "obs-studio", "platform": "win32" },
+      "name": "\"brave-studio\" ~ \"obs-studio\" [win32]",
+      "output": false,
+      "sources": ["detect.test.js"]
+    },
+    {
+      "input": { "name": "brave-studio", "needle": "obs-studio", "platform": "darwin" },
+      "name": "\"brave-studio\" ~ \"obs-studio\" [darwin]",
+      "output": false,
+      "sources": ["detect.test.js"]
+    },
+    {
+      "input": { "name": "brave-studio", "needle": "obs-studio", "platform": "linux" },
+      "name": "\"brave-studio\" ~ \"obs-studio\" [linux]",
+      "output": false,
+      "sources": ["detect.test.js"]
+    },
+    {
+      "input": { "name": "Brave", "needle": "brave-browser", "platform": "win32" },
+      "name": "\"Brave\" ~ \"brave-browser\" [win32]",
+      "output": true,
+      "sources": ["detect.test.js"]
+    },
+    {
+      "input": { "name": "Brave", "needle": "brave-browser", "platform": "darwin" },
+      "name": "\"Brave\" ~ \"brave-browser\" [darwin]",
+      "output": true,
+      "sources": ["detect.test.js"]
+    },
+    {
+      "input": { "name": "Brave", "needle": "brave-browser", "platform": "linux" },
+      "name": "\"Brave\" ~ \"brave-browser\" [linux]",
+      "output": false,
+      "sources": ["detect.test.js"]
+    },
+    {
+      "input": { "name": "Claude.app", "needle": "claude", "platform": "win32" },
+      "name": "\"Claude.app\" ~ \"claude\" [win32]",
+      "output": true,
+      "sources": ["detect.test.js"]
+    },
+    {
+      "input": { "name": "Claude.app", "needle": "claude", "platform": "darwin" },
+      "name": "\"Claude.app\" ~ \"claude\" [darwin]",
+      "output": true,
+      "sources": ["detect.test.js"]
+    },
+    {
+      "input": { "name": "Claude.app", "needle": "claude", "platform": "linux" },
+      "name": "\"Claude.app\" ~ \"claude\" [linux]",
+      "output": true,
+      "sources": ["detect.test.js"]
+    },
+    {
+      "input": { "name": "code", "needle": "vscode-insiders", "platform": "win32" },
+      "name": "\"code\" ~ \"vscode-insiders\" [win32]",
+      "output": false,
+      "sources": ["detect.test.js"]
+    },
+    {
+      "input": { "name": "code", "needle": "vscode-insiders", "platform": "darwin" },
+      "name": "\"code\" ~ \"vscode-insiders\" [darwin]",
+      "output": false,
+      "sources": ["detect.test.js"]
+    },
+    {
+      "input": { "name": "code", "needle": "vscode-insiders", "platform": "linux" },
+      "name": "\"code\" ~ \"vscode-insiders\" [linux]",
+      "output": false,
+      "sources": ["detect.test.js"]
+    },
+    {
+      "input": { "name": "e", "needle": "ed", "platform": "win32" },
+      "name": "\"e\" ~ \"ed\" [win32]",
+      "output": false,
+      "sources": ["detect.test.js"]
+    },
+    {
+      "input": { "name": "e", "needle": "ed", "platform": "darwin" },
+      "name": "\"e\" ~ \"ed\" [darwin]",
+      "output": false,
+      "sources": ["detect.test.js"]
+    },
+    {
+      "input": { "name": "e", "needle": "ed", "platform": "linux" },
+      "name": "\"e\" ~ \"ed\" [linux]",
+      "output": false,
+      "sources": ["detect.test.js"]
+    },
+    {
+      "input": { "name": "ed", "needle": "bedrock-panel", "platform": "win32" },
+      "name": "\"ed\" ~ \"bedrock-panel\" [win32]",
+      "output": false,
+      "sources": ["detect.test.js"]
+    },
+    {
+      "input": { "name": "ed", "needle": "bedrock-panel", "platform": "darwin" },
+      "name": "\"ed\" ~ \"bedrock-panel\" [darwin]",
+      "output": false,
+      "sources": ["detect.test.js"]
+    },
+    {
+      "input": { "name": "ed", "needle": "bedrock-panel", "platform": "linux" },
+      "name": "\"ed\" ~ \"bedrock-panel\" [linux]",
+      "output": false,
+      "sources": ["detect.test.js"]
+    },
+    {
+      "input": { "name": "Git version 2.53.0", "needle": "git", "platform": "win32" },
+      "name": "\"Git version 2.53.0\" ~ \"git\" [win32]",
+      "output": true,
+      "sources": ["detect.test.js"]
+    },
+    {
+      "input": { "name": "Git version 2.53.0", "needle": "git", "platform": "darwin" },
+      "name": "\"Git version 2.53.0\" ~ \"git\" [darwin]",
+      "output": true,
+      "sources": ["detect.test.js"]
+    },
+    {
+      "input": { "name": "Git version 2.53.0", "needle": "git", "platform": "linux" },
+      "name": "\"Git version 2.53.0\" ~ \"git\" [linux]",
+      "output": true,
+      "sources": ["detect.test.js"]
+    },
+    {
+      "input": { "name": "git", "needle": "git-updater", "platform": "win32" },
+      "name": "\"git\" ~ \"git-updater\" [win32]",
+      "output": true,
+      "sources": ["detect.test.js"]
+    },
+    {
+      "input": { "name": "git", "needle": "git-updater", "platform": "darwin" },
+      "name": "\"git\" ~ \"git-updater\" [darwin]",
+      "output": true,
+      "sources": ["detect.test.js"]
+    },
+    {
+      "input": { "name": "git", "needle": "git-updater", "platform": "linux" },
+      "name": "\"git\" ~ \"git-updater\" [linux]",
+      "output": false,
+      "sources": ["detect.test.js"]
+    },
+    {
+      "input": { "name": "iw", "needle": "kiwix", "platform": "win32" },
+      "name": "\"iw\" ~ \"kiwix\" [win32]",
+      "output": false,
+      "sources": ["detect.test.js"]
+    },
+    {
+      "input": { "name": "iw", "needle": "kiwix", "platform": "darwin" },
+      "name": "\"iw\" ~ \"kiwix\" [darwin]",
+      "output": false,
+      "sources": ["detect.test.js"]
+    },
+    {
+      "input": { "name": "iw", "needle": "kiwix", "platform": "linux" },
+      "name": "\"iw\" ~ \"kiwix\" [linux]",
+      "output": false,
+      "sources": ["detect.test.js"]
+    },
+    {
+      "input": { "name": "joplin-desktop", "needle": "joplin", "platform": "win32" },
+      "name": "\"joplin-desktop\" ~ \"joplin\" [win32]",
+      "output": true,
+      "sources": ["detect.test.js"]
+    },
+    {
+      "input": { "name": "joplin-desktop", "needle": "joplin", "platform": "darwin" },
+      "name": "\"joplin-desktop\" ~ \"joplin\" [darwin]",
+      "output": true,
+      "sources": ["detect.test.js"]
+    },
+    {
+      "input": { "name": "joplin-desktop", "needle": "joplin", "platform": "linux" },
+      "name": "\"joplin-desktop\" ~ \"joplin\" [linux]",
+      "output": true,
+      "sources": ["detect.test.js"]
+    },
+    {
+      "input": { "name": "libtesseract5", "needle": "tesseract", "platform": "win32" },
+      "name": "\"libtesseract5\" ~ \"tesseract\" [win32]",
+      "output": false,
+      "sources": ["detect.test.js"]
+    },
+    {
+      "input": { "name": "libtesseract5", "needle": "tesseract", "platform": "darwin" },
+      "name": "\"libtesseract5\" ~ \"tesseract\" [darwin]",
+      "output": false,
+      "sources": ["detect.test.js"]
+    },
+    {
+      "input": { "name": "libtesseract5", "needle": "tesseract", "platform": "linux" },
+      "name": "\"libtesseract5\" ~ \"tesseract\" [linux]",
+      "output": false,
+      "sources": ["detect.test.js"]
+    },
+    {
+      "input": { "name": "Mozilla Firefox", "needle": "firefox", "platform": "win32" },
+      "name": "\"Mozilla Firefox\" ~ \"firefox\" [win32]",
+      "output": true,
+      "sources": ["detect.test.js"]
+    },
+    {
+      "input": { "name": "Mozilla Firefox", "needle": "firefox", "platform": "darwin" },
+      "name": "\"Mozilla Firefox\" ~ \"firefox\" [darwin]",
+      "output": true,
+      "sources": ["detect.test.js"]
+    },
+    {
+      "input": { "name": "Mozilla Firefox", "needle": "firefox", "platform": "linux" },
+      "name": "\"Mozilla Firefox\" ~ \"firefox\" [linux]",
+      "output": true,
+      "sources": ["detect.test.js"]
+    },
+    {
+      "input": { "name": "Notepad++", "needle": "notepad-plus-plus", "platform": "win32" },
+      "name": "\"Notepad++\" ~ \"notepad-plus-plus\" [win32]",
+      "output": true,
+      "sources": ["detect.test.js"]
+    },
+    {
+      "input": { "name": "Notepad++", "needle": "notepad-plus-plus", "platform": "darwin" },
+      "name": "\"Notepad++\" ~ \"notepad-plus-plus\" [darwin]",
+      "output": true,
+      "sources": ["detect.test.js"]
+    },
+    {
+      "input": { "name": "Notepad++", "needle": "notepad-plus-plus", "platform": "linux" },
+      "name": "\"Notepad++\" ~ \"notepad-plus-plus\" [linux]",
+      "output": false,
+      "sources": ["detect.test.js"]
+    },
+    {
+      "input": { "name": "OBS Studio.app", "needle": "obs-studio", "platform": "win32" },
+      "name": "\"OBS Studio.app\" ~ \"obs-studio\" [win32]",
+      "output": true,
+      "sources": ["detect.test.js"]
+    },
+    {
+      "input": { "name": "OBS Studio.app", "needle": "obs-studio", "platform": "darwin" },
+      "name": "\"OBS Studio.app\" ~ \"obs-studio\" [darwin]",
+      "output": true,
+      "sources": ["detect.test.js"]
+    },
+    {
+      "input": { "name": "OBS Studio.app", "needle": "obs-studio", "platform": "linux" },
+      "name": "\"OBS Studio.app\" ~ \"obs-studio\" [linux]",
+      "output": true,
+      "sources": ["detect.test.js"]
+    },
+    {
+      "input": { "name": "OBS Studio", "needle": "obs-studio-portable", "platform": "win32" },
+      "name": "\"OBS Studio\" ~ \"obs-studio-portable\" [win32]",
+      "output": true,
+      "sources": ["detect.test.js"]
+    },
+    {
+      "input": { "name": "OBS Studio", "needle": "obs-studio-portable", "platform": "darwin" },
+      "name": "\"OBS Studio\" ~ \"obs-studio-portable\" [darwin]",
+      "output": true,
+      "sources": ["detect.test.js"]
+    },
+    {
+      "input": { "name": "OBS Studio", "needle": "obs-studio-portable", "platform": "linux" },
+      "name": "\"OBS Studio\" ~ \"obs-studio-portable\" [linux]",
+      "output": false,
+      "sources": ["detect.test.js"]
+    },
+    {
+      "input": { "name": "OBS Studio", "needle": "obs-studio", "platform": "win32" },
+      "name": "\"OBS Studio\" ~ \"obs-studio\" [win32]",
+      "output": true,
+      "sources": ["detect.test.js"]
+    },
+    {
+      "input": { "name": "OBS Studio", "needle": "obs-studio", "platform": "darwin" },
+      "name": "\"OBS Studio\" ~ \"obs-studio\" [darwin]",
+      "output": true,
+      "sources": ["detect.test.js"]
+    },
+    {
+      "input": { "name": "OBS Studio", "needle": "obs-studio", "platform": "linux" },
+      "name": "\"OBS Studio\" ~ \"obs-studio\" [linux]",
+      "output": true,
+      "sources": ["detect.test.js"]
+    },
+    {
+      "input": { "name": "obs-studio-32.2.2", "needle": "obs-studio", "platform": "win32" },
+      "name": "\"obs-studio-32.2.2\" ~ \"obs-studio\" [win32]",
+      "output": true,
+      "sources": ["detect.test.js"]
+    },
+    {
+      "input": { "name": "obs-studio-32.2.2", "needle": "obs-studio", "platform": "darwin" },
+      "name": "\"obs-studio-32.2.2\" ~ \"obs-studio\" [darwin]",
+      "output": true,
+      "sources": ["detect.test.js"]
+    },
+    {
+      "input": { "name": "obs-studio-32.2.2", "needle": "obs-studio", "platform": "linux" },
+      "name": "\"obs-studio-32.2.2\" ~ \"obs-studio\" [linux]",
+      "output": true,
+      "sources": ["detect.test.js"]
+    },
+    {
+      "input": { "name": "obs-studio", "needle": "obs-studio", "platform": "win32" },
+      "name": "\"obs-studio\" ~ \"obs-studio\" [win32]",
+      "output": true,
+      "sources": ["detect.test.js"]
+    },
+    {
+      "input": { "name": "obs-studio", "needle": "obs-studio", "platform": "darwin" },
+      "name": "\"obs-studio\" ~ \"obs-studio\" [darwin]",
+      "output": true,
+      "sources": ["detect.test.js"]
+    },
+    {
+      "input": { "name": "obs-studio", "needle": "obs-studio", "platform": "linux" },
+      "name": "\"obs-studio\" ~ \"obs-studio\" [linux]",
+      "output": true,
+      "sources": ["detect.test.js"]
+    },
+    {
+      "input": { "name": "obs-tools-studio", "needle": "obs-studio", "platform": "win32" },
+      "name": "\"obs-tools-studio\" ~ \"obs-studio\" [win32]",
+      "output": false,
+      "sources": ["detect.test.js"]
+    },
+    {
+      "input": { "name": "obs-tools-studio", "needle": "obs-studio", "platform": "darwin" },
+      "name": "\"obs-tools-studio\" ~ \"obs-studio\" [darwin]",
+      "output": false,
+      "sources": ["detect.test.js"]
+    },
+    {
+      "input": { "name": "obs-tools-studio", "needle": "obs-studio", "platform": "linux" },
+      "name": "\"obs-tools-studio\" ~ \"obs-studio\" [linux]",
+      "output": false,
+      "sources": ["detect.test.js"]
+    },
+    {
+      "input": { "name": "uv", "needle": "uv", "platform": "win32" },
+      "name": "\"uv\" ~ \"uv\" [win32]",
+      "output": true,
+      "sources": ["detect.test.js"]
+    },
+    {
+      "input": { "name": "uv", "needle": "uv", "platform": "darwin" },
+      "name": "\"uv\" ~ \"uv\" [darwin]",
+      "output": true,
+      "sources": ["detect.test.js"]
+    },
+    {
+      "input": { "name": "uv", "needle": "uv", "platform": "linux" },
+      "name": "\"uv\" ~ \"uv\" [linux]",
+      "output": true,
+      "sources": ["detect.test.js"]
+    },
+    {
+      "input": { "name": null, "needle": "bedrock-panel", "platform": "win32" },
+      "name": "null ~ \"bedrock-panel\" [win32]",
+      "output": false,
+      "sources": ["detect.test.js"]
+    },
+    {
+      "input": { "name": null, "needle": "bedrock-panel", "platform": "darwin" },
+      "name": "null ~ \"bedrock-panel\" [darwin]",
+      "output": false,
+      "sources": ["detect.test.js"]
+    },
+    {
+      "input": { "name": null, "needle": "bedrock-panel", "platform": "linux" },
+      "name": "null ~ \"bedrock-panel\" [linux]",
+      "output": false,
+      "sources": ["detect.test.js"]
+    },
+    {
+      "input": { "name": "notepad++.exe", "needle": "notepad-plus-plus", "platform": "win32" },
+      "name": "\"notepad++.exe\" ~ \"notepad-plus-plus\" [win32]",
+      "output": true,
+      "sources": []
+    },
+    {
+      "input": { "name": "notepad++.exe", "needle": "notepad-plus-plus", "platform": "darwin" },
+      "name": "\"notepad++.exe\" ~ \"notepad-plus-plus\" [darwin]",
+      "output": true,
+      "sources": []
+    },
+    {
+      "input": { "name": "notepad++.exe", "needle": "notepad-plus-plus", "platform": "linux" },
+      "name": "\"notepad++.exe\" ~ \"notepad-plus-plus\" [linux]",
+      "output": false,
+      "sources": []
+    },
+    {
+      "input": { "name": "ShareX.exe", "needle": "ShareX", "platform": "win32" },
+      "name": "\"ShareX.exe\" ~ \"ShareX\" [win32]",
+      "output": true,
+      "sources": []
+    },
+    {
+      "input": { "name": "ShareX.exe", "needle": "ShareX", "platform": "darwin" },
+      "name": "\"ShareX.exe\" ~ \"ShareX\" [darwin]",
+      "output": true,
+      "sources": []
+    },
+    {
+      "input": { "name": "ShareX.exe", "needle": "ShareX", "platform": "linux" },
+      "name": "\"ShareX.exe\" ~ \"ShareX\" [linux]",
+      "output": true,
+      "sources": []
+    },
+    {
+      "input": { "name": "sharex", "needle": "ShareX", "platform": "win32" },
+      "name": "\"sharex\" ~ \"ShareX\" [win32]",
+      "output": true,
+      "sources": []
+    },
+    {
+      "input": { "name": "sharex", "needle": "ShareX", "platform": "darwin" },
+      "name": "\"sharex\" ~ \"ShareX\" [darwin]",
+      "output": true,
+      "sources": []
+    },
+    {
+      "input": { "name": "sharex", "needle": "ShareX", "platform": "linux" },
+      "name": "\"sharex\" ~ \"ShareX\" [linux]",
+      "output": true,
+      "sources": []
+    },
+    {
+      "input": { "name": "SHAREX.APP", "needle": "sharex", "platform": "win32" },
+      "name": "\"SHAREX.APP\" ~ \"sharex\" [win32]",
+      "output": true,
+      "sources": []
+    },
+    {
+      "input": { "name": "SHAREX.APP", "needle": "sharex", "platform": "darwin" },
+      "name": "\"SHAREX.APP\" ~ \"sharex\" [darwin]",
+      "output": true,
+      "sources": []
+    },
+    {
+      "input": { "name": "SHAREX.APP", "needle": "sharex", "platform": "linux" },
+      "name": "\"SHAREX.APP\" ~ \"sharex\" [linux]",
+      "output": true,
+      "sources": []
+    },
+    {
+      "input": { "name": "Visual Studio Code", "needle": "vscode", "platform": "win32" },
+      "name": "\"Visual Studio Code\" ~ \"vscode\" [win32]",
+      "output": false,
+      "sources": []
+    },
+    {
+      "input": { "name": "Visual Studio Code", "needle": "vscode", "platform": "darwin" },
+      "name": "\"Visual Studio Code\" ~ \"vscode\" [darwin]",
+      "output": false,
+      "sources": []
+    },
+    {
+      "input": { "name": "Visual Studio Code", "needle": "vscode", "platform": "linux" },
+      "name": "\"Visual Studio Code\" ~ \"vscode\" [linux]",
+      "output": false,
+      "sources": []
+    },
+    {
+      "input": { "name": "Code", "needle": "vscode", "platform": "win32" },
+      "name": "\"Code\" ~ \"vscode\" [win32]",
+      "output": false,
+      "sources": []
+    },
+    {
+      "input": { "name": "Code", "needle": "vscode", "platform": "darwin" },
+      "name": "\"Code\" ~ \"vscode\" [darwin]",
+      "output": false,
+      "sources": []
+    },
+    {
+      "input": { "name": "Code", "needle": "vscode", "platform": "linux" },
+      "name": "\"Code\" ~ \"vscode\" [linux]",
+      "output": false,
+      "sources": []
+    },
+    {
+      "input": { "name": "Microsoft Visual Studio Code", "needle": "code", "platform": "win32" },
+      "name": "\"Microsoft Visual Studio Code\" ~ \"code\" [win32]",
+      "output": true,
+      "sources": []
+    },
+    {
+      "input": { "name": "Microsoft Visual Studio Code", "needle": "code", "platform": "darwin" },
+      "name": "\"Microsoft Visual Studio Code\" ~ \"code\" [darwin]",
+      "output": true,
+      "sources": []
+    },
+    {
+      "input": { "name": "Microsoft Visual Studio Code", "needle": "code", "platform": "linux" },
+      "name": "\"Microsoft Visual Studio Code\" ~ \"code\" [linux]",
+      "output": true,
+      "sources": []
+    },
+    {
+      "input": { "name": "PowerToys (Preview)", "needle": "PowerToys", "platform": "win32" },
+      "name": "\"PowerToys (Preview)\" ~ \"PowerToys\" [win32]",
+      "output": true,
+      "sources": []
+    },
+    {
+      "input": { "name": "PowerToys (Preview)", "needle": "PowerToys", "platform": "darwin" },
+      "name": "\"PowerToys (Preview)\" ~ \"PowerToys\" [darwin]",
+      "output": true,
+      "sources": []
+    },
+    {
+      "input": { "name": "PowerToys (Preview)", "needle": "PowerToys", "platform": "linux" },
+      "name": "\"PowerToys (Preview)\" ~ \"PowerToys\" [linux]",
+      "output": true,
+      "sources": []
+    },
+    {
+      "input": { "name": "Paint.NET", "needle": "paintdotnet", "platform": "win32" },
+      "name": "\"Paint.NET\" ~ \"paintdotnet\" [win32]",
+      "output": false,
+      "sources": []
+    },
+    {
+      "input": { "name": "Paint.NET", "needle": "paintdotnet", "platform": "darwin" },
+      "name": "\"Paint.NET\" ~ \"paintdotnet\" [darwin]",
+      "output": false,
+      "sources": []
+    },
+    {
+      "input": { "name": "Paint.NET", "needle": "paintdotnet", "platform": "linux" },
+      "name": "\"Paint.NET\" ~ \"paintdotnet\" [linux]",
+      "output": false,
+      "sources": []
+    },
+    {
+      "input": { "name": "paint.net", "needle": "paint-net", "platform": "win32" },
+      "name": "\"paint.net\" ~ \"paint-net\" [win32]",
+      "output": true,
+      "sources": []
+    },
+    {
+      "input": { "name": "paint.net", "needle": "paint-net", "platform": "darwin" },
+      "name": "\"paint.net\" ~ \"paint-net\" [darwin]",
+      "output": true,
+      "sources": []
+    },
+    {
+      "input": { "name": "paint.net", "needle": "paint-net", "platform": "linux" },
+      "name": "\"paint.net\" ~ \"paint-net\" [linux]",
+      "output": true,
+      "sources": []
+    },
+    {
+      "input": {
+        "name": "Eclipse Temurin JRE with Hotspot 21.0.5+11 (x64)",
+        "needle": "temurin21-binaries",
+        "platform": "win32"
+      },
+      "name": "\"Eclipse Temurin JRE with Hotspot 21.0.5+11 (x64)\" ~ \"temurin21-binaries\" [win32]",
+      "output": false,
+      "sources": []
+    },
+    {
+      "input": {
+        "name": "Eclipse Temurin JRE with Hotspot 21.0.5+11 (x64)",
+        "needle": "temurin21-binaries",
+        "platform": "darwin"
+      },
+      "name": "\"Eclipse Temurin JRE with Hotspot 21.0.5+11 (x64)\" ~ \"temurin21-binaries\" [darwin]",
+      "output": false,
+      "sources": []
+    },
+    {
+      "input": {
+        "name": "Eclipse Temurin JRE with Hotspot 21.0.5+11 (x64)",
+        "needle": "temurin21-binaries",
+        "platform": "linux"
+      },
+      "name": "\"Eclipse Temurin JRE with Hotspot 21.0.5+11 (x64)\" ~ \"temurin21-binaries\" [linux]",
+      "output": false,
+      "sources": []
+    },
+    {
+      "input": { "name": "Eclipse Temurin JDK", "needle": "temurin", "platform": "win32" },
+      "name": "\"Eclipse Temurin JDK\" ~ \"temurin\" [win32]",
+      "output": true,
+      "sources": []
+    },
+    {
+      "input": { "name": "Eclipse Temurin JDK", "needle": "temurin", "platform": "darwin" },
+      "name": "\"Eclipse Temurin JDK\" ~ \"temurin\" [darwin]",
+      "output": true,
+      "sources": []
+    },
+    {
+      "input": { "name": "Eclipse Temurin JDK", "needle": "temurin", "platform": "linux" },
+      "name": "\"Eclipse Temurin JDK\" ~ \"temurin\" [linux]",
+      "output": true,
+      "sources": []
+    },
+    {
+      "input": { "name": "libreoffice", "needle": "libreoffice", "platform": "win32" },
+      "name": "\"libreoffice\" ~ \"libreoffice\" [win32]",
+      "output": true,
+      "sources": []
+    },
+    {
+      "input": { "name": "libreoffice", "needle": "libreoffice", "platform": "darwin" },
+      "name": "\"libreoffice\" ~ \"libreoffice\" [darwin]",
+      "output": true,
+      "sources": []
+    },
+    {
+      "input": { "name": "libreoffice", "needle": "libreoffice", "platform": "linux" },
+      "name": "\"libreoffice\" ~ \"libreoffice\" [linux]",
+      "output": true,
+      "sources": []
+    },
+    {
+      "input": { "name": "LibreOffice 24.8", "needle": "libreoffice", "platform": "win32" },
+      "name": "\"LibreOffice 24.8\" ~ \"libreoffice\" [win32]",
+      "output": true,
+      "sources": []
+    },
+    {
+      "input": { "name": "LibreOffice 24.8", "needle": "libreoffice", "platform": "darwin" },
+      "name": "\"LibreOffice 24.8\" ~ \"libreoffice\" [darwin]",
+      "output": true,
+      "sources": []
+    },
+    {
+      "input": { "name": "LibreOffice 24.8", "needle": "libreoffice", "platform": "linux" },
+      "name": "\"LibreOffice 24.8\" ~ \"libreoffice\" [linux]",
+      "output": true,
+      "sources": []
+    },
+    {
+      "input": { "name": "libreoffice-writer", "needle": "libreoffice", "platform": "win32" },
+      "name": "\"libreoffice-writer\" ~ \"libreoffice\" [win32]",
+      "output": true,
+      "sources": []
+    },
+    {
+      "input": { "name": "libreoffice-writer", "needle": "libreoffice", "platform": "darwin" },
+      "name": "\"libreoffice-writer\" ~ \"libreoffice\" [darwin]",
+      "output": true,
+      "sources": []
+    },
+    {
+      "input": { "name": "libreoffice-writer", "needle": "libreoffice", "platform": "linux" },
+      "name": "\"libreoffice-writer\" ~ \"libreoffice\" [linux]",
+      "output": true,
+      "sources": []
+    },
+    {
+      "input": { "name": "libreoffice", "needle": "libreoffice-writer", "platform": "win32" },
+      "name": "\"libreoffice\" ~ \"libreoffice-writer\" [win32]",
+      "output": true,
+      "sources": []
+    },
+    {
+      "input": { "name": "libreoffice", "needle": "libreoffice-writer", "platform": "darwin" },
+      "name": "\"libreoffice\" ~ \"libreoffice-writer\" [darwin]",
+      "output": true,
+      "sources": []
+    },
+    {
+      "input": { "name": "libreoffice", "needle": "libreoffice-writer", "platform": "linux" },
+      "name": "\"libreoffice\" ~ \"libreoffice-writer\" [linux]",
+      "output": false,
+      "sources": []
+    },
+    {
+      "input": { "name": "Tesseract OCR", "needle": "tesseract", "platform": "win32" },
+      "name": "\"Tesseract OCR\" ~ \"tesseract\" [win32]",
+      "output": true,
+      "sources": []
+    },
+    {
+      "input": { "name": "Tesseract OCR", "needle": "tesseract", "platform": "darwin" },
+      "name": "\"Tesseract OCR\" ~ \"tesseract\" [darwin]",
+      "output": true,
+      "sources": []
+    },
+    {
+      "input": { "name": "Tesseract OCR", "needle": "tesseract", "platform": "linux" },
+      "name": "\"Tesseract OCR\" ~ \"tesseract\" [linux]",
+      "output": true,
+      "sources": []
+    },
+    {
+      "input": { "name": "tesseract-ocr", "needle": "tesseract", "platform": "win32" },
+      "name": "\"tesseract-ocr\" ~ \"tesseract\" [win32]",
+      "output": true,
+      "sources": []
+    },
+    {
+      "input": { "name": "tesseract-ocr", "needle": "tesseract", "platform": "darwin" },
+      "name": "\"tesseract-ocr\" ~ \"tesseract\" [darwin]",
+      "output": true,
+      "sources": []
+    },
+    {
+      "input": { "name": "tesseract-ocr", "needle": "tesseract", "platform": "linux" },
+      "name": "\"tesseract-ocr\" ~ \"tesseract\" [linux]",
+      "output": true,
+      "sources": []
+    },
+    {
+      "input": { "name": "Tesseract", "needle": "tesseract-ocr", "platform": "win32" },
+      "name": "\"Tesseract\" ~ \"tesseract-ocr\" [win32]",
+      "output": true,
+      "sources": []
+    },
+    {
+      "input": { "name": "Tesseract", "needle": "tesseract-ocr", "platform": "darwin" },
+      "name": "\"Tesseract\" ~ \"tesseract-ocr\" [darwin]",
+      "output": true,
+      "sources": []
+    },
+    {
+      "input": { "name": "Tesseract", "needle": "tesseract-ocr", "platform": "linux" },
+      "name": "\"Tesseract\" ~ \"tesseract-ocr\" [linux]",
+      "output": false,
+      "sources": []
+    },
+    {
+      "input": { "name": "tesseract", "needle": "tesseract-ocr", "platform": "win32" },
+      "name": "\"tesseract\" ~ \"tesseract-ocr\" [win32]",
+      "output": true,
+      "sources": []
+    },
+    {
+      "input": { "name": "tesseract", "needle": "tesseract-ocr", "platform": "darwin" },
+      "name": "\"tesseract\" ~ \"tesseract-ocr\" [darwin]",
+      "output": true,
+      "sources": []
+    },
+    {
+      "input": { "name": "tesseract", "needle": "tesseract-ocr", "platform": "linux" },
+      "name": "\"tesseract\" ~ \"tesseract-ocr\" [linux]",
+      "output": false,
+      "sources": []
+    },
+    {
+      "input": { "name": "p7zip-full", "needle": "7zip", "platform": "win32" },
+      "name": "\"p7zip-full\" ~ \"7zip\" [win32]",
+      "output": false,
+      "sources": []
+    },
+    {
+      "input": { "name": "p7zip-full", "needle": "7zip", "platform": "darwin" },
+      "name": "\"p7zip-full\" ~ \"7zip\" [darwin]",
+      "output": false,
+      "sources": []
+    },
+    {
+      "input": { "name": "p7zip-full", "needle": "7zip", "platform": "linux" },
+      "name": "\"p7zip-full\" ~ \"7zip\" [linux]",
+      "output": false,
+      "sources": []
+    },
+    {
+      "input": { "name": "7z", "needle": "7zip", "platform": "win32" },
+      "name": "\"7z\" ~ \"7zip\" [win32]",
+      "output": false,
+      "sources": []
+    },
+    {
+      "input": { "name": "7z", "needle": "7zip", "platform": "darwin" },
+      "name": "\"7z\" ~ \"7zip\" [darwin]",
+      "output": false,
+      "sources": []
+    },
+    {
+      "input": { "name": "7z", "needle": "7zip", "platform": "linux" },
+      "name": "\"7z\" ~ \"7zip\" [linux]",
+      "output": false,
+      "sources": []
+    },
+    {
+      "input": { "name": "7-Zip", "needle": "7zip", "platform": "win32" },
+      "name": "\"7-Zip\" ~ \"7zip\" [win32]",
+      "output": true,
+      "sources": []
+    },
+    {
+      "input": { "name": "7-Zip", "needle": "7zip", "platform": "darwin" },
+      "name": "\"7-Zip\" ~ \"7zip\" [darwin]",
+      "output": true,
+      "sources": []
+    },
+    {
+      "input": { "name": "7-Zip", "needle": "7zip", "platform": "linux" },
+      "name": "\"7-Zip\" ~ \"7zip\" [linux]",
+      "output": true,
+      "sources": []
+    },
+    {
+      "input": { "name": "git-updater", "needle": "git-updater", "platform": "win32" },
+      "name": "\"git-updater\" ~ \"git-updater\" [win32]",
+      "output": true,
+      "sources": []
+    },
+    {
+      "input": { "name": "git-updater", "needle": "git-updater", "platform": "darwin" },
+      "name": "\"git-updater\" ~ \"git-updater\" [darwin]",
+      "output": true,
+      "sources": []
+    },
+    {
+      "input": { "name": "git-updater", "needle": "git-updater", "platform": "linux" },
+      "name": "\"git-updater\" ~ \"git-updater\" [linux]",
+      "output": true,
+      "sources": []
+    },
+    {
+      "input": { "name": "Git Updater", "needle": "git-updater", "platform": "win32" },
+      "name": "\"Git Updater\" ~ \"git-updater\" [win32]",
+      "output": true,
+      "sources": []
+    },
+    {
+      "input": { "name": "Git Updater", "needle": "git-updater", "platform": "darwin" },
+      "name": "\"Git Updater\" ~ \"git-updater\" [darwin]",
+      "output": true,
+      "sources": []
+    },
+    {
+      "input": { "name": "Git Updater", "needle": "git-updater", "platform": "linux" },
+      "name": "\"Git Updater\" ~ \"git-updater\" [linux]",
+      "output": true,
+      "sources": []
+    },
+    {
+      "input": { "name": "git-updater-gui", "needle": "git-updater", "platform": "win32" },
+      "name": "\"git-updater-gui\" ~ \"git-updater\" [win32]",
+      "output": true,
+      "sources": []
+    },
+    {
+      "input": { "name": "git-updater-gui", "needle": "git-updater", "platform": "darwin" },
+      "name": "\"git-updater-gui\" ~ \"git-updater\" [darwin]",
+      "output": true,
+      "sources": []
+    },
+    {
+      "input": { "name": "git-updater-gui", "needle": "git-updater", "platform": "linux" },
+      "name": "\"git-updater-gui\" ~ \"git-updater\" [linux]",
+      "output": true,
+      "sources": []
+    },
+    {
+      "input": { "name": "git-updater", "needle": "git", "platform": "win32" },
+      "name": "\"git-updater\" ~ \"git\" [win32]",
+      "output": true,
+      "sources": []
+    },
+    {
+      "input": { "name": "git-updater", "needle": "git", "platform": "darwin" },
+      "name": "\"git-updater\" ~ \"git\" [darwin]",
+      "output": true,
+      "sources": []
+    },
+    {
+      "input": { "name": "git-updater", "needle": "git", "platform": "linux" },
+      "name": "\"git-updater\" ~ \"git\" [linux]",
+      "output": true,
+      "sources": []
+    },
+    {
+      "input": { "name": "Git", "needle": "git-for-windows", "platform": "win32" },
+      "name": "\"Git\" ~ \"git-for-windows\" [win32]",
+      "output": true,
+      "sources": []
+    },
+    {
+      "input": { "name": "Git", "needle": "git-for-windows", "platform": "darwin" },
+      "name": "\"Git\" ~ \"git-for-windows\" [darwin]",
+      "output": true,
+      "sources": []
+    },
+    {
+      "input": { "name": "Git", "needle": "git-for-windows", "platform": "linux" },
+      "name": "\"Git\" ~ \"git-for-windows\" [linux]",
+      "output": false,
+      "sources": []
+    },
+    {
+      "input": { "name": "Firefox", "needle": "firefox", "platform": "win32" },
+      "name": "\"Firefox\" ~ \"firefox\" [win32]",
+      "output": true,
+      "sources": []
+    },
+    {
+      "input": { "name": "Firefox", "needle": "firefox", "platform": "darwin" },
+      "name": "\"Firefox\" ~ \"firefox\" [darwin]",
+      "output": true,
+      "sources": []
+    },
+    {
+      "input": { "name": "Firefox", "needle": "firefox", "platform": "linux" },
+      "name": "\"Firefox\" ~ \"firefox\" [linux]",
+      "output": true,
+      "sources": []
+    },
+    {
+      "input": { "name": "firefox-esr", "needle": "firefox", "platform": "win32" },
+      "name": "\"firefox-esr\" ~ \"firefox\" [win32]",
+      "output": true,
+      "sources": []
+    },
+    {
+      "input": { "name": "firefox-esr", "needle": "firefox", "platform": "darwin" },
+      "name": "\"firefox-esr\" ~ \"firefox\" [darwin]",
+      "output": true,
+      "sources": []
+    },
+    {
+      "input": { "name": "firefox-esr", "needle": "firefox", "platform": "linux" },
+      "name": "\"firefox-esr\" ~ \"firefox\" [linux]",
+      "output": true,
+      "sources": []
+    },
+    {
+      "input": { "name": "firefox", "needle": "firefox-esr", "platform": "win32" },
+      "name": "\"firefox\" ~ \"firefox-esr\" [win32]",
+      "output": true,
+      "sources": []
+    },
+    {
+      "input": { "name": "firefox", "needle": "firefox-esr", "platform": "darwin" },
+      "name": "\"firefox\" ~ \"firefox-esr\" [darwin]",
+      "output": true,
+      "sources": []
+    },
+    {
+      "input": { "name": "firefox", "needle": "firefox-esr", "platform": "linux" },
+      "name": "\"firefox\" ~ \"firefox-esr\" [linux]",
+      "output": false,
+      "sources": []
+    },
+    {
+      "input": { "name": "fire", "needle": "firefox", "platform": "win32" },
+      "name": "\"fire\" ~ \"firefox\" [win32]",
+      "output": false,
+      "sources": []
+    },
+    {
+      "input": { "name": "fire", "needle": "firefox", "platform": "darwin" },
+      "name": "\"fire\" ~ \"firefox\" [darwin]",
+      "output": false,
+      "sources": []
+    },
+    {
+      "input": { "name": "fire", "needle": "firefox", "platform": "linux" },
+      "name": "\"fire\" ~ \"firefox\" [linux]",
+      "output": false,
+      "sources": []
+    },
+    {
+      "input": { "name": "foxfire", "needle": "firefox", "platform": "win32" },
+      "name": "\"foxfire\" ~ \"firefox\" [win32]",
+      "output": false,
+      "sources": []
+    },
+    {
+      "input": { "name": "foxfire", "needle": "firefox", "platform": "darwin" },
+      "name": "\"foxfire\" ~ \"firefox\" [darwin]",
+      "output": false,
+      "sources": []
+    },
+    {
+      "input": { "name": "foxfire", "needle": "firefox", "platform": "linux" },
+      "name": "\"foxfire\" ~ \"firefox\" [linux]",
+      "output": false,
+      "sources": []
+    },
+    {
+      "input": { "name": "x", "needle": "xy", "platform": "win32" },
+      "name": "\"x\" ~ \"xy\" [win32]",
+      "output": false,
+      "sources": []
+    },
+    {
+      "input": { "name": "x", "needle": "xy", "platform": "darwin" },
+      "name": "\"x\" ~ \"xy\" [darwin]",
+      "output": false,
+      "sources": []
+    },
+    {
+      "input": { "name": "x", "needle": "xy", "platform": "linux" },
+      "name": "\"x\" ~ \"xy\" [linux]",
+      "output": false,
+      "sources": []
+    },
+    {
+      "input": { "name": "xy", "needle": "xy", "platform": "win32" },
+      "name": "\"xy\" ~ \"xy\" [win32]",
+      "output": true,
+      "sources": []
+    },
+    {
+      "input": { "name": "xy", "needle": "xy", "platform": "darwin" },
+      "name": "\"xy\" ~ \"xy\" [darwin]",
+      "output": true,
+      "sources": []
+    },
+    {
+      "input": { "name": "xy", "needle": "xy", "platform": "linux" },
+      "name": "\"xy\" ~ \"xy\" [linux]",
+      "output": true,
+      "sources": []
+    },
+    {
+      "input": { "name": "xy", "needle": "x", "platform": "win32" },
+      "name": "\"xy\" ~ \"x\" [win32]",
+      "output": false,
+      "sources": []
+    },
+    {
+      "input": { "name": "xy", "needle": "x", "platform": "darwin" },
+      "name": "\"xy\" ~ \"x\" [darwin]",
+      "output": false,
+      "sources": []
+    },
+    {
+      "input": { "name": "xy", "needle": "x", "platform": "linux" },
+      "name": "\"xy\" ~ \"x\" [linux]",
+      "output": false,
+      "sources": []
+    },
+    {
+      "input": { "name": "12", "needle": "12", "platform": "win32" },
+      "name": "\"12\" ~ \"12\" [win32]",
+      "output": true,
+      "sources": []
+    },
+    {
+      "input": { "name": "12", "needle": "12", "platform": "darwin" },
+      "name": "\"12\" ~ \"12\" [darwin]",
+      "output": true,
+      "sources": []
+    },
+    {
+      "input": { "name": "12", "needle": "12", "platform": "linux" },
+      "name": "\"12\" ~ \"12\" [linux]",
+      "output": true,
+      "sources": []
+    },
+    {
+      "input": { "name": "1", "needle": "1", "platform": "win32" },
+      "name": "\"1\" ~ \"1\" [win32]",
+      "output": false,
+      "sources": []
+    },
+    {
+      "input": { "name": "1", "needle": "1", "platform": "darwin" },
+      "name": "\"1\" ~ \"1\" [darwin]",
+      "output": false,
+      "sources": []
+    },
+    {
+      "input": { "name": "1", "needle": "1", "platform": "linux" },
+      "name": "\"1\" ~ \"1\" [linux]",
+      "output": false,
+      "sources": []
+    },
+    {
+      "input": { "name": "a.exe", "needle": "a", "platform": "win32" },
+      "name": "\"a.exe\" ~ \"a\" [win32]",
+      "output": false,
+      "sources": []
+    },
+    {
+      "input": { "name": "a.exe", "needle": "a", "platform": "darwin" },
+      "name": "\"a.exe\" ~ \"a\" [darwin]",
+      "output": false,
+      "sources": []
+    },
+    {
+      "input": { "name": "a.exe", "needle": "a", "platform": "linux" },
+      "name": "\"a.exe\" ~ \"a\" [linux]",
+      "output": false,
+      "sources": []
+    },
+    {
+      "input": { "name": "ab.exe", "needle": "ab", "platform": "win32" },
+      "name": "\"ab.exe\" ~ \"ab\" [win32]",
+      "output": true,
+      "sources": []
+    },
+    {
+      "input": { "name": "ab.exe", "needle": "ab", "platform": "darwin" },
+      "name": "\"ab.exe\" ~ \"ab\" [darwin]",
+      "output": true,
+      "sources": []
+    },
+    {
+      "input": { "name": "ab.exe", "needle": "ab", "platform": "linux" },
+      "name": "\"ab.exe\" ~ \"ab\" [linux]",
+      "output": true,
+      "sources": []
+    },
+    {
+      "input": { "name": "ab.app", "needle": "ab", "platform": "win32" },
+      "name": "\"ab.app\" ~ \"ab\" [win32]",
+      "output": true,
+      "sources": []
+    },
+    {
+      "input": { "name": "ab.app", "needle": "ab", "platform": "darwin" },
+      "name": "\"ab.app\" ~ \"ab\" [darwin]",
+      "output": true,
+      "sources": []
+    },
+    {
+      "input": { "name": "ab.app", "needle": "ab", "platform": "linux" },
+      "name": "\"ab.app\" ~ \"ab\" [linux]",
+      "output": true,
+      "sources": []
+    },
+    {
+      "input": { "name": "ab.EXE", "needle": "ab", "platform": "win32" },
+      "name": "\"ab.EXE\" ~ \"ab\" [win32]",
+      "output": true,
+      "sources": []
+    },
+    {
+      "input": { "name": "ab.EXE", "needle": "ab", "platform": "darwin" },
+      "name": "\"ab.EXE\" ~ \"ab\" [darwin]",
+      "output": true,
+      "sources": []
+    },
+    {
+      "input": { "name": "ab.EXE", "needle": "ab", "platform": "linux" },
+      "name": "\"ab.EXE\" ~ \"ab\" [linux]",
+      "output": true,
+      "sources": []
+    },
+    {
+      "input": { "name": "ab.exe.exe", "needle": "ab", "platform": "win32" },
+      "name": "\"ab.exe.exe\" ~ \"ab\" [win32]",
+      "output": true,
+      "sources": []
+    },
+    {
+      "input": { "name": "ab.exe.exe", "needle": "ab", "platform": "darwin" },
+      "name": "\"ab.exe.exe\" ~ \"ab\" [darwin]",
+      "output": true,
+      "sources": []
+    },
+    {
+      "input": { "name": "ab.exe.exe", "needle": "ab", "platform": "linux" },
+      "name": "\"ab.exe.exe\" ~ \"ab\" [linux]",
+      "output": true,
+      "sources": []
+    },
+    {
+      "input": { "name": "Notepad++ (64-bit x64)", "needle": "notepad-plus-plus", "platform": "win32" },
+      "name": "\"Notepad++ (64-bit x64)\" ~ \"notepad-plus-plus\" [win32]",
+      "output": false,
+      "sources": []
+    },
+    {
+      "input": { "name": "Notepad++ (64-bit x64)", "needle": "notepad-plus-plus", "platform": "darwin" },
+      "name": "\"Notepad++ (64-bit x64)\" ~ \"notepad-plus-plus\" [darwin]",
+      "output": false,
+      "sources": []
+    },
+    {
+      "input": { "name": "Notepad++ (64-bit x64)", "needle": "notepad-plus-plus", "platform": "linux" },
+      "name": "\"Notepad++ (64-bit x64)\" ~ \"notepad-plus-plus\" [linux]",
+      "output": false,
+      "sources": []
+    },
+    {
+      "input": { "name": "Notepad", "needle": "notepad-plus-plus", "platform": "win32" },
+      "name": "\"Notepad\" ~ \"notepad-plus-plus\" [win32]",
+      "output": true,
+      "sources": []
+    },
+    {
+      "input": { "name": "Notepad", "needle": "notepad-plus-plus", "platform": "darwin" },
+      "name": "\"Notepad\" ~ \"notepad-plus-plus\" [darwin]",
+      "output": true,
+      "sources": []
+    },
+    {
+      "input": { "name": "Notepad", "needle": "notepad-plus-plus", "platform": "linux" },
+      "name": "\"Notepad\" ~ \"notepad-plus-plus\" [linux]",
+      "output": false,
+      "sources": []
+    },
+    {
+      "input": { "name": "notepad", "needle": "notepad++", "platform": "win32" },
+      "name": "\"notepad\" ~ \"notepad++\" [win32]",
+      "output": true,
+      "sources": []
+    },
+    {
+      "input": { "name": "notepad", "needle": "notepad++", "platform": "darwin" },
+      "name": "\"notepad\" ~ \"notepad++\" [darwin]",
+      "output": true,
+      "sources": []
+    },
+    {
+      "input": { "name": "notepad", "needle": "notepad++", "platform": "linux" },
+      "name": "\"notepad\" ~ \"notepad++\" [linux]",
+      "output": true,
+      "sources": []
+    },
+    {
+      "input": { "name": "notepad++", "needle": "notepad", "platform": "win32" },
+      "name": "\"notepad++\" ~ \"notepad\" [win32]",
+      "output": true,
+      "sources": []
+    },
+    {
+      "input": { "name": "notepad++", "needle": "notepad", "platform": "darwin" },
+      "name": "\"notepad++\" ~ \"notepad\" [darwin]",
+      "output": true,
+      "sources": []
+    },
+    {
+      "input": { "name": "notepad++", "needle": "notepad", "platform": "linux" },
+      "name": "\"notepad++\" ~ \"notepad\" [linux]",
+      "output": true,
+      "sources": []
+    },
+    {
+      "input": { "name": "GIMP", "needle": "gimp", "platform": "win32" },
+      "name": "\"GIMP\" ~ \"gimp\" [win32]",
+      "output": true,
+      "sources": []
+    },
+    {
+      "input": { "name": "GIMP", "needle": "gimp", "platform": "darwin" },
+      "name": "\"GIMP\" ~ \"gimp\" [darwin]",
+      "output": true,
+      "sources": []
+    },
+    {
+      "input": { "name": "GIMP", "needle": "gimp", "platform": "linux" },
+      "name": "\"GIMP\" ~ \"gimp\" [linux]",
+      "output": true,
+      "sources": []
+    },
+    {
+      "input": { "name": "GNU Image Manipulation Program", "needle": "gimp", "platform": "win32" },
+      "name": "\"GNU Image Manipulation Program\" ~ \"gimp\" [win32]",
+      "output": false,
+      "sources": []
+    },
+    {
+      "input": { "name": "GNU Image Manipulation Program", "needle": "gimp", "platform": "darwin" },
+      "name": "\"GNU Image Manipulation Program\" ~ \"gimp\" [darwin]",
+      "output": false,
+      "sources": []
+    },
+    {
+      "input": { "name": "GNU Image Manipulation Program", "needle": "gimp", "platform": "linux" },
+      "name": "\"GNU Image Manipulation Program\" ~ \"gimp\" [linux]",
+      "output": false,
+      "sources": []
+    },
+    {
+      "input": { "name": "org.gimp.GIMP", "needle": "gimp", "platform": "win32" },
+      "name": "\"org.gimp.GIMP\" ~ \"gimp\" [win32]",
+      "output": true,
+      "sources": []
+    },
+    {
+      "input": { "name": "org.gimp.GIMP", "needle": "gimp", "platform": "darwin" },
+      "name": "\"org.gimp.GIMP\" ~ \"gimp\" [darwin]",
+      "output": true,
+      "sources": []
+    },
+    {
+      "input": { "name": "org.gimp.GIMP", "needle": "gimp", "platform": "linux" },
+      "name": "\"org.gimp.GIMP\" ~ \"gimp\" [linux]",
+      "output": true,
+      "sources": []
+    },
+    {
+      "input": { "name": "com.obsproject.Studio", "needle": "obs-studio", "platform": "win32" },
+      "name": "\"com.obsproject.Studio\" ~ \"obs-studio\" [win32]",
+      "output": false,
+      "sources": []
+    },
+    {
+      "input": { "name": "com.obsproject.Studio", "needle": "obs-studio", "platform": "darwin" },
+      "name": "\"com.obsproject.Studio\" ~ \"obs-studio\" [darwin]",
+      "output": false,
+      "sources": []
+    },
+    {
+      "input": { "name": "com.obsproject.Studio", "needle": "obs-studio", "platform": "linux" },
+      "name": "\"com.obsproject.Studio\" ~ \"obs-studio\" [linux]",
+      "output": false,
+      "sources": []
+    },
+    {
+      "input": { "name": "Studio", "needle": "obs-studio", "platform": "win32" },
+      "name": "\"Studio\" ~ \"obs-studio\" [win32]",
+      "output": true,
+      "sources": []
+    },
+    {
+      "input": { "name": "Studio", "needle": "obs-studio", "platform": "darwin" },
+      "name": "\"Studio\" ~ \"obs-studio\" [darwin]",
+      "output": true,
+      "sources": []
+    },
+    {
+      "input": { "name": "Studio", "needle": "obs-studio", "platform": "linux" },
+      "name": "\"Studio\" ~ \"obs-studio\" [linux]",
+      "output": false,
+      "sources": []
+    },
+    {
+      "input": { "name": "OBS Studio 32.2.2", "needle": "obs-studio", "platform": "win32" },
+      "name": "\"OBS Studio 32.2.2\" ~ \"obs-studio\" [win32]",
+      "output": true,
+      "sources": []
+    },
+    {
+      "input": { "name": "OBS Studio 32.2.2", "needle": "obs-studio", "platform": "darwin" },
+      "name": "\"OBS Studio 32.2.2\" ~ \"obs-studio\" [darwin]",
+      "output": true,
+      "sources": []
+    },
+    {
+      "input": { "name": "OBS Studio 32.2.2", "needle": "obs-studio", "platform": "linux" },
+      "name": "\"OBS Studio 32.2.2\" ~ \"obs-studio\" [linux]",
+      "output": true,
+      "sources": []
+    },
+    {
+      "input": { "name": "obs-studio-portable", "needle": "obs-studio", "platform": "win32" },
+      "name": "\"obs-studio-portable\" ~ \"obs-studio\" [win32]",
+      "output": true,
+      "sources": []
+    },
+    {
+      "input": { "name": "obs-studio-portable", "needle": "obs-studio", "platform": "darwin" },
+      "name": "\"obs-studio-portable\" ~ \"obs-studio\" [darwin]",
+      "output": true,
+      "sources": []
+    },
+    {
+      "input": { "name": "obs-studio-portable", "needle": "obs-studio", "platform": "linux" },
+      "name": "\"obs-studio-portable\" ~ \"obs-studio\" [linux]",
+      "output": true,
+      "sources": []
+    },
+    {
+      "input": { "name": "obs-studio", "needle": "obs-studio-portable", "platform": "win32" },
+      "name": "\"obs-studio\" ~ \"obs-studio-portable\" [win32]",
+      "output": true,
+      "sources": []
+    },
+    {
+      "input": { "name": "obs-studio", "needle": "obs-studio-portable", "platform": "darwin" },
+      "name": "\"obs-studio\" ~ \"obs-studio-portable\" [darwin]",
+      "output": true,
+      "sources": []
+    },
+    {
+      "input": { "name": "obs-studio", "needle": "obs-studio-portable", "platform": "linux" },
+      "name": "\"obs-studio\" ~ \"obs-studio-portable\" [linux]",
+      "output": false,
+      "sources": []
+    },
+    {
+      "input": { "name": "Ünïcode App", "needle": "unicode-app", "platform": "win32" },
+      "name": "\"Ünïcode App\" ~ \"unicode-app\" [win32]",
+      "output": false,
+      "sources": []
+    },
+    {
+      "input": { "name": "Ünïcode App", "needle": "unicode-app", "platform": "darwin" },
+      "name": "\"Ünïcode App\" ~ \"unicode-app\" [darwin]",
+      "output": false,
+      "sources": []
+    },
+    {
+      "input": { "name": "Ünïcode App", "needle": "unicode-app", "platform": "linux" },
+      "name": "\"Ünïcode App\" ~ \"unicode-app\" [linux]",
+      "output": false,
+      "sources": []
+    },
+    {
+      "input": { "name": "日本語", "needle": "日本語", "platform": "win32" },
+      "name": "\"日本語\" ~ \"日本語\" [win32]",
+      "output": false,
+      "sources": []
+    },
+    {
+      "input": { "name": "日本語", "needle": "日本語", "platform": "darwin" },
+      "name": "\"日本語\" ~ \"日本語\" [darwin]",
+      "output": false,
+      "sources": []
+    },
+    {
+      "input": { "name": "日本語", "needle": "日本語", "platform": "linux" },
+      "name": "\"日本語\" ~ \"日本語\" [linux]",
+      "output": false,
+      "sources": []
+    },
+    {
+      "input": { "name": "日本語アプリ", "needle": "日本語", "platform": "win32" },
+      "name": "\"日本語アプリ\" ~ \"日本語\" [win32]",
+      "output": false,
+      "sources": []
+    },
+    {
+      "input": { "name": "日本語アプリ", "needle": "日本語", "platform": "darwin" },
+      "name": "\"日本語アプリ\" ~ \"日本語\" [darwin]",
+      "output": false,
+      "sources": []
+    },
+    {
+      "input": { "name": "日本語アプリ", "needle": "日本語", "platform": "linux" },
+      "name": "\"日本語アプリ\" ~ \"日本語\" [linux]",
+      "output": false,
+      "sources": []
+    },
+    {
+      "input": { "name": "café", "needle": "cafe", "platform": "win32" },
+      "name": "\"café\" ~ \"cafe\" [win32]",
+      "output": false,
+      "sources": []
+    },
+    {
+      "input": { "name": "café", "needle": "cafe", "platform": "darwin" },
+      "name": "\"café\" ~ \"cafe\" [darwin]",
+      "output": false,
+      "sources": []
+    },
+    {
+      "input": { "name": "café", "needle": "cafe", "platform": "linux" },
+      "name": "\"café\" ~ \"cafe\" [linux]",
+      "output": false,
+      "sources": []
+    },
+    {
+      "input": { "name": "Café", "needle": "caf", "platform": "win32" },
+      "name": "\"Café\" ~ \"caf\" [win32]",
+      "output": true,
+      "sources": []
+    },
+    {
+      "input": { "name": "Café", "needle": "caf", "platform": "darwin" },
+      "name": "\"Café\" ~ \"caf\" [darwin]",
+      "output": true,
+      "sources": []
+    },
+    {
+      "input": { "name": "Café", "needle": "caf", "platform": "linux" },
+      "name": "\"Café\" ~ \"caf\" [linux]",
+      "output": true,
+      "sources": []
+    },
+    {
+      "input": { "name": "a b c", "needle": "abc", "platform": "win32" },
+      "name": "\"a b c\" ~ \"abc\" [win32]",
+      "output": true,
+      "sources": []
+    },
+    {
+      "input": { "name": "a b c", "needle": "abc", "platform": "darwin" },
+      "name": "\"a b c\" ~ \"abc\" [darwin]",
+      "output": true,
+      "sources": []
+    },
+    {
+      "input": { "name": "a b c", "needle": "abc", "platform": "linux" },
+      "name": "\"a b c\" ~ \"abc\" [linux]",
+      "output": true,
+      "sources": []
+    },
+    {
+      "input": { "name": "abc", "needle": "a-b-c", "platform": "win32" },
+      "name": "\"abc\" ~ \"a-b-c\" [win32]",
+      "output": true,
+      "sources": []
+    },
+    {
+      "input": { "name": "abc", "needle": "a-b-c", "platform": "darwin" },
+      "name": "\"abc\" ~ \"a-b-c\" [darwin]",
+      "output": true,
+      "sources": []
+    },
+    {
+      "input": { "name": "abc", "needle": "a-b-c", "platform": "linux" },
+      "name": "\"abc\" ~ \"a-b-c\" [linux]",
+      "output": true,
+      "sources": []
+    },
+    {
+      "input": { "name": "a-b-c", "needle": "a-b", "platform": "win32" },
+      "name": "\"a-b-c\" ~ \"a-b\" [win32]",
+      "output": true,
+      "sources": []
+    },
+    {
+      "input": { "name": "a-b-c", "needle": "a-b", "platform": "darwin" },
+      "name": "\"a-b-c\" ~ \"a-b\" [darwin]",
+      "output": true,
+      "sources": []
+    },
+    {
+      "input": { "name": "a-b-c", "needle": "a-b", "platform": "linux" },
+      "name": "\"a-b-c\" ~ \"a-b\" [linux]",
+      "output": true,
+      "sources": []
+    },
+    {
+      "input": { "name": "a-b-c", "needle": "b-c", "platform": "win32" },
+      "name": "\"a-b-c\" ~ \"b-c\" [win32]",
+      "output": true,
+      "sources": []
+    },
+    {
+      "input": { "name": "a-b-c", "needle": "b-c", "platform": "darwin" },
+      "name": "\"a-b-c\" ~ \"b-c\" [darwin]",
+      "output": true,
+      "sources": []
+    },
+    {
+      "input": { "name": "a-b-c", "needle": "b-c", "platform": "linux" },
+      "name": "\"a-b-c\" ~ \"b-c\" [linux]",
+      "output": true,
+      "sources": []
+    },
+    {
+      "input": { "name": "a-b-c", "needle": "a-c", "platform": "win32" },
+      "name": "\"a-b-c\" ~ \"a-c\" [win32]",
+      "output": false,
+      "sources": []
+    },
+    {
+      "input": { "name": "a-b-c", "needle": "a-c", "platform": "darwin" },
+      "name": "\"a-b-c\" ~ \"a-c\" [darwin]",
+      "output": false,
+      "sources": []
+    },
+    {
+      "input": { "name": "a-b-c", "needle": "a-c", "platform": "linux" },
+      "name": "\"a-b-c\" ~ \"a-c\" [linux]",
+      "output": false,
+      "sources": []
+    },
+    {
+      "input": { "name": "a-b-c", "needle": "b", "platform": "win32" },
+      "name": "\"a-b-c\" ~ \"b\" [win32]",
+      "output": false,
+      "sources": []
+    },
+    {
+      "input": { "name": "a-b-c", "needle": "b", "platform": "darwin" },
+      "name": "\"a-b-c\" ~ \"b\" [darwin]",
+      "output": false,
+      "sources": []
+    },
+    {
+      "input": { "name": "a-b-c", "needle": "b", "platform": "linux" },
+      "name": "\"a-b-c\" ~ \"b\" [linux]",
+      "output": false,
+      "sources": []
+    },
+    {
+      "input": { "name": "b", "needle": "a-b-c", "platform": "win32" },
+      "name": "\"b\" ~ \"a-b-c\" [win32]",
+      "output": false,
+      "sources": []
+    },
+    {
+      "input": { "name": "b", "needle": "a-b-c", "platform": "darwin" },
+      "name": "\"b\" ~ \"a-b-c\" [darwin]",
+      "output": false,
+      "sources": []
+    },
+    {
+      "input": { "name": "b", "needle": "a-b-c", "platform": "linux" },
+      "name": "\"b\" ~ \"a-b-c\" [linux]",
+      "output": false,
+      "sources": []
+    },
+    {
+      "input": { "name": "a-b-c", "needle": "c-b-a", "platform": "win32" },
+      "name": "\"a-b-c\" ~ \"c-b-a\" [win32]",
+      "output": false,
+      "sources": []
+    },
+    {
+      "input": { "name": "a-b-c", "needle": "c-b-a", "platform": "darwin" },
+      "name": "\"a-b-c\" ~ \"c-b-a\" [darwin]",
+      "output": false,
+      "sources": []
+    },
+    {
+      "input": { "name": "a-b-c", "needle": "c-b-a", "platform": "linux" },
+      "name": "\"a-b-c\" ~ \"c-b-a\" [linux]",
+      "output": false,
+      "sources": []
+    },
+    {
+      "input": { "name": "bedrock-panel-w", "needle": "bedrock-panel-worker", "platform": "win32" },
+      "name": "\"bedrock-panel-w\" ~ \"bedrock-panel-worker\" [win32]",
+      "output": false,
+      "sources": []
+    },
+    {
+      "input": { "name": "bedrock-panel-w", "needle": "bedrock-panel-worker", "platform": "darwin" },
+      "name": "\"bedrock-panel-w\" ~ \"bedrock-panel-worker\" [darwin]",
+      "output": false,
+      "sources": []
+    },
+    {
+      "input": { "name": "bedrock-panel-w", "needle": "bedrock-panel-worker", "platform": "linux" },
+      "name": "\"bedrock-panel-w\" ~ \"bedrock-panel-worker\" [linux]",
+      "output": false,
+      "sources": []
+    },
+    {
+      "input": { "name": "bedrock-panel", "needle": "bedrock-panel-worker", "platform": "win32" },
+      "name": "\"bedrock-panel\" ~ \"bedrock-panel-worker\" [win32]",
+      "output": true,
+      "sources": []
+    },
+    {
+      "input": { "name": "bedrock-panel", "needle": "bedrock-panel-worker", "platform": "darwin" },
+      "name": "\"bedrock-panel\" ~ \"bedrock-panel-worker\" [darwin]",
+      "output": true,
+      "sources": []
+    },
+    {
+      "input": { "name": "bedrock-panel", "needle": "bedrock-panel-worker", "platform": "linux" },
+      "name": "\"bedrock-panel\" ~ \"bedrock-panel-worker\" [linux]",
+      "output": false,
+      "sources": []
+    },
+    {
+      "input": { "name": "bedrock-panel-worker", "needle": "bedrock-panel", "platform": "win32" },
+      "name": "\"bedrock-panel-worker\" ~ \"bedrock-panel\" [win32]",
+      "output": true,
+      "sources": []
+    },
+    {
+      "input": { "name": "bedrock-panel-worker", "needle": "bedrock-panel", "platform": "darwin" },
+      "name": "\"bedrock-panel-worker\" ~ \"bedrock-panel\" [darwin]",
+      "output": true,
+      "sources": []
+    },
+    {
+      "input": { "name": "bedrock-panel-worker", "needle": "bedrock-panel", "platform": "linux" },
+      "name": "\"bedrock-panel-worker\" ~ \"bedrock-panel\" [linux]",
+      "output": true,
+      "sources": []
+    },
+    {
+      "input": { "name": "Isolated Web Co", "needle": "isolated-web-content", "platform": "win32" },
+      "name": "\"Isolated Web Co\" ~ \"isolated-web-content\" [win32]",
+      "output": false,
+      "sources": []
+    },
+    {
+      "input": { "name": "Isolated Web Co", "needle": "isolated-web-content", "platform": "darwin" },
+      "name": "\"Isolated Web Co\" ~ \"isolated-web-content\" [darwin]",
+      "output": false,
+      "sources": []
+    },
+    {
+      "input": { "name": "Isolated Web Co", "needle": "isolated-web-content", "platform": "linux" },
+      "name": "\"Isolated Web Co\" ~ \"isolated-web-content\" [linux]",
+      "output": false,
+      "sources": []
+    },
+    {
+      "input": { "name": "Web Content", "needle": "web-content", "platform": "win32" },
+      "name": "\"Web Content\" ~ \"web-content\" [win32]",
+      "output": true,
+      "sources": []
+    },
+    {
+      "input": { "name": "Web Content", "needle": "web-content", "platform": "darwin" },
+      "name": "\"Web Content\" ~ \"web-content\" [darwin]",
+      "output": true,
+      "sources": []
+    },
+    {
+      "input": { "name": "Web Content", "needle": "web-content", "platform": "linux" },
+      "name": "\"Web Content\" ~ \"web-content\" [linux]",
+      "output": true,
+      "sources": []
+    },
+    {
+      "input": { "name": "systemd-journald", "needle": "systemd", "platform": "win32" },
+      "name": "\"systemd-journald\" ~ \"systemd\" [win32]",
+      "output": true,
+      "sources": []
+    },
+    {
+      "input": { "name": "systemd-journald", "needle": "systemd", "platform": "darwin" },
+      "name": "\"systemd-journald\" ~ \"systemd\" [darwin]",
+      "output": true,
+      "sources": []
+    },
+    {
+      "input": { "name": "systemd-journald", "needle": "systemd", "platform": "linux" },
+      "name": "\"systemd-journald\" ~ \"systemd\" [linux]",
+      "output": true,
+      "sources": []
+    },
+    {
+      "input": { "name": "systemd", "needle": "systemd-journald", "platform": "win32" },
+      "name": "\"systemd\" ~ \"systemd-journald\" [win32]",
+      "output": true,
+      "sources": []
+    },
+    {
+      "input": { "name": "systemd", "needle": "systemd-journald", "platform": "darwin" },
+      "name": "\"systemd\" ~ \"systemd-journald\" [darwin]",
+      "output": true,
+      "sources": []
+    },
+    {
+      "input": { "name": "systemd", "needle": "systemd-journald", "platform": "linux" },
+      "name": "\"systemd\" ~ \"systemd-journald\" [linux]",
+      "output": false,
+      "sources": []
+    },
+    {
+      "input": { "name": "Docker Desktop", "needle": "docker", "platform": "win32" },
+      "name": "\"Docker Desktop\" ~ \"docker\" [win32]",
+      "output": true,
+      "sources": []
+    },
+    {
+      "input": { "name": "Docker Desktop", "needle": "docker", "platform": "darwin" },
+      "name": "\"Docker Desktop\" ~ \"docker\" [darwin]",
+      "output": true,
+      "sources": []
+    },
+    {
+      "input": { "name": "Docker Desktop", "needle": "docker", "platform": "linux" },
+      "name": "\"Docker Desktop\" ~ \"docker\" [linux]",
+      "output": true,
+      "sources": []
+    },
+    {
+      "input": { "name": "docker", "needle": "docker-desktop", "platform": "win32" },
+      "name": "\"docker\" ~ \"docker-desktop\" [win32]",
+      "output": true,
+      "sources": []
+    },
+    {
+      "input": { "name": "docker", "needle": "docker-desktop", "platform": "darwin" },
+      "name": "\"docker\" ~ \"docker-desktop\" [darwin]",
+      "output": true,
+      "sources": []
+    },
+    {
+      "input": { "name": "docker", "needle": "docker-desktop", "platform": "linux" },
+      "name": "\"docker\" ~ \"docker-desktop\" [linux]",
+      "output": false,
+      "sources": []
+    },
+    {
+      "input": { "name": "docker-ce", "needle": "docker", "platform": "win32" },
+      "name": "\"docker-ce\" ~ \"docker\" [win32]",
+      "output": true,
+      "sources": []
+    },
+    {
+      "input": { "name": "docker-ce", "needle": "docker", "platform": "darwin" },
+      "name": "\"docker-ce\" ~ \"docker\" [darwin]",
+      "output": true,
+      "sources": []
+    },
+    {
+      "input": { "name": "docker-ce", "needle": "docker", "platform": "linux" },
+      "name": "\"docker-ce\" ~ \"docker\" [linux]",
+      "output": true,
+      "sources": []
+    },
+    {
+      "input": { "name": "Docker.app", "needle": "docker", "platform": "win32" },
+      "name": "\"Docker.app\" ~ \"docker\" [win32]",
+      "output": true,
+      "sources": []
+    },
+    {
+      "input": { "name": "Docker.app", "needle": "docker", "platform": "darwin" },
+      "name": "\"Docker.app\" ~ \"docker\" [darwin]",
+      "output": true,
+      "sources": []
+    },
+    {
+      "input": { "name": "Docker.app", "needle": "docker", "platform": "linux" },
+      "name": "\"Docker.app\" ~ \"docker\" [linux]",
+      "output": true,
+      "sources": []
+    },
+    {
+      "input": { "name": "JetBrains Toolbox", "needle": "toolbox", "platform": "win32" },
+      "name": "\"JetBrains Toolbox\" ~ \"toolbox\" [win32]",
+      "output": true,
+      "sources": []
+    },
+    {
+      "input": { "name": "JetBrains Toolbox", "needle": "toolbox", "platform": "darwin" },
+      "name": "\"JetBrains Toolbox\" ~ \"toolbox\" [darwin]",
+      "output": true,
+      "sources": []
+    },
+    {
+      "input": { "name": "JetBrains Toolbox", "needle": "toolbox", "platform": "linux" },
+      "name": "\"JetBrains Toolbox\" ~ \"toolbox\" [linux]",
+      "output": true,
+      "sources": []
+    },
+    {
+      "input": { "name": "Toolbox", "needle": "jetbrains-toolbox", "platform": "win32" },
+      "name": "\"Toolbox\" ~ \"jetbrains-toolbox\" [win32]",
+      "output": true,
+      "sources": []
+    },
+    {
+      "input": { "name": "Toolbox", "needle": "jetbrains-toolbox", "platform": "darwin" },
+      "name": "\"Toolbox\" ~ \"jetbrains-toolbox\" [darwin]",
+      "output": true,
+      "sources": []
+    },
+    {
+      "input": { "name": "Toolbox", "needle": "jetbrains-toolbox", "platform": "linux" },
+      "name": "\"Toolbox\" ~ \"jetbrains-toolbox\" [linux]",
+      "output": false,
+      "sources": []
+    },
+    {
+      "input": { "name": "Zoom Workplace", "needle": "zoom", "platform": "win32" },
+      "name": "\"Zoom Workplace\" ~ \"zoom\" [win32]",
+      "output": true,
+      "sources": []
+    },
+    {
+      "input": { "name": "Zoom Workplace", "needle": "zoom", "platform": "darwin" },
+      "name": "\"Zoom Workplace\" ~ \"zoom\" [darwin]",
+      "output": true,
+      "sources": []
+    },
+    {
+      "input": { "name": "Zoom Workplace", "needle": "zoom", "platform": "linux" },
+      "name": "\"Zoom Workplace\" ~ \"zoom\" [linux]",
+      "output": true,
+      "sources": []
+    },
+    {
+      "input": { "name": "zoom.us", "needle": "zoom", "platform": "win32" },
+      "name": "\"zoom.us\" ~ \"zoom\" [win32]",
+      "output": true,
+      "sources": []
+    },
+    {
+      "input": { "name": "zoom.us", "needle": "zoom", "platform": "darwin" },
+      "name": "\"zoom.us\" ~ \"zoom\" [darwin]",
+      "output": true,
+      "sources": []
+    },
+    {
+      "input": { "name": "zoom.us", "needle": "zoom", "platform": "linux" },
+      "name": "\"zoom.us\" ~ \"zoom\" [linux]",
+      "output": true,
+      "sources": []
+    },
+    {
+      "input": { "name": "zoom.us.app", "needle": "zoom", "platform": "win32" },
+      "name": "\"zoom.us.app\" ~ \"zoom\" [win32]",
+      "output": true,
+      "sources": []
+    },
+    {
+      "input": { "name": "zoom.us.app", "needle": "zoom", "platform": "darwin" },
+      "name": "\"zoom.us.app\" ~ \"zoom\" [darwin]",
+      "output": true,
+      "sources": []
+    },
+    {
+      "input": { "name": "zoom.us.app", "needle": "zoom", "platform": "linux" },
+      "name": "\"zoom.us.app\" ~ \"zoom\" [linux]",
+      "output": true,
+      "sources": []
+    },
+    {
+      "input": { "name": "1.2.3", "needle": "1.2.3", "platform": "win32" },
+      "name": "\"1.2.3\" ~ \"1.2.3\" [win32]",
+      "output": true,
+      "sources": []
+    },
+    {
+      "input": { "name": "1.2.3", "needle": "1.2.3", "platform": "darwin" },
+      "name": "\"1.2.3\" ~ \"1.2.3\" [darwin]",
+      "output": true,
+      "sources": []
+    },
+    {
+      "input": { "name": "1.2.3", "needle": "1.2.3", "platform": "linux" },
+      "name": "\"1.2.3\" ~ \"1.2.3\" [linux]",
+      "output": true,
+      "sources": []
+    },
+    {
+      "input": { "name": "v2ray", "needle": "v2rayN", "platform": "win32" },
+      "name": "\"v2ray\" ~ \"v2rayN\" [win32]",
+      "output": false,
+      "sources": []
+    },
+    {
+      "input": { "name": "v2ray", "needle": "v2rayN", "platform": "darwin" },
+      "name": "\"v2ray\" ~ \"v2rayN\" [darwin]",
+      "output": false,
+      "sources": []
+    },
+    {
+      "input": { "name": "v2ray", "needle": "v2rayN", "platform": "linux" },
+      "name": "\"v2ray\" ~ \"v2rayN\" [linux]",
+      "output": false,
+      "sources": []
+    },
+    {
+      "input": { "name": "v2rayN", "needle": "v2ray", "platform": "win32" },
+      "name": "\"v2rayN\" ~ \"v2ray\" [win32]",
+      "output": false,
+      "sources": []
+    },
+    {
+      "input": { "name": "v2rayN", "needle": "v2ray", "platform": "darwin" },
+      "name": "\"v2rayN\" ~ \"v2ray\" [darwin]",
+      "output": false,
+      "sources": []
+    },
+    {
+      "input": { "name": "v2rayN", "needle": "v2ray", "platform": "linux" },
+      "name": "\"v2rayN\" ~ \"v2ray\" [linux]",
+      "output": false,
+      "sources": []
+    },
+    {
+      "input": { "name": "clash-verge", "needle": "clash-verge-rev", "platform": "win32" },
+      "name": "\"clash-verge\" ~ \"clash-verge-rev\" [win32]",
+      "output": true,
+      "sources": []
+    },
+    {
+      "input": { "name": "clash-verge", "needle": "clash-verge-rev", "platform": "darwin" },
+      "name": "\"clash-verge\" ~ \"clash-verge-rev\" [darwin]",
+      "output": true,
+      "sources": []
+    },
+    {
+      "input": { "name": "clash-verge", "needle": "clash-verge-rev", "platform": "linux" },
+      "name": "\"clash-verge\" ~ \"clash-verge-rev\" [linux]",
+      "output": false,
+      "sources": []
+    },
+    {
+      "input": { "name": "Clash Verge", "needle": "clash-verge-rev", "platform": "win32" },
+      "name": "\"Clash Verge\" ~ \"clash-verge-rev\" [win32]",
+      "output": true,
+      "sources": []
+    },
+    {
+      "input": { "name": "Clash Verge", "needle": "clash-verge-rev", "platform": "darwin" },
+      "name": "\"Clash Verge\" ~ \"clash-verge-rev\" [darwin]",
+      "output": true,
+      "sources": []
+    },
+    {
+      "input": { "name": "Clash Verge", "needle": "clash-verge-rev", "platform": "linux" },
+      "name": "\"Clash Verge\" ~ \"clash-verge-rev\" [linux]",
+      "output": false,
+      "sources": []
+    },
+    {
+      "input": { "name": "clash-verge-rev", "needle": "clash-verge", "platform": "win32" },
+      "name": "\"clash-verge-rev\" ~ \"clash-verge\" [win32]",
+      "output": true,
+      "sources": []
+    },
+    {
+      "input": { "name": "clash-verge-rev", "needle": "clash-verge", "platform": "darwin" },
+      "name": "\"clash-verge-rev\" ~ \"clash-verge\" [darwin]",
+      "output": true,
+      "sources": []
+    },
+    {
+      "input": { "name": "clash-verge-rev", "needle": "clash-verge", "platform": "linux" },
+      "name": "\"clash-verge-rev\" ~ \"clash-verge\" [linux]",
+      "output": true,
+      "sources": []
+    }
+  ],
+  "function": "detect.nameMatches",
+  "notes": "input: { name, needle, platform }. Linux accepts only \"needle is the same as, or a token run of, name\"; every other platform also accepts the reverse. name/needle may be null or the empty string (never a match). Every pair runs on all three platforms.",
+  "source": "src/detect.js",
+  "spec": {
+    "commit": "e91c02d232be844b01e99edc4f7f6cd07c21c01e",
+    "repo": "https://github.com/PlayingKarrde/git-updater"
+  }
+}

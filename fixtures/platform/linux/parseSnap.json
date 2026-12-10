@@ -1,0 +1,89 @@
+{
+  "cases": [
+    {
+      "emptyReason": "the input holds no row the parser accepts; the case name says what the input is",
+      "input": { "text": "" },
+      "name": "test: linux: an absent package manager contributes nothing, it does not throw",
+      "output": [],
+      "sources": ["platform.test.js"]
+    },
+    {
+      "input": {
+        "text": "Name       Version   Rev    Tracking       Publisher   Notes\ncode       1.98.2    174    latest/stable  vscode✓     classic\n"
+      },
+      "name": "test: linux: parses flatpak and snap listings",
+      "output": [
+        { "flavor": "snap", "name": "code", "version": "1.98.2" }
+      ],
+      "sources": ["platform.test.js"]
+    },
+    {
+      "emptyReason": "the input holds no row the parser accepts; the case name says what the input is",
+      "input": { "text": "No snaps are installed yet.\n" },
+      "name": "test: linux: parses flatpak and snap listings #2",
+      "output": [],
+      "sources": ["platform.test.js"]
+    },
+    {
+      "emptyReason": "the input holds no row the parser accepts; the case name says what the input is",
+      "input": { "corpusFile": "corpus/platform/linux-snap/empty.txt", "text": "" },
+      "name": "corpus: empty",
+      "output": [],
+      "sources": []
+    },
+    {
+      "input": {
+        "corpusFile": "corpus/platform/linux-snap/no-digit-and-short.txt",
+        "text": "Name Version Rev Tracking Publisher Notes\nlonely\nnodigit latest 1 - x -\nok 1 2 - x -\n"
+      },
+      "name": "corpus: no-digit-and-short",
+      "output": [
+        { "flavor": "snap", "name": "ok", "version": "1" }
+      ],
+      "sources": []
+    },
+    {
+      "emptyReason": "the input holds no row the parser accepts; the case name says what the input is",
+      "input": {
+        "corpusFile": "corpus/platform/linux-snap/prose.txt",
+        "text": "No snaps are installed yet. Get started with:\n  snap find\n"
+      },
+      "name": "corpus: prose",
+      "output": [],
+      "sources": []
+    },
+    {
+      "input": {
+        "corpusFile": "corpus/platform/linux-snap/typical.txt",
+        "text": "Name                       Version           Rev    Tracking         Publisher      Notes\nbare                       1.0               5      latest/stable    canonical**    base\ncode                       1.98.2            174    latest/stable    vscode**       classic\ncore22                     20240111          1380   latest/stable    canonical**    base\nfirefox                    140.0-1           6000   latest/stable/…  mozilla**      -\ngnome-42-2204              0+git.510a2d1     176    latest/stable/…  canonical**    -\nsnapd                      2.66.1            23258  latest/stable    canonical**    snapd\njoplin-desktop             3.7.24            700    latest/stable    laurent22      -\ntesseract                  5.5.3.20260724    12     latest/stable    someone        -\n"
+      },
+      "name": "corpus: typical",
+      "output": [
+        { "flavor": "snap", "name": "bare", "version": "1.0" },
+        { "flavor": "snap", "name": "code", "version": "1.98.2" },
+        { "flavor": "snap", "name": "core22", "version": "20240111" },
+        { "flavor": "snap", "name": "firefox", "version": "140.0-1" },
+        { "flavor": "snap", "name": "gnome-42-2204", "version": "0+git.510a2d1" },
+        { "flavor": "snap", "name": "snapd", "version": "2.66.1" },
+        { "flavor": "snap", "name": "joplin-desktop", "version": "3.7.24" },
+        { "flavor": "snap", "name": "tesseract", "version": "5.5.3.20260724" }
+      ],
+      "sources": []
+    },
+    {
+      "emptyReason": "the input holds no row the parser accepts; the case name says what the input is",
+      "input": { "text": "\n\n  \n" },
+      "name": "blank lines only",
+      "output": [],
+      "sources": []
+    }
+  ],
+  "emptyOutputs": "the input holds no row the parser accepts; the case name says what the input is",
+  "function": "platform/linux.parseSnap",
+  "notes": "Parses `snap list`. A header row, then whitespace-aligned columns; the version column must contain a digit. output is [{ name, version, flavor }] (parsePs: [{ name, pid }]).",
+  "source": "src/platform/linux.js",
+  "spec": {
+    "commit": "e91c02d232be844b01e99edc4f7f6cd07c21c01e",
+    "repo": "https://github.com/PlayingKarrde/git-updater"
+  }
+}

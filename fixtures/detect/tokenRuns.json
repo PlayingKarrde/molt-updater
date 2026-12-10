@@ -1,0 +1,2162 @@
+{
+  "cases": [
+    {
+      "input": { "name": "" },
+      "name": "\"\"",
+      "output": { "norm": "", "runs": [], "tokens": [] }
+    },
+    {
+      "input": { "name": " leading space" },
+      "name": "\" leading space\"",
+      "output": { "norm": "leadingspace", "runs": ["leading", "leadingspace", "space"], "tokens": ["leading", "space"] }
+    },
+    {
+      "input": { "name": "---" },
+      "name": "\"---\"",
+      "output": { "norm": "", "runs": [], "tokens": [] }
+    },
+    {
+      "input": { "name": ".exe" },
+      "name": "\".exe\"",
+      "output": { "norm": "", "runs": [], "tokens": [] }
+    },
+    {
+      "input": { "name": 0 },
+      "name": "0",
+      "output": { "norm": "", "runs": [], "tokens": [] }
+    },
+    {
+      "input": { "name": "1" },
+      "name": "\"1\"",
+      "output": { "norm": "1", "runs": ["1"], "tokens": ["1"] }
+    },
+    {
+      "input": { "name": "1.2.3" },
+      "name": "\"1.2.3\"",
+      "output": {
+        "norm": "123",
+        "runs": ["1", "12", "123", "2", "23", "3"],
+        "tokens": ["1", "2", "3"]
+      }
+    },
+    {
+      "input": { "name": "12" },
+      "name": "\"12\"",
+      "output": { "norm": "12", "runs": ["12"], "tokens": ["12"] }
+    },
+    {
+      "input": { "name": "7-Zip" },
+      "name": "\"7-Zip\"",
+      "output": { "norm": "7zip", "runs": ["7", "7zip", "zip"], "tokens": ["7", "zip"] }
+    },
+    {
+      "input": { "name": "7-Zip 26.02 (x64 edition)" },
+      "name": "\"7-Zip 26.02 (x64 edition)\"",
+      "output": {
+        "norm": "7zip2602x64edition",
+        "runs": [
+          "02",
+          "02x64",
+          "02x64edition",
+          "26",
+          "2602",
+          "2602x64",
+          "2602x64edition",
+          "7",
+          "7zip",
+          "7zip26",
+          "7zip2602",
+          "7zip2602x64",
+          "7zip2602x64edition",
+          "edition",
+          "x64",
+          "x64edition",
+          "zip",
+          "zip26",
+          "zip2602",
+          "zip2602x64",
+          "zip2602x64edition"
+        ],
+        "tokens": ["7", "zip", "26", "02", "x64", "edition"]
+      }
+    },
+    {
+      "input": { "name": "7z" },
+      "name": "\"7z\"",
+      "output": { "norm": "7z", "runs": ["7z"], "tokens": ["7z"] }
+    },
+    {
+      "input": { "name": "7zip" },
+      "name": "\"7zip\"",
+      "output": { "norm": "7zip", "runs": ["7zip"], "tokens": ["7zip"] }
+    },
+    {
+      "input": { "name": "a" },
+      "name": "\"a\"",
+      "output": { "norm": "a", "runs": ["a"], "tokens": ["a"] }
+    },
+    {
+      "input": { "name": "a b c" },
+      "name": "\"a b c\"",
+      "output": {
+        "norm": "abc",
+        "runs": ["a", "ab", "abc", "b", "bc", "c"],
+        "tokens": ["a", "b", "c"]
+      }
+    },
+    {
+      "input": { "name": "A--B__C" },
+      "name": "\"A--B__C\"",
+      "output": {
+        "norm": "abc",
+        "runs": ["a", "ab", "abc", "b", "bc", "c"],
+        "tokens": ["a", "b", "c"]
+      }
+    },
+    {
+      "input": { "name": "a-b" },
+      "name": "\"a-b\"",
+      "output": { "norm": "ab", "runs": ["a", "ab", "b"], "tokens": ["a", "b"] }
+    },
+    {
+      "input": { "name": "a-b-c" },
+      "name": "\"a-b-c\"",
+      "output": {
+        "norm": "abc",
+        "runs": ["a", "ab", "abc", "b", "bc", "c"],
+        "tokens": ["a", "b", "c"]
+      }
+    },
+    {
+      "input": { "name": "a-c" },
+      "name": "\"a-c\"",
+      "output": { "norm": "ac", "runs": ["a", "ac", "c"], "tokens": ["a", "c"] }
+    },
+    {
+      "input": { "name": "a.b.c" },
+      "name": "\"a.b.c\"",
+      "output": {
+        "norm": "abc",
+        "runs": ["a", "ab", "abc", "b", "bc", "c"],
+        "tokens": ["a", "b", "c"]
+      }
+    },
+    {
+      "input": { "name": "a.exe" },
+      "name": "\"a.exe\"",
+      "output": { "norm": "a", "runs": ["a"], "tokens": ["a"] }
+    },
+    {
+      "input": { "name": "ab" },
+      "name": "\"ab\"",
+      "output": { "norm": "ab", "runs": ["ab"], "tokens": ["ab"] }
+    },
+    {
+      "input": { "name": "ab.app" },
+      "name": "\"ab.app\"",
+      "output": { "norm": "ab", "runs": ["ab"], "tokens": ["ab"] }
+    },
+    {
+      "input": { "name": "ab.exe" },
+      "name": "\"ab.exe\"",
+      "output": { "norm": "ab", "runs": ["ab"], "tokens": ["ab"] }
+    },
+    {
+      "input": { "name": "ab.EXE" },
+      "name": "\"ab.EXE\"",
+      "output": { "norm": "ab", "runs": ["ab"], "tokens": ["ab"] }
+    },
+    {
+      "input": { "name": "ab.exe.exe" },
+      "name": "\"ab.exe.exe\"",
+      "output": { "norm": "abexe", "runs": ["ab", "abexe", "exe"], "tokens": ["ab", "exe"] }
+    },
+    {
+      "input": { "name": "abc" },
+      "name": "\"abc\"",
+      "output": { "norm": "abc", "runs": ["abc"], "tokens": ["abc"] }
+    },
+    {
+      "input": { "name": "act" },
+      "name": "\"act\"",
+      "output": { "norm": "act", "runs": ["act"], "tokens": ["act"] }
+    },
+    {
+      "input": { "name": "AFFiNE" },
+      "name": "\"AFFiNE\"",
+      "output": { "norm": "affine", "runs": ["affine"], "tokens": ["affine"] }
+    },
+    {
+      "input": { "name": "airi" },
+      "name": "\"airi\"",
+      "output": { "norm": "airi", "runs": ["airi"], "tokens": ["airi"] }
+    },
+    {
+      "input": { "name": "AIRI" },
+      "name": "\"AIRI\"",
+      "output": { "norm": "airi", "runs": ["airi"], "tokens": ["airi"] }
+    },
+    {
+      "input": { "name": "alacritty" },
+      "name": "\"alacritty\"",
+      "output": { "norm": "alacritty", "runs": ["alacritty"], "tokens": ["alacritty"] }
+    },
+    {
+      "input": { "name": "Alacritty" },
+      "name": "\"Alacritty\"",
+      "output": { "norm": "alacritty", "runs": ["alacritty"], "tokens": ["alacritty"] }
+    },
+    {
+      "input": { "name": "alist" },
+      "name": "\"alist\"",
+      "output": { "norm": "alist", "runs": ["alist"], "tokens": ["alist"] }
+    },
+    {
+      "input": { "name": "AList" },
+      "name": "\"AList\"",
+      "output": { "norm": "alist", "runs": ["alist"], "tokens": ["alist"] }
+    },
+    {
+      "input": { "name": "anything-llm" },
+      "name": "\"anything-llm\"",
+      "output": { "norm": "anythingllm", "runs": ["anything", "anythingllm", "llm"], "tokens": ["anything", "llm"] }
+    },
+    {
+      "input": { "name": "AnythingLLM" },
+      "name": "\"AnythingLLM\"",
+      "output": { "norm": "anythingllm", "runs": ["anythingllm"], "tokens": ["anythingllm"] }
+    },
+    {
+      "input": { "name": "ÄÖ" },
+      "name": "\"ÄÖ\"",
+      "output": { "norm": "", "runs": [], "tokens": [] }
+    },
+    {
+      "input": { "name": "AppFlowy" },
+      "name": "\"AppFlowy\"",
+      "output": { "norm": "appflowy", "runs": ["appflowy"], "tokens": ["appflowy"] }
+    },
+    {
+      "input": { "name": "at" },
+      "name": "\"at\"",
+      "output": { "norm": "at", "runs": ["at"], "tokens": ["at"] }
+    },
+    {
+      "input": { "name": "atom" },
+      "name": "\"atom\"",
+      "output": { "norm": "atom", "runs": ["atom"], "tokens": ["atom"] }
+    },
+    {
+      "input": { "name": "Atom" },
+      "name": "\"Atom\"",
+      "output": { "norm": "atom", "runs": ["atom"], "tokens": ["atom"] }
+    },
+    {
+      "input": { "name": "audacity" },
+      "name": "\"audacity\"",
+      "output": { "norm": "audacity", "runs": ["audacity"], "tokens": ["audacity"] }
+    },
+    {
+      "input": { "name": "Audacity" },
+      "name": "\"Audacity\"",
+      "output": { "norm": "audacity", "runs": ["audacity"], "tokens": ["audacity"] }
+    },
+    {
+      "input": { "name": "b" },
+      "name": "\"b\"",
+      "output": { "norm": "b", "runs": ["b"], "tokens": ["b"] }
+    },
+    {
+      "input": { "name": "b-c" },
+      "name": "\"b-c\"",
+      "output": { "norm": "bc", "runs": ["b", "bc", "c"], "tokens": ["b", "c"] }
+    },
+    {
+      "input": { "name": "bat" },
+      "name": "\"bat\"",
+      "output": { "norm": "bat", "runs": ["bat"], "tokens": ["bat"] }
+    },
+    {
+      "input": { "name": "bc" },
+      "name": "\"bc\"",
+      "output": { "norm": "bc", "runs": ["bc"], "tokens": ["bc"] }
+    },
+    {
+      "input": { "name": "bedrock-panel" },
+      "name": "\"bedrock-panel\"",
+      "output": { "norm": "bedrockpanel", "runs": ["bedrock", "bedrockpanel", "panel"], "tokens": ["bedrock", "panel"] }
+    },
+    {
+      "input": { "name": "bedrock-panel-w" },
+      "name": "\"bedrock-panel-w\"",
+      "output": {
+        "norm": "bedrockpanelw",
+        "runs": ["bedrock", "bedrockpanel", "bedrockpanelw", "panel", "panelw", "w"],
+        "tokens": ["bedrock", "panel", "w"]
+      }
+    },
+    {
+      "input": { "name": "bedrock-panel-worker" },
+      "name": "\"bedrock-panel-worker\"",
+      "output": {
+        "norm": "bedrockpanelworker",
+        "runs": ["bedrock", "bedrockpanel", "bedrockpanelworker", "panel", "panelworker", "worker"],
+        "tokens": ["bedrock", "panel", "worker"]
+      }
+    },
+    {
+      "input": { "name": "Brave" },
+      "name": "\"Brave\"",
+      "output": { "norm": "brave", "runs": ["brave"], "tokens": ["brave"] }
+    },
+    {
+      "input": { "name": "brave-browser" },
+      "name": "\"brave-browser\"",
+      "output": { "norm": "bravebrowser", "runs": ["brave", "bravebrowser", "browser"], "tokens": ["brave", "browser"] }
+    },
+    {
+      "input": { "name": "brave-studio" },
+      "name": "\"brave-studio\"",
+      "output": { "norm": "bravestudio", "runs": ["brave", "bravestudio", "studio"], "tokens": ["brave", "studio"] }
+    },
+    {
+      "input": { "name": "bun" },
+      "name": "\"bun\"",
+      "output": { "norm": "bun", "runs": ["bun"], "tokens": ["bun"] }
+    },
+    {
+      "input": { "name": "Bun" },
+      "name": "\"Bun\"",
+      "output": { "norm": "bun", "runs": ["bun"], "tokens": ["bun"] }
+    },
+    {
+      "input": { "name": "c-b-a" },
+      "name": "\"c-b-a\"",
+      "output": {
+        "norm": "cba",
+        "runs": ["a", "b", "ba", "c", "cb", "cba"],
+        "tokens": ["c", "b", "a"]
+      }
+    },
+    {
+      "input": { "name": "caddy" },
+      "name": "\"caddy\"",
+      "output": { "norm": "caddy", "runs": ["caddy"], "tokens": ["caddy"] }
+    },
+    {
+      "input": { "name": "Caddy" },
+      "name": "\"Caddy\"",
+      "output": { "norm": "caddy", "runs": ["caddy"], "tokens": ["caddy"] }
+    },
+    {
+      "input": { "name": "caf" },
+      "name": "\"caf\"",
+      "output": { "norm": "caf", "runs": ["caf"], "tokens": ["caf"] }
+    },
+    {
+      "input": { "name": "cafe" },
+      "name": "\"cafe\"",
+      "output": { "norm": "cafe", "runs": ["cafe"], "tokens": ["cafe"] }
+    },
+    {
+      "input": { "name": "café" },
+      "name": "\"café\"",
+      "output": { "norm": "caf", "runs": ["caf"], "tokens": ["caf"] }
+    },
+    {
+      "input": { "name": "Café" },
+      "name": "\"Café\"",
+      "output": { "norm": "caf", "runs": ["caf"], "tokens": ["caf"] }
+    },
+    {
+      "input": { "name": "catalina" },
+      "name": "\"catalina\"",
+      "output": { "norm": "catalina", "runs": ["catalina"], "tokens": ["catalina"] }
+    },
+    {
+      "input": { "name": "CC Switch" },
+      "name": "\"CC Switch\"",
+      "output": { "norm": "ccswitch", "runs": ["cc", "ccswitch", "switch"], "tokens": ["cc", "switch"] }
+    },
+    {
+      "input": { "name": "cc-switch" },
+      "name": "\"cc-switch\"",
+      "output": { "norm": "ccswitch", "runs": ["cc", "ccswitch", "switch"], "tokens": ["cc", "switch"] }
+    },
+    {
+      "input": { "name": "ChatGPT" },
+      "name": "\"ChatGPT\"",
+      "output": { "norm": "chatgpt", "runs": ["chatgpt"], "tokens": ["chatgpt"] }
+    },
+    {
+      "input": { "name": "ChatGPT Desktop" },
+      "name": "\"ChatGPT Desktop\"",
+      "output": {
+        "norm": "chatgptdesktop",
+        "runs": ["chatgpt", "chatgptdesktop", "desktop"],
+        "tokens": ["chatgpt", "desktop"]
+      }
+    },
+    {
+      "input": { "name": "Cherry Studio" },
+      "name": "\"Cherry Studio\"",
+      "output": { "norm": "cherrystudio", "runs": ["cherry", "cherrystudio", "studio"], "tokens": ["cherry", "studio"] }
+    },
+    {
+      "input": { "name": "cherry-studio" },
+      "name": "\"cherry-studio\"",
+      "output": { "norm": "cherrystudio", "runs": ["cherry", "cherrystudio", "studio"], "tokens": ["cherry", "studio"] }
+    },
+    {
+      "input": { "name": "Clash Verge" },
+      "name": "\"Clash Verge\"",
+      "output": { "norm": "clashverge", "runs": ["clash", "clashverge", "verge"], "tokens": ["clash", "verge"] }
+    },
+    {
+      "input": { "name": "Clash Verge Rev" },
+      "name": "\"Clash Verge Rev\"",
+      "output": {
+        "norm": "clashvergerev",
+        "runs": ["clash", "clashverge", "clashvergerev", "rev", "verge", "vergerev"],
+        "tokens": ["clash", "verge", "rev"]
+      }
+    },
+    {
+      "input": { "name": "clash-verge" },
+      "name": "\"clash-verge\"",
+      "output": { "norm": "clashverge", "runs": ["clash", "clashverge", "verge"], "tokens": ["clash", "verge"] }
+    },
+    {
+      "input": { "name": "clash-verge-rev" },
+      "name": "\"clash-verge-rev\"",
+      "output": {
+        "norm": "clashvergerev",
+        "runs": ["clash", "clashverge", "clashvergerev", "rev", "verge", "vergerev"],
+        "tokens": ["clash", "verge", "rev"]
+      }
+    },
+    {
+      "input": { "name": "claude" },
+      "name": "\"claude\"",
+      "output": { "norm": "claude", "runs": ["claude"], "tokens": ["claude"] }
+    },
+    {
+      "input": { "name": "Claude Code" },
+      "name": "\"Claude Code\"",
+      "output": { "norm": "claudecode", "runs": ["claude", "claudecode", "code"], "tokens": ["claude", "code"] }
+    },
+    {
+      "input": { "name": "claude-code" },
+      "name": "\"claude-code\"",
+      "output": { "norm": "claudecode", "runs": ["claude", "claudecode", "code"], "tokens": ["claude", "code"] }
+    },
+    {
+      "input": { "name": "Claude.app" },
+      "name": "\"Claude.app\"",
+      "output": { "norm": "claude", "runs": ["claude"], "tokens": ["claude"] }
+    },
+    {
+      "input": { "name": "cline" },
+      "name": "\"cline\"",
+      "output": { "norm": "cline", "runs": ["cline"], "tokens": ["cline"] }
+    },
+    {
+      "input": { "name": "Cline" },
+      "name": "\"Cline\"",
+      "output": { "norm": "cline", "runs": ["cline"], "tokens": ["cline"] }
+    },
+    {
+      "input": { "name": "CLIProxyAPI" },
+      "name": "\"CLIProxyAPI\"",
+      "output": { "norm": "cliproxyapi", "runs": ["cliproxyapi"], "tokens": ["cliproxyapi"] }
+    },
+    {
+      "input": { "name": "code" },
+      "name": "\"code\"",
+      "output": { "norm": "code", "runs": ["code"], "tokens": ["code"] }
+    },
+    {
+      "input": { "name": "Code" },
+      "name": "\"Code\"",
+      "output": { "norm": "code", "runs": ["code"], "tokens": ["code"] }
+    },
+    {
+      "input": { "name": "codegraph" },
+      "name": "\"codegraph\"",
+      "output": { "norm": "codegraph", "runs": ["codegraph"], "tokens": ["codegraph"] }
+    },
+    {
+      "input": { "name": "CodeGraph" },
+      "name": "\"CodeGraph\"",
+      "output": { "norm": "codegraph", "runs": ["codegraph"], "tokens": ["codegraph"] }
+    },
+    {
+      "input": { "name": "codex" },
+      "name": "\"codex\"",
+      "output": { "norm": "codex", "runs": ["codex"], "tokens": ["codex"] }
+    },
+    {
+      "input": { "name": "com.obsproject.Studio" },
+      "name": "\"com.obsproject.Studio\"",
+      "output": {
+        "norm": "comobsprojectstudio",
+        "runs": ["com", "comobsproject", "comobsprojectstudio", "obsproject", "obsprojectstudio", "studio"],
+        "tokens": ["com", "obsproject", "studio"]
+      }
+    },
+    {
+      "input": { "name": "ComfyUI" },
+      "name": "\"ComfyUI\"",
+      "output": { "norm": "comfyui", "runs": ["comfyui"], "tokens": ["comfyui"] }
+    },
+    {
+      "input": { "name": "Daily Stock Analysis" },
+      "name": "\"Daily Stock Analysis\"",
+      "output": {
+        "norm": "dailystockanalysis",
+        "runs": ["analysis", "daily", "dailystock", "dailystockanalysis", "stock", "stockanalysis"],
+        "tokens": ["daily", "stock", "analysis"]
+      }
+    },
+    {
+      "input": { "name": "daily_stock_analysis" },
+      "name": "\"daily_stock_analysis\"",
+      "output": {
+        "norm": "dailystockanalysis",
+        "runs": ["analysis", "daily", "dailystock", "dailystockanalysis", "stock", "stockanalysis"],
+        "tokens": ["daily", "stock", "analysis"]
+      }
+    },
+    {
+      "input": { "name": "daytona" },
+      "name": "\"daytona\"",
+      "output": { "norm": "daytona", "runs": ["daytona"], "tokens": ["daytona"] }
+    },
+    {
+      "input": { "name": "Daytona" },
+      "name": "\"Daytona\"",
+      "output": { "norm": "daytona", "runs": ["daytona"], "tokens": ["daytona"] }
+    },
+    {
+      "input": { "name": "dbeaver" },
+      "name": "\"dbeaver\"",
+      "output": { "norm": "dbeaver", "runs": ["dbeaver"], "tokens": ["dbeaver"] }
+    },
+    {
+      "input": { "name": "DBeaver" },
+      "name": "\"DBeaver\"",
+      "output": { "norm": "dbeaver", "runs": ["dbeaver"], "tokens": ["dbeaver"] }
+    },
+    {
+      "input": { "name": "DBeaver Community" },
+      "name": "\"DBeaver Community\"",
+      "output": {
+        "norm": "dbeavercommunity",
+        "runs": ["community", "dbeaver", "dbeavercommunity"],
+        "tokens": ["dbeaver", "community"]
+      }
+    },
+    {
+      "input": { "name": "dbeaver-ce" },
+      "name": "\"dbeaver-ce\"",
+      "output": { "norm": "dbeaverce", "runs": ["ce", "dbeaver", "dbeaverce"], "tokens": ["dbeaver", "ce"] }
+    },
+    {
+      "input": { "name": "deno" },
+      "name": "\"deno\"",
+      "output": { "norm": "deno", "runs": ["deno"], "tokens": ["deno"] }
+    },
+    {
+      "input": { "name": "Deno" },
+      "name": "\"Deno\"",
+      "output": { "norm": "deno", "runs": ["deno"], "tokens": ["deno"] }
+    },
+    {
+      "input": { "name": "dive" },
+      "name": "\"dive\"",
+      "output": { "norm": "dive", "runs": ["dive"], "tokens": ["dive"] }
+    },
+    {
+      "input": { "name": "Dive" },
+      "name": "\"Dive\"",
+      "output": { "norm": "dive", "runs": ["dive"], "tokens": ["dive"] }
+    },
+    {
+      "input": { "name": "docker" },
+      "name": "\"docker\"",
+      "output": { "norm": "docker", "runs": ["docker"], "tokens": ["docker"] }
+    },
+    {
+      "input": { "name": "Docker Desktop" },
+      "name": "\"Docker Desktop\"",
+      "output": {
+        "norm": "dockerdesktop",
+        "runs": ["desktop", "docker", "dockerdesktop"],
+        "tokens": ["docker", "desktop"]
+      }
+    },
+    {
+      "input": { "name": "docker-ce" },
+      "name": "\"docker-ce\"",
+      "output": { "norm": "dockerce", "runs": ["ce", "docker", "dockerce"], "tokens": ["docker", "ce"] }
+    },
+    {
+      "input": { "name": "docker-desktop" },
+      "name": "\"docker-desktop\"",
+      "output": {
+        "norm": "dockerdesktop",
+        "runs": ["desktop", "docker", "dockerdesktop"],
+        "tokens": ["docker", "desktop"]
+      }
+    },
+    {
+      "input": { "name": "Docker.app" },
+      "name": "\"Docker.app\"",
+      "output": { "norm": "docker", "runs": ["docker"], "tokens": ["docker"] }
+    },
+    {
+      "input": { "name": "draw.io" },
+      "name": "\"draw.io\"",
+      "output": { "norm": "drawio", "runs": ["draw", "drawio", "io"], "tokens": ["draw", "io"] }
+    },
+    {
+      "input": { "name": "draw.io Desktop" },
+      "name": "\"draw.io Desktop\"",
+      "output": {
+        "norm": "drawiodesktop",
+        "runs": ["desktop", "draw", "drawio", "drawiodesktop", "io", "iodesktop"],
+        "tokens": ["draw", "io", "desktop"]
+      }
+    },
+    {
+      "input": { "name": "drawio" },
+      "name": "\"drawio\"",
+      "output": { "norm": "drawio", "runs": ["drawio"], "tokens": ["drawio"] }
+    },
+    {
+      "input": { "name": "drawio-desktop" },
+      "name": "\"drawio-desktop\"",
+      "output": {
+        "norm": "drawiodesktop",
+        "runs": ["desktop", "drawio", "drawiodesktop"],
+        "tokens": ["drawio", "desktop"]
+      }
+    },
+    {
+      "input": { "name": "e" },
+      "name": "\"e\"",
+      "output": { "norm": "e", "runs": ["e"], "tokens": ["e"] }
+    },
+    {
+      "input": { "name": "Eclipse Temurin JDK" },
+      "name": "\"Eclipse Temurin JDK\"",
+      "output": {
+        "norm": "eclipsetemurinjdk",
+        "runs": ["eclipse", "eclipsetemurin", "eclipsetemurinjdk", "jdk", "temurin", "temurinjdk"],
+        "tokens": ["eclipse", "temurin", "jdk"]
+      }
+    },
+    {
+      "input": { "name": "Eclipse Temurin JRE with Hotspot 21.0.5+11 (x64)" },
+      "name": "\"Eclipse Temurin JRE with Hotspot 21.0.5+11 (x64)\"",
+      "output": {
+        "norm": "eclipsetemurinjrewithhotspot210511x64",
+        "runs": [
+          "0",
+          "05",
+          "0511",
+          "0511x64",
+          "11",
+          "11x64",
+          "21",
+          "210",
+          "2105",
+          "210511",
+          "210511x64",
+          "5",
+          "511",
+          "511x64",
+          "eclipse",
+          "eclipsetemurin",
+          "eclipsetemurinjre",
+          "eclipsetemurinjrewith",
+          "eclipsetemurinjrewithhotspot",
+          "eclipsetemurinjrewithhotspot21",
+          "eclipsetemurinjrewithhotspot210",
+          "eclipsetemurinjrewithhotspot2105",
+          "eclipsetemurinjrewithhotspot210511",
+          "eclipsetemurinjrewithhotspot210511x64",
+          "hotspot",
+          "hotspot21",
+          "hotspot210",
+          "hotspot2105",
+          "hotspot210511",
+          "hotspot210511x64",
+          "jre",
+          "jrewith",
+          "jrewithhotspot",
+          "jrewithhotspot21",
+          "jrewithhotspot210",
+          "jrewithhotspot2105",
+          "jrewithhotspot210511",
+          "jrewithhotspot210511x64",
+          "temurin",
+          "temurinjre",
+          "temurinjrewith",
+          "temurinjrewithhotspot",
+          "temurinjrewithhotspot21",
+          "temurinjrewithhotspot210",
+          "temurinjrewithhotspot2105",
+          "temurinjrewithhotspot210511",
+          "temurinjrewithhotspot210511x64",
+          "with",
+          "withhotspot",
+          "withhotspot21",
+          "withhotspot210",
+          "withhotspot2105",
+          "withhotspot210511",
+          "withhotspot210511x64",
+          "x64"
+        ],
+        "tokens": ["eclipse", "temurin", "jre", "with", "hotspot", "21", "0", "5", "11", "x64"]
+      }
+    },
+    {
+      "input": { "name": "ed" },
+      "name": "\"ed\"",
+      "output": { "norm": "ed", "runs": ["ed"], "tokens": ["ed"] }
+    },
+    {
+      "input": { "name": "etcd" },
+      "name": "\"etcd\"",
+      "output": { "norm": "etcd", "runs": ["etcd"], "tokens": ["etcd"] }
+    },
+    {
+      "input": { "name": "etcd-server" },
+      "name": "\"etcd-server\"",
+      "output": { "norm": "etcdserver", "runs": ["etcd", "etcdserver", "server"], "tokens": ["etcd", "server"] }
+    },
+    {
+      "input": { "name": "faceswap" },
+      "name": "\"faceswap\"",
+      "output": { "norm": "faceswap", "runs": ["faceswap"], "tokens": ["faceswap"] }
+    },
+    {
+      "input": { "name": "Faceswap" },
+      "name": "\"Faceswap\"",
+      "output": { "norm": "faceswap", "runs": ["faceswap"], "tokens": ["faceswap"] }
+    },
+    {
+      "input": { "name": "fire" },
+      "name": "\"fire\"",
+      "output": { "norm": "fire", "runs": ["fire"], "tokens": ["fire"] }
+    },
+    {
+      "input": { "name": "firefox" },
+      "name": "\"firefox\"",
+      "output": { "norm": "firefox", "runs": ["firefox"], "tokens": ["firefox"] }
+    },
+    {
+      "input": { "name": "Firefox" },
+      "name": "\"Firefox\"",
+      "output": { "norm": "firefox", "runs": ["firefox"], "tokens": ["firefox"] }
+    },
+    {
+      "input": { "name": "firefox-esr" },
+      "name": "\"firefox-esr\"",
+      "output": { "norm": "firefoxesr", "runs": ["esr", "firefox", "firefoxesr"], "tokens": ["firefox", "esr"] }
+    },
+    {
+      "input": { "name": "FlClash" },
+      "name": "\"FlClash\"",
+      "output": { "norm": "flclash", "runs": ["flclash"], "tokens": ["flclash"] }
+    },
+    {
+      "input": { "name": "foxfire" },
+      "name": "\"foxfire\"",
+      "output": { "norm": "foxfire", "runs": ["foxfire"], "tokens": ["foxfire"] }
+    },
+    {
+      "input": { "name": "frp" },
+      "name": "\"frp\"",
+      "output": { "norm": "frp", "runs": ["frp"], "tokens": ["frp"] }
+    },
+    {
+      "input": { "name": "fzf" },
+      "name": "\"fzf\"",
+      "output": { "norm": "fzf", "runs": ["fzf"], "tokens": ["fzf"] }
+    },
+    {
+      "input": { "name": "gimp" },
+      "name": "\"gimp\"",
+      "output": { "norm": "gimp", "runs": ["gimp"], "tokens": ["gimp"] }
+    },
+    {
+      "input": { "name": "GIMP" },
+      "name": "\"GIMP\"",
+      "output": { "norm": "gimp", "runs": ["gimp"], "tokens": ["gimp"] }
+    },
+    {
+      "input": { "name": "git" },
+      "name": "\"git\"",
+      "output": { "norm": "git", "runs": ["git"], "tokens": ["git"] }
+    },
+    {
+      "input": { "name": "Git" },
+      "name": "\"Git\"",
+      "output": { "norm": "git", "runs": ["git"], "tokens": ["git"] }
+    },
+    {
+      "input": { "name": "Git Updater" },
+      "name": "\"Git Updater\"",
+      "output": { "norm": "gitupdater", "runs": ["git", "gitupdater", "updater"], "tokens": ["git", "updater"] }
+    },
+    {
+      "input": { "name": "Git version 2.53.0" },
+      "name": "\"Git version 2.53.0\"",
+      "output": {
+        "norm": "gitversion2530",
+        "runs": [
+          "0",
+          "2",
+          "253",
+          "2530",
+          "53",
+          "530",
+          "git",
+          "gitversion",
+          "gitversion2",
+          "gitversion253",
+          "gitversion2530",
+          "version",
+          "version2",
+          "version253",
+          "version2530"
+        ],
+        "tokens": ["git", "version", "2", "53", "0"]
+      }
+    },
+    {
+      "input": { "name": "git-for-windows" },
+      "name": "\"git-for-windows\"",
+      "output": {
+        "norm": "gitforwindows",
+        "runs": ["for", "forwindows", "git", "gitfor", "gitforwindows", "windows"],
+        "tokens": ["git", "for", "windows"]
+      }
+    },
+    {
+      "input": { "name": "git-updater" },
+      "name": "\"git-updater\"",
+      "output": { "norm": "gitupdater", "runs": ["git", "gitupdater", "updater"], "tokens": ["git", "updater"] }
+    },
+    {
+      "input": { "name": "git-updater-gui" },
+      "name": "\"git-updater-gui\"",
+      "output": {
+        "norm": "gitupdatergui",
+        "runs": ["git", "gitupdater", "gitupdatergui", "gui", "updater", "updatergui"],
+        "tokens": ["git", "updater", "gui"]
+      }
+    },
+    {
+      "input": { "name": "gitea" },
+      "name": "\"gitea\"",
+      "output": { "norm": "gitea", "runs": ["gitea"], "tokens": ["gitea"] }
+    },
+    {
+      "input": { "name": "Gitea" },
+      "name": "\"Gitea\"",
+      "output": { "norm": "gitea", "runs": ["gitea"], "tokens": ["gitea"] }
+    },
+    {
+      "input": { "name": "GNU Image Manipulation Program" },
+      "name": "\"GNU Image Manipulation Program\"",
+      "output": {
+        "norm": "gnuimagemanipulationprogram",
+        "runs": [
+          "gnu",
+          "gnuimage",
+          "gnuimagemanipulation",
+          "gnuimagemanipulationprogram",
+          "image",
+          "imagemanipulation",
+          "imagemanipulationprogram",
+          "manipulation",
+          "manipulationprogram",
+          "program"
+        ],
+        "tokens": ["gnu", "image", "manipulation", "program"]
+      }
+    },
+    {
+      "input": { "name": "godot" },
+      "name": "\"godot\"",
+      "output": { "norm": "godot", "runs": ["godot"], "tokens": ["godot"] }
+    },
+    {
+      "input": { "name": "Godot" },
+      "name": "\"Godot\"",
+      "output": { "norm": "godot", "runs": ["godot"], "tokens": ["godot"] }
+    },
+    {
+      "input": { "name": "Godot Engine" },
+      "name": "\"Godot Engine\"",
+      "output": { "norm": "godotengine", "runs": ["engine", "godot", "godotengine"], "tokens": ["godot", "engine"] }
+    },
+    {
+      "input": { "name": "godot3" },
+      "name": "\"godot3\"",
+      "output": { "norm": "godot3", "runs": ["godot3"], "tokens": ["godot3"] }
+    },
+    {
+      "input": { "name": "gogs" },
+      "name": "\"gogs\"",
+      "output": { "norm": "gogs", "runs": ["gogs"], "tokens": ["gogs"] }
+    },
+    {
+      "input": { "name": "Gogs" },
+      "name": "\"Gogs\"",
+      "output": { "norm": "gogs", "runs": ["gogs"], "tokens": ["gogs"] }
+    },
+    {
+      "input": { "name": "goose" },
+      "name": "\"goose\"",
+      "output": { "norm": "goose", "runs": ["goose"], "tokens": ["goose"] }
+    },
+    {
+      "input": { "name": "Goose" },
+      "name": "\"Goose\"",
+      "output": { "norm": "goose", "runs": ["goose"], "tokens": ["goose"] }
+    },
+    {
+      "input": { "name": "GPT Academic" },
+      "name": "\"GPT Academic\"",
+      "output": { "norm": "gptacademic", "runs": ["academic", "gpt", "gptacademic"], "tokens": ["gpt", "academic"] }
+    },
+    {
+      "input": { "name": "gpt_academic" },
+      "name": "\"gpt_academic\"",
+      "output": { "norm": "gptacademic", "runs": ["academic", "gpt", "gptacademic"], "tokens": ["gpt", "academic"] }
+    },
+    {
+      "input": { "name": "gpt4all" },
+      "name": "\"gpt4all\"",
+      "output": { "norm": "gpt4all", "runs": ["gpt4all"], "tokens": ["gpt4all"] }
+    },
+    {
+      "input": { "name": "GPT4All" },
+      "name": "\"GPT4All\"",
+      "output": { "norm": "gpt4all", "runs": ["gpt4all"], "tokens": ["gpt4all"] }
+    },
+    {
+      "input": { "name": "gpt4free" },
+      "name": "\"gpt4free\"",
+      "output": { "norm": "gpt4free", "runs": ["gpt4free"], "tokens": ["gpt4free"] }
+    },
+    {
+      "input": { "name": "greenshot" },
+      "name": "\"greenshot\"",
+      "output": { "norm": "greenshot", "runs": ["greenshot"], "tokens": ["greenshot"] }
+    },
+    {
+      "input": { "name": "Greenshot" },
+      "name": "\"Greenshot\"",
+      "output": { "norm": "greenshot", "runs": ["greenshot"], "tokens": ["greenshot"] }
+    },
+    {
+      "input": { "name": "handbrake" },
+      "name": "\"handbrake\"",
+      "output": { "norm": "handbrake", "runs": ["handbrake"], "tokens": ["handbrake"] }
+    },
+    {
+      "input": { "name": "HandBrake" },
+      "name": "\"HandBrake\"",
+      "output": { "norm": "handbrake", "runs": ["handbrake"], "tokens": ["handbrake"] }
+    },
+    {
+      "input": { "name": "handbrake-cli" },
+      "name": "\"handbrake-cli\"",
+      "output": { "norm": "handbrakecli", "runs": ["cli", "handbrake", "handbrakecli"], "tokens": ["handbrake", "cli"] }
+    },
+    {
+      "input": { "name": "handbrake-gtk" },
+      "name": "\"handbrake-gtk\"",
+      "output": { "norm": "handbrakegtk", "runs": ["gtk", "handbrake", "handbrakegtk"], "tokens": ["handbrake", "gtk"] }
+    },
+    {
+      "input": { "name": "hugo" },
+      "name": "\"hugo\"",
+      "output": { "norm": "hugo", "runs": ["hugo"], "tokens": ["hugo"] }
+    },
+    {
+      "input": { "name": "Hugo" },
+      "name": "\"Hugo\"",
+      "output": { "norm": "hugo", "runs": ["hugo"], "tokens": ["hugo"] }
+    },
+    {
+      "input": { "name": "imhex" },
+      "name": "\"imhex\"",
+      "output": { "norm": "imhex", "runs": ["imhex"], "tokens": ["imhex"] }
+    },
+    {
+      "input": { "name": "ImHex" },
+      "name": "\"ImHex\"",
+      "output": { "norm": "imhex", "runs": ["imhex"], "tokens": ["imhex"] }
+    },
+    {
+      "input": { "name": "Isolated Web Co" },
+      "name": "\"Isolated Web Co\"",
+      "output": {
+        "norm": "isolatedwebco",
+        "runs": ["co", "isolated", "isolatedweb", "isolatedwebco", "web", "webco"],
+        "tokens": ["isolated", "web", "co"]
+      }
+    },
+    {
+      "input": { "name": "isolated-web-content" },
+      "name": "\"isolated-web-content\"",
+      "output": {
+        "norm": "isolatedwebcontent",
+        "runs": ["content", "isolated", "isolatedweb", "isolatedwebcontent", "web", "webcontent"],
+        "tokens": ["isolated", "web", "content"]
+      }
+    },
+    {
+      "input": { "name": "iw" },
+      "name": "\"iw\"",
+      "output": { "norm": "iw", "runs": ["iw"], "tokens": ["iw"] }
+    },
+    {
+      "input": { "name": "JetBrains Toolbox" },
+      "name": "\"JetBrains Toolbox\"",
+      "output": {
+        "norm": "jetbrainstoolbox",
+        "runs": ["jetbrains", "jetbrainstoolbox", "toolbox"],
+        "tokens": ["jetbrains", "toolbox"]
+      }
+    },
+    {
+      "input": { "name": "jetbrains-toolbox" },
+      "name": "\"jetbrains-toolbox\"",
+      "output": {
+        "norm": "jetbrainstoolbox",
+        "runs": ["jetbrains", "jetbrainstoolbox", "toolbox"],
+        "tokens": ["jetbrains", "toolbox"]
+      }
+    },
+    {
+      "input": { "name": "joplin" },
+      "name": "\"joplin\"",
+      "output": { "norm": "joplin", "runs": ["joplin"], "tokens": ["joplin"] }
+    },
+    {
+      "input": { "name": "Joplin" },
+      "name": "\"Joplin\"",
+      "output": { "norm": "joplin", "runs": ["joplin"], "tokens": ["joplin"] }
+    },
+    {
+      "input": { "name": "joplin-desktop" },
+      "name": "\"joplin-desktop\"",
+      "output": {
+        "norm": "joplindesktop",
+        "runs": ["desktop", "joplin", "joplindesktop"],
+        "tokens": ["joplin", "desktop"]
+      }
+    },
+    {
+      "input": { "name": "kiwix" },
+      "name": "\"kiwix\"",
+      "output": { "norm": "kiwix", "runs": ["kiwix"], "tokens": ["kiwix"] }
+    },
+    {
+      "input": { "name": "kotlin" },
+      "name": "\"kotlin\"",
+      "output": { "norm": "kotlin", "runs": ["kotlin"], "tokens": ["kotlin"] }
+    },
+    {
+      "input": { "name": "Kotlin" },
+      "name": "\"Kotlin\"",
+      "output": { "norm": "kotlin", "runs": ["kotlin"], "tokens": ["kotlin"] }
+    },
+    {
+      "input": { "name": "lazydocker" },
+      "name": "\"lazydocker\"",
+      "output": { "norm": "lazydocker", "runs": ["lazydocker"], "tokens": ["lazydocker"] }
+    },
+    {
+      "input": { "name": "lazygit" },
+      "name": "\"lazygit\"",
+      "output": { "norm": "lazygit", "runs": ["lazygit"], "tokens": ["lazygit"] }
+    },
+    {
+      "input": { "name": "libbcrypt" },
+      "name": "\"libbcrypt\"",
+      "output": { "norm": "libbcrypt", "runs": ["libbcrypt"], "tokens": ["libbcrypt"] }
+    },
+    {
+      "input": { "name": "libreoffice" },
+      "name": "\"libreoffice\"",
+      "output": { "norm": "libreoffice", "runs": ["libreoffice"], "tokens": ["libreoffice"] }
+    },
+    {
+      "input": { "name": "LibreOffice 24.8" },
+      "name": "\"LibreOffice 24.8\"",
+      "output": {
+        "norm": "libreoffice248",
+        "runs": ["24", "248", "8", "libreoffice", "libreoffice24", "libreoffice248"],
+        "tokens": ["libreoffice", "24", "8"]
+      }
+    },
+    {
+      "input": { "name": "libreoffice-writer" },
+      "name": "\"libreoffice-writer\"",
+      "output": {
+        "norm": "libreofficewriter",
+        "runs": ["libreoffice", "libreofficewriter", "writer"],
+        "tokens": ["libreoffice", "writer"]
+      }
+    },
+    {
+      "input": { "name": "libtesseract5" },
+      "name": "\"libtesseract5\"",
+      "output": { "norm": "libtesseract5", "runs": ["libtesseract5"], "tokens": ["libtesseract5"] }
+    },
+    {
+      "input": { "name": "lobehub" },
+      "name": "\"lobehub\"",
+      "output": { "norm": "lobehub", "runs": ["lobehub"], "tokens": ["lobehub"] }
+    },
+    {
+      "input": { "name": "LobeHub" },
+      "name": "\"LobeHub\"",
+      "output": { "norm": "lobehub", "runs": ["lobehub"], "tokens": ["lobehub"] }
+    },
+    {
+      "input": { "name": "localsend" },
+      "name": "\"localsend\"",
+      "output": { "norm": "localsend", "runs": ["localsend"], "tokens": ["localsend"] }
+    },
+    {
+      "input": { "name": "LocalSend" },
+      "name": "\"LocalSend\"",
+      "output": { "norm": "localsend", "runs": ["localsend"], "tokens": ["localsend"] }
+    },
+    {
+      "input": { "name": "LX Music Desktop" },
+      "name": "\"LX Music Desktop\"",
+      "output": {
+        "norm": "lxmusicdesktop",
+        "runs": ["desktop", "lx", "lxmusic", "lxmusicdesktop", "music", "musicdesktop"],
+        "tokens": ["lx", "music", "desktop"]
+      }
+    },
+    {
+      "input": { "name": "lx-music-desktop" },
+      "name": "\"lx-music-desktop\"",
+      "output": {
+        "norm": "lxmusicdesktop",
+        "runs": ["desktop", "lx", "lxmusic", "lxmusicdesktop", "music", "musicdesktop"],
+        "tokens": ["lx", "music", "desktop"]
+      }
+    },
+    {
+      "input": { "name": "marktext" },
+      "name": "\"marktext\"",
+      "output": { "norm": "marktext", "runs": ["marktext"], "tokens": ["marktext"] }
+    },
+    {
+      "input": { "name": "MarkText" },
+      "name": "\"MarkText\"",
+      "output": { "norm": "marktext", "runs": ["marktext"], "tokens": ["marktext"] }
+    },
+    {
+      "input": { "name": "meilisearch" },
+      "name": "\"meilisearch\"",
+      "output": { "norm": "meilisearch", "runs": ["meilisearch"], "tokens": ["meilisearch"] }
+    },
+    {
+      "input": { "name": "Meilisearch" },
+      "name": "\"Meilisearch\"",
+      "output": { "norm": "meilisearch", "runs": ["meilisearch"], "tokens": ["meilisearch"] }
+    },
+    {
+      "input": { "name": "memos" },
+      "name": "\"memos\"",
+      "output": { "norm": "memos", "runs": ["memos"], "tokens": ["memos"] }
+    },
+    {
+      "input": { "name": "Memos" },
+      "name": "\"Memos\"",
+      "output": { "norm": "memos", "runs": ["memos"], "tokens": ["memos"] }
+    },
+    {
+      "input": { "name": "Microsoft Visual Studio Code" },
+      "name": "\"Microsoft Visual Studio Code\"",
+      "output": {
+        "norm": "microsoftvisualstudiocode",
+        "runs": [
+          "code",
+          "microsoft",
+          "microsoftvisual",
+          "microsoftvisualstudio",
+          "microsoftvisualstudiocode",
+          "studio",
+          "studiocode",
+          "visual",
+          "visualstudio",
+          "visualstudiocode"
+        ],
+        "tokens": ["microsoft", "visual", "studio", "code"]
+      }
+    },
+    {
+      "input": { "name": "mkcert" },
+      "name": "\"mkcert\"",
+      "output": { "norm": "mkcert", "runs": ["mkcert"], "tokens": ["mkcert"] }
+    },
+    {
+      "input": { "name": "MoneyPrinterTurbo" },
+      "name": "\"MoneyPrinterTurbo\"",
+      "output": { "norm": "moneyprinterturbo", "runs": ["moneyprinterturbo"], "tokens": ["moneyprinterturbo"] }
+    },
+    {
+      "input": { "name": "motrix" },
+      "name": "\"motrix\"",
+      "output": { "norm": "motrix", "runs": ["motrix"], "tokens": ["motrix"] }
+    },
+    {
+      "input": { "name": "Motrix" },
+      "name": "\"Motrix\"",
+      "output": { "norm": "motrix", "runs": ["motrix"], "tokens": ["motrix"] }
+    },
+    {
+      "input": { "name": "Mozilla Firefox" },
+      "name": "\"Mozilla Firefox\"",
+      "output": {
+        "norm": "mozillafirefox",
+        "runs": ["firefox", "mozilla", "mozillafirefox"],
+        "tokens": ["mozilla", "firefox"]
+      }
+    },
+    {
+      "input": { "name": "multica" },
+      "name": "\"multica\"",
+      "output": { "norm": "multica", "runs": ["multica"], "tokens": ["multica"] }
+    },
+    {
+      "input": { "name": "Multica" },
+      "name": "\"Multica\"",
+      "output": { "norm": "multica", "runs": ["multica"], "tokens": ["multica"] }
+    },
+    {
+      "input": { "name": "neovim" },
+      "name": "\"neovim\"",
+      "output": { "norm": "neovim", "runs": ["neovim"], "tokens": ["neovim"] }
+    },
+    {
+      "input": { "name": "Neovim" },
+      "name": "\"Neovim\"",
+      "output": { "norm": "neovim", "runs": ["neovim"], "tokens": ["neovim"] }
+    },
+    {
+      "input": { "name": "netdata" },
+      "name": "\"netdata\"",
+      "output": { "norm": "netdata", "runs": ["netdata"], "tokens": ["netdata"] }
+    },
+    {
+      "input": { "name": "Netdata" },
+      "name": "\"Netdata\"",
+      "output": { "norm": "netdata", "runs": ["netdata"], "tokens": ["netdata"] }
+    },
+    {
+      "input": { "name": "notepad" },
+      "name": "\"notepad\"",
+      "output": { "norm": "notepad", "runs": ["notepad"], "tokens": ["notepad"] }
+    },
+    {
+      "input": { "name": "Notepad" },
+      "name": "\"Notepad\"",
+      "output": { "norm": "notepad", "runs": ["notepad"], "tokens": ["notepad"] }
+    },
+    {
+      "input": { "name": "notepad-plus-plus" },
+      "name": "\"notepad-plus-plus\"",
+      "output": {
+        "norm": "notepadplusplus",
+        "runs": ["notepad", "notepadplus", "notepadplusplus", "plus", "plusplus"],
+        "tokens": ["notepad", "plus", "plus"]
+      }
+    },
+    {
+      "input": { "name": "notepad++" },
+      "name": "\"notepad++\"",
+      "output": { "norm": "notepad", "runs": ["notepad"], "tokens": ["notepad"] }
+    },
+    {
+      "input": { "name": "Notepad++" },
+      "name": "\"Notepad++\"",
+      "output": { "norm": "notepad", "runs": ["notepad"], "tokens": ["notepad"] }
+    },
+    {
+      "input": { "name": "Notepad++ (64-bit x64)" },
+      "name": "\"Notepad++ (64-bit x64)\"",
+      "output": {
+        "norm": "notepad64bitx64",
+        "runs": [
+          "64",
+          "64bit",
+          "64bitx64",
+          "bit",
+          "bitx64",
+          "notepad",
+          "notepad64",
+          "notepad64bit",
+          "notepad64bitx64",
+          "x64"
+        ],
+        "tokens": ["notepad", "64", "bit", "x64"]
+      }
+    },
+    {
+      "input": { "name": "notepad++.exe" },
+      "name": "\"notepad++.exe\"",
+      "output": { "norm": "notepad", "runs": ["notepad"], "tokens": ["notepad"] }
+    },
+    {
+      "input": { "name": null },
+      "name": "null",
+      "output": { "norm": "", "runs": [], "tokens": [] }
+    },
+    {
+      "input": { "name": "nvda" },
+      "name": "\"nvda\"",
+      "output": { "norm": "nvda", "runs": ["nvda"], "tokens": ["nvda"] }
+    },
+    {
+      "input": { "name": "NVDA" },
+      "name": "\"NVDA\"",
+      "output": { "norm": "nvda", "runs": ["nvda"], "tokens": ["nvda"] }
+    },
+    {
+      "input": { "name": "NVM for Windows" },
+      "name": "\"NVM for Windows\"",
+      "output": {
+        "norm": "nvmforwindows",
+        "runs": ["for", "forwindows", "nvm", "nvmfor", "nvmforwindows", "windows"],
+        "tokens": ["nvm", "for", "windows"]
+      }
+    },
+    {
+      "input": { "name": "nvm-windows" },
+      "name": "\"nvm-windows\"",
+      "output": { "norm": "nvmwindows", "runs": ["nvm", "nvmwindows", "windows"], "tokens": ["nvm", "windows"] }
+    },
+    {
+      "input": { "name": "OBS Studio" },
+      "name": "\"OBS Studio\"",
+      "output": { "norm": "obsstudio", "runs": ["obs", "obsstudio", "studio"], "tokens": ["obs", "studio"] }
+    },
+    {
+      "input": { "name": "OBS Studio 32.2.2" },
+      "name": "\"OBS Studio 32.2.2\"",
+      "output": {
+        "norm": "obsstudio3222",
+        "runs": [
+          "2",
+          "22",
+          "32",
+          "322",
+          "3222",
+          "obs",
+          "obsstudio",
+          "obsstudio32",
+          "obsstudio322",
+          "obsstudio3222",
+          "studio",
+          "studio32",
+          "studio322",
+          "studio3222"
+        ],
+        "tokens": ["obs", "studio", "32", "2", "2"]
+      }
+    },
+    {
+      "input": { "name": "OBS Studio.app" },
+      "name": "\"OBS Studio.app\"",
+      "output": { "norm": "obsstudio", "runs": ["obs", "obsstudio", "studio"], "tokens": ["obs", "studio"] }
+    },
+    {
+      "input": { "name": "obs-studio" },
+      "name": "\"obs-studio\"",
+      "output": { "norm": "obsstudio", "runs": ["obs", "obsstudio", "studio"], "tokens": ["obs", "studio"] }
+    },
+    {
+      "input": { "name": "obs-studio-32.2.2" },
+      "name": "\"obs-studio-32.2.2\"",
+      "output": {
+        "norm": "obsstudio3222",
+        "runs": [
+          "2",
+          "22",
+          "32",
+          "322",
+          "3222",
+          "obs",
+          "obsstudio",
+          "obsstudio32",
+          "obsstudio322",
+          "obsstudio3222",
+          "studio",
+          "studio32",
+          "studio322",
+          "studio3222"
+        ],
+        "tokens": ["obs", "studio", "32", "2", "2"]
+      }
+    },
+    {
+      "input": { "name": "obs-studio-portable" },
+      "name": "\"obs-studio-portable\"",
+      "output": {
+        "norm": "obsstudioportable",
+        "runs": ["obs", "obsstudio", "obsstudioportable", "portable", "studio", "studioportable"],
+        "tokens": ["obs", "studio", "portable"]
+      }
+    },
+    {
+      "input": { "name": "obs-tools-studio" },
+      "name": "\"obs-tools-studio\"",
+      "output": {
+        "norm": "obstoolsstudio",
+        "runs": ["obs", "obstools", "obstoolsstudio", "studio", "tools", "toolsstudio"],
+        "tokens": ["obs", "tools", "studio"]
+      }
+    },
+    {
+      "input": { "name": "ollama" },
+      "name": "\"ollama\"",
+      "output": { "norm": "ollama", "runs": ["ollama"], "tokens": ["ollama"] }
+    },
+    {
+      "input": { "name": "Ollama" },
+      "name": "\"Ollama\"",
+      "output": { "norm": "ollama", "runs": ["ollama"], "tokens": ["ollama"] }
+    },
+    {
+      "input": { "name": "Open Design" },
+      "name": "\"Open Design\"",
+      "output": { "norm": "opendesign", "runs": ["design", "open", "opendesign"], "tokens": ["open", "design"] }
+    },
+    {
+      "input": { "name": "Open Interpreter" },
+      "name": "\"Open Interpreter\"",
+      "output": {
+        "norm": "openinterpreter",
+        "runs": ["interpreter", "open", "openinterpreter"],
+        "tokens": ["open", "interpreter"]
+      }
+    },
+    {
+      "input": { "name": "open-design" },
+      "name": "\"open-design\"",
+      "output": { "norm": "opendesign", "runs": ["design", "open", "opendesign"], "tokens": ["open", "design"] }
+    },
+    {
+      "input": { "name": "Open-Shell" },
+      "name": "\"Open-Shell\"",
+      "output": { "norm": "openshell", "runs": ["open", "openshell", "shell"], "tokens": ["open", "shell"] }
+    },
+    {
+      "input": { "name": "Open-Shell-Menu" },
+      "name": "\"Open-Shell-Menu\"",
+      "output": {
+        "norm": "openshellmenu",
+        "runs": ["menu", "open", "openshell", "openshellmenu", "shell", "shellmenu"],
+        "tokens": ["open", "shell", "menu"]
+      }
+    },
+    {
+      "input": { "name": "OpenAI Codex" },
+      "name": "\"OpenAI Codex\"",
+      "output": { "norm": "openaicodex", "runs": ["codex", "openai", "openaicodex"], "tokens": ["openai", "codex"] }
+    },
+    {
+      "input": { "name": "OpenBB" },
+      "name": "\"OpenBB\"",
+      "output": { "norm": "openbb", "runs": ["openbb"], "tokens": ["openbb"] }
+    },
+    {
+      "input": { "name": "opencode" },
+      "name": "\"opencode\"",
+      "output": { "norm": "opencode", "runs": ["opencode"], "tokens": ["opencode"] }
+    },
+    {
+      "input": { "name": "OpenCode" },
+      "name": "\"OpenCode\"",
+      "output": { "norm": "opencode", "runs": ["opencode"], "tokens": ["opencode"] }
+    },
+    {
+      "input": { "name": "OpenHands" },
+      "name": "\"OpenHands\"",
+      "output": { "norm": "openhands", "runs": ["openhands"], "tokens": ["openhands"] }
+    },
+    {
+      "input": { "name": "openinterpreter" },
+      "name": "\"openinterpreter\"",
+      "output": { "norm": "openinterpreter", "runs": ["openinterpreter"], "tokens": ["openinterpreter"] }
+    },
+    {
+      "input": { "name": "orca" },
+      "name": "\"orca\"",
+      "output": { "norm": "orca", "runs": ["orca"], "tokens": ["orca"] }
+    },
+    {
+      "input": { "name": "Orca" },
+      "name": "\"Orca\"",
+      "output": { "norm": "orca", "runs": ["orca"], "tokens": ["orca"] }
+    },
+    {
+      "input": { "name": "org.gimp.GIMP" },
+      "name": "\"org.gimp.GIMP\"",
+      "output": {
+        "norm": "orggimpgimp",
+        "runs": ["gimp", "gimpgimp", "org", "orggimp", "orggimpgimp"],
+        "tokens": ["org", "gimp", "gimp"]
+      }
+    },
+    {
+      "input": { "name": "p7zip-full" },
+      "name": "\"p7zip-full\"",
+      "output": { "norm": "p7zipfull", "runs": ["full", "p7zip", "p7zipfull"], "tokens": ["p7zip", "full"] }
+    },
+    {
+      "input": { "name": "paint-net" },
+      "name": "\"paint-net\"",
+      "output": { "norm": "paintnet", "runs": ["net", "paint", "paintnet"], "tokens": ["paint", "net"] }
+    },
+    {
+      "input": { "name": "paint.net" },
+      "name": "\"paint.net\"",
+      "output": { "norm": "paintnet", "runs": ["net", "paint", "paintnet"], "tokens": ["paint", "net"] }
+    },
+    {
+      "input": { "name": "Paint.NET" },
+      "name": "\"Paint.NET\"",
+      "output": { "norm": "paintnet", "runs": ["net", "paint", "paintnet"], "tokens": ["paint", "net"] }
+    },
+    {
+      "input": { "name": "paintdotnet" },
+      "name": "\"paintdotnet\"",
+      "output": { "norm": "paintdotnet", "runs": ["paintdotnet"], "tokens": ["paintdotnet"] }
+    },
+    {
+      "input": { "name": "peazip" },
+      "name": "\"peazip\"",
+      "output": { "norm": "peazip", "runs": ["peazip"], "tokens": ["peazip"] }
+    },
+    {
+      "input": { "name": "PeaZip" },
+      "name": "\"PeaZip\"",
+      "output": { "norm": "peazip", "runs": ["peazip"], "tokens": ["peazip"] }
+    },
+    {
+      "input": { "name": "pi" },
+      "name": "\"pi\"",
+      "output": { "norm": "pi", "runs": ["pi"], "tokens": ["pi"] }
+    },
+    {
+      "input": { "name": "Pi" },
+      "name": "\"Pi\"",
+      "output": { "norm": "pi", "runs": ["pi"], "tokens": ["pi"] }
+    },
+    {
+      "input": { "name": "pocketbase" },
+      "name": "\"pocketbase\"",
+      "output": { "norm": "pocketbase", "runs": ["pocketbase"], "tokens": ["pocketbase"] }
+    },
+    {
+      "input": { "name": "PocketBase" },
+      "name": "\"PocketBase\"",
+      "output": { "norm": "pocketbase", "runs": ["pocketbase"], "tokens": ["pocketbase"] }
+    },
+    {
+      "input": { "name": "powershell" },
+      "name": "\"powershell\"",
+      "output": { "norm": "powershell", "runs": ["powershell"], "tokens": ["powershell"] }
+    },
+    {
+      "input": { "name": "PowerShell" },
+      "name": "\"PowerShell\"",
+      "output": { "norm": "powershell", "runs": ["powershell"], "tokens": ["powershell"] }
+    },
+    {
+      "input": { "name": "PowerToys" },
+      "name": "\"PowerToys\"",
+      "output": { "norm": "powertoys", "runs": ["powertoys"], "tokens": ["powertoys"] }
+    },
+    {
+      "input": { "name": "PowerToys (Preview)" },
+      "name": "\"PowerToys (Preview)\"",
+      "output": {
+        "norm": "powertoyspreview",
+        "runs": ["powertoys", "powertoyspreview", "preview"],
+        "tokens": ["powertoys", "preview"]
+      }
+    },
+    {
+      "input": { "name": "prometheus" },
+      "name": "\"prometheus\"",
+      "output": { "norm": "prometheus", "runs": ["prometheus"], "tokens": ["prometheus"] }
+    },
+    {
+      "input": { "name": "Prometheus" },
+      "name": "\"Prometheus\"",
+      "output": { "norm": "prometheus", "runs": ["prometheus"], "tokens": ["prometheus"] }
+    },
+    {
+      "input": { "name": "qbittorrent" },
+      "name": "\"qbittorrent\"",
+      "output": { "norm": "qbittorrent", "runs": ["qbittorrent"], "tokens": ["qbittorrent"] }
+    },
+    {
+      "input": { "name": "qBittorrent" },
+      "name": "\"qBittorrent\"",
+      "output": { "norm": "qbittorrent", "runs": ["qbittorrent"], "tokens": ["qbittorrent"] }
+    },
+    {
+      "input": { "name": "rclone" },
+      "name": "\"rclone\"",
+      "output": { "norm": "rclone", "runs": ["rclone"], "tokens": ["rclone"] }
+    },
+    {
+      "input": { "name": "release" },
+      "name": "\"release\"",
+      "output": { "norm": "release", "runs": ["release"], "tokens": ["release"] }
+    },
+    {
+      "input": { "name": "ripgrep" },
+      "name": "\"ripgrep\"",
+      "output": { "norm": "ripgrep", "runs": ["ripgrep"], "tokens": ["ripgrep"] }
+    },
+    {
+      "input": { "name": "rtk" },
+      "name": "\"rtk\"",
+      "output": { "norm": "rtk", "runs": ["rtk"], "tokens": ["rtk"] }
+    },
+    {
+      "input": { "name": "RTK" },
+      "name": "\"RTK\"",
+      "output": { "norm": "rtk", "runs": ["rtk"], "tokens": ["rtk"] }
+    },
+    {
+      "input": { "name": "ruff" },
+      "name": "\"ruff\"",
+      "output": { "norm": "ruff", "runs": ["ruff"], "tokens": ["ruff"] }
+    },
+    {
+      "input": { "name": "Ruff" },
+      "name": "\"Ruff\"",
+      "output": { "norm": "ruff", "runs": ["ruff"], "tokens": ["ruff"] }
+    },
+    {
+      "input": { "name": "rustdesk" },
+      "name": "\"rustdesk\"",
+      "output": { "norm": "rustdesk", "runs": ["rustdesk"], "tokens": ["rustdesk"] }
+    },
+    {
+      "input": { "name": "RustDesk" },
+      "name": "\"RustDesk\"",
+      "output": { "norm": "rustdesk", "runs": ["rustdesk"], "tokens": ["rustdesk"] }
+    },
+    {
+      "input": { "name": "scrcpy" },
+      "name": "\"scrcpy\"",
+      "output": { "norm": "scrcpy", "runs": ["scrcpy"], "tokens": ["scrcpy"] }
+    },
+    {
+      "input": { "name": "sharex" },
+      "name": "\"sharex\"",
+      "output": { "norm": "sharex", "runs": ["sharex"], "tokens": ["sharex"] }
+    },
+    {
+      "input": { "name": "ShareX" },
+      "name": "\"ShareX\"",
+      "output": { "norm": "sharex", "runs": ["sharex"], "tokens": ["sharex"] }
+    },
+    {
+      "input": { "name": "SHAREX.APP" },
+      "name": "\"SHAREX.APP\"",
+      "output": { "norm": "sharex", "runs": ["sharex"], "tokens": ["sharex"] }
+    },
+    {
+      "input": { "name": "ShareX.exe" },
+      "name": "\"ShareX.exe\"",
+      "output": { "norm": "sharex", "runs": ["sharex"], "tokens": ["sharex"] }
+    },
+    {
+      "input": { "name": "spotube" },
+      "name": "\"spotube\"",
+      "output": { "norm": "spotube", "runs": ["spotube"], "tokens": ["spotube"] }
+    },
+    {
+      "input": { "name": "Spotube" },
+      "name": "\"Spotube\"",
+      "output": { "norm": "spotube", "runs": ["spotube"], "tokens": ["spotube"] }
+    },
+    {
+      "input": { "name": "starship" },
+      "name": "\"starship\"",
+      "output": { "norm": "starship", "runs": ["starship"], "tokens": ["starship"] }
+    },
+    {
+      "input": { "name": "Starship" },
+      "name": "\"Starship\"",
+      "output": { "norm": "starship", "runs": ["starship"], "tokens": ["starship"] }
+    },
+    {
+      "input": { "name": "Stirling PDF" },
+      "name": "\"Stirling PDF\"",
+      "output": { "norm": "stirlingpdf", "runs": ["pdf", "stirling", "stirlingpdf"], "tokens": ["stirling", "pdf"] }
+    },
+    {
+      "input": { "name": "Stirling-PDF" },
+      "name": "\"Stirling-PDF\"",
+      "output": { "norm": "stirlingpdf", "runs": ["pdf", "stirling", "stirlingpdf"], "tokens": ["stirling", "pdf"] }
+    },
+    {
+      "input": { "name": "strix" },
+      "name": "\"strix\"",
+      "output": { "norm": "strix", "runs": ["strix"], "tokens": ["strix"] }
+    },
+    {
+      "input": { "name": "Strix" },
+      "name": "\"Strix\"",
+      "output": { "norm": "strix", "runs": ["strix"], "tokens": ["strix"] }
+    },
+    {
+      "input": { "name": "Studio" },
+      "name": "\"Studio\"",
+      "output": { "norm": "studio", "runs": ["studio"], "tokens": ["studio"] }
+    },
+    {
+      "input": { "name": "syncthing" },
+      "name": "\"syncthing\"",
+      "output": { "norm": "syncthing", "runs": ["syncthing"], "tokens": ["syncthing"] }
+    },
+    {
+      "input": { "name": "Syncthing" },
+      "name": "\"Syncthing\"",
+      "output": { "norm": "syncthing", "runs": ["syncthing"], "tokens": ["syncthing"] }
+    },
+    {
+      "input": { "name": "systemd" },
+      "name": "\"systemd\"",
+      "output": { "norm": "systemd", "runs": ["systemd"], "tokens": ["systemd"] }
+    },
+    {
+      "input": { "name": "systemd-journald" },
+      "name": "\"systemd-journald\"",
+      "output": {
+        "norm": "systemdjournald",
+        "runs": ["journald", "systemd", "systemdjournald"],
+        "tokens": ["systemd", "journald"]
+      }
+    },
+    {
+      "input": { "name": "tabby" },
+      "name": "\"tabby\"",
+      "output": { "norm": "tabby", "runs": ["tabby"], "tokens": ["tabby"] }
+    },
+    {
+      "input": { "name": "Tabby" },
+      "name": "\"Tabby\"",
+      "output": { "norm": "tabby", "runs": ["tabby"], "tokens": ["tabby"] }
+    },
+    {
+      "input": { "name": "Tailwind CSS CLI" },
+      "name": "\"Tailwind CSS CLI\"",
+      "output": {
+        "norm": "tailwindcsscli",
+        "runs": ["cli", "css", "csscli", "tailwind", "tailwindcss", "tailwindcsscli"],
+        "tokens": ["tailwind", "css", "cli"]
+      }
+    },
+    {
+      "input": { "name": "tailwindcss" },
+      "name": "\"tailwindcss\"",
+      "output": { "norm": "tailwindcss", "runs": ["tailwindcss"], "tokens": ["tailwindcss"] }
+    },
+    {
+      "input": { "name": "temurin" },
+      "name": "\"temurin\"",
+      "output": { "norm": "temurin", "runs": ["temurin"], "tokens": ["temurin"] }
+    },
+    {
+      "input": { "name": "Temurin 11" },
+      "name": "\"Temurin 11\"",
+      "output": { "norm": "temurin11", "runs": ["11", "temurin", "temurin11"], "tokens": ["temurin", "11"] }
+    },
+    {
+      "input": { "name": "Temurin 17" },
+      "name": "\"Temurin 17\"",
+      "output": { "norm": "temurin17", "runs": ["17", "temurin", "temurin17"], "tokens": ["temurin", "17"] }
+    },
+    {
+      "input": { "name": "Temurin 21" },
+      "name": "\"Temurin 21\"",
+      "output": { "norm": "temurin21", "runs": ["21", "temurin", "temurin21"], "tokens": ["temurin", "21"] }
+    },
+    {
+      "input": { "name": "Temurin 25" },
+      "name": "\"Temurin 25\"",
+      "output": { "norm": "temurin25", "runs": ["25", "temurin", "temurin25"], "tokens": ["temurin", "25"] }
+    },
+    {
+      "input": { "name": "Temurin 8" },
+      "name": "\"Temurin 8\"",
+      "output": { "norm": "temurin8", "runs": ["8", "temurin", "temurin8"], "tokens": ["temurin", "8"] }
+    },
+    {
+      "input": { "name": "temurin11-binaries" },
+      "name": "\"temurin11-binaries\"",
+      "output": {
+        "norm": "temurin11binaries",
+        "runs": ["binaries", "temurin11", "temurin11binaries"],
+        "tokens": ["temurin11", "binaries"]
+      }
+    },
+    {
+      "input": { "name": "temurin17-binaries" },
+      "name": "\"temurin17-binaries\"",
+      "output": {
+        "norm": "temurin17binaries",
+        "runs": ["binaries", "temurin17", "temurin17binaries"],
+        "tokens": ["temurin17", "binaries"]
+      }
+    },
+    {
+      "input": { "name": "temurin21-binaries" },
+      "name": "\"temurin21-binaries\"",
+      "output": {
+        "norm": "temurin21binaries",
+        "runs": ["binaries", "temurin21", "temurin21binaries"],
+        "tokens": ["temurin21", "binaries"]
+      }
+    },
+    {
+      "input": { "name": "temurin25-binaries" },
+      "name": "\"temurin25-binaries\"",
+      "output": {
+        "norm": "temurin25binaries",
+        "runs": ["binaries", "temurin25", "temurin25binaries"],
+        "tokens": ["temurin25", "binaries"]
+      }
+    },
+    {
+      "input": { "name": "temurin8-binaries" },
+      "name": "\"temurin8-binaries\"",
+      "output": {
+        "norm": "temurin8binaries",
+        "runs": ["binaries", "temurin8", "temurin8binaries"],
+        "tokens": ["temurin8", "binaries"]
+      }
+    },
+    {
+      "input": { "name": "terminal" },
+      "name": "\"terminal\"",
+      "output": { "norm": "terminal", "runs": ["terminal"], "tokens": ["terminal"] }
+    },
+    {
+      "input": { "name": "tesseract" },
+      "name": "\"tesseract\"",
+      "output": { "norm": "tesseract", "runs": ["tesseract"], "tokens": ["tesseract"] }
+    },
+    {
+      "input": { "name": "Tesseract" },
+      "name": "\"Tesseract\"",
+      "output": { "norm": "tesseract", "runs": ["tesseract"], "tokens": ["tesseract"] }
+    },
+    {
+      "input": { "name": "Tesseract OCR" },
+      "name": "\"Tesseract OCR\"",
+      "output": { "norm": "tesseractocr", "runs": ["ocr", "tesseract", "tesseractocr"], "tokens": ["tesseract", "ocr"] }
+    },
+    {
+      "input": { "name": "tesseract-ocr" },
+      "name": "\"tesseract-ocr\"",
+      "output": { "norm": "tesseractocr", "runs": ["ocr", "tesseract", "tesseractocr"], "tokens": ["tesseract", "ocr"] }
+    },
+    {
+      "input": { "name": "Text Generation WebUI" },
+      "name": "\"Text Generation WebUI\"",
+      "output": {
+        "norm": "textgenerationwebui",
+        "runs": ["generation", "generationwebui", "text", "textgeneration", "textgenerationwebui", "webui"],
+        "tokens": ["text", "generation", "webui"]
+      }
+    },
+    {
+      "input": { "name": "textgen" },
+      "name": "\"textgen\"",
+      "output": { "norm": "textgen", "runs": ["textgen"], "tokens": ["textgen"] }
+    },
+    {
+      "input": { "name": "toolbox" },
+      "name": "\"toolbox\"",
+      "output": { "norm": "toolbox", "runs": ["toolbox"], "tokens": ["toolbox"] }
+    },
+    {
+      "input": { "name": "Toolbox" },
+      "name": "\"Toolbox\"",
+      "output": { "norm": "toolbox", "runs": ["toolbox"], "tokens": ["toolbox"] }
+    },
+    {
+      "input": { "name": "traefik" },
+      "name": "\"traefik\"",
+      "output": { "norm": "traefik", "runs": ["traefik"], "tokens": ["traefik"] }
+    },
+    {
+      "input": { "name": "Traefik" },
+      "name": "\"Traefik\"",
+      "output": { "norm": "traefik", "runs": ["traefik"], "tokens": ["traefik"] }
+    },
+    {
+      "input": { "name": "typst" },
+      "name": "\"typst\"",
+      "output": { "norm": "typst", "runs": ["typst"], "tokens": ["typst"] }
+    },
+    {
+      "input": { "name": "Typst" },
+      "name": "\"Typst\"",
+      "output": { "norm": "typst", "runs": ["typst"], "tokens": ["typst"] }
+    },
+    {
+      "input": { "name": "Ünïcode App" },
+      "name": "\"Ünïcode App\"",
+      "output": {
+        "norm": "ncodeapp",
+        "runs": ["app", "code", "codeapp", "n", "ncode", "ncodeapp"],
+        "tokens": ["n", "code", "app"]
+      }
+    },
+    {
+      "input": { "name": "unicode-app" },
+      "name": "\"unicode-app\"",
+      "output": { "norm": "unicodeapp", "runs": ["app", "unicode", "unicodeapp"], "tokens": ["unicode", "app"] }
+    },
+    {
+      "input": { "name": "unsloth" },
+      "name": "\"unsloth\"",
+      "output": { "norm": "unsloth", "runs": ["unsloth"], "tokens": ["unsloth"] }
+    },
+    {
+      "input": { "name": "Unsloth" },
+      "name": "\"Unsloth\"",
+      "output": { "norm": "unsloth", "runs": ["unsloth"], "tokens": ["unsloth"] }
+    },
+    {
+      "input": { "name": "upscayl" },
+      "name": "\"upscayl\"",
+      "output": { "norm": "upscayl", "runs": ["upscayl"], "tokens": ["upscayl"] }
+    },
+    {
+      "input": { "name": "Upscayl" },
+      "name": "\"Upscayl\"",
+      "output": { "norm": "upscayl", "runs": ["upscayl"], "tokens": ["upscayl"] }
+    },
+    {
+      "input": { "name": "uv" },
+      "name": "\"uv\"",
+      "output": { "norm": "uv", "runs": ["uv"], "tokens": ["uv"] }
+    },
+    {
+      "input": { "name": "v2ray" },
+      "name": "\"v2ray\"",
+      "output": { "norm": "v2ray", "runs": ["v2ray"], "tokens": ["v2ray"] }
+    },
+    {
+      "input": { "name": "v2rayN" },
+      "name": "\"v2rayN\"",
+      "output": { "norm": "v2rayn", "runs": ["v2rayn"], "tokens": ["v2rayn"] }
+    },
+    {
+      "input": { "name": "Ventoy" },
+      "name": "\"Ventoy\"",
+      "output": { "norm": "ventoy", "runs": ["ventoy"], "tokens": ["ventoy"] }
+    },
+    {
+      "input": { "name": "Visual Studio Code" },
+      "name": "\"Visual Studio Code\"",
+      "output": {
+        "norm": "visualstudiocode",
+        "runs": ["code", "studio", "studiocode", "visual", "visualstudio", "visualstudiocode"],
+        "tokens": ["visual", "studio", "code"]
+      }
+    },
+    {
+      "input": { "name": "voicebox" },
+      "name": "\"voicebox\"",
+      "output": { "norm": "voicebox", "runs": ["voicebox"], "tokens": ["voicebox"] }
+    },
+    {
+      "input": { "name": "Voicebox" },
+      "name": "\"Voicebox\"",
+      "output": { "norm": "voicebox", "runs": ["voicebox"], "tokens": ["voicebox"] }
+    },
+    {
+      "input": { "name": "vscode" },
+      "name": "\"vscode\"",
+      "output": { "norm": "vscode", "runs": ["vscode"], "tokens": ["vscode"] }
+    },
+    {
+      "input": { "name": "vscode-insiders" },
+      "name": "\"vscode-insiders\"",
+      "output": {
+        "norm": "vscodeinsiders",
+        "runs": ["insiders", "vscode", "vscodeinsiders"],
+        "tokens": ["vscode", "insiders"]
+      }
+    },
+    {
+      "input": { "name": "Web Content" },
+      "name": "\"Web Content\"",
+      "output": { "norm": "webcontent", "runs": ["content", "web", "webcontent"], "tokens": ["web", "content"] }
+    },
+    {
+      "input": { "name": "web-content" },
+      "name": "\"web-content\"",
+      "output": { "norm": "webcontent", "runs": ["content", "web", "webcontent"], "tokens": ["web", "content"] }
+    },
+    {
+      "input": { "name": "whisper.cpp" },
+      "name": "\"whisper.cpp\"",
+      "output": { "norm": "whispercpp", "runs": ["cpp", "whisper", "whispercpp"], "tokens": ["whisper", "cpp"] }
+    },
+    {
+      "input": { "name": "windirstat" },
+      "name": "\"windirstat\"",
+      "output": { "norm": "windirstat", "runs": ["windirstat"], "tokens": ["windirstat"] }
+    },
+    {
+      "input": { "name": "WinDirStat" },
+      "name": "\"WinDirStat\"",
+      "output": { "norm": "windirstat", "runs": ["windirstat"], "tokens": ["windirstat"] }
+    },
+    {
+      "input": { "name": "Windows Terminal" },
+      "name": "\"Windows Terminal\"",
+      "output": {
+        "norm": "windowsterminal",
+        "runs": ["terminal", "windows", "windowsterminal"],
+        "tokens": ["windows", "terminal"]
+      }
+    },
+    {
+      "input": { "name": "winmerge" },
+      "name": "\"winmerge\"",
+      "output": { "norm": "winmerge", "runs": ["winmerge"], "tokens": ["winmerge"] }
+    },
+    {
+      "input": { "name": "WinMerge" },
+      "name": "\"WinMerge\"",
+      "output": { "norm": "winmerge", "runs": ["winmerge"], "tokens": ["winmerge"] }
+    },
+    {
+      "input": { "name": "World Monitor" },
+      "name": "\"World Monitor\"",
+      "output": { "norm": "worldmonitor", "runs": ["monitor", "world", "worldmonitor"], "tokens": ["world", "monitor"] }
+    },
+    {
+      "input": { "name": "worldmonitor" },
+      "name": "\"worldmonitor\"",
+      "output": { "norm": "worldmonitor", "runs": ["worldmonitor"], "tokens": ["worldmonitor"] }
+    },
+    {
+      "input": { "name": "x" },
+      "name": "\"x\"",
+      "output": { "norm": "x", "runs": ["x"], "tokens": ["x"] }
+    },
+    {
+      "input": { "name": "x.app.app" },
+      "name": "\"x.app.app\"",
+      "output": { "norm": "xapp", "runs": ["app", "x", "xapp"], "tokens": ["x", "app"] }
+    },
+    {
+      "input": { "name": "x.EXE" },
+      "name": "\"x.EXE\"",
+      "output": { "norm": "x", "runs": ["x"], "tokens": ["x"] }
+    },
+    {
+      "input": { "name": "x.exe.app" },
+      "name": "\"x.exe.app\"",
+      "output": { "norm": "xexe", "runs": ["exe", "x", "xexe"], "tokens": ["x", "exe"] }
+    },
+    {
+      "input": { "name": "xy" },
+      "name": "\"xy\"",
+      "output": { "norm": "xy", "runs": ["xy"], "tokens": ["xy"] }
+    },
+    {
+      "input": { "name": "youtube-dl" },
+      "name": "\"youtube-dl\"",
+      "output": { "norm": "youtubedl", "runs": ["dl", "youtube", "youtubedl"], "tokens": ["youtube", "dl"] }
+    },
+    {
+      "input": { "name": "yt-dlp" },
+      "name": "\"yt-dlp\"",
+      "output": { "norm": "ytdlp", "runs": ["dlp", "yt", "ytdlp"], "tokens": ["yt", "dlp"] }
+    },
+    {
+      "input": { "name": "zed" },
+      "name": "\"zed\"",
+      "output": { "norm": "zed", "runs": ["zed"], "tokens": ["zed"] }
+    },
+    {
+      "input": { "name": "Zed" },
+      "name": "\"Zed\"",
+      "output": { "norm": "zed", "runs": ["zed"], "tokens": ["zed"] }
+    },
+    {
+      "input": { "name": "zoom" },
+      "name": "\"zoom\"",
+      "output": { "norm": "zoom", "runs": ["zoom"], "tokens": ["zoom"] }
+    },
+    {
+      "input": { "name": "Zoom Workplace" },
+      "name": "\"Zoom Workplace\"",
+      "output": {
+        "norm": "zoomworkplace",
+        "runs": ["workplace", "zoom", "zoomworkplace"],
+        "tokens": ["zoom", "workplace"]
+      }
+    },
+    {
+      "input": { "name": "zoom.us" },
+      "name": "\"zoom.us\"",
+      "output": { "norm": "zoomus", "runs": ["us", "zoom", "zoomus"], "tokens": ["zoom", "us"] }
+    },
+    {
+      "input": { "name": "zoom.us.app" },
+      "name": "\"zoom.us.app\"",
+      "output": { "norm": "zoomus", "runs": ["us", "zoom", "zoomus"], "tokens": ["zoom", "us"] }
+    },
+    {
+      "input": { "name": "日本語" },
+      "name": "\"日本語\"",
+      "output": { "norm": "", "runs": [], "tokens": [] }
+    },
+    {
+      "input": { "name": "日本語アプリ" },
+      "name": "\"日本語アプリ\"",
+      "output": { "norm": "", "runs": [], "tokens": [] }
+    }
+  ],
+  "function": "detect.tokenRuns (internal)",
+  "notes": "tokenRuns is not exported; it is reached by evaluating the pinned file with its bindings re-exported (lib/internals.mjs). output.tokens = tokens(name): lower-cased, a trailing .exe/.app removed, split on runs of non [a-z0-9]. output.runs = tokenRuns(name) as a SORTED array (it is a Set: every contiguous run of tokens, joined). output.norm = norm(name): lower-cased, .exe/.app removed, non-alphanumerics dropped.",
+  "source": "src/detect.js",
+  "spec": {
+    "commit": "e91c02d232be844b01e99edc4f7f6cd07c21c01e",
+    "repo": "https://github.com/PlayingKarrde/git-updater"
+  }
+}

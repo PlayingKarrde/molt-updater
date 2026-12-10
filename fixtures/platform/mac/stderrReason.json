@@ -1,0 +1,104 @@
+{
+  "cases": [
+    {
+      "input": {
+        "result": { "code": 1, "err": "hdiutil: attach failed - Resource temporarily unavailable\n" },
+        "tool": "hdiutil"
+      },
+      "name": "{\"code\":1,\"err\":\"hdiutil: attach failed - Resource temporarily unavailable\\n\"} / hdiutil",
+      "output": "attach failed - Resource temporarily unavailable"
+    },
+    {
+      "input": {
+        "result": { "code": 1, "err": "ditto: /x: No such file or directory\nditto: copying aborted\n" },
+        "tool": "ditto"
+      },
+      "name": "{\"code\":1,\"err\":\"ditto: /x: No such file or directory\\nditto: copying aborted\\n\"} / ditto",
+      "output": "copying aborted"
+    },
+    {
+      "input": {
+        "result": { "code": 1, "err": "HDIUTIL: attach canceled" },
+        "tool": "hdiutil"
+      },
+      "name": "{\"code\":1,\"err\":\"HDIUTIL: attach canceled\"} / hdiutil",
+      "output": "attach canceled"
+    },
+    {
+      "input": {
+        "result": { "code": 1, "err": "\n\n   \n" },
+        "tool": "ditto"
+      },
+      "name": "{\"code\":1,\"err\":\"\\n\\n   \\n\"} / ditto",
+      "output": null
+    },
+    {
+      "input": {
+        "result": { "code": 1, "err": "" },
+        "tool": "ditto"
+      },
+      "name": "{\"code\":1,\"err\":\"\"} / ditto",
+      "output": null
+    },
+    {
+      "input": {
+        "result": { "code": 1 },
+        "tool": "ditto"
+      },
+      "name": "{\"code\":1} / ditto",
+      "output": null
+    },
+    {
+      "input": { "result": null, "tool": "ditto" },
+      "name": "null / ditto",
+      "output": null
+    },
+    {
+      "input": {
+        "result": { "$undefined": true },
+        "tool": "ditto"
+      },
+      "name": "undefined / ditto",
+      "output": null
+    },
+    {
+      "input": {
+        "result": { "err": "line one\r\nline two\r\n" },
+        "tool": "tool"
+      },
+      "name": "{\"err\":\"line one\\r\\nline two\\r\\n\"} / tool",
+      "output": "line two"
+    },
+    {
+      "input": {
+        "result": { "err": "other: not prefixed with the tool" },
+        "tool": "ditto"
+      },
+      "name": "{\"err\":\"other: not prefixed with the tool\"} / ditto",
+      "output": "other: not prefixed with the tool"
+    },
+    {
+      "input": {
+        "result": { "err": "ditto:ditto: twice" },
+        "tool": "ditto"
+      },
+      "name": "{\"err\":\"ditto:ditto: twice\"} / ditto",
+      "output": "ditto: twice"
+    },
+    {
+      "input": {
+        "result": { "err": "a.b: regex chars in the tool name" },
+        "tool": "a.b"
+      },
+      "name": "{\"err\":\"a.b: regex chars in the tool name\"} / a.b",
+      "output": "regex chars in the tool name"
+    }
+  ],
+  "function": "platform/mac.stderrReason",
+  "notes": "The last non-empty stderr line with the tool's own \"<tool>:\" prefix removed (case-insensitive); undefined when there is none, written here as null.",
+  "source": "src/platform/mac.js",
+  "spec": {
+    "commit": "e91c02d232be844b01e99edc4f7f6cd07c21c01e",
+    "repo": "https://github.com/PlayingKarrde/git-updater"
+  }
+}

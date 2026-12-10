@@ -1,0 +1,36 @@
+HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\IconQuoted
+    DisplayName    REG_SZ    Quoted Icon App
+    DisplayVersion    REG_SZ    1.0
+    DisplayIcon    REG_SZ    "C:\Apps\Quoted App\quoted.exe"
+HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\IconIndexNegative
+    DisplayName    REG_SZ    Negative Index
+    DisplayVersion    REG_SZ    2.0
+    DisplayIcon    REG_SZ    C:\Apps\neg.exe,-15
+HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\IconIsIco
+    DisplayName    REG_SZ    Icon Is An Ico
+    DisplayVersion    REG_SZ    3.0
+    DisplayIcon    REG_SZ    C:\Apps\app.ico
+HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\IconIsUninstaller
+    DisplayName    REG_SZ    Icon Is The Uninstaller
+    DisplayVersion    REG_SZ    4.0
+    DisplayIcon    REG_SZ    C:\Apps\unins000.exe
+HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\IconUpperCaseExe
+    DisplayName    REG_SZ    Upper Case Extension
+    DisplayVersion    REG_SZ    5.0
+    DisplayIcon    REG_SZ    C:\Apps\APP.EXE
+HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\LocationSlashes
+    DisplayName    REG_SZ    Trailing Slashes
+    DisplayVersion    REG_SZ    6.0
+    InstallLocation    REG_SZ    C:\Apps\Trailing\\
+HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\LocationForward
+    DisplayName    REG_SZ    Forward Slash
+    DisplayVersion    REG_SZ    7.0
+    InstallLocation    REG_SZ    C:/Apps/Forward/
+HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\EmptyLocation
+    DisplayName    REG_SZ    Empty Location
+    DisplayVersion    REG_SZ    8.0
+    InstallLocation    REG_SZ    
+HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\MsiCaseInsensitive
+    DisplayName    REG_SZ    MSI Lower Case
+    DisplayVersion    REG_SZ    9.0
+    UninstallString    REG_SZ    msiexec /x {1234}

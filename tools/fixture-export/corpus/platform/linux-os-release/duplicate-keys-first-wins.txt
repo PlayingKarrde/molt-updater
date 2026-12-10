@@ -1,0 +1,4 @@
+VERSION_ID="22.04"
+ID=ubuntu
+VERSION_ID="24.04"
+ID=other

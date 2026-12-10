@@ -1,0 +1,125 @@
+{
+  "cases": [
+    {
+      "input": { "repoName": "ShareX", "root": "/home/me/Apps" },
+      "name": "\"/home/me/Apps\" + \"ShareX\"",
+      "output": "/home/me/Apps/ShareX",
+      "sources": ["categories.test.js"]
+    },
+    {
+      "input": { "repoName": "fd", "root": "C:/Apps/" },
+      "name": "\"C:/Apps/\" + \"fd\"",
+      "output": "C:/Apps/fd",
+      "sources": ["portableroot.test.js"]
+    },
+    {
+      "input": { "repoName": "fd", "root": "C:\\Apps\\" },
+      "name": "\"C:\\\\Apps\\\\\" + \"fd\"",
+      "output": "C:\\Apps\\fd",
+      "sources": ["portableroot.test.js"]
+    },
+    {
+      "input": { "repoName": "quiver-launcher", "root": "E:\\Games\\Recomps\\" },
+      "name": "\"E:\\\\Games\\\\Recomps\\\\\" + \"quiver-launcher\"",
+      "output": "E:\\Games\\Recomps\\quiver-launcher",
+      "sources": ["categories.test.js"]
+    },
+    {
+      "input": { "repoName": "ShareX", "root": "C:/PortableApps" },
+      "name": "\"C:/PortableApps\" + \"ShareX\"",
+      "output": "C:/PortableApps/ShareX",
+      "sources": []
+    },
+    {
+      "input": { "repoName": "ShareX", "root": "/home/example/Apps" },
+      "name": "\"/home/example/Apps\" + \"ShareX\"",
+      "output": "/home/example/Apps/ShareX",
+      "sources": []
+    },
+    {
+      "input": { "repoName": "ShareX", "root": "/home/example/Apps///" },
+      "name": "\"/home/example/Apps///\" + \"ShareX\"",
+      "output": "/home/example/Apps/ShareX",
+      "sources": []
+    },
+    {
+      "input": { "repoName": "x", "root": "C:/mixed\\separators/" },
+      "name": "\"C:/mixed\\\\separators/\" + \"x\"",
+      "output": "C:/mixed\\separators\\x",
+      "sources": []
+    },
+    {
+      "input": { "repoName": "x", "root": "C:\\mixed/separators/" },
+      "name": "\"C:\\\\mixed/separators/\" + \"x\"",
+      "output": "C:\\mixed/separators\\x",
+      "sources": []
+    },
+    {
+      "input": { "repoName": "x", "root": "/" },
+      "name": "\"/\" + \"x\"",
+      "output": "/x",
+      "sources": []
+    },
+    {
+      "input": { "repoName": "x", "root": "C:\\" },
+      "name": "\"C:\\\\\" + \"x\"",
+      "output": "C:\\x",
+      "sources": []
+    },
+    {
+      "input": { "repoName": "x", "root": "" },
+      "name": "\"\" + \"x\"",
+      "output": "/x",
+      "sources": []
+    },
+    {
+      "input": { "repoName": "x", "root": "relative/dir" },
+      "name": "\"relative/dir\" + \"x\"",
+      "output": "relative/dir/x",
+      "sources": []
+    },
+    {
+      "input": { "repoName": "x", "root": "\\\\server\\share\\apps" },
+      "name": "\"\\\\\\\\server\\\\share\\\\apps\" + \"x\"",
+      "output": "\\\\server\\share\\apps\\x",
+      "sources": []
+    },
+    {
+      "input": { "repoName": "x", "root": "//server/share/apps" },
+      "name": "\"//server/share/apps\" + \"x\"",
+      "output": "//server/share/apps/x",
+      "sources": []
+    },
+    {
+      "input": { "repoName": "x", "root": null },
+      "name": "null + \"x\"",
+      "output": "null/x",
+      "sources": []
+    },
+    {
+      "input": { "repoName": "x", "root": 5 },
+      "name": "5 + \"x\"",
+      "output": "5/x",
+      "sources": []
+    },
+    {
+      "input": { "repoName": "", "root": "C:/Apps" },
+      "name": "\"C:/Apps\" + \"\"",
+      "output": "C:/Apps/",
+      "sources": []
+    },
+    {
+      "input": { "repoName": "has space", "root": "C:/Apps" },
+      "name": "\"C:/Apps\" + \"has space\"",
+      "output": "C:/Apps/has space",
+      "sources": []
+    }
+  ],
+  "function": "core.resolvePortableDir",
+  "notes": "Not path.join: the separator follows what the user typed (a backslash anywhere in root means \"\\\\\", else \"/\"); trailing separators on root are dropped.",
+  "source": "src/core.js",
+  "spec": {
+    "commit": "e91c02d232be844b01e99edc4f7f6cd07c21c01e",
+    "repo": "https://github.com/PlayingKarrde/git-updater"
+  }
+}

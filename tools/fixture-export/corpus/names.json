@@ -1,0 +1,27 @@
+{
+  "_doc": "Inventory-name vs tracked-repo-name pairs for nameMatches, tokenRuns inputs, and the process-name pairs (procMatches is not exported, so process matching is covered through nameMatches only).",
+  "pairs": [
+    ["Brave", "brave-browser"], ["Notepad++", "notepad-plus-plus"], ["7-Zip 26.02 (x64 edition)", "7zip"], ["Mozilla Firefox", "firefox"],
+    ["Git version 2.53.0", "git"], ["OBS Studio.app", "obs-studio"], ["Claude.app", "claude"], ["bedrock-panel", "bedrock-panel"], ["obs-studio", "obs-studio"],
+    ["7zip", "7zip"], ["joplin-desktop", "joplin"], ["OBS Studio", "obs-studio"], ["ed", "bedrock-panel"], ["bc", "libbcrypt"], ["at", "catalina"], ["iw", "kiwix"],
+    ["libtesseract5", "tesseract"], ["git", "git-updater"], ["code", "vscode-insiders"], ["obs-studio-32.2.2", "obs-studio"], ["obs-tools-studio", "obs-studio"],
+    ["brave-studio", "obs-studio"], ["uv", "uv"], ["act", "act"], ["e", "ed"], ["", "bedrock-panel"], [null, "bedrock-panel"], ["bedrock-panel", null], ["---", "bedrock-panel"],
+    ["notepad++.exe", "notepad-plus-plus"], ["ShareX.exe", "ShareX"], ["sharex", "ShareX"], ["SHAREX.APP", "sharex"], ["Visual Studio Code", "vscode"], ["Code", "vscode"],
+    ["Microsoft Visual Studio Code", "code"], ["PowerToys (Preview)", "PowerToys"], ["Paint.NET", "paintdotnet"], ["paint.net", "paint-net"], ["Eclipse Temurin JRE with Hotspot 21.0.5+11 (x64)", "temurin21-binaries"],
+    ["Eclipse Temurin JDK", "temurin"], ["libreoffice", "libreoffice"], ["LibreOffice 24.8", "libreoffice"], ["libreoffice-writer", "libreoffice"], ["libreoffice", "libreoffice-writer"],
+    ["Tesseract OCR", "tesseract"], ["tesseract-ocr", "tesseract"], ["Tesseract", "tesseract-ocr"], ["tesseract", "tesseract-ocr"], ["p7zip-full", "7zip"], ["7z", "7zip"], ["7-Zip", "7zip"],
+    ["git-updater", "git-updater"], ["Git Updater", "git-updater"], ["git-updater-gui", "git-updater"], ["git-updater", "git"], ["Git", "git-for-windows"],
+    ["Firefox", "firefox"], ["firefox-esr", "firefox"], ["firefox", "firefox-esr"], ["fire", "firefox"], ["foxfire", "firefox"],
+    ["x", "xy"], ["xy", "xy"], ["xy", "x"], ["12", "12"], ["1", "1"], ["a.exe", "a"], ["ab.exe", "ab"], ["ab.app", "ab"], ["ab.EXE", "ab"], ["ab.exe.exe", "ab"],
+    ["Notepad++ (64-bit x64)", "notepad-plus-plus"], ["Notepad", "notepad-plus-plus"], ["notepad", "notepad++"], ["notepad++", "notepad"],
+    ["GIMP", "gimp"], ["GNU Image Manipulation Program", "gimp"], ["org.gimp.GIMP", "gimp"], ["com.obsproject.Studio", "obs-studio"], ["Studio", "obs-studio"],
+    ["OBS Studio 32.2.2", "obs-studio"], ["obs-studio-portable", "obs-studio"], ["obs-studio", "obs-studio-portable"], ["OBS Studio", "obs-studio-portable"],
+    ["Ünïcode App", "unicode-app"], ["日本語", "日本語"], ["日本語アプリ", "日本語"], ["café", "cafe"], ["Café", "caf"],
+    ["a b c", "abc"], ["abc", "a-b-c"], ["a-b-c", "a-b"], ["a-b-c", "b-c"], ["a-b-c", "a-c"], ["a-b-c", "b"], ["b", "a-b-c"], ["a-b-c", "c-b-a"],
+    ["bedrock-panel-w", "bedrock-panel-worker"], ["bedrock-panel", "bedrock-panel-worker"], ["bedrock-panel-worker", "bedrock-panel"],
+    ["Isolated Web Co", "isolated-web-content"], ["Web Content", "web-content"], ["systemd-journald", "systemd"], ["systemd", "systemd-journald"],
+    ["Docker Desktop", "docker"], ["docker", "docker-desktop"], ["docker-ce", "docker"], ["Docker.app", "docker"],
+    ["JetBrains Toolbox", "toolbox"], ["Toolbox", "jetbrains-toolbox"], ["Zoom Workplace", "zoom"], ["zoom.us", "zoom"], ["zoom.us.app", "zoom"],
+    ["1.2.3", "1.2.3"], ["v2ray", "v2rayN"], ["v2rayN", "v2ray"], ["clash-verge", "clash-verge-rev"], ["Clash Verge", "clash-verge-rev"], ["clash-verge-rev", "clash-verge"]
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "owner": "ip7z",
+  "repo": "7zip",
+  "tag": "26.06",
+  "prerelease": false,
+  "assets": [
+    "7z2606-arm.exe",
+    "7z2606-arm64.exe",
+    "7z2606-extra.7z",
+    "7z2606-linux-arm.tar.xz",
+    "7z2606-linux-arm64.tar.xz",
+    "7z2606-linux-x64.tar.xz",
+    "7z2606-linux-x86.tar.xz",
+    "7z2606-mac-x64.tar.xz",
+    "7z2606-mac.tar.xz",
+    "7z2606-src.7z",
+    "7z2606-src.tar.xz",
+    "7z2606-x64.exe",
+    "7z2606-x64.msi",
+    "7z2606.exe",
+    "7z2606.msi",
+    "7zr.exe",
+    "lzma2606.7z"
+  ]
+}

@@ -1,0 +1,24 @@
+HKEY_LOCAL_MACHINE\SOFTWARE\WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall\Mozilla Firefox 140.0 (x64 en-US)
+    DisplayName    REG_SZ    Mozilla Firefox (x64 en-US)
+    DisplayVersion    REG_SZ    140.0
+    DisplayIcon    REG_SZ    "C:\Program Files\Mozilla Firefox\firefox.exe",0
+    InstallLocation    REG_SZ    C:\Program Files\Mozilla Firefox
+    UninstallString    REG_SZ    "C:\Program Files\Mozilla Firefox\uninstall\helper.exe"
+
+HKEY_LOCAL_MACHINE\SOFTWARE\WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall\{9A8B7C6D-0000-1111-2222-333344445555}
+    DisplayName    REG_SZ    Microsoft Visual C++ 2015-2022 Redistributable (x86) - 14.40.33810
+    DisplayVersion    REG_SZ    14.40.33810.0
+    UninstallString    REG_EXPAND_SZ    "C:\ProgramData\Package Cache\{abc}\VC_redist.x86.exe"  /uninstall
+
+HKEY_CURRENT_USER\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\Brave-Browser
+    DisplayName    REG_SZ    Brave
+    DisplayVersion    REG_SZ    152.1.94.117
+    DisplayIcon    REG_SZ    C:\Users\example\AppData\Local\BraveSoftware\Brave-Browser\Application\brave.exe,0
+    InstallLocation    REG_SZ    C:\Users\example\AppData\Local\BraveSoftware\Brave-Browser\Application
+    UninstallString    REG_SZ    "C:\Users\example\AppData\Local\BraveSoftware\Brave-Browser\Application\152.1.94.117\Installer\setup.exe" --uninstall
+
+HKEY_CURRENT_USER\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\ShareX_is1
+    DisplayName    REG_SZ    ShareX
+    DisplayVersion    REG_SZ    22.5.0
+    DisplayIcon    REG_SZ    C:\Program Files\ShareX\ShareX.exe
+    UninstallString    REG_SZ    "C:\Program Files\ShareX\unins000.exe"

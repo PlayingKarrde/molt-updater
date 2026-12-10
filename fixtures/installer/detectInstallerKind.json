@@ -1,0 +1,260 @@
+{
+  "cases": [
+    {
+      "input": {
+        "file": "a.msi",
+        "segments": [
+          { "text": "not an msi at all" }
+        ]
+      },
+      "name": "an .msi extension wins without reading the file",
+      "output": "msi",
+      "sources": ["hardening.test.js"]
+    },
+    {
+      "input": { "file": "A.MSI", "segments": [] },
+      "name": "an upper-case .MSI extension counts too",
+      "output": "msi",
+      "sources": []
+    },
+    {
+      "input": { "file": "ghost.msi", "missing": true, "segments": [] },
+      "name": "an .msi that does not exist is still msi",
+      "output": "msi",
+      "sources": []
+    },
+    {
+      "input": { "file": "ghost.exe", "missing": true, "segments": [] },
+      "name": "an .exe that does not exist is null",
+      "output": null,
+      "sources": []
+    },
+    {
+      "input": {
+        "file": "setup.exe",
+        "segments": [
+          { "hex": "d0cf11e0" },
+          { "zero": 5 }
+        ]
+      },
+      "name": "OLE compound header in an .exe is msi",
+      "output": "msi",
+      "sources": ["hardening.test.js"]
+    },
+    {
+      "input": {
+        "file": "setup.exe",
+        "segments": [
+          { "hex": "d0cf11e0" },
+          { "zero": 4 }
+        ]
+      },
+      "name": "OLE header needs more than 8 bytes",
+      "output": null,
+      "sources": []
+    },
+    {
+      "input": {
+        "file": "setup.exe",
+        "segments": [
+          { "hex": "d0cf11e0" },
+          { "zero": 5 }
+        ]
+      },
+      "name": "OLE header at exactly 9 bytes",
+      "output": "msi",
+      "sources": []
+    },
+    {
+      "input": {
+        "file": "App.pkg",
+        "segments": [
+          { "text": "xar!" },
+          { "zero": 64 }
+        ]
+      },
+      "name": "xar header is pkg",
+      "output": "pkg",
+      "sources": ["extract.test.js"]
+    },
+    {
+      "input": {
+        "file": "App.bin",
+        "segments": [
+          { "text": "xar!" },
+          { "zero": 8 }
+        ]
+      },
+      "name": "xar header is pkg whatever the extension",
+      "output": "pkg",
+      "sources": []
+    },
+    {
+      "input": {
+        "file": "App.bin",
+        "segments": [
+          { "text": "xar!" }
+        ]
+      },
+      "name": "xar header, exactly four bytes",
+      "output": "pkg",
+      "sources": []
+    },
+    {
+      "input": {
+        "file": "app.deb",
+        "segments": [
+          { "text": "!<arch>\n" },
+          { "zero": 64 }
+        ]
+      },
+      "name": "ar header is deb",
+      "output": "deb",
+      "sources": ["extract.test.js"]
+    },
+    {
+      "input": {
+        "file": "app.bin",
+        "segments": [
+          { "text": "!<arch>" }
+        ]
+      },
+      "name": "ar header, exactly the seven magic bytes",
+      "output": "deb",
+      "sources": []
+    },
+    {
+      "input": {
+        "file": "app.rpm",
+        "segments": [
+          { "hex": "edabeedb" },
+          { "zero": 64 }
+        ]
+      },
+      "name": "rpm lead magic",
+      "output": "rpm",
+      "sources": ["extract.test.js"]
+    },
+    {
+      "input": {
+        "file": "app.rpm",
+        "segments": [
+          { "hex": "edabeedb" }
+        ]
+      },
+      "name": "rpm magic needs more than 4 bytes",
+      "output": null,
+      "sources": []
+    },
+    {
+      "input": {
+        "file": "b.exe",
+        "segments": [
+          { "text": "MZ junk " },
+          { "text": "Inno Setup Setup Data" },
+          { "zero": 20 }
+        ]
+      },
+      "name": "Inno Setup text anywhere in the file",
+      "output": "inno",
+      "sources": ["hardening.test.js"]
+    },
+    {
+      "input": {
+        "file": "c.exe",
+        "segments": [
+          { "text": "MZ " },
+          { "text": "Nullsoft Install System" },
+          { "zero": 20 }
+        ]
+      },
+      "name": "Nullsoft text anywhere in the file",
+      "output": "nsis",
+      "sources": ["hardening.test.js"]
+    },
+    {
+      "input": {
+        "file": "d.exe",
+        "segments": [
+          { "text": "Nullsoft " },
+          { "text": "Inno Setup" }
+        ]
+      },
+      "name": "both Inno and Nullsoft: inno is checked first",
+      "output": "inno",
+      "sources": []
+    },
+    {
+      "input": {
+        "file": "e.exe",
+        "segments": [
+          { "text": "inno setup" }
+        ]
+      },
+      "name": "the Inno marker is case sensitive",
+      "output": null,
+      "sources": []
+    },
+    {
+      "input": {
+        "file": "f.exe",
+        "segments": [
+          { "text": "Inno" },
+          { "hex": "00" },
+          { "text": "Setup" }
+        ]
+      },
+      "name": "Inno marker split by a different byte",
+      "output": null,
+      "sources": []
+    },
+    {
+      "input": {
+        "file": "g.pkg",
+        "segments": [
+          { "text": "xar!" },
+          { "text": "Inno Setup" }
+        ]
+      },
+      "name": "xar wins over an Inno marker later in the file",
+      "output": "pkg",
+      "sources": []
+    },
+    {
+      "input": {
+        "file": "d.exe",
+        "segments": [
+          { "text": "MZ nothing special here" }
+        ]
+      },
+      "name": "an unrecognisable exe is null, never guessed",
+      "output": null,
+      "sources": ["hardening.test.js"]
+    },
+    {
+      "input": { "file": "empty.exe", "segments": [] },
+      "name": "an empty exe is null",
+      "output": null,
+      "sources": []
+    },
+    {
+      "input": {
+        "file": "mystery.exe",
+        "segments": [
+          { "text": "not a known installer" },
+          { "zero": 64 }
+        ]
+      },
+      "name": "mystery file",
+      "output": null,
+      "sources": ["extract.test.js"]
+    }
+  ],
+  "function": "install.detectInstallerKind",
+  "notes": "Installer technology from a file's BYTES (the name only matters for the .msi shortcut). input: { file (a name only), segments: [{text|hex|zero}], missing? }. segments are concatenated; text is latin-1. Checks in order: .msi name, OLE header (needs > 8 bytes), \"xar!\" (pkg), \"!<arch>\" (deb), RPM lead (needs > 4 bytes), then a whole-file search for \"Inno Setup\" (inno) then \"Nullsoft\" (nsis). output: \"msi\" | \"pkg\" | \"deb\" | \"rpm\" | \"inno\" | \"nsis\" | null (never guessed).",
+  "source": "src/install.js",
+  "spec": {
+    "commit": "e91c02d232be844b01e99edc4f7f6cd07c21c01e",
+    "repo": "https://github.com/PlayingKarrde/git-updater"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "owner": "ventoy",
+  "repo": "Ventoy",
+  "tag": "v1.1.19",
+  "prerelease": false,
+  "assets": [
+    "sha256.txt",
+    "ventoy-1.1.19-linux.tar.gz",
+    "ventoy-1.1.19-livecd.iso",
+    "ventoy-1.1.19-windows.zip"
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "owner": "PowerShell",
+  "repo": "PowerShell",
+  "tag": "v7.7.1",
+  "prerelease": false,
+  "assets": [
+    "PowerShell-7.7.1-win-arm64.zip",
+    "PowerShell-7.7.1-win-fxdependent.zip",
+    "PowerShell-7.7.1-win-fxdependentWinDesktop.zip",
+    "PowerShell-7.7.1-win-x64.zip",
+    "PowerShell-7.7.1-win-x86.zip",
+    "PowerShell-7.7.1.msixbundle",
+    "hashes.sha256",
+    "powershell-7.7.1-1.azl4.aarch64.rpm",
+    "powershell-7.7.1-1.azl4.x86_64.rpm",
+    "powershell-7.7.1-1.cm.aarch64.rpm",
+    "powershell-7.7.1-1.cm.x86_64.rpm",
+    "powershell-7.7.1-1.rh.x86_64.rpm",
+    "powershell-7.7.1-linux-arm32.tar.gz",
+    "powershell-7.7.1-linux-arm64.tar.gz",
+    "powershell-7.7.1-linux-musl-x64.tar.gz",
+    "powershell-7.7.1-linux-x64-fxdependent.tar.gz",
+    "powershell-7.7.1-linux-x64-musl-noopt-fxdependent.tar.gz",
+    "powershell-7.7.1-linux-x64.tar.gz",
+    "powershell-7.7.1-osx-arm64.pkg",
+    "powershell-7.7.1-osx-arm64.tar.gz",
+    "powershell-7.7.1-osx-x64.pkg",
+    "powershell-7.7.1-osx-x64.tar.gz",
+    "powershell_7.7.1-1.deb_amd64.deb",
+    "powershell_7.7.1-1.deb_arm64.deb"
+  ]
+}

@@ -1,0 +1,9 @@
+Name                       Version           Rev    Tracking         Publisher      Notes
+bare                       1.0               5      latest/stable    canonical**    base
+code                       1.98.2            174    latest/stable    vscode**       classic
+core22                     20240111          1380   latest/stable    canonical**    base
+firefox                    140.0-1           6000   latest/stable/…  mozilla**      -
+gnome-42-2204              0+git.510a2d1     176    latest/stable/…  canonical**    -
+snapd                      2.66.1            23258  latest/stable    canonical**    snapd
+joplin-desktop             3.7.24            700    latest/stable    laurent22      -
+tesseract                  5.5.3.20260724    12     latest/stable    someone        -

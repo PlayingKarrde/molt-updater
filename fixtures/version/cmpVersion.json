@@ -1,0 +1,514 @@
+{
+  "cases": [
+    {
+      "input": { "a": "0.0.1", "b": "" },
+      "name": "\"0.0.1\" vs \"\"",
+      "output": 1,
+      "sources": ["core.test.js"]
+    },
+    {
+      "input": { "a": "0.1.10", "b": "0.1.10" },
+      "name": "\"0.1.10\" vs \"0.1.10\"",
+      "output": 0,
+      "sources": ["selfupdate.test.js"]
+    },
+    {
+      "input": { "a": "0.1.10", "b": "0.1.5" },
+      "name": "\"0.1.10\" vs \"0.1.5\"",
+      "output": 1,
+      "sources": ["selfupdate.test.js"]
+    },
+    {
+      "input": { "a": "0.1.10", "b": "0.1.6" },
+      "name": "\"0.1.10\" vs \"0.1.6\"",
+      "output": 1,
+      "sources": ["selfupdate.test.js"]
+    },
+    {
+      "input": { "a": "0.1.10", "b": "0.2.0" },
+      "name": "\"0.1.10\" vs \"0.2.0\"",
+      "output": -1,
+      "sources": ["selfupdate.test.js"]
+    },
+    {
+      "input": { "a": "0.1.5", "b": "0.1.6" },
+      "name": "\"0.1.5\" vs \"0.1.6\"",
+      "output": -1,
+      "sources": ["selfupdate.test.js"]
+    },
+    {
+      "input": { "a": "0.1.5", "b": "9.9.9" },
+      "name": "\"0.1.5\" vs \"9.9.9\"",
+      "output": -1,
+      "sources": ["selfupdate.test.js"]
+    },
+    {
+      "input": { "a": "0.1.6", "b": "0.1.6" },
+      "name": "\"0.1.6\" vs \"0.1.6\"",
+      "output": 0,
+      "sources": ["selfupdate.test.js"]
+    },
+    {
+      "input": { "a": "0.1.6", "b": "0.1.7" },
+      "name": "\"0.1.6\" vs \"0.1.7\"",
+      "output": -1,
+      "sources": ["selfupdate.test.js"]
+    },
+    {
+      "input": { "a": "0.1.7", "b": "0.1.6" },
+      "name": "\"0.1.7\" vs \"0.1.6\"",
+      "output": 1,
+      "sources": ["selfupdate.test.js"]
+    },
+    {
+      "input": { "a": "0.2.3", "b": "0.2.3" },
+      "name": "\"0.2.3\" vs \"0.2.3\"",
+      "output": 0,
+      "sources": ["selfupdate.test.js"]
+    },
+    {
+      "input": { "a": "0.2.4-beta.1", "b": "0.2.3" },
+      "name": "\"0.2.4-beta.1\" vs \"0.2.3\"",
+      "output": 1,
+      "sources": ["selfupdate.test.js"]
+    },
+    {
+      "input": { "a": "1.2.0-rc1", "b": "1.2.0" },
+      "name": "\"1.2.0-rc1\" vs \"1.2.0\"",
+      "output": -1,
+      "sources": ["core.test.js"]
+    },
+    {
+      "input": { "a": "1.2.0-rc10", "b": "1.2.0-rc2" },
+      "name": "\"1.2.0-rc10\" vs \"1.2.0-rc2\"",
+      "output": 1,
+      "sources": ["hardening.test.js"]
+    },
+    {
+      "input": { "a": "1.2.0-rc2", "b": "1.2.0-rc1" },
+      "name": "\"1.2.0-rc2\" vs \"1.2.0-rc1\"",
+      "output": 1,
+      "sources": ["core.test.js"]
+    },
+    {
+      "input": { "a": "1.2.0-rc2", "b": "1.2.0-rc10" },
+      "name": "\"1.2.0-rc2\" vs \"1.2.0-rc10\"",
+      "output": -1,
+      "sources": ["hardening.test.js"]
+    },
+    {
+      "input": { "a": "1.2.0", "b": "1.2.0-rc1" },
+      "name": "\"1.2.0\" vs \"1.2.0-rc1\"",
+      "output": 1,
+      "sources": ["core.test.js"]
+    },
+    {
+      "input": { "a": "1.2.0", "b": "1.2.0" },
+      "name": "\"1.2.0\" vs \"1.2.0\"",
+      "output": 0,
+      "sources": ["core.test.js"]
+    },
+    {
+      "input": { "a": "1.2.0", "b": "1.2.1" },
+      "name": "\"1.2.0\" vs \"1.2.1\"",
+      "output": -1,
+      "sources": ["core.test.js"]
+    },
+    {
+      "input": { "a": "1.2.0+a", "b": "1.2.0+b" },
+      "name": "\"1.2.0+a\" vs \"1.2.0+b\"",
+      "output": 0,
+      "sources": ["hardening.test.js"]
+    },
+    {
+      "input": { "a": "1.2.0+abc", "b": "1.2.0" },
+      "name": "\"1.2.0+abc\" vs \"1.2.0\"",
+      "output": 0,
+      "sources": ["core.test.js"]
+    },
+    {
+      "input": { "a": "1.2.0+build.5", "b": "1.2.0" },
+      "name": "\"1.2.0+build.5\" vs \"1.2.0\"",
+      "output": 0,
+      "sources": ["hardening.test.js"]
+    },
+    {
+      "input": { "a": "1.2.1", "b": "1.2.0" },
+      "name": "\"1.2.1\" vs \"1.2.0\"",
+      "output": 1,
+      "sources": ["core.test.js"]
+    },
+    {
+      "input": { "a": "1.2.3 build 9", "b": "1.2.3" },
+      "name": "\"1.2.3 build 9\" vs \"1.2.3\"",
+      "output": 0,
+      "sources": ["core.test.js"]
+    },
+    {
+      "input": { "a": "1.2.3 build 9", "b": "1.2.4" },
+      "name": "\"1.2.3 build 9\" vs \"1.2.4\"",
+      "output": -1,
+      "sources": ["core.test.js"]
+    },
+    {
+      "input": { "a": "1.2.3-rc1 (build 5)", "b": "1.2.2" },
+      "name": "\"1.2.3-rc1 (build 5)\" vs \"1.2.2\"",
+      "output": 1,
+      "sources": ["core.test.js"]
+    },
+    {
+      "input": { "a": "1.2.3-rc1 (build 5)", "b": "1.2.3" },
+      "name": "\"1.2.3-rc1 (build 5)\" vs \"1.2.3\"",
+      "output": -1,
+      "sources": ["core.test.js"]
+    },
+    {
+      "input": { "a": "1.2.3-rc2 (build 9)", "b": "1.2.3-rc1 (build 5)" },
+      "name": "\"1.2.3-rc2 (build 9)\" vs \"1.2.3-rc1 (build 5)\"",
+      "output": 1,
+      "sources": ["core.test.js"]
+    },
+    {
+      "input": { "a": "1.2", "b": "1.2.0" },
+      "name": "\"1.2\" vs \"1.2.0\"",
+      "output": 0,
+      "sources": ["core.test.js"]
+    },
+    {
+      "input": { "a": "1.94.117", "b": "1.94.117" },
+      "name": "\"1.94.117\" vs \"1.94.117\"",
+      "output": 0,
+      "sources": ["pickwindows.test.js"]
+    },
+    {
+      "input": { "a": "1.95.20", "b": "1.94.117" },
+      "name": "\"1.95.20\" vs \"1.94.117\"",
+      "output": 1,
+      "sources": ["pickwindows.test.js"]
+    },
+    {
+      "input": { "a": "26.032.0217", "b": "26.032.0217" },
+      "name": "\"26.032.0217\" vs \"26.032.0217\"",
+      "output": 0,
+      "sources": ["core.test.js"]
+    },
+    {
+      "input": { "a": "26246.1702.5102.8942", "b": "26246.1702.5102.8942" },
+      "name": "\"26246.1702.5102.8942\" vs \"26246.1702.5102.8942\"",
+      "output": 0,
+      "sources": ["core.test.js"]
+    },
+    {
+      "input": { "a": "5.5.3", "b": "5.5.3" },
+      "name": "\"5.5.3\" vs \"5.5.3\"",
+      "output": 0,
+      "sources": ["pickwindows.test.js"]
+    },
+    {
+      "input": { "a": "5.5.4", "b": "5.5.3" },
+      "name": "\"5.5.4\" vs \"5.5.3\"",
+      "output": 1,
+      "sources": ["pickwindows.test.js"]
+    },
+    {
+      "input": { "a": "7.1.5 (84650)", "b": "7.1.5" },
+      "name": "\"7.1.5 (84650)\" vs \"7.1.5\"",
+      "output": 0,
+      "sources": ["core.test.js"]
+    },
+    {
+      "input": { "a": "7.1.5 (84650)", "b": "7.1.6" },
+      "name": "\"7.1.5 (84650)\" vs \"7.1.6\"",
+      "output": -1,
+      "sources": ["core.test.js"]
+    },
+    {
+      "input": { "a": "7.1.5 (84650)", "b": "99.0.0 (1)" },
+      "name": "\"7.1.5 (84650)\" vs \"99.0.0 (1)\"",
+      "output": -1,
+      "sources": ["core.test.js"]
+    },
+    {
+      "input": { "a": "7.1.5 (84650)", "b": "v7.1.5" },
+      "name": "\"7.1.5 (84650)\" vs \"v7.1.5\"",
+      "output": 0,
+      "sources": ["core.test.js"]
+    },
+    {
+      "input": { "a": "7.1.6 (84651)", "b": "7.1.5" },
+      "name": "\"7.1.6 (84651)\" vs \"7.1.5\"",
+      "output": 1,
+      "sources": ["core.test.js"]
+    },
+    {
+      "input": { "a": "9.9.9", "b": "0.1.4" },
+      "name": "\"9.9.9\" vs \"0.1.4\"",
+      "output": 1,
+      "sources": ["selfupdate.test.js"]
+    },
+    {
+      "input": { "a": "9.9.9", "b": "0.1.5" },
+      "name": "\"9.9.9\" vs \"0.1.5\"",
+      "output": 1,
+      "sources": ["selfupdate.test.js"]
+    },
+    {
+      "input": { "a": "9.9.9", "b": "0.3.0" },
+      "name": "\"9.9.9\" vs \"0.3.0\"",
+      "output": 1,
+      "sources": ["selfupdate-appimage.test.js"]
+    },
+    {
+      "input": { "a": "Audacity-3.7.8", "b": "3.7.8" },
+      "name": "\"Audacity-3.7.8\" vs \"3.7.8\"",
+      "output": 0,
+      "sources": ["pickwindows.test.js"]
+    },
+    {
+      "input": { "a": "nightly", "b": "nightly" },
+      "name": "\"nightly\" vs \"nightly\"",
+      "output": 0,
+      "sources": ["core.test.js"]
+    },
+    {
+      "input": { "a": "release/v2.6.3", "b": "2.6.2" },
+      "name": "\"release/v2.6.3\" vs \"2.6.2\"",
+      "output": 1,
+      "sources": ["pickwindows.test.js"]
+    },
+    {
+      "input": { "a": "v1.2.0", "b": "1.2.0" },
+      "name": "\"v1.2.0\" vs \"1.2.0\"",
+      "output": 0,
+      "sources": ["core.test.js"]
+    },
+    {
+      "input": { "a": "v2.0.0", "b": "" },
+      "name": "\"v2.0.0\" vs \"\"",
+      "output": 1,
+      "sources": ["assetchoice.test.js", "runner.test.js"]
+    },
+    {
+      "input": { "a": "v2.0.0", "b": "2.0.0" },
+      "name": "\"v2.0.0\" vs \"2.0.0\"",
+      "output": 0,
+      "sources": ["runner.test.js"]
+    },
+    {
+      "input": { "a": "v2.0.0", "b": "v1.9.9" },
+      "name": "\"v2.0.0\" vs \"v1.9.9\"",
+      "output": 1,
+      "sources": ["core.test.js"]
+    },
+    {
+      "input": { "a": "1.2.0.0.0", "b": "1.2" },
+      "name": "\"1.2.0.0.0\" vs \"1.2\"",
+      "note": "many trailing zero parts are equal",
+      "output": 0,
+      "sources": []
+    },
+    {
+      "input": { "a": "1.10.0", "b": "1.9.9" },
+      "name": "\"1.10.0\" vs \"1.9.9\"",
+      "note": "numeric, not lexical, comparison",
+      "output": 1,
+      "sources": []
+    },
+    {
+      "input": { "a": "v2.0.0", "b": "1.9.9" },
+      "name": "\"v2.0.0\" vs \"1.9.9\"",
+      "note": "leading v stripped on one side only",
+      "output": 1,
+      "sources": []
+    },
+    {
+      "input": { "a": "desktop-v2026.11.0", "b": "2026.10.0" },
+      "name": "\"desktop-v2026.11.0\" vs \"2026.10.0\"",
+      "note": "tagPrefix-style tag",
+      "output": 1,
+      "sources": []
+    },
+    {
+      "input": { "a": "jdk-21.0.13.1+2", "b": "21.0.13.1" },
+      "name": "\"jdk-21.0.13.1+2\" vs \"21.0.13.1\"",
+      "note": "Temurin tag with build metadata",
+      "output": 0,
+      "sources": []
+    },
+    {
+      "input": { "a": "release-5.3.1", "b": "5.3.0" },
+      "name": "\"release-5.3.1\" vs \"5.3.0\"",
+      "note": "qBittorrent style",
+      "output": 1,
+      "sources": []
+    },
+    {
+      "input": { "a": "4.8-stable", "b": "4.7.2-stable" },
+      "name": "\"4.8-stable\" vs \"4.7.2-stable\"",
+      "note": "Godot style: -stable parses as a prerelease suffix",
+      "output": 1,
+      "sources": []
+    },
+    {
+      "input": { "a": "4.8-stable", "b": "4.8" },
+      "name": "\"4.8-stable\" vs \"4.8\"",
+      "note": "Godot style: stable suffix makes it OLDER than the bare version",
+      "output": -1,
+      "sources": []
+    },
+    {
+      "input": { "a": "1.0.0-beta.10", "b": "1.0.0-beta.9" },
+      "name": "\"1.0.0-beta.10\" vs \"1.0.0-beta.9\"",
+      "note": "dotted prerelease natural compare",
+      "output": 1,
+      "sources": []
+    },
+    {
+      "input": { "a": "1.0.0-alpha", "b": "1.0.0-beta" },
+      "name": "\"1.0.0-alpha\" vs \"1.0.0-beta\"",
+      "note": "prerelease words compare lexically",
+      "output": -1,
+      "sources": []
+    },
+    {
+      "input": { "a": "1.0.0-RC1", "b": "1.0.0-rc1" },
+      "name": "\"1.0.0-RC1\" vs \"1.0.0-rc1\"",
+      "note": "prerelease compare is case sensitive",
+      "output": -1,
+      "sources": []
+    },
+    {
+      "input": { "a": "1.0.0-1", "b": "1.0.0" },
+      "name": "\"1.0.0-1\" vs \"1.0.0\"",
+      "note": "numeric prerelease is still a prerelease",
+      "output": -1,
+      "sources": []
+    },
+    {
+      "input": { "a": "1.2.0-rc1+build.5", "b": "1.2.0-rc1" },
+      "name": "\"1.2.0-rc1+build.5\" vs \"1.2.0-rc1\"",
+      "note": "metadata dropped before the prerelease is read",
+      "output": 0,
+      "sources": []
+    },
+    {
+      "input": { "a": "nightly", "b": "latest" },
+      "name": "\"nightly\" vs \"latest\"",
+      "note": "two different numberless strings are equal",
+      "output": 0,
+      "sources": []
+    },
+    {
+      "input": { "a": "nightly", "b": "0" },
+      "name": "\"nightly\" vs \"0\"",
+      "note": "numberless equals 0",
+      "output": 0,
+      "sources": []
+    },
+    {
+      "input": { "a": "", "b": "" },
+      "name": "\"\" vs \"\"",
+      "note": "empty equals empty",
+      "output": 0,
+      "sources": []
+    },
+    {
+      "input": { "a": "v2.56.1.windows.2", "b": "v2.56.1.windows.1" },
+      "name": "\"v2.56.1.windows.2\" vs \"v2.56.1.windows.1\"",
+      "note": "git-for-windows rebuilds compare EQUAL (suspicious)",
+      "output": 0,
+      "sources": []
+    },
+    {
+      "input": { "a": "v2.56.1.windows.2", "b": "v2.56.1" },
+      "name": "\"v2.56.1.windows.2\" vs \"v2.56.1\"",
+      "note": "git-for-windows rebuild equals the base release (suspicious)",
+      "output": 0,
+      "sources": []
+    },
+    {
+      "input": { "a": "2026-12-07", "b": "2026-12-06" },
+      "name": "\"2026-12-07\" vs \"2026-12-06\"",
+      "note": "ISO date tag: the month-day part is parsed as a prerelease",
+      "output": 1,
+      "sources": []
+    },
+    {
+      "input": { "a": "2026-12-06", "b": "2026" },
+      "name": "\"2026-12-06\" vs \"2026\"",
+      "note": "ISO date tag is OLDER than its bare year (suspicious)",
+      "output": -1,
+      "sources": []
+    },
+    {
+      "input": { "a": "20261207", "b": "20261206" },
+      "name": "\"20261207\" vs \"20261206\"",
+      "note": "compact date tag is one big integer",
+      "output": 1,
+      "sources": []
+    },
+    {
+      "input": { "a": "99999999999999999999.1", "b": "99999999999999999998.1" },
+      "name": "\"99999999999999999999.1\" vs \"99999999999999999998.1\"",
+      "note": "numbers beyond 2^53 collapse to the same float (suspicious)",
+      "output": 0,
+      "sources": []
+    },
+    {
+      "input": { "a": "9007199254740993", "b": "9007199254740992" },
+      "name": "\"9007199254740993\" vs \"9007199254740992\"",
+      "note": "2^53+1 equals 2^53 after parseInt (suspicious)",
+      "output": 0,
+      "sources": []
+    },
+    {
+      "input": { "a": "1.02.3", "b": "1.2.3" },
+      "name": "\"1.02.3\" vs \"1.2.3\"",
+      "note": "leading zeros are insignificant",
+      "output": 0,
+      "sources": []
+    },
+    {
+      "input": { "a": "1..2", "b": "1.0.2" },
+      "name": "\"1..2\" vs \"1.0.2\"",
+      "note": "malformed double dot: the strict regex fails, so only the leading numeric run (1) is read",
+      "output": -1,
+      "sources": []
+    },
+    {
+      "input": { "a": "１.２.３", "b": "1.2.3" },
+      "name": "\"１.２.３\" vs \"1.2.3\"",
+      "note": "full-width digits are not digits to JS \\d",
+      "output": -1,
+      "sources": []
+    },
+    {
+      "input": { "a": " 1.2.3 ", "b": "1.2.3" },
+      "name": "\" 1.2.3 \" vs \"1.2.3\"",
+      "note": "surrounding whitespace trimmed",
+      "output": 0,
+      "sources": []
+    },
+    {
+      "input": { "a": null, "b": "1.0" },
+      "name": "null vs \"1.0\"",
+      "note": "null is read as the empty string",
+      "output": -1,
+      "sources": []
+    },
+    {
+      "input": { "a": "1.0", "b": null },
+      "name": "\"1.0\" vs null",
+      "note": "null is read as the empty string",
+      "output": 1,
+      "sources": []
+    }
+  ],
+  "function": "core.cmpVersion",
+  "notes": "output is the sign of the comparison (-1, 0, 1); a, b are strings (null allowed, read as \"\").",
+  "source": "src/core.js",
+  "spec": {
+    "commit": "e91c02d232be844b01e99edc4f7f6cd07c21c01e",
+    "repo": "https://github.com/PlayingKarrde/git-updater"
+  }
+}

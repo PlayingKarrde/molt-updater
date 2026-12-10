@@ -1,0 +1,167 @@
+{
+  "cases": [
+    {
+      "input": {
+        "text": "HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\{23170F69-40C1-2702-2602-000001000000}\r\n    DisplayName    REG_SZ    7-Zip 26.02 (x64 edition)\r\n    DisplayVersion    REG_SZ    26.02\r\n    UninstallString    REG_SZ    MsiExec.exe /X{23170F69-40C1-2702-2602-000001000000}\r\n\r\nHKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\Notepad++\r\n    DisplayName    REG_SZ    Notepad++ (64-bit x64)\r\n    DisplayVersion    REG_SZ    8.7.1\r\n    UninstallString    REG_SZ    C:\\Program Files\\Notepad++\\uninstall.exe\r\n\r\nHKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\NoVersion\r\n    DisplayName    REG_SZ    Something Without A Version\r\n"
+      },
+      "name": "test: win: MsiExec in the uninstall string means the msi flavor",
+      "output": [
+        { "flavor": "msi", "name": "7-Zip 26.02 (x64 edition)", "version": "26.02" },
+        { "flavor": "exe", "name": "Notepad++ (64-bit x64)", "version": "8.7.1" }
+      ],
+      "sources": ["platform.test.js"]
+    },
+    {
+      "input": {
+        "text": "HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\ShareX\r\n    DisplayName    REG_SZ    ShareX\r\n    DisplayVersion    REG_SZ    16.0.1\r\n    DisplayIcon    REG_SZ    \"C:\\Program Files\\ShareX\\ShareX.exe\",0\r\n    InstallLocation    REG_SZ    C:\\Program Files\\ShareX\\\r\n    UninstallString    REG_SZ    \"C:\\Program Files\\ShareX\\unins000.exe\"\r\n\r\nHKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\IconIsUninstaller\r\n    DisplayName    REG_SZ    OddApp\r\n    DisplayVersion    REG_SZ    2.0\r\n    DisplayIcon    REG_SZ    C:\\OddApp\\unins000.exe,0\r\n    InstallLocation    REG_SZ    C:\\OddApp\r\n\r\nHKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\IconIsIco\r\n    DisplayName    REG_SZ    IcoApp\r\n    DisplayVersion    REG_SZ    3.0\r\n    DisplayIcon    REG_SZ    C:\\IcoApp\\app.ico\r\n"
+      },
+      "name": "test: parseHive: captures a real exe DisplayIcon as path and InstallLocation as location",
+      "output": [
+        {
+          "flavor": "exe",
+          "location": "C:\\Program Files\\ShareX",
+          "name": "ShareX",
+          "path": "C:\\Program Files\\ShareX\\ShareX.exe",
+          "version": "16.0.1"
+        },
+        { "flavor": "exe", "location": "C:\\OddApp", "name": "OddApp", "version": "2.0" },
+        { "flavor": "exe", "name": "IcoApp", "version": "3.0" }
+      ],
+      "sources": ["openapp.test.js"]
+    },
+    {
+      "input": {
+        "text": "HKLM\\...\\Plain\r\n    DisplayName    REG_SZ    Plain\r\n    DisplayVersion    REG_SZ    1.0\r\n    UninstallString    REG_SZ    MsiExec.exe /X{GUID}\r\n"
+      },
+      "name": "test: parseHive: entries with no icon/location stay exactly as before (no extra keys)",
+      "output": [
+        { "flavor": "msi", "name": "Plain", "version": "1.0" }
+      ],
+      "sources": ["openapp.test.js"]
+    },
+    {
+      "emptyReason": "the input holds no row the parser accepts; the case name says what the input is",
+      "input": { "corpusFile": "corpus/platform/win-reg/empty.txt", "text": "" },
+      "name": "corpus: empty",
+      "output": [],
+      "sources": []
+    },
+    {
+      "emptyReason": "the input holds no row the parser accepts; the case name says what the input is",
+      "input": {
+        "corpusFile": "corpus/platform/win-reg/error-text.txt",
+        "text": "ERROR: The system was unable to find the specified registry key or value.\r\n"
+      },
+      "name": "corpus: error-text",
+      "output": [],
+      "sources": []
+    },
+    {
+      "input": {
+        "corpusFile": "corpus/platform/win-reg/hklm-typical.txt",
+        "text": "HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\{23170F69-40C1-2702-2602-000001000000}\r\n    DisplayName    REG_SZ    7-Zip 26.02 (x64 edition)\r\n    DisplayVersion    REG_SZ    26.02\r\n    DisplayIcon    REG_SZ    C:\\Program Files\\7-Zip\\7zFM.exe\r\n    InstallLocation    REG_SZ    C:\\Program Files\\7-Zip\\\r\n    UninstallString    REG_EXPAND_SZ    MsiExec.exe /I{23170F69-40C1-2702-2602-000001000000}\r\n    EstimatedSize    REG_DWORD    0x00001f40\r\n\r\nHKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\Notepad++\r\n    DisplayName    REG_SZ    Notepad++ (64-bit x64)\r\n    DisplayVersion    REG_SZ    8.9.9.1\r\n    DisplayIcon    REG_SZ    C:\\Program Files\\Notepad++\\notepad++.exe\r\n    UninstallString    REG_SZ    C:\\Program Files\\Notepad++\\uninstall.exe\r\n    InstallLocation    REG_SZ    C:\\Program Files\\Notepad++\r\n\r\nHKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\Git_is1\r\n    DisplayName    REG_SZ    Git\r\n    DisplayVersion    REG_SZ    2.56.1\r\n    DisplayIcon    REG_SZ    C:\\Program Files\\Git\\mingw64\\share\\git\\git-for-windows.ico\r\n    InstallLocation    REG_SZ    C:\\Program Files\\Git\\\r\n    UninstallString    REG_SZ    \"C:\\Program Files\\Git\\unins000.exe\"\r\n\r\nHKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\NoVersion\r\n    DisplayName    REG_SZ    Something Without A Version\r\n\r\nHKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\NoName\r\n    DisplayVersion    REG_SZ    1.0.0\r\n    UninstallString    REG_SZ    C:\\x\\uninstall.exe\r\n\r\nHKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\{GUID-ONLY}\r\n    (Default)    REG_SZ    (value not set)\r\n    UninstallString    REG_SZ    MsiExec.exe /X{GUID-ONLY}\r\n"
+      },
+      "name": "corpus: hklm-typical",
+      "output": [
+        {
+          "flavor": "msi",
+          "location": "C:\\Program Files\\7-Zip",
+          "name": "7-Zip 26.02 (x64 edition)",
+          "path": "C:\\Program Files\\7-Zip\\7zFM.exe",
+          "version": "26.02"
+        },
+        {
+          "flavor": "exe",
+          "location": "C:\\Program Files\\Notepad++",
+          "name": "Notepad++ (64-bit x64)",
+          "path": "C:\\Program Files\\Notepad++\\notepad++.exe",
+          "version": "8.9.9.1"
+        },
+        { "flavor": "exe", "location": "C:\\Program Files\\Git", "name": "Git", "version": "2.56.1" }
+      ],
+      "sources": []
+    },
+    {
+      "input": {
+        "corpusFile": "corpus/platform/win-reg/hklm-wow6432-and-hkcu.txt",
+        "text": "HKEY_LOCAL_MACHINE\\SOFTWARE\\WOW6432Node\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\Mozilla Firefox 140.0 (x64 en-US)\r\n    DisplayName    REG_SZ    Mozilla Firefox (x64 en-US)\r\n    DisplayVersion    REG_SZ    140.0\r\n    DisplayIcon    REG_SZ    \"C:\\Program Files\\Mozilla Firefox\\firefox.exe\",0\r\n    InstallLocation    REG_SZ    C:\\Program Files\\Mozilla Firefox\r\n    UninstallString    REG_SZ    \"C:\\Program Files\\Mozilla Firefox\\uninstall\\helper.exe\"\r\n\r\nHKEY_LOCAL_MACHINE\\SOFTWARE\\WOW6432Node\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\{9A8B7C6D-0000-1111-2222-333344445555}\r\n    DisplayName    REG_SZ    Microsoft Visual C++ 2015-2022 Redistributable (x86) - 14.40.33810\r\n    DisplayVersion    REG_SZ    14.40.33810.0\r\n    UninstallString    REG_EXPAND_SZ    \"C:\\ProgramData\\Package Cache\\{abc}\\VC_redist.x86.exe\"  /uninstall\r\n\r\nHKEY_CURRENT_USER\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\Brave-Browser\r\n    DisplayName    REG_SZ    Brave\r\n    DisplayVersion    REG_SZ    152.1.94.117\r\n    DisplayIcon    REG_SZ    C:\\Users\\example\\AppData\\Local\\BraveSoftware\\Brave-Browser\\Application\\brave.exe,0\r\n    InstallLocation    REG_SZ    C:\\Users\\example\\AppData\\Local\\BraveSoftware\\Brave-Browser\\Application\r\n    UninstallString    REG_SZ    \"C:\\Users\\example\\AppData\\Local\\BraveSoftware\\Brave-Browser\\Application\\152.1.94.117\\Installer\\setup.exe\" --uninstall\r\n\r\nHKEY_CURRENT_USER\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\ShareX_is1\r\n    DisplayName    REG_SZ    ShareX\r\n    DisplayVersion    REG_SZ    22.5.0\r\n    DisplayIcon    REG_SZ    C:\\Program Files\\ShareX\\ShareX.exe\r\n    UninstallString    REG_SZ    \"C:\\Program Files\\ShareX\\unins000.exe\"\r\n"
+      },
+      "name": "corpus: hklm-wow6432-and-hkcu",
+      "output": [
+        {
+          "flavor": "exe",
+          "location": "C:\\Program Files\\Mozilla Firefox",
+          "name": "Mozilla Firefox (x64 en-US)",
+          "path": "C:\\Program Files\\Mozilla Firefox\\firefox.exe",
+          "version": "140.0"
+        },
+        {
+          "flavor": "exe",
+          "name": "Microsoft Visual C++ 2015-2022 Redistributable (x86) - 14.40.33810",
+          "version": "14.40.33810.0"
+        },
+        {
+          "flavor": "exe",
+          "location": "C:\\Users\\example\\AppData\\Local\\BraveSoftware\\Brave-Browser\\Application",
+          "name": "Brave",
+          "path": "C:\\Users\\example\\AppData\\Local\\BraveSoftware\\Brave-Browser\\Application\\brave.exe",
+          "version": "152.1.94.117"
+        },
+        {
+          "flavor": "exe",
+          "name": "ShareX",
+          "path": "C:\\Program Files\\ShareX\\ShareX.exe",
+          "version": "22.5.0"
+        }
+      ],
+      "sources": []
+    },
+    {
+      "input": {
+        "corpusFile": "corpus/platform/win-reg/icon-and-location-shapes.txt",
+        "text": "HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\IconQuoted\n    DisplayName    REG_SZ    Quoted Icon App\n    DisplayVersion    REG_SZ    1.0\n    DisplayIcon    REG_SZ    \"C:\\Apps\\Quoted App\\quoted.exe\"\nHKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\IconIndexNegative\n    DisplayName    REG_SZ    Negative Index\n    DisplayVersion    REG_SZ    2.0\n    DisplayIcon    REG_SZ    C:\\Apps\\neg.exe,-15\nHKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\IconIsIco\n    DisplayName    REG_SZ    Icon Is An Ico\n    DisplayVersion    REG_SZ    3.0\n    DisplayIcon    REG_SZ    C:\\Apps\\app.ico\nHKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\IconIsUninstaller\n    DisplayName    REG_SZ    Icon Is The Uninstaller\n    DisplayVersion    REG_SZ    4.0\n    DisplayIcon    REG_SZ    C:\\Apps\\unins000.exe\nHKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\IconUpperCaseExe\n    DisplayName    REG_SZ    Upper Case Extension\n    DisplayVersion    REG_SZ    5.0\n    DisplayIcon    REG_SZ    C:\\Apps\\APP.EXE\nHKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\LocationSlashes\n    DisplayName    REG_SZ    Trailing Slashes\n    DisplayVersion    REG_SZ    6.0\n    InstallLocation    REG_SZ    C:\\Apps\\Trailing\\\\\nHKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\LocationForward\n    DisplayName    REG_SZ    Forward Slash\n    DisplayVersion    REG_SZ    7.0\n    InstallLocation    REG_SZ    C:/Apps/Forward/\nHKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\EmptyLocation\n    DisplayName    REG_SZ    Empty Location\n    DisplayVersion    REG_SZ    8.0\n    InstallLocation    REG_SZ    \nHKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\MsiCaseInsensitive\n    DisplayName    REG_SZ    MSI Lower Case\n    DisplayVersion    REG_SZ    9.0\n    UninstallString    REG_SZ    msiexec /x {1234}\n"
+      },
+      "name": "corpus: icon-and-location-shapes",
+      "output": [
+        {
+          "flavor": "exe",
+          "name": "Quoted Icon App",
+          "path": "C:\\Apps\\Quoted App\\quoted.exe",
+          "version": "1.0"
+        },
+        { "flavor": "exe", "name": "Negative Index", "path": "C:\\Apps\\neg.exe", "version": "2.0" },
+        { "flavor": "exe", "name": "Icon Is An Ico", "version": "3.0" },
+        { "flavor": "exe", "name": "Icon Is The Uninstaller", "version": "4.0" },
+        { "flavor": "exe", "name": "Upper Case Extension", "path": "C:\\Apps\\APP.EXE", "version": "5.0" },
+        { "flavor": "exe", "location": "C:\\Apps\\Trailing", "name": "Trailing Slashes", "version": "6.0" },
+        { "flavor": "exe", "location": "C:/Apps/Forward", "name": "Forward Slash", "version": "7.0" },
+        { "flavor": "exe", "name": "Empty Location", "version": "8.0" },
+        { "flavor": "msi", "name": "MSI Lower Case", "version": "9.0" }
+      ],
+      "sources": []
+    },
+    {
+      "input": {
+        "corpusFile": "corpus/platform/win-reg/subkeys-and-noise.txt",
+        "text": "HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\Parent\r\n    DisplayName    REG_SZ    Parent Product\r\n    DisplayVersion    REG_SZ    1.0.0\r\n\r\nHKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\Parent\\InstallProperties\r\n    DisplayName    REG_SZ    Child Properties Block\r\n    DisplayVersion    REG_SZ    1.0.1\r\n\r\nERROR: Something odd printed in the middle\r\n    DisplayName    REG_SZ    Orphan Line After Error\r\n    DisplayVersion    REG_SZ    9.9.9\r\n\r\nHKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\Tabs\r\n\tDisplayName\tREG_SZ\tTab Separated App\r\n\tDisplayVersion\tREG_SZ\t3.3.3\r\nHKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\Unicode\r\n    DisplayName    REG_SZ    Übersicht – Café ✓\r\n    DisplayVersion    REG_SZ    4.4.4\r\nHKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\Duplicated\r\n    DisplayName    REG_SZ    First Name\r\n    DisplayName    REG_SZ    Second Name\r\n    DisplayVersion    REG_SZ    5.5.5\r\n"
+      },
+      "name": "corpus: subkeys-and-noise",
+      "output": [
+        { "flavor": "exe", "name": "Parent Product", "version": "1.0.0" },
+        { "flavor": "exe", "name": "Orphan Line After Error", "version": "9.9.9" },
+        { "flavor": "exe", "name": "Tab Separated App", "version": "3.3.3" },
+        { "flavor": "exe", "name": "Übersicht – Café ✓", "version": "4.4.4" },
+        { "flavor": "exe", "name": "Second Name", "version": "5.5.5" }
+      ],
+      "sources": []
+    }
+  ],
+  "emptyOutputs": "the input holds no row the parser accepts; the case name says what the input is",
+  "function": "platform/win.parseHive",
+  "notes": "Parses the text of `reg query <hive> /s`. input.text is the exact text (CRLF where the file has CRLF). output: [{ name, version, flavor: \"msi\"|\"exe\", path?, location? }]. The three hives (HKLM, HKLM WOW6432Node, HKCU) are queried separately and their results concatenated, so each hive text is a separate input.",
+  "source": "src/platform/win.js",
+  "spec": {
+    "commit": "e91c02d232be844b01e99edc4f7f6cd07c21c01e",
+    "repo": "https://github.com/PlayingKarrde/git-updater"
+  }
+}

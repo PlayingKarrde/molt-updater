@@ -1,0 +1,7 @@
+ii 	only-two-fields
+	missing-status	1.0
+ii 		1.0
+ii	no-trailing-space-in-status	2.0-1
+ii 	empty-version	
+ii 	trailing-space 	 3.0-1 
+broken

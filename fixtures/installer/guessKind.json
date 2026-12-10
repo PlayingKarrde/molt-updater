@@ -1,0 +1,143 @@
+{
+  "cases": [
+    {
+      "input": { "name": "app_1.2.3_amd64.deb" },
+      "name": "\"app_1.2.3_amd64.deb\"",
+      "output": "deb",
+      "sources": ["pickplatform.test.js"]
+    },
+    {
+      "input": { "name": "app-1.2.3-1.x86_64.rpm" },
+      "name": "\"app-1.2.3-1.x86_64.rpm\"",
+      "output": "rpm",
+      "sources": ["pickplatform.test.js"]
+    },
+    {
+      "input": { "name": "App-1.2.3.pkg" },
+      "name": "\"App-1.2.3.pkg\"",
+      "output": "pkg",
+      "sources": ["pickplatform.test.js"]
+    },
+    {
+      "input": { "name": "setup-x64.exe" },
+      "name": "\"setup-x64.exe\"",
+      "output": "nsis",
+      "sources": ["pickwindows.test.js"]
+    },
+    {
+      "input": { "name": "setup-x64.msi" },
+      "name": "\"setup-x64.msi\"",
+      "output": "msi",
+      "sources": ["pickwindows.test.js"]
+    },
+    {
+      "input": { "name": "SETUP.MSI" },
+      "name": "\"SETUP.MSI\"",
+      "output": "msi",
+      "sources": []
+    },
+    {
+      "input": { "name": "APP.PKG" },
+      "name": "\"APP.PKG\"",
+      "output": "pkg",
+      "sources": []
+    },
+    {
+      "input": { "name": "APP.DEB" },
+      "name": "\"APP.DEB\"",
+      "output": "deb",
+      "sources": []
+    },
+    {
+      "input": { "name": "APP.RPM" },
+      "name": "\"APP.RPM\"",
+      "output": "rpm",
+      "sources": []
+    },
+    {
+      "input": { "name": "app.msi.exe" },
+      "name": "\"app.msi.exe\"",
+      "output": "nsis",
+      "sources": []
+    },
+    {
+      "input": { "name": "app.exe.msi" },
+      "name": "\"app.exe.msi\"",
+      "output": "msi",
+      "sources": []
+    },
+    {
+      "input": { "name": "a.msix" },
+      "name": "\"a.msix\"",
+      "output": "nsis",
+      "sources": []
+    },
+    {
+      "input": { "name": "a.appimage" },
+      "name": "\"a.appimage\"",
+      "output": "nsis",
+      "sources": []
+    },
+    {
+      "input": { "name": "a.dmg" },
+      "name": "\"a.dmg\"",
+      "output": "nsis",
+      "sources": []
+    },
+    {
+      "input": { "name": "a.zip" },
+      "name": "\"a.zip\"",
+      "output": "nsis",
+      "sources": []
+    },
+    {
+      "input": { "name": "" },
+      "name": "\"\"",
+      "output": "nsis",
+      "sources": []
+    },
+    {
+      "input": { "name": "noext" },
+      "name": "\"noext\"",
+      "output": "nsis",
+      "sources": []
+    },
+    {
+      "input": { "name": "app.deb.sha256" },
+      "name": "\"app.deb.sha256\"",
+      "output": "nsis",
+      "sources": []
+    },
+    {
+      "input": { "name": ".msi" },
+      "name": "\".msi\"",
+      "output": "msi",
+      "sources": []
+    },
+    {
+      "input": { "name": ".deb" },
+      "name": "\".deb\"",
+      "output": "deb",
+      "sources": []
+    },
+    {
+      "input": { "name": "a.mpkg" },
+      "name": "\"a.mpkg\"",
+      "output": "nsis",
+      "sources": []
+    },
+    {
+      "input": { "name": "a.pkg.zip" },
+      "name": "\"a.pkg.zip\"",
+      "output": "nsis",
+      "sources": []
+    }
+  ],
+  "function": "core.guessKind",
+  "notes": "Fallback silent-install kind from a file NAME when its bytes cannot identify it: .msi, .pkg, .deb, .rpm by extension (case-insensitive), anything else \"nsis\".",
+  "source": "src/core.js",
+  "spec": {
+    "commit": "e91c02d232be844b01e99edc4f7f6cd07c21c01e",
+    "repo": "https://github.com/PlayingKarrde/git-updater"
+  }
+}

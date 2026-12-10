@@ -1,0 +1,22 @@
+{
+  "owner": "upscayl",
+  "repo": "upscayl",
+  "tag": "v2.15.0",
+  "prerelease": false,
+  "assets": [
+    "latest-linux.yml",
+    "latest-mac.yml",
+    "latest.yml",
+    "upscayl-2.15.0-linux.AppImage",
+    "upscayl-2.15.0-linux.deb",
+    "upscayl-2.15.0-linux.rpm",
+    "upscayl-2.15.0-linux.zip",
+    "upscayl-2.15.0-mac.dmg",
+    "upscayl-2.15.0-mac.dmg.blockmap",
+    "upscayl-2.15.0-mac.zip",
+    "upscayl-2.15.0-mac.zip.blockmap",
+    "upscayl-2.15.0-win.exe",
+    "upscayl-2.15.0-win.exe.blockmap",
+    "upscayl-2.15.0-win.zip"
+  ]
+}

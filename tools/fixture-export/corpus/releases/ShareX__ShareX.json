@@ -1,0 +1,10 @@
+{
+  "owner": "ShareX",
+  "repo": "ShareX",
+  "tag": "v22.5.0",
+  "prerelease": false,
+  "assets": [
+    "ShareX-22.5.0-portable-x64.zip",
+    "ShareX-22.5.0-setup-x64.exe"
+  ]
+}

@@ -1,0 +1,795 @@
+{
+  "cases": [
+    {
+      "input": {},
+      "name": "the whole catalog",
+      "output": {
+        "count": 120,
+        "entries": [
+          {
+            "index": 0,
+            "match": { "flags": "i", "source": "Brave" },
+            "name": "Brave",
+            "repo": "brave/brave-browser"
+          },
+          {
+            "index": 1,
+            "linux": ["audacity", "Audacity"],
+            "match": { "flags": "i", "source": "^Audacity" },
+            "name": "Audacity",
+            "repo": "audacity/audacity"
+          },
+          {
+            "index": 2,
+            "linux": ["handbrake", "handbrake-cli", "handbrake-gtk", "HandBrake"],
+            "match": { "flags": "i", "source": "^HandBrake" },
+            "name": "HandBrake",
+            "repo": "HandBrake/HandBrake"
+          },
+          {
+            "index": 3,
+            "match": { "flags": "i", "source": "paint\\.net" },
+            "name": "Paint.NET",
+            "platforms": ["win32"],
+            "repo": "paintdotnet/release"
+          },
+          {
+            "index": 4,
+            "match": { "flags": "i", "source": "Greenshot" },
+            "name": "Greenshot",
+            "platforms": ["win32"],
+            "repo": "greenshot/greenshot"
+          },
+          {
+            "index": 5,
+            "match": { "flags": "i", "source": "ShareX" },
+            "name": "ShareX",
+            "platforms": ["win32"],
+            "repo": "ShareX/ShareX"
+          },
+          {
+            "index": 6,
+            "linux": ["qbittorrent", "qBittorrent"],
+            "match": { "flags": "i", "source": "qBittorrent" },
+            "name": "qBittorrent",
+            "repo": "qbittorrent/qBittorrent"
+          },
+          {
+            "index": 7,
+            "match": { "flags": "i", "source": "^NVDA\\b|NonVisual Desktop" },
+            "name": "NVDA",
+            "platforms": ["win32"],
+            "repo": "nvaccess/nvda"
+          },
+          {
+            "index": 8,
+            "match": { "flags": "i", "source": "^Git version|^Git\\b.*\\(64-bit\\)" },
+            "name": "Git",
+            "platforms": ["win32"],
+            "repo": "git-for-windows/git"
+          },
+          {
+            "index": 9,
+            "match": { "flags": "i", "source": "Notepad\\+\\+" },
+            "name": "Notepad++",
+            "platforms": ["win32"],
+            "repo": "notepad-plus-plus/notepad-plus-plus"
+          },
+          {
+            "index": 10,
+            "match": { "flags": "i", "source": "WinMerge" },
+            "name": "WinMerge",
+            "platforms": ["win32"],
+            "repo": "WinMerge/winmerge"
+          },
+          {
+            "index": 11,
+            "match": { "flags": "i", "source": "(Temurin|AdoptOpenJDK)\\D*8(?!\\d)" },
+            "name": "Temurin 8",
+            "repo": "adoptium/temurin8-binaries"
+          },
+          {
+            "index": 12,
+            "match": { "flags": "i", "source": "(Temurin|AdoptOpenJDK)\\D*11(?!\\d)" },
+            "name": "Temurin 11",
+            "repo": "adoptium/temurin11-binaries"
+          },
+          {
+            "index": 13,
+            "match": { "flags": "i", "source": "(Temurin|AdoptOpenJDK)\\D*17(?!\\d)" },
+            "name": "Temurin 17",
+            "repo": "adoptium/temurin17-binaries"
+          },
+          {
+            "index": 14,
+            "match": { "flags": "i", "source": "(Temurin|AdoptOpenJDK)\\D*21(?!\\d)" },
+            "name": "Temurin 21",
+            "repo": "adoptium/temurin21-binaries"
+          },
+          {
+            "index": 15,
+            "match": { "flags": "i", "source": "(Temurin|AdoptOpenJDK)\\D*25(?!\\d)" },
+            "name": "Temurin 25",
+            "repo": "adoptium/temurin25-binaries"
+          },
+          {
+            "index": 16,
+            "match": { "flags": "i", "source": "WinDirStat" },
+            "name": "WinDirStat",
+            "platforms": ["win32"],
+            "repo": "windirstat/windirstat"
+          },
+          {
+            "index": 17,
+            "match": { "flags": "i", "source": "Open-Shell|Classic Shell" },
+            "name": "Open-Shell",
+            "platforms": ["win32"],
+            "repo": "Open-Shell/Open-Shell-Menu"
+          },
+          {
+            "index": 18,
+            "linux": ["7zip"],
+            "match": { "flags": "i", "source": "^7-Zip" },
+            "name": "7-Zip",
+            "repo": "ip7z/7zip"
+          },
+          {
+            "index": 19,
+            "linux": ["peazip", "PeaZip"],
+            "match": { "flags": "i", "source": "PeaZip" },
+            "name": "PeaZip",
+            "repo": "peazip/PeaZip"
+          },
+          {
+            "index": 20,
+            "match": { "flags": "i", "source": "^OpenCode\\b" },
+            "name": "OpenCode",
+            "repo": "anomalyco/opencode"
+          },
+          {
+            "index": 21,
+            "match": { "flags": "i", "source": "^Claude Code\\b" },
+            "name": "Claude Code",
+            "repo": "anthropics/claude-code"
+          },
+          {
+            "index": 22,
+            "linux": ["ollama"],
+            "match": { "flags": "i", "source": "^Ollama\\b" },
+            "name": "Ollama",
+            "repo": "ollama/ollama"
+          },
+          {
+            "index": 23,
+            "match": { "flags": "i", "source": "ComfyUI" },
+            "name": "ComfyUI",
+            "repo": "Comfy-Org/ComfyUI"
+          },
+          {
+            "index": 24,
+            "match": { "flags": "i", "source": "CC.?Switch" },
+            "name": "CC Switch",
+            "repo": "farion1231/cc-switch"
+          },
+          {
+            "index": 25,
+            "match": { "flags": "i", "source": "^Codex\\b|OpenAI Codex" },
+            "name": "OpenAI Codex",
+            "repo": "openai/codex"
+          },
+          {
+            "index": 26,
+            "match": { "flags": "i", "source": "MoneyPrinterTurbo" },
+            "name": "MoneyPrinterTurbo",
+            "repo": "harry0703/MoneyPrinterTurbo"
+          },
+          {
+            "index": 27,
+            "match": { "flags": "i", "source": "^pi$" },
+            "name": "Pi",
+            "repo": "earendil-works/pi"
+          },
+          {
+            "index": 28,
+            "match": { "flags": "i", "source": "^Open Design\\b" },
+            "name": "Open Design",
+            "repo": "nexu-io/open-design"
+          },
+          {
+            "index": 29,
+            "match": { "flags": "i", "source": "OpenHands" },
+            "name": "OpenHands",
+            "repo": "OpenHands/OpenHands"
+          },
+          {
+            "index": 30,
+            "match": { "flags": "i", "source": "LobeHub" },
+            "name": "LobeHub",
+            "repo": "lobehub/lobehub"
+          },
+          {
+            "index": 31,
+            "match": { "flags": "i", "source": "GPT4All" },
+            "name": "GPT4All",
+            "repo": "nomic-ai/gpt4all"
+          },
+          {
+            "index": 32,
+            "match": { "flags": "i", "source": "Unsloth" },
+            "name": "Unsloth",
+            "repo": "unslothai/unsloth"
+          },
+          {
+            "index": 33,
+            "match": { "flags": "i", "source": "GPT.?Academic" },
+            "name": "GPT Academic",
+            "repo": "binary-husky/gpt_academic"
+          },
+          {
+            "index": 34,
+            "linux": ["yt-dlp"],
+            "match": { "flags": "i", "source": "^yt-dlp" },
+            "name": "yt-dlp",
+            "repo": "yt-dlp/yt-dlp"
+          },
+          {
+            "index": 35,
+            "linux": ["youtube-dl"],
+            "match": { "flags": "i", "source": "^youtube-dl" },
+            "name": "youtube-dl",
+            "repo": "ytdl-org/youtube-dl"
+          },
+          {
+            "index": 36,
+            "linux": ["obs-studio", "OBS Studio"],
+            "match": { "flags": "i", "source": "OBS Studio" },
+            "name": "OBS Studio",
+            "repo": "obsproject/obs-studio"
+          },
+          {
+            "index": 37,
+            "match": { "flags": "i", "source": "Clash Verge" },
+            "name": "Clash Verge Rev",
+            "repo": "clash-verge-rev/clash-verge-rev"
+          },
+          {
+            "index": 38,
+            "linux": ["rustdesk", "RustDesk"],
+            "match": { "flags": "i", "source": "RustDesk" },
+            "name": "RustDesk",
+            "repo": "rustdesk/rustdesk"
+          },
+          {
+            "index": 39,
+            "match": { "flags": "i", "source": "v2rayN" },
+            "name": "v2rayN",
+            "repo": "2dust/v2rayN"
+          },
+          {
+            "index": 40,
+            "match": { "flags": "i", "source": "^frp\\b" },
+            "name": "frp",
+            "repo": "fatedier/frp"
+          },
+          {
+            "index": 41,
+            "match": { "flags": "i", "source": "^RTK\\b" },
+            "name": "RTK",
+            "repo": "rtk-ai/rtk"
+          },
+          {
+            "index": 42,
+            "linux": ["syncthing", "Syncthing"],
+            "match": { "flags": "i", "source": "^Syncthing\\b" },
+            "name": "Syncthing",
+            "repo": "syncthing/syncthing"
+          },
+          {
+            "index": 43,
+            "linux": ["localsend", "LocalSend"],
+            "match": { "flags": "i", "source": "LocalSend" },
+            "name": "LocalSend",
+            "repo": "localsend/localsend"
+          },
+          {
+            "index": 44,
+            "linux": ["caddy"],
+            "match": { "flags": "i", "source": "^Caddy\\b" },
+            "name": "Caddy",
+            "repo": "caddyserver/caddy"
+          },
+          {
+            "index": 45,
+            "linux": ["netdata"],
+            "match": { "flags": "i", "source": "Netdata" },
+            "name": "Netdata",
+            "repo": "netdata/netdata"
+          },
+          {
+            "index": 46,
+            "match": { "flags": "i", "source": "PowerToys" },
+            "name": "PowerToys",
+            "platforms": ["win32"],
+            "repo": "microsoft/PowerToys"
+          },
+          {
+            "index": 47,
+            "match": { "flags": "i", "source": "Windows Terminal" },
+            "name": "Windows Terminal",
+            "platforms": ["win32"],
+            "repo": "microsoft/terminal"
+          },
+          {
+            "index": 48,
+            "linux": ["scrcpy"],
+            "match": { "flags": "i", "source": "scrcpy" },
+            "name": "scrcpy",
+            "repo": "Genymobile/scrcpy"
+          },
+          {
+            "index": 49,
+            "match": { "flags": "i", "source": "Stirling.?PDF" },
+            "name": "Stirling PDF",
+            "repo": "Stirling-Tools/Stirling-PDF"
+          },
+          {
+            "index": 50,
+            "match": { "flags": "i", "source": "Ventoy" },
+            "name": "Ventoy",
+            "repo": "ventoy/Ventoy"
+          },
+          {
+            "index": 51,
+            "match": { "flags": "i", "source": "AppFlowy" },
+            "name": "AppFlowy",
+            "repo": "AppFlowy-IO/AppFlowy"
+          },
+          {
+            "index": 52,
+            "match": { "flags": "i", "source": "AFFiNE" },
+            "name": "AFFiNE",
+            "repo": "toeverything/AFFiNE"
+          },
+          {
+            "index": 53,
+            "match": { "flags": "i", "source": "^Tabby\\b" },
+            "name": "Tabby",
+            "repo": "Eugeny/tabby"
+          },
+          {
+            "index": 54,
+            "match": { "flags": "i", "source": "OpenBB" },
+            "name": "OpenBB",
+            "repo": "OpenBB-finance/OpenBB"
+          },
+          {
+            "index": 55,
+            "match": { "flags": "i", "source": "World.?Monitor" },
+            "name": "World Monitor",
+            "repo": "koala73/worldmonitor"
+          },
+          {
+            "index": 56,
+            "linux": ["godot", "godot3", "Godot Engine"],
+            "match": { "flags": "i", "source": "^Godot" },
+            "name": "Godot",
+            "repo": "godotengine/godot"
+          },
+          {
+            "index": 57,
+            "linux": ["neovim", "Neovim"],
+            "match": { "flags": "i", "source": "^Neovim\\b" },
+            "name": "Neovim",
+            "repo": "neovim/neovim"
+          },
+          {
+            "index": 58,
+            "match": { "flags": "i", "source": "^Zed\\b" },
+            "name": "Zed",
+            "repo": "zed-industries/zed"
+          },
+          {
+            "index": 59,
+            "linux": ["deno"],
+            "match": { "flags": "i", "source": "^Deno\\b" },
+            "name": "Deno",
+            "repo": "denoland/deno"
+          },
+          {
+            "index": 60,
+            "match": { "flags": "i", "source": "^Bun$" },
+            "name": "Bun",
+            "repo": "oven-sh/bun"
+          },
+          {
+            "index": 61,
+            "match": { "flags": "i", "source": "^uv$" },
+            "name": "uv",
+            "repo": "astral-sh/uv"
+          },
+          {
+            "index": 62,
+            "linux": ["hugo"],
+            "match": { "flags": "i", "source": "^Hugo\\b" },
+            "name": "Hugo",
+            "repo": "gohugoio/hugo"
+          },
+          {
+            "index": 63,
+            "linux": ["fzf"],
+            "match": { "flags": "i", "source": "^fzf\\b" },
+            "name": "fzf",
+            "repo": "junegunn/fzf"
+          },
+          {
+            "index": 64,
+            "linux": ["lazygit"],
+            "match": { "flags": "i", "source": "lazygit" },
+            "name": "lazygit",
+            "repo": "jesseduffield/lazygit"
+          },
+          {
+            "index": 65,
+            "match": { "flags": "i", "source": "^act$" },
+            "name": "act",
+            "repo": "nektos/act"
+          },
+          {
+            "index": 66,
+            "match": { "flags": "i", "source": "^Daytona\\b" },
+            "name": "Daytona",
+            "repo": "daytonaio/daytona"
+          },
+          {
+            "index": 67,
+            "match": { "flags": "i", "source": "Tailwind" },
+            "name": "Tailwind CSS CLI",
+            "repo": "tailwindlabs/tailwindcss"
+          },
+          {
+            "index": 68,
+            "linux": ["tesseract-ocr"],
+            "match": { "flags": "i", "source": "Tesseract" },
+            "name": "Tesseract OCR",
+            "repo": "tesseract-ocr/tesseract"
+          },
+          {
+            "index": 69,
+            "match": { "flags": "i", "source": "^CodeGraph\\b" },
+            "name": "CodeGraph",
+            "repo": "colbymchenry/codegraph"
+          },
+          {
+            "index": 70,
+            "match": { "flags": "i", "source": "Open Interpreter" },
+            "name": "Open Interpreter",
+            "repo": "openinterpreter/openinterpreter"
+          },
+          {
+            "index": 71,
+            "match": { "flags": "i", "source": "^Cline\\b" },
+            "name": "Cline",
+            "repo": "cline/cline"
+          },
+          {
+            "index": 72,
+            "match": { "flags": "i", "source": "gpt4free" },
+            "name": "gpt4free",
+            "repo": "xtekky/gpt4free"
+          },
+          {
+            "index": 73,
+            "match": { "flags": "i", "source": "AnythingLLM" },
+            "name": "AnythingLLM",
+            "repo": "Mintplex-Labs/anything-llm"
+          },
+          {
+            "index": 74,
+            "match": { "flags": "i", "source": "Daily Stock Analysis" },
+            "name": "Daily Stock Analysis",
+            "repo": "ZhuLinsen/daily_stock_analysis"
+          },
+          {
+            "index": 75,
+            "match": { "flags": "i", "source": "^Strix\\b" },
+            "name": "Strix",
+            "repo": "usestrix/strix"
+          },
+          {
+            "index": 76,
+            "match": { "flags": "i", "source": "^Orca\\b" },
+            "name": "Orca",
+            "repo": "stablyai/orca"
+          },
+          {
+            "index": 77,
+            "match": { "flags": "i", "source": "Faceswap" },
+            "name": "Faceswap",
+            "repo": "deepfakes/faceswap"
+          },
+          {
+            "index": 78,
+            "match": { "flags": "i", "source": "^ChatGPT$" },
+            "name": "ChatGPT Desktop",
+            "repo": "lencx/ChatGPT"
+          },
+          {
+            "index": 79,
+            "match": { "flags": "i", "source": "^Goose\\b" },
+            "name": "Goose",
+            "repo": "aaif-goose/goose"
+          },
+          {
+            "index": 80,
+            "match": { "flags": "i", "source": "^Voicebox\\b" },
+            "name": "Voicebox",
+            "repo": "jamiepine/voicebox"
+          },
+          {
+            "index": 81,
+            "match": { "flags": "i", "source": "Cherry Studio" },
+            "name": "Cherry Studio",
+            "repo": "CherryHQ/cherry-studio"
+          },
+          {
+            "index": 82,
+            "match": { "flags": "i", "source": "CLIProxyAPI" },
+            "name": "CLIProxyAPI",
+            "repo": "router-for-me/CLIProxyAPI"
+          },
+          {
+            "index": 83,
+            "match": { "flags": "i", "source": "Upscayl" },
+            "name": "Upscayl",
+            "repo": "upscayl/upscayl"
+          },
+          {
+            "index": 84,
+            "match": { "flags": "i", "source": "^AIRI$" },
+            "name": "AIRI",
+            "repo": "moeru-ai/airi"
+          },
+          {
+            "index": 85,
+            "match": { "flags": "i", "source": "^Multica\\b" },
+            "name": "Multica",
+            "repo": "multica-ai/multica"
+          },
+          {
+            "index": 86,
+            "match": { "flags": "i", "source": "Text Generation WebUI" },
+            "name": "Text Generation WebUI",
+            "repo": "oobabooga/textgen"
+          },
+          {
+            "index": 87,
+            "match": { "flags": "i", "source": "whisper\\.cpp" },
+            "name": "whisper.cpp",
+            "repo": "ggml-org/whisper.cpp"
+          },
+          {
+            "index": 88,
+            "match": { "flags": "i", "source": "^Atom$" },
+            "name": "Atom",
+            "repo": "atom/atom"
+          },
+          {
+            "index": 89,
+            "match": { "flags": "i", "source": "MarkText" },
+            "name": "MarkText",
+            "repo": "marktext/marktext"
+          },
+          {
+            "index": 90,
+            "linux": ["joplin", "joplin-desktop", "Joplin"],
+            "match": { "flags": "i", "source": "^Joplin\\b" },
+            "name": "Joplin",
+            "repo": "laurent22/joplin"
+          },
+          {
+            "index": 91,
+            "linux": ["drawio", "draw.io"],
+            "match": { "flags": "i", "source": "draw\\.io" },
+            "name": "draw.io Desktop",
+            "repo": "jgraph/drawio-desktop"
+          },
+          {
+            "index": 92,
+            "match": { "flags": "i", "source": "^Typst\\b" },
+            "name": "Typst",
+            "repo": "typst/typst"
+          },
+          {
+            "index": 93,
+            "linux": ["dbeaver-ce", "DBeaver Community"],
+            "match": { "flags": "i", "source": "DBeaver" },
+            "name": "DBeaver",
+            "repo": "dbeaver/dbeaver"
+          },
+          {
+            "index": 94,
+            "linux": ["imhex", "ImHex"],
+            "match": { "flags": "i", "source": "ImHex" },
+            "name": "ImHex",
+            "repo": "WerWolv/ImHex"
+          },
+          {
+            "index": 95,
+            "match": { "flags": "i", "source": "^Memos\\b" },
+            "name": "Memos",
+            "repo": "usememos/memos"
+          },
+          {
+            "index": 96,
+            "linux": ["alacritty", "Alacritty"],
+            "match": { "flags": "i", "source": "Alacritty" },
+            "name": "Alacritty",
+            "repo": "alacritty/alacritty"
+          },
+          {
+            "index": 97,
+            "linux": ["powershell", "PowerShell"],
+            "match": { "flags": "i", "source": "^PowerShell 7" },
+            "name": "PowerShell",
+            "repo": "PowerShell/PowerShell"
+          },
+          {
+            "index": 98,
+            "linux": ["starship"],
+            "match": { "flags": "i", "source": "^Starship\\b" },
+            "name": "Starship",
+            "repo": "starship/starship"
+          },
+          {
+            "index": 99,
+            "linux": ["ripgrep"],
+            "match": { "flags": "i", "source": "ripgrep" },
+            "name": "ripgrep",
+            "repo": "BurntSushi/ripgrep"
+          },
+          {
+            "index": 100,
+            "linux": ["bat"],
+            "match": { "flags": "i", "source": "^bat$" },
+            "name": "bat",
+            "repo": "sharkdp/bat"
+          },
+          {
+            "index": 101,
+            "linux": ["mkcert"],
+            "match": { "flags": "i", "source": "^mkcert\\b" },
+            "name": "mkcert",
+            "repo": "FiloSottile/mkcert"
+          },
+          {
+            "index": 102,
+            "linux": ["lazydocker"],
+            "match": { "flags": "i", "source": "lazydocker" },
+            "name": "lazydocker",
+            "repo": "jesseduffield/lazydocker"
+          },
+          {
+            "index": 103,
+            "match": { "flags": "i", "source": "^dive$" },
+            "name": "Dive",
+            "repo": "wagoodman/dive"
+          },
+          {
+            "index": 104,
+            "linux": ["ruff"],
+            "match": { "flags": "i", "source": "^Ruff\\b" },
+            "name": "Ruff",
+            "repo": "astral-sh/ruff"
+          },
+          {
+            "index": 105,
+            "match": { "flags": "i", "source": "NVM for Windows" },
+            "name": "NVM for Windows",
+            "platforms": ["win32"],
+            "repo": "coreybutler/nvm-windows"
+          },
+          {
+            "index": 106,
+            "match": { "flags": "i", "source": "^Kotlin\\b" },
+            "name": "Kotlin",
+            "repo": "JetBrains/kotlin"
+          },
+          {
+            "index": 107,
+            "linux": ["prometheus"],
+            "match": { "flags": "i", "source": "^Prometheus\\b" },
+            "name": "Prometheus",
+            "repo": "prometheus/prometheus"
+          },
+          {
+            "index": 108,
+            "linux": ["traefik"],
+            "match": { "flags": "i", "source": "Traefik" },
+            "name": "Traefik",
+            "repo": "traefik/traefik"
+          },
+          {
+            "index": 109,
+            "match": { "flags": "i", "source": "PocketBase" },
+            "name": "PocketBase",
+            "repo": "pocketbase/pocketbase"
+          },
+          {
+            "index": 110,
+            "match": { "flags": "i", "source": "Meilisearch" },
+            "name": "Meilisearch",
+            "repo": "meilisearch/meilisearch"
+          },
+          {
+            "index": 111,
+            "linux": ["gitea"],
+            "match": { "flags": "i", "source": "^Gitea\\b" },
+            "name": "Gitea",
+            "repo": "go-gitea/gitea"
+          },
+          {
+            "index": 112,
+            "match": { "flags": "i", "source": "^Gogs\\b" },
+            "name": "Gogs",
+            "repo": "gogs/gogs"
+          },
+          {
+            "index": 113,
+            "linux": ["etcd", "etcd-server"],
+            "match": { "flags": "i", "source": "^etcd\\b" },
+            "name": "etcd",
+            "repo": "etcd-io/etcd"
+          },
+          {
+            "index": 114,
+            "linux": ["rclone"],
+            "match": { "flags": "i", "source": "^rclone\\b" },
+            "name": "rclone",
+            "repo": "rclone/rclone"
+          },
+          {
+            "index": 115,
+            "match": { "flags": "i", "source": "^AList\\b" },
+            "name": "AList",
+            "repo": "AlistGo/alist"
+          },
+          {
+            "index": 116,
+            "linux": ["motrix", "Motrix"],
+            "match": { "flags": "i", "source": "Motrix" },
+            "name": "Motrix",
+            "repo": "agalwood/Motrix"
+          },
+          {
+            "index": 117,
+            "match": { "flags": "i", "source": "LX Music" },
+            "name": "LX Music Desktop",
+            "repo": "lyswhut/lx-music-desktop"
+          },
+          {
+            "index": 118,
+            "match": { "flags": "i", "source": "Spotube" },
+            "name": "Spotube",
+            "repo": "KRTirtho/spotube"
+          },
+          {
+            "index": 119,
+            "match": { "flags": "i", "source": "FlClash" },
+            "name": "FlClash",
+            "repo": "chen08209/FlClash"
+          }
+        ],
+        "offeredOnPlatform": { "darwin": 108, "linux": 108, "win32": 120 },
+        "withLinuxIdentifiers": 40,
+        "withPlatformsField": 12
+      }
+    }
+  ],
+  "function": "catalog.CATALOG",
+  "notes": "The catalog as data, in source order. match is a JavaScript RegExp (source + flags, always case-insensitive); platforms is absent for \"all platforms\"; linux is absent for \"never offered on Linux\". output.count is the entry count the Rust catalog must equal.",
+  "source": "src/catalog.js",
+  "spec": {
+    "commit": "e91c02d232be844b01e99edc4f7f6cd07c21c01e",
+    "repo": "https://github.com/PlayingKarrde/git-updater"
+  }
+}

@@ -1,0 +1,2825 @@
+{
+  "cases": [
+    {
+      "input": { "args": ["--force-confold", "-i"], "file": "/tmp/app.deb", "kind": "deb" },
+      "name": "deb \"/tmp/app.deb\" args=[\"--force-confold\",\"-i\"]",
+      "output": { "args": ["--force-confold", "-i", "/tmp/app.deb"], "exe": "dpkg" },
+      "sources": ["pickplatform.test.js"]
+    },
+    {
+      "input": { "file": "/tmp/app.deb", "kind": "deb" },
+      "name": "deb \"/tmp/app.deb\"",
+      "output": { "args": ["-i", "/tmp/app.deb"], "exe": "dpkg" },
+      "sources": ["pickplatform.test.js"]
+    },
+    {
+      "input": { "file": "S.exe", "kind": "inno" },
+      "name": "inno \"S.exe\"",
+      "output": { "args": ["/VERYSILENT", "/SUPPRESSMSGBOXES", "/NORESTART"], "exe": "S.exe" },
+      "sources": ["core.test.js"]
+    },
+    {
+      "input": { "args": ["/quiet"], "file": "P.msi", "kind": "msi" },
+      "name": "msi \"P.msi\" args=[\"/quiet\"]",
+      "output": { "args": ["/i", "P.msi", "/quiet"], "exe": "msiexec" },
+      "sources": ["core.test.js"]
+    },
+    {
+      "input": { "file": "P.msi", "kind": "msi" },
+      "name": "msi \"P.msi\"",
+      "output": {
+        "args": ["/i", "P.msi", "/qn", "/norestart"],
+        "exe": "msiexec"
+      },
+      "sources": ["core.test.js"]
+    },
+    {
+      "input": { "args": ["/S", "/D=C:\\X"], "file": "S.exe", "kind": "nsis" },
+      "name": "nsis \"S.exe\" args=[\"/S\",\"/D=C:\\\\X\"]",
+      "output": { "args": ["/S", "/D=C:\\X"], "exe": "S.exe" },
+      "sources": ["core.test.js"]
+    },
+    {
+      "input": { "file": "S.exe", "kind": "nsis" },
+      "name": "nsis \"S.exe\"",
+      "output": { "args": ["/S"], "exe": "S.exe" },
+      "sources": ["core.test.js"]
+    },
+    {
+      "input": { "args": ["-target", "CurrentUserHomeDirectory"], "file": "/tmp/App.pkg", "kind": "pkg" },
+      "name": "pkg \"/tmp/App.pkg\" args=[\"-target\",\"CurrentUserHomeDirectory\"]",
+      "output": {
+        "args": ["-pkg", "/tmp/App.pkg", "-target", "CurrentUserHomeDirectory"],
+        "exe": "installer"
+      },
+      "sources": ["pickplatform.test.js"]
+    },
+    {
+      "input": { "file": "/tmp/App.pkg", "kind": "pkg" },
+      "name": "pkg \"/tmp/App.pkg\"",
+      "output": {
+        "args": ["-pkg", "/tmp/App.pkg", "-target", "/"],
+        "exe": "installer"
+      },
+      "sources": ["pickplatform.test.js"]
+    },
+    {
+      "input": { "file": "/tmp/app.rpm", "kind": "rpm" },
+      "name": "rpm \"/tmp/app.rpm\"",
+      "output": { "args": ["-U", "--quiet", "/tmp/app.rpm"], "exe": "rpm" },
+      "sources": ["pickplatform.test.js"]
+    },
+    {
+      "error": { "message": "unknown installer kind \"wix\" (known: msi, nsis, inno, pkg, deb, rpm)" },
+      "input": { "file": "x.exe", "kind": "wix" },
+      "name": "wix \"x.exe\"",
+      "sources": ["core.test.js"]
+    },
+    {
+      "input": { "file": "S.exe", "kind": "msi" },
+      "name": "msi \"S.exe\"",
+      "output": {
+        "args": ["/i", "S.exe", "/qn", "/norestart"],
+        "exe": "msiexec"
+      },
+      "sources": []
+    },
+    {
+      "input": { "args": null, "file": "S.exe", "kind": "msi" },
+      "name": "msi \"S.exe\" args=null",
+      "output": {
+        "args": ["/i", "S.exe", "/qn", "/norestart"],
+        "exe": "msiexec"
+      },
+      "sources": []
+    },
+    {
+      "input": { "args": [], "file": "S.exe", "kind": "msi" },
+      "name": "msi \"S.exe\" args=[]",
+      "output": {
+        "args": ["/i", "S.exe", "/qn", "/norestart"],
+        "exe": "msiexec"
+      },
+      "sources": []
+    },
+    {
+      "input": { "args": ["/a"], "file": "S.exe", "kind": "msi" },
+      "name": "msi \"S.exe\" args=[\"/a\"]",
+      "output": { "args": ["/i", "S.exe", "/a"], "exe": "msiexec" },
+      "sources": []
+    },
+    {
+      "input": { "args": ["/quiet", "/norestart"], "file": "S.exe", "kind": "msi" },
+      "name": "msi \"S.exe\" args=[\"/quiet\",\"/norestart\"]",
+      "output": {
+        "args": ["/i", "S.exe", "/quiet", "/norestart"],
+        "exe": "msiexec"
+      },
+      "sources": []
+    },
+    {
+      "input": { "args": ["-i"], "file": "S.exe", "kind": "msi" },
+      "name": "msi \"S.exe\" args=[\"-i\"]",
+      "output": { "args": ["/i", "S.exe", "-i"], "exe": "msiexec" },
+      "sources": []
+    },
+    {
+      "input": { "args": "not-an-array", "file": "S.exe", "kind": "msi" },
+      "name": "msi \"S.exe\" args=\"not-an-array\"",
+      "output": {
+        "args": ["/i", "S.exe", "/qn", "/norestart"],
+        "exe": "msiexec"
+      },
+      "sources": []
+    },
+    {
+      "input": {
+        "args": {},
+        "file": "S.exe",
+        "kind": "msi"
+      },
+      "name": "msi \"S.exe\" args={}",
+      "output": {
+        "args": ["/i", "S.exe", "/qn", "/norestart"],
+        "exe": "msiexec"
+      },
+      "sources": []
+    },
+    {
+      "input": { "args": [""], "file": "S.exe", "kind": "msi" },
+      "name": "msi \"S.exe\" args=[\"\"]",
+      "output": { "args": ["/i", "S.exe", ""], "exe": "msiexec" },
+      "sources": []
+    },
+    {
+      "input": { "args": null, "file": "P.msi", "kind": "msi" },
+      "name": "msi \"P.msi\" args=null",
+      "output": {
+        "args": ["/i", "P.msi", "/qn", "/norestart"],
+        "exe": "msiexec"
+      },
+      "sources": []
+    },
+    {
+      "input": { "args": [], "file": "P.msi", "kind": "msi" },
+      "name": "msi \"P.msi\" args=[]",
+      "output": {
+        "args": ["/i", "P.msi", "/qn", "/norestart"],
+        "exe": "msiexec"
+      },
+      "sources": []
+    },
+    {
+      "input": { "args": ["/a"], "file": "P.msi", "kind": "msi" },
+      "name": "msi \"P.msi\" args=[\"/a\"]",
+      "output": { "args": ["/i", "P.msi", "/a"], "exe": "msiexec" },
+      "sources": []
+    },
+    {
+      "input": { "args": ["/quiet", "/norestart"], "file": "P.msi", "kind": "msi" },
+      "name": "msi \"P.msi\" args=[\"/quiet\",\"/norestart\"]",
+      "output": {
+        "args": ["/i", "P.msi", "/quiet", "/norestart"],
+        "exe": "msiexec"
+      },
+      "sources": []
+    },
+    {
+      "input": { "args": ["-i"], "file": "P.msi", "kind": "msi" },
+      "name": "msi \"P.msi\" args=[\"-i\"]",
+      "output": { "args": ["/i", "P.msi", "-i"], "exe": "msiexec" },
+      "sources": []
+    },
+    {
+      "input": { "args": "not-an-array", "file": "P.msi", "kind": "msi" },
+      "name": "msi \"P.msi\" args=\"not-an-array\"",
+      "output": {
+        "args": ["/i", "P.msi", "/qn", "/norestart"],
+        "exe": "msiexec"
+      },
+      "sources": []
+    },
+    {
+      "input": {
+        "args": {},
+        "file": "P.msi",
+        "kind": "msi"
+      },
+      "name": "msi \"P.msi\" args={}",
+      "output": {
+        "args": ["/i", "P.msi", "/qn", "/norestart"],
+        "exe": "msiexec"
+      },
+      "sources": []
+    },
+    {
+      "input": { "args": [""], "file": "P.msi", "kind": "msi" },
+      "name": "msi \"P.msi\" args=[\"\"]",
+      "output": { "args": ["/i", "P.msi", ""], "exe": "msiexec" },
+      "sources": []
+    },
+    {
+      "input": { "file": "/tmp/App.pkg", "kind": "msi" },
+      "name": "msi \"/tmp/App.pkg\"",
+      "output": {
+        "args": ["/i", "/tmp/App.pkg", "/qn", "/norestart"],
+        "exe": "msiexec"
+      },
+      "sources": []
+    },
+    {
+      "input": { "args": null, "file": "/tmp/App.pkg", "kind": "msi" },
+      "name": "msi \"/tmp/App.pkg\" args=null",
+      "output": {
+        "args": ["/i", "/tmp/App.pkg", "/qn", "/norestart"],
+        "exe": "msiexec"
+      },
+      "sources": []
+    },
+    {
+      "input": { "args": [], "file": "/tmp/App.pkg", "kind": "msi" },
+      "name": "msi \"/tmp/App.pkg\" args=[]",
+      "output": {
+        "args": ["/i", "/tmp/App.pkg", "/qn", "/norestart"],
+        "exe": "msiexec"
+      },
+      "sources": []
+    },
+    {
+      "input": { "args": ["/a"], "file": "/tmp/App.pkg", "kind": "msi" },
+      "name": "msi \"/tmp/App.pkg\" args=[\"/a\"]",
+      "output": { "args": ["/i", "/tmp/App.pkg", "/a"], "exe": "msiexec" },
+      "sources": []
+    },
+    {
+      "input": { "args": ["/quiet", "/norestart"], "file": "/tmp/App.pkg", "kind": "msi" },
+      "name": "msi \"/tmp/App.pkg\" args=[\"/quiet\",\"/norestart\"]",
+      "output": {
+        "args": ["/i", "/tmp/App.pkg", "/quiet", "/norestart"],
+        "exe": "msiexec"
+      },
+      "sources": []
+    },
+    {
+      "input": { "args": ["-i"], "file": "/tmp/App.pkg", "kind": "msi" },
+      "name": "msi \"/tmp/App.pkg\" args=[\"-i\"]",
+      "output": { "args": ["/i", "/tmp/App.pkg", "-i"], "exe": "msiexec" },
+      "sources": []
+    },
+    {
+      "input": { "args": "not-an-array", "file": "/tmp/App.pkg", "kind": "msi" },
+      "name": "msi \"/tmp/App.pkg\" args=\"not-an-array\"",
+      "output": {
+        "args": ["/i", "/tmp/App.pkg", "/qn", "/norestart"],
+        "exe": "msiexec"
+      },
+      "sources": []
+    },
+    {
+      "input": {
+        "args": {},
+        "file": "/tmp/App.pkg",
+        "kind": "msi"
+      },
+      "name": "msi \"/tmp/App.pkg\" args={}",
+      "output": {
+        "args": ["/i", "/tmp/App.pkg", "/qn", "/norestart"],
+        "exe": "msiexec"
+      },
+      "sources": []
+    },
+    {
+      "input": { "args": [""], "file": "/tmp/App.pkg", "kind": "msi" },
+      "name": "msi \"/tmp/App.pkg\" args=[\"\"]",
+      "output": { "args": ["/i", "/tmp/App.pkg", ""], "exe": "msiexec" },
+      "sources": []
+    },
+    {
+      "input": { "file": "/tmp/app.deb", "kind": "msi" },
+      "name": "msi \"/tmp/app.deb\"",
+      "output": {
+        "args": ["/i", "/tmp/app.deb", "/qn", "/norestart"],
+        "exe": "msiexec"
+      },
+      "sources": []
+    },
+    {
+      "input": { "args": null, "file": "/tmp/app.deb", "kind": "msi" },
+      "name": "msi \"/tmp/app.deb\" args=null",
+      "output": {
+        "args": ["/i", "/tmp/app.deb", "/qn", "/norestart"],
+        "exe": "msiexec"
+      },
+      "sources": []
+    },
+    {
+      "input": { "args": [], "file": "/tmp/app.deb", "kind": "msi" },
+      "name": "msi \"/tmp/app.deb\" args=[]",
+      "output": {
+        "args": ["/i", "/tmp/app.deb", "/qn", "/norestart"],
+        "exe": "msiexec"
+      },
+      "sources": []
+    },
+    {
+      "input": { "args": ["/a"], "file": "/tmp/app.deb", "kind": "msi" },
+      "name": "msi \"/tmp/app.deb\" args=[\"/a\"]",
+      "output": { "args": ["/i", "/tmp/app.deb", "/a"], "exe": "msiexec" },
+      "sources": []
+    },
+    {
+      "input": { "args": ["/quiet", "/norestart"], "file": "/tmp/app.deb", "kind": "msi" },
+      "name": "msi \"/tmp/app.deb\" args=[\"/quiet\",\"/norestart\"]",
+      "output": {
+        "args": ["/i", "/tmp/app.deb", "/quiet", "/norestart"],
+        "exe": "msiexec"
+      },
+      "sources": []
+    },
+    {
+      "input": { "args": ["-i"], "file": "/tmp/app.deb", "kind": "msi" },
+      "name": "msi \"/tmp/app.deb\" args=[\"-i\"]",
+      "output": { "args": ["/i", "/tmp/app.deb", "-i"], "exe": "msiexec" },
+      "sources": []
+    },
+    {
+      "input": { "args": "not-an-array", "file": "/tmp/app.deb", "kind": "msi" },
+      "name": "msi \"/tmp/app.deb\" args=\"not-an-array\"",
+      "output": {
+        "args": ["/i", "/tmp/app.deb", "/qn", "/norestart"],
+        "exe": "msiexec"
+      },
+      "sources": []
+    },
+    {
+      "input": {
+        "args": {},
+        "file": "/tmp/app.deb",
+        "kind": "msi"
+      },
+      "name": "msi \"/tmp/app.deb\" args={}",
+      "output": {
+        "args": ["/i", "/tmp/app.deb", "/qn", "/norestart"],
+        "exe": "msiexec"
+      },
+      "sources": []
+    },
+    {
+      "input": { "args": [""], "file": "/tmp/app.deb", "kind": "msi" },
+      "name": "msi \"/tmp/app.deb\" args=[\"\"]",
+      "output": { "args": ["/i", "/tmp/app.deb", ""], "exe": "msiexec" },
+      "sources": []
+    },
+    {
+      "input": { "file": "/tmp/app.rpm", "kind": "msi" },
+      "name": "msi \"/tmp/app.rpm\"",
+      "output": {
+        "args": ["/i", "/tmp/app.rpm", "/qn", "/norestart"],
+        "exe": "msiexec"
+      },
+      "sources": []
+    },
+    {
+      "input": { "args": null, "file": "/tmp/app.rpm", "kind": "msi" },
+      "name": "msi \"/tmp/app.rpm\" args=null",
+      "output": {
+        "args": ["/i", "/tmp/app.rpm", "/qn", "/norestart"],
+        "exe": "msiexec"
+      },
+      "sources": []
+    },
+    {
+      "input": { "args": [], "file": "/tmp/app.rpm", "kind": "msi" },
+      "name": "msi \"/tmp/app.rpm\" args=[]",
+      "output": {
+        "args": ["/i", "/tmp/app.rpm", "/qn", "/norestart"],
+        "exe": "msiexec"
+      },
+      "sources": []
+    },
+    {
+      "input": { "args": ["/a"], "file": "/tmp/app.rpm", "kind": "msi" },
+      "name": "msi \"/tmp/app.rpm\" args=[\"/a\"]",
+      "output": { "args": ["/i", "/tmp/app.rpm", "/a"], "exe": "msiexec" },
+      "sources": []
+    },
+    {
+      "input": { "args": ["/quiet", "/norestart"], "file": "/tmp/app.rpm", "kind": "msi" },
+      "name": "msi \"/tmp/app.rpm\" args=[\"/quiet\",\"/norestart\"]",
+      "output": {
+        "args": ["/i", "/tmp/app.rpm", "/quiet", "/norestart"],
+        "exe": "msiexec"
+      },
+      "sources": []
+    },
+    {
+      "input": { "args": ["-i"], "file": "/tmp/app.rpm", "kind": "msi" },
+      "name": "msi \"/tmp/app.rpm\" args=[\"-i\"]",
+      "output": { "args": ["/i", "/tmp/app.rpm", "-i"], "exe": "msiexec" },
+      "sources": []
+    },
+    {
+      "input": { "args": "not-an-array", "file": "/tmp/app.rpm", "kind": "msi" },
+      "name": "msi \"/tmp/app.rpm\" args=\"not-an-array\"",
+      "output": {
+        "args": ["/i", "/tmp/app.rpm", "/qn", "/norestart"],
+        "exe": "msiexec"
+      },
+      "sources": []
+    },
+    {
+      "input": {
+        "args": {},
+        "file": "/tmp/app.rpm",
+        "kind": "msi"
+      },
+      "name": "msi \"/tmp/app.rpm\" args={}",
+      "output": {
+        "args": ["/i", "/tmp/app.rpm", "/qn", "/norestart"],
+        "exe": "msiexec"
+      },
+      "sources": []
+    },
+    {
+      "input": { "args": [""], "file": "/tmp/app.rpm", "kind": "msi" },
+      "name": "msi \"/tmp/app.rpm\" args=[\"\"]",
+      "output": { "args": ["/i", "/tmp/app.rpm", ""], "exe": "msiexec" },
+      "sources": []
+    },
+    {
+      "input": { "file": "C:\\Users\\example\\Downloads\\Setup 1.0.exe", "kind": "msi" },
+      "name": "msi \"C:\\\\Users\\\\example\\\\Downloads\\\\Setup 1.0.exe\"",
+      "output": {
+        "args": ["/i", "C:\\Users\\example\\Downloads\\Setup 1.0.exe", "/qn", "/norestart"],
+        "exe": "msiexec"
+      },
+      "sources": []
+    },
+    {
+      "input": { "args": null, "file": "C:\\Users\\example\\Downloads\\Setup 1.0.exe", "kind": "msi" },
+      "name": "msi \"C:\\\\Users\\\\example\\\\Downloads\\\\Setup 1.0.exe\" args=null",
+      "output": {
+        "args": ["/i", "C:\\Users\\example\\Downloads\\Setup 1.0.exe", "/qn", "/norestart"],
+        "exe": "msiexec"
+      },
+      "sources": []
+    },
+    {
+      "input": { "args": [], "file": "C:\\Users\\example\\Downloads\\Setup 1.0.exe", "kind": "msi" },
+      "name": "msi \"C:\\\\Users\\\\example\\\\Downloads\\\\Setup 1.0.exe\" args=[]",
+      "output": {
+        "args": ["/i", "C:\\Users\\example\\Downloads\\Setup 1.0.exe", "/qn", "/norestart"],
+        "exe": "msiexec"
+      },
+      "sources": []
+    },
+    {
+      "input": { "args": ["/a"], "file": "C:\\Users\\example\\Downloads\\Setup 1.0.exe", "kind": "msi" },
+      "name": "msi \"C:\\\\Users\\\\example\\\\Downloads\\\\Setup 1.0.exe\" args=[\"/a\"]",
+      "output": { "args": ["/i", "C:\\Users\\example\\Downloads\\Setup 1.0.exe", "/a"], "exe": "msiexec" },
+      "sources": []
+    },
+    {
+      "input": {
+        "args": ["/quiet", "/norestart"],
+        "file": "C:\\Users\\example\\Downloads\\Setup 1.0.exe",
+        "kind": "msi"
+      },
+      "name": "msi \"C:\\\\Users\\\\example\\\\Downloads\\\\Setup 1.0.exe\" args=[\"/quiet\",\"/norestart\"]",
+      "output": {
+        "args": ["/i", "C:\\Users\\example\\Downloads\\Setup 1.0.exe", "/quiet", "/norestart"],
+        "exe": "msiexec"
+      },
+      "sources": []
+    },
+    {
+      "input": { "args": ["-i"], "file": "C:\\Users\\example\\Downloads\\Setup 1.0.exe", "kind": "msi" },
+      "name": "msi \"C:\\\\Users\\\\example\\\\Downloads\\\\Setup 1.0.exe\" args=[\"-i\"]",
+      "output": { "args": ["/i", "C:\\Users\\example\\Downloads\\Setup 1.0.exe", "-i"], "exe": "msiexec" },
+      "sources": []
+    },
+    {
+      "input": { "args": "not-an-array", "file": "C:\\Users\\example\\Downloads\\Setup 1.0.exe", "kind": "msi" },
+      "name": "msi \"C:\\\\Users\\\\example\\\\Downloads\\\\Setup 1.0.exe\" args=\"not-an-array\"",
+      "output": {
+        "args": ["/i", "C:\\Users\\example\\Downloads\\Setup 1.0.exe", "/qn", "/norestart"],
+        "exe": "msiexec"
+      },
+      "sources": []
+    },
+    {
+      "input": {
+        "args": {},
+        "file": "C:\\Users\\example\\Downloads\\Setup 1.0.exe",
+        "kind": "msi"
+      },
+      "name": "msi \"C:\\\\Users\\\\example\\\\Downloads\\\\Setup 1.0.exe\" args={}",
+      "output": {
+        "args": ["/i", "C:\\Users\\example\\Downloads\\Setup 1.0.exe", "/qn", "/norestart"],
+        "exe": "msiexec"
+      },
+      "sources": []
+    },
+    {
+      "input": { "args": [""], "file": "C:\\Users\\example\\Downloads\\Setup 1.0.exe", "kind": "msi" },
+      "name": "msi \"C:\\\\Users\\\\example\\\\Downloads\\\\Setup 1.0.exe\" args=[\"\"]",
+      "output": { "args": ["/i", "C:\\Users\\example\\Downloads\\Setup 1.0.exe", ""], "exe": "msiexec" },
+      "sources": []
+    },
+    {
+      "input": { "file": "path with space.msi", "kind": "msi" },
+      "name": "msi \"path with space.msi\"",
+      "output": {
+        "args": ["/i", "path with space.msi", "/qn", "/norestart"],
+        "exe": "msiexec"
+      },
+      "sources": []
+    },
+    {
+      "input": { "args": null, "file": "path with space.msi", "kind": "msi" },
+      "name": "msi \"path with space.msi\" args=null",
+      "output": {
+        "args": ["/i", "path with space.msi", "/qn", "/norestart"],
+        "exe": "msiexec"
+      },
+      "sources": []
+    },
+    {
+      "input": { "args": [], "file": "path with space.msi", "kind": "msi" },
+      "name": "msi \"path with space.msi\" args=[]",
+      "output": {
+        "args": ["/i", "path with space.msi", "/qn", "/norestart"],
+        "exe": "msiexec"
+      },
+      "sources": []
+    },
+    {
+      "input": { "args": ["/a"], "file": "path with space.msi", "kind": "msi" },
+      "name": "msi \"path with space.msi\" args=[\"/a\"]",
+      "output": { "args": ["/i", "path with space.msi", "/a"], "exe": "msiexec" },
+      "sources": []
+    },
+    {
+      "input": { "args": ["/quiet", "/norestart"], "file": "path with space.msi", "kind": "msi" },
+      "name": "msi \"path with space.msi\" args=[\"/quiet\",\"/norestart\"]",
+      "output": {
+        "args": ["/i", "path with space.msi", "/quiet", "/norestart"],
+        "exe": "msiexec"
+      },
+      "sources": []
+    },
+    {
+      "input": { "args": ["-i"], "file": "path with space.msi", "kind": "msi" },
+      "name": "msi \"path with space.msi\" args=[\"-i\"]",
+      "output": { "args": ["/i", "path with space.msi", "-i"], "exe": "msiexec" },
+      "sources": []
+    },
+    {
+      "input": { "args": "not-an-array", "file": "path with space.msi", "kind": "msi" },
+      "name": "msi \"path with space.msi\" args=\"not-an-array\"",
+      "output": {
+        "args": ["/i", "path with space.msi", "/qn", "/norestart"],
+        "exe": "msiexec"
+      },
+      "sources": []
+    },
+    {
+      "input": {
+        "args": {},
+        "file": "path with space.msi",
+        "kind": "msi"
+      },
+      "name": "msi \"path with space.msi\" args={}",
+      "output": {
+        "args": ["/i", "path with space.msi", "/qn", "/norestart"],
+        "exe": "msiexec"
+      },
+      "sources": []
+    },
+    {
+      "input": { "args": [""], "file": "path with space.msi", "kind": "msi" },
+      "name": "msi \"path with space.msi\" args=[\"\"]",
+      "output": { "args": ["/i", "path with space.msi", ""], "exe": "msiexec" },
+      "sources": []
+    },
+    {
+      "input": { "args": null, "file": "S.exe", "kind": "nsis" },
+      "name": "nsis \"S.exe\" args=null",
+      "output": { "args": ["/S"], "exe": "S.exe" },
+      "sources": []
+    },
+    {
+      "input": { "args": [], "file": "S.exe", "kind": "nsis" },
+      "name": "nsis \"S.exe\" args=[]",
+      "output": { "args": ["/S"], "exe": "S.exe" },
+      "sources": []
+    },
+    {
+      "input": { "args": ["/a"], "file": "S.exe", "kind": "nsis" },
+      "name": "nsis \"S.exe\" args=[\"/a\"]",
+      "output": { "args": ["/a"], "exe": "S.exe" },
+      "sources": []
+    },
+    {
+      "input": { "args": ["/quiet", "/norestart"], "file": "S.exe", "kind": "nsis" },
+      "name": "nsis \"S.exe\" args=[\"/quiet\",\"/norestart\"]",
+      "output": { "args": ["/quiet", "/norestart"], "exe": "S.exe" },
+      "sources": []
+    },
+    {
+      "input": { "args": ["-i"], "file": "S.exe", "kind": "nsis" },
+      "name": "nsis \"S.exe\" args=[\"-i\"]",
+      "output": { "args": ["-i"], "exe": "S.exe" },
+      "sources": []
+    },
+    {
+      "input": { "args": "not-an-array", "file": "S.exe", "kind": "nsis" },
+      "name": "nsis \"S.exe\" args=\"not-an-array\"",
+      "output": { "args": ["/S"], "exe": "S.exe" },
+      "sources": []
+    },
+    {
+      "input": {
+        "args": {},
+        "file": "S.exe",
+        "kind": "nsis"
+      },
+      "name": "nsis \"S.exe\" args={}",
+      "output": { "args": ["/S"], "exe": "S.exe" },
+      "sources": []
+    },
+    {
+      "input": { "args": [""], "file": "S.exe", "kind": "nsis" },
+      "name": "nsis \"S.exe\" args=[\"\"]",
+      "output": { "args": [""], "exe": "S.exe" },
+      "sources": []
+    },
+    {
+      "input": { "file": "P.msi", "kind": "nsis" },
+      "name": "nsis \"P.msi\"",
+      "output": { "args": ["/S"], "exe": "P.msi" },
+      "sources": []
+    },
+    {
+      "input": { "args": null, "file": "P.msi", "kind": "nsis" },
+      "name": "nsis \"P.msi\" args=null",
+      "output": { "args": ["/S"], "exe": "P.msi" },
+      "sources": []
+    },
+    {
+      "input": { "args": [], "file": "P.msi", "kind": "nsis" },
+      "name": "nsis \"P.msi\" args=[]",
+      "output": { "args": ["/S"], "exe": "P.msi" },
+      "sources": []
+    },
+    {
+      "input": { "args": ["/a"], "file": "P.msi", "kind": "nsis" },
+      "name": "nsis \"P.msi\" args=[\"/a\"]",
+      "output": { "args": ["/a"], "exe": "P.msi" },
+      "sources": []
+    },
+    {
+      "input": { "args": ["/quiet", "/norestart"], "file": "P.msi", "kind": "nsis" },
+      "name": "nsis \"P.msi\" args=[\"/quiet\",\"/norestart\"]",
+      "output": { "args": ["/quiet", "/norestart"], "exe": "P.msi" },
+      "sources": []
+    },
+    {
+      "input": { "args": ["-i"], "file": "P.msi", "kind": "nsis" },
+      "name": "nsis \"P.msi\" args=[\"-i\"]",
+      "output": { "args": ["-i"], "exe": "P.msi" },
+      "sources": []
+    },
+    {
+      "input": { "args": "not-an-array", "file": "P.msi", "kind": "nsis" },
+      "name": "nsis \"P.msi\" args=\"not-an-array\"",
+      "output": { "args": ["/S"], "exe": "P.msi" },
+      "sources": []
+    },
+    {
+      "input": {
+        "args": {},
+        "file": "P.msi",
+        "kind": "nsis"
+      },
+      "name": "nsis \"P.msi\" args={}",
+      "output": { "args": ["/S"], "exe": "P.msi" },
+      "sources": []
+    },
+    {
+      "input": { "args": [""], "file": "P.msi", "kind": "nsis" },
+      "name": "nsis \"P.msi\" args=[\"\"]",
+      "output": { "args": [""], "exe": "P.msi" },
+      "sources": []
+    },
+    {
+      "input": { "file": "/tmp/App.pkg", "kind": "nsis" },
+      "name": "nsis \"/tmp/App.pkg\"",
+      "output": { "args": ["/S"], "exe": "/tmp/App.pkg" },
+      "sources": []
+    },
+    {
+      "input": { "args": null, "file": "/tmp/App.pkg", "kind": "nsis" },
+      "name": "nsis \"/tmp/App.pkg\" args=null",
+      "output": { "args": ["/S"], "exe": "/tmp/App.pkg" },
+      "sources": []
+    },
+    {
+      "input": { "args": [], "file": "/tmp/App.pkg", "kind": "nsis" },
+      "name": "nsis \"/tmp/App.pkg\" args=[]",
+      "output": { "args": ["/S"], "exe": "/tmp/App.pkg" },
+      "sources": []
+    },
+    {
+      "input": { "args": ["/a"], "file": "/tmp/App.pkg", "kind": "nsis" },
+      "name": "nsis \"/tmp/App.pkg\" args=[\"/a\"]",
+      "output": { "args": ["/a"], "exe": "/tmp/App.pkg" },
+      "sources": []
+    },
+    {
+      "input": { "args": ["/quiet", "/norestart"], "file": "/tmp/App.pkg", "kind": "nsis" },
+      "name": "nsis \"/tmp/App.pkg\" args=[\"/quiet\",\"/norestart\"]",
+      "output": { "args": ["/quiet", "/norestart"], "exe": "/tmp/App.pkg" },
+      "sources": []
+    },
+    {
+      "input": { "args": ["-i"], "file": "/tmp/App.pkg", "kind": "nsis" },
+      "name": "nsis \"/tmp/App.pkg\" args=[\"-i\"]",
+      "output": { "args": ["-i"], "exe": "/tmp/App.pkg" },
+      "sources": []
+    },
+    {
+      "input": { "args": "not-an-array", "file": "/tmp/App.pkg", "kind": "nsis" },
+      "name": "nsis \"/tmp/App.pkg\" args=\"not-an-array\"",
+      "output": { "args": ["/S"], "exe": "/tmp/App.pkg" },
+      "sources": []
+    },
+    {
+      "input": {
+        "args": {},
+        "file": "/tmp/App.pkg",
+        "kind": "nsis"
+      },
+      "name": "nsis \"/tmp/App.pkg\" args={}",
+      "output": { "args": ["/S"], "exe": "/tmp/App.pkg" },
+      "sources": []
+    },
+    {
+      "input": { "args": [""], "file": "/tmp/App.pkg", "kind": "nsis" },
+      "name": "nsis \"/tmp/App.pkg\" args=[\"\"]",
+      "output": { "args": [""], "exe": "/tmp/App.pkg" },
+      "sources": []
+    },
+    {
+      "input": { "file": "/tmp/app.deb", "kind": "nsis" },
+      "name": "nsis \"/tmp/app.deb\"",
+      "output": { "args": ["/S"], "exe": "/tmp/app.deb" },
+      "sources": []
+    },
+    {
+      "input": { "args": null, "file": "/tmp/app.deb", "kind": "nsis" },
+      "name": "nsis \"/tmp/app.deb\" args=null",
+      "output": { "args": ["/S"], "exe": "/tmp/app.deb" },
+      "sources": []
+    },
+    {
+      "input": { "args": [], "file": "/tmp/app.deb", "kind": "nsis" },
+      "name": "nsis \"/tmp/app.deb\" args=[]",
+      "output": { "args": ["/S"], "exe": "/tmp/app.deb" },
+      "sources": []
+    },
+    {
+      "input": { "args": ["/a"], "file": "/tmp/app.deb", "kind": "nsis" },
+      "name": "nsis \"/tmp/app.deb\" args=[\"/a\"]",
+      "output": { "args": ["/a"], "exe": "/tmp/app.deb" },
+      "sources": []
+    },
+    {
+      "input": { "args": ["/quiet", "/norestart"], "file": "/tmp/app.deb", "kind": "nsis" },
+      "name": "nsis \"/tmp/app.deb\" args=[\"/quiet\",\"/norestart\"]",
+      "output": { "args": ["/quiet", "/norestart"], "exe": "/tmp/app.deb" },
+      "sources": []
+    },
+    {
+      "input": { "args": ["-i"], "file": "/tmp/app.deb", "kind": "nsis" },
+      "name": "nsis \"/tmp/app.deb\" args=[\"-i\"]",
+      "output": { "args": ["-i"], "exe": "/tmp/app.deb" },
+      "sources": []
+    },
+    {
+      "input": { "args": "not-an-array", "file": "/tmp/app.deb", "kind": "nsis" },
+      "name": "nsis \"/tmp/app.deb\" args=\"not-an-array\"",
+      "output": { "args": ["/S"], "exe": "/tmp/app.deb" },
+      "sources": []
+    },
+    {
+      "input": {
+        "args": {},
+        "file": "/tmp/app.deb",
+        "kind": "nsis"
+      },
+      "name": "nsis \"/tmp/app.deb\" args={}",
+      "output": { "args": ["/S"], "exe": "/tmp/app.deb" },
+      "sources": []
+    },
+    {
+      "input": { "args": [""], "file": "/tmp/app.deb", "kind": "nsis" },
+      "name": "nsis \"/tmp/app.deb\" args=[\"\"]",
+      "output": { "args": [""], "exe": "/tmp/app.deb" },
+      "sources": []
+    },
+    {
+      "input": { "file": "/tmp/app.rpm", "kind": "nsis" },
+      "name": "nsis \"/tmp/app.rpm\"",
+      "output": { "args": ["/S"], "exe": "/tmp/app.rpm" },
+      "sources": []
+    },
+    {
+      "input": { "args": null, "file": "/tmp/app.rpm", "kind": "nsis" },
+      "name": "nsis \"/tmp/app.rpm\" args=null",
+      "output": { "args": ["/S"], "exe": "/tmp/app.rpm" },
+      "sources": []
+    },
+    {
+      "input": { "args": [], "file": "/tmp/app.rpm", "kind": "nsis" },
+      "name": "nsis \"/tmp/app.rpm\" args=[]",
+      "output": { "args": ["/S"], "exe": "/tmp/app.rpm" },
+      "sources": []
+    },
+    {
+      "input": { "args": ["/a"], "file": "/tmp/app.rpm", "kind": "nsis" },
+      "name": "nsis \"/tmp/app.rpm\" args=[\"/a\"]",
+      "output": { "args": ["/a"], "exe": "/tmp/app.rpm" },
+      "sources": []
+    },
+    {
+      "input": { "args": ["/quiet", "/norestart"], "file": "/tmp/app.rpm", "kind": "nsis" },
+      "name": "nsis \"/tmp/app.rpm\" args=[\"/quiet\",\"/norestart\"]",
+      "output": { "args": ["/quiet", "/norestart"], "exe": "/tmp/app.rpm" },
+      "sources": []
+    },
+    {
+      "input": { "args": ["-i"], "file": "/tmp/app.rpm", "kind": "nsis" },
+      "name": "nsis \"/tmp/app.rpm\" args=[\"-i\"]",
+      "output": { "args": ["-i"], "exe": "/tmp/app.rpm" },
+      "sources": []
+    },
+    {
+      "input": { "args": "not-an-array", "file": "/tmp/app.rpm", "kind": "nsis" },
+      "name": "nsis \"/tmp/app.rpm\" args=\"not-an-array\"",
+      "output": { "args": ["/S"], "exe": "/tmp/app.rpm" },
+      "sources": []
+    },
+    {
+      "input": {
+        "args": {},
+        "file": "/tmp/app.rpm",
+        "kind": "nsis"
+      },
+      "name": "nsis \"/tmp/app.rpm\" args={}",
+      "output": { "args": ["/S"], "exe": "/tmp/app.rpm" },
+      "sources": []
+    },
+    {
+      "input": { "args": [""], "file": "/tmp/app.rpm", "kind": "nsis" },
+      "name": "nsis \"/tmp/app.rpm\" args=[\"\"]",
+      "output": { "args": [""], "exe": "/tmp/app.rpm" },
+      "sources": []
+    },
+    {
+      "input": { "file": "C:\\Users\\example\\Downloads\\Setup 1.0.exe", "kind": "nsis" },
+      "name": "nsis \"C:\\\\Users\\\\example\\\\Downloads\\\\Setup 1.0.exe\"",
+      "output": { "args": ["/S"], "exe": "C:\\Users\\example\\Downloads\\Setup 1.0.exe" },
+      "sources": []
+    },
+    {
+      "input": { "args": null, "file": "C:\\Users\\example\\Downloads\\Setup 1.0.exe", "kind": "nsis" },
+      "name": "nsis \"C:\\\\Users\\\\example\\\\Downloads\\\\Setup 1.0.exe\" args=null",
+      "output": { "args": ["/S"], "exe": "C:\\Users\\example\\Downloads\\Setup 1.0.exe" },
+      "sources": []
+    },
+    {
+      "input": { "args": [], "file": "C:\\Users\\example\\Downloads\\Setup 1.0.exe", "kind": "nsis" },
+      "name": "nsis \"C:\\\\Users\\\\example\\\\Downloads\\\\Setup 1.0.exe\" args=[]",
+      "output": { "args": ["/S"], "exe": "C:\\Users\\example\\Downloads\\Setup 1.0.exe" },
+      "sources": []
+    },
+    {
+      "input": { "args": ["/a"], "file": "C:\\Users\\example\\Downloads\\Setup 1.0.exe", "kind": "nsis" },
+      "name": "nsis \"C:\\\\Users\\\\example\\\\Downloads\\\\Setup 1.0.exe\" args=[\"/a\"]",
+      "output": { "args": ["/a"], "exe": "C:\\Users\\example\\Downloads\\Setup 1.0.exe" },
+      "sources": []
+    },
+    {
+      "input": {
+        "args": ["/quiet", "/norestart"],
+        "file": "C:\\Users\\example\\Downloads\\Setup 1.0.exe",
+        "kind": "nsis"
+      },
+      "name": "nsis \"C:\\\\Users\\\\example\\\\Downloads\\\\Setup 1.0.exe\" args=[\"/quiet\",\"/norestart\"]",
+      "output": { "args": ["/quiet", "/norestart"], "exe": "C:\\Users\\example\\Downloads\\Setup 1.0.exe" },
+      "sources": []
+    },
+    {
+      "input": { "args": ["-i"], "file": "C:\\Users\\example\\Downloads\\Setup 1.0.exe", "kind": "nsis" },
+      "name": "nsis \"C:\\\\Users\\\\example\\\\Downloads\\\\Setup 1.0.exe\" args=[\"-i\"]",
+      "output": { "args": ["-i"], "exe": "C:\\Users\\example\\Downloads\\Setup 1.0.exe" },
+      "sources": []
+    },
+    {
+      "input": { "args": "not-an-array", "file": "C:\\Users\\example\\Downloads\\Setup 1.0.exe", "kind": "nsis" },
+      "name": "nsis \"C:\\\\Users\\\\example\\\\Downloads\\\\Setup 1.0.exe\" args=\"not-an-array\"",
+      "output": { "args": ["/S"], "exe": "C:\\Users\\example\\Downloads\\Setup 1.0.exe" },
+      "sources": []
+    },
+    {
+      "input": {
+        "args": {},
+        "file": "C:\\Users\\example\\Downloads\\Setup 1.0.exe",
+        "kind": "nsis"
+      },
+      "name": "nsis \"C:\\\\Users\\\\example\\\\Downloads\\\\Setup 1.0.exe\" args={}",
+      "output": { "args": ["/S"], "exe": "C:\\Users\\example\\Downloads\\Setup 1.0.exe" },
+      "sources": []
+    },
+    {
+      "input": { "args": [""], "file": "C:\\Users\\example\\Downloads\\Setup 1.0.exe", "kind": "nsis" },
+      "name": "nsis \"C:\\\\Users\\\\example\\\\Downloads\\\\Setup 1.0.exe\" args=[\"\"]",
+      "output": { "args": [""], "exe": "C:\\Users\\example\\Downloads\\Setup 1.0.exe" },
+      "sources": []
+    },
+    {
+      "input": { "file": "path with space.msi", "kind": "nsis" },
+      "name": "nsis \"path with space.msi\"",
+      "output": { "args": ["/S"], "exe": "path with space.msi" },
+      "sources": []
+    },
+    {
+      "input": { "args": null, "file": "path with space.msi", "kind": "nsis" },
+      "name": "nsis \"path with space.msi\" args=null",
+      "output": { "args": ["/S"], "exe": "path with space.msi" },
+      "sources": []
+    },
+    {
+      "input": { "args": [], "file": "path with space.msi", "kind": "nsis" },
+      "name": "nsis \"path with space.msi\" args=[]",
+      "output": { "args": ["/S"], "exe": "path with space.msi" },
+      "sources": []
+    },
+    {
+      "input": { "args": ["/a"], "file": "path with space.msi", "kind": "nsis" },
+      "name": "nsis \"path with space.msi\" args=[\"/a\"]",
+      "output": { "args": ["/a"], "exe": "path with space.msi" },
+      "sources": []
+    },
+    {
+      "input": { "args": ["/quiet", "/norestart"], "file": "path with space.msi", "kind": "nsis" },
+      "name": "nsis \"path with space.msi\" args=[\"/quiet\",\"/norestart\"]",
+      "output": { "args": ["/quiet", "/norestart"], "exe": "path with space.msi" },
+      "sources": []
+    },
+    {
+      "input": { "args": ["-i"], "file": "path with space.msi", "kind": "nsis" },
+      "name": "nsis \"path with space.msi\" args=[\"-i\"]",
+      "output": { "args": ["-i"], "exe": "path with space.msi" },
+      "sources": []
+    },
+    {
+      "input": { "args": "not-an-array", "file": "path with space.msi", "kind": "nsis" },
+      "name": "nsis \"path with space.msi\" args=\"not-an-array\"",
+      "output": { "args": ["/S"], "exe": "path with space.msi" },
+      "sources": []
+    },
+    {
+      "input": {
+        "args": {},
+        "file": "path with space.msi",
+        "kind": "nsis"
+      },
+      "name": "nsis \"path with space.msi\" args={}",
+      "output": { "args": ["/S"], "exe": "path with space.msi" },
+      "sources": []
+    },
+    {
+      "input": { "args": [""], "file": "path with space.msi", "kind": "nsis" },
+      "name": "nsis \"path with space.msi\" args=[\"\"]",
+      "output": { "args": [""], "exe": "path with space.msi" },
+      "sources": []
+    },
+    {
+      "input": { "args": null, "file": "S.exe", "kind": "inno" },
+      "name": "inno \"S.exe\" args=null",
+      "output": { "args": ["/VERYSILENT", "/SUPPRESSMSGBOXES", "/NORESTART"], "exe": "S.exe" },
+      "sources": []
+    },
+    {
+      "input": { "args": [], "file": "S.exe", "kind": "inno" },
+      "name": "inno \"S.exe\" args=[]",
+      "output": { "args": ["/VERYSILENT", "/SUPPRESSMSGBOXES", "/NORESTART"], "exe": "S.exe" },
+      "sources": []
+    },
+    {
+      "input": { "args": ["/a"], "file": "S.exe", "kind": "inno" },
+      "name": "inno \"S.exe\" args=[\"/a\"]",
+      "output": { "args": ["/a"], "exe": "S.exe" },
+      "sources": []
+    },
+    {
+      "input": { "args": ["/quiet", "/norestart"], "file": "S.exe", "kind": "inno" },
+      "name": "inno \"S.exe\" args=[\"/quiet\",\"/norestart\"]",
+      "output": { "args": ["/quiet", "/norestart"], "exe": "S.exe" },
+      "sources": []
+    },
+    {
+      "input": { "args": ["-i"], "file": "S.exe", "kind": "inno" },
+      "name": "inno \"S.exe\" args=[\"-i\"]",
+      "output": { "args": ["-i"], "exe": "S.exe" },
+      "sources": []
+    },
+    {
+      "input": { "args": "not-an-array", "file": "S.exe", "kind": "inno" },
+      "name": "inno \"S.exe\" args=\"not-an-array\"",
+      "output": { "args": ["/VERYSILENT", "/SUPPRESSMSGBOXES", "/NORESTART"], "exe": "S.exe" },
+      "sources": []
+    },
+    {
+      "input": {
+        "args": {},
+        "file": "S.exe",
+        "kind": "inno"
+      },
+      "name": "inno \"S.exe\" args={}",
+      "output": { "args": ["/VERYSILENT", "/SUPPRESSMSGBOXES", "/NORESTART"], "exe": "S.exe" },
+      "sources": []
+    },
+    {
+      "input": { "args": [""], "file": "S.exe", "kind": "inno" },
+      "name": "inno \"S.exe\" args=[\"\"]",
+      "output": { "args": [""], "exe": "S.exe" },
+      "sources": []
+    },
+    {
+      "input": { "file": "P.msi", "kind": "inno" },
+      "name": "inno \"P.msi\"",
+      "output": { "args": ["/VERYSILENT", "/SUPPRESSMSGBOXES", "/NORESTART"], "exe": "P.msi" },
+      "sources": []
+    },
+    {
+      "input": { "args": null, "file": "P.msi", "kind": "inno" },
+      "name": "inno \"P.msi\" args=null",
+      "output": { "args": ["/VERYSILENT", "/SUPPRESSMSGBOXES", "/NORESTART"], "exe": "P.msi" },
+      "sources": []
+    },
+    {
+      "input": { "args": [], "file": "P.msi", "kind": "inno" },
+      "name": "inno \"P.msi\" args=[]",
+      "output": { "args": ["/VERYSILENT", "/SUPPRESSMSGBOXES", "/NORESTART"], "exe": "P.msi" },
+      "sources": []
+    },
+    {
+      "input": { "args": ["/a"], "file": "P.msi", "kind": "inno" },
+      "name": "inno \"P.msi\" args=[\"/a\"]",
+      "output": { "args": ["/a"], "exe": "P.msi" },
+      "sources": []
+    },
+    {
+      "input": { "args": ["/quiet", "/norestart"], "file": "P.msi", "kind": "inno" },
+      "name": "inno \"P.msi\" args=[\"/quiet\",\"/norestart\"]",
+      "output": { "args": ["/quiet", "/norestart"], "exe": "P.msi" },
+      "sources": []
+    },
+    {
+      "input": { "args": ["-i"], "file": "P.msi", "kind": "inno" },
+      "name": "inno \"P.msi\" args=[\"-i\"]",
+      "output": { "args": ["-i"], "exe": "P.msi" },
+      "sources": []
+    },
+    {
+      "input": { "args": "not-an-array", "file": "P.msi", "kind": "inno" },
+      "name": "inno \"P.msi\" args=\"not-an-array\"",
+      "output": { "args": ["/VERYSILENT", "/SUPPRESSMSGBOXES", "/NORESTART"], "exe": "P.msi" },
+      "sources": []
+    },
+    {
+      "input": {
+        "args": {},
+        "file": "P.msi",
+        "kind": "inno"
+      },
+      "name": "inno \"P.msi\" args={}",
+      "output": { "args": ["/VERYSILENT", "/SUPPRESSMSGBOXES", "/NORESTART"], "exe": "P.msi" },
+      "sources": []
+    },
+    {
+      "input": { "args": [""], "file": "P.msi", "kind": "inno" },
+      "name": "inno \"P.msi\" args=[\"\"]",
+      "output": { "args": [""], "exe": "P.msi" },
+      "sources": []
+    },
+    {
+      "input": { "file": "/tmp/App.pkg", "kind": "inno" },
+      "name": "inno \"/tmp/App.pkg\"",
+      "output": { "args": ["/VERYSILENT", "/SUPPRESSMSGBOXES", "/NORESTART"], "exe": "/tmp/App.pkg" },
+      "sources": []
+    },
+    {
+      "input": { "args": null, "file": "/tmp/App.pkg", "kind": "inno" },
+      "name": "inno \"/tmp/App.pkg\" args=null",
+      "output": { "args": ["/VERYSILENT", "/SUPPRESSMSGBOXES", "/NORESTART"], "exe": "/tmp/App.pkg" },
+      "sources": []
+    },
+    {
+      "input": { "args": [], "file": "/tmp/App.pkg", "kind": "inno" },
+      "name": "inno \"/tmp/App.pkg\" args=[]",
+      "output": { "args": ["/VERYSILENT", "/SUPPRESSMSGBOXES", "/NORESTART"], "exe": "/tmp/App.pkg" },
+      "sources": []
+    },
+    {
+      "input": { "args": ["/a"], "file": "/tmp/App.pkg", "kind": "inno" },
+      "name": "inno \"/tmp/App.pkg\" args=[\"/a\"]",
+      "output": { "args": ["/a"], "exe": "/tmp/App.pkg" },
+      "sources": []
+    },
+    {
+      "input": { "args": ["/quiet", "/norestart"], "file": "/tmp/App.pkg", "kind": "inno" },
+      "name": "inno \"/tmp/App.pkg\" args=[\"/quiet\",\"/norestart\"]",
+      "output": { "args": ["/quiet", "/norestart"], "exe": "/tmp/App.pkg" },
+      "sources": []
+    },
+    {
+      "input": { "args": ["-i"], "file": "/tmp/App.pkg", "kind": "inno" },
+      "name": "inno \"/tmp/App.pkg\" args=[\"-i\"]",
+      "output": { "args": ["-i"], "exe": "/tmp/App.pkg" },
+      "sources": []
+    },
+    {
+      "input": { "args": "not-an-array", "file": "/tmp/App.pkg", "kind": "inno" },
+      "name": "inno \"/tmp/App.pkg\" args=\"not-an-array\"",
+      "output": { "args": ["/VERYSILENT", "/SUPPRESSMSGBOXES", "/NORESTART"], "exe": "/tmp/App.pkg" },
+      "sources": []
+    },
+    {
+      "input": {
+        "args": {},
+        "file": "/tmp/App.pkg",
+        "kind": "inno"
+      },
+      "name": "inno \"/tmp/App.pkg\" args={}",
+      "output": { "args": ["/VERYSILENT", "/SUPPRESSMSGBOXES", "/NORESTART"], "exe": "/tmp/App.pkg" },
+      "sources": []
+    },
+    {
+      "input": { "args": [""], "file": "/tmp/App.pkg", "kind": "inno" },
+      "name": "inno \"/tmp/App.pkg\" args=[\"\"]",
+      "output": { "args": [""], "exe": "/tmp/App.pkg" },
+      "sources": []
+    },
+    {
+      "input": { "file": "/tmp/app.deb", "kind": "inno" },
+      "name": "inno \"/tmp/app.deb\"",
+      "output": { "args": ["/VERYSILENT", "/SUPPRESSMSGBOXES", "/NORESTART"], "exe": "/tmp/app.deb" },
+      "sources": []
+    },
+    {
+      "input": { "args": null, "file": "/tmp/app.deb", "kind": "inno" },
+      "name": "inno \"/tmp/app.deb\" args=null",
+      "output": { "args": ["/VERYSILENT", "/SUPPRESSMSGBOXES", "/NORESTART"], "exe": "/tmp/app.deb" },
+      "sources": []
+    },
+    {
+      "input": { "args": [], "file": "/tmp/app.deb", "kind": "inno" },
+      "name": "inno \"/tmp/app.deb\" args=[]",
+      "output": { "args": ["/VERYSILENT", "/SUPPRESSMSGBOXES", "/NORESTART"], "exe": "/tmp/app.deb" },
+      "sources": []
+    },
+    {
+      "input": { "args": ["/a"], "file": "/tmp/app.deb", "kind": "inno" },
+      "name": "inno \"/tmp/app.deb\" args=[\"/a\"]",
+      "output": { "args": ["/a"], "exe": "/tmp/app.deb" },
+      "sources": []
+    },
+    {
+      "input": { "args": ["/quiet", "/norestart"], "file": "/tmp/app.deb", "kind": "inno" },
+      "name": "inno \"/tmp/app.deb\" args=[\"/quiet\",\"/norestart\"]",
+      "output": { "args": ["/quiet", "/norestart"], "exe": "/tmp/app.deb" },
+      "sources": []
+    },
+    {
+      "input": { "args": ["-i"], "file": "/tmp/app.deb", "kind": "inno" },
+      "name": "inno \"/tmp/app.deb\" args=[\"-i\"]",
+      "output": { "args": ["-i"], "exe": "/tmp/app.deb" },
+      "sources": []
+    },
+    {
+      "input": { "args": "not-an-array", "file": "/tmp/app.deb", "kind": "inno" },
+      "name": "inno \"/tmp/app.deb\" args=\"not-an-array\"",
+      "output": { "args": ["/VERYSILENT", "/SUPPRESSMSGBOXES", "/NORESTART"], "exe": "/tmp/app.deb" },
+      "sources": []
+    },
+    {
+      "input": {
+        "args": {},
+        "file": "/tmp/app.deb",
+        "kind": "inno"
+      },
+      "name": "inno \"/tmp/app.deb\" args={}",
+      "output": { "args": ["/VERYSILENT", "/SUPPRESSMSGBOXES", "/NORESTART"], "exe": "/tmp/app.deb" },
+      "sources": []
+    },
+    {
+      "input": { "args": [""], "file": "/tmp/app.deb", "kind": "inno" },
+      "name": "inno \"/tmp/app.deb\" args=[\"\"]",
+      "output": { "args": [""], "exe": "/tmp/app.deb" },
+      "sources": []
+    },
+    {
+      "input": { "file": "/tmp/app.rpm", "kind": "inno" },
+      "name": "inno \"/tmp/app.rpm\"",
+      "output": { "args": ["/VERYSILENT", "/SUPPRESSMSGBOXES", "/NORESTART"], "exe": "/tmp/app.rpm" },
+      "sources": []
+    },
+    {
+      "input": { "args": null, "file": "/tmp/app.rpm", "kind": "inno" },
+      "name": "inno \"/tmp/app.rpm\" args=null",
+      "output": { "args": ["/VERYSILENT", "/SUPPRESSMSGBOXES", "/NORESTART"], "exe": "/tmp/app.rpm" },
+      "sources": []
+    },
+    {
+      "input": { "args": [], "file": "/tmp/app.rpm", "kind": "inno" },
+      "name": "inno \"/tmp/app.rpm\" args=[]",
+      "output": { "args": ["/VERYSILENT", "/SUPPRESSMSGBOXES", "/NORESTART"], "exe": "/tmp/app.rpm" },
+      "sources": []
+    },
+    {
+      "input": { "args": ["/a"], "file": "/tmp/app.rpm", "kind": "inno" },
+      "name": "inno \"/tmp/app.rpm\" args=[\"/a\"]",
+      "output": { "args": ["/a"], "exe": "/tmp/app.rpm" },
+      "sources": []
+    },
+    {
+      "input": { "args": ["/quiet", "/norestart"], "file": "/tmp/app.rpm", "kind": "inno" },
+      "name": "inno \"/tmp/app.rpm\" args=[\"/quiet\",\"/norestart\"]",
+      "output": { "args": ["/quiet", "/norestart"], "exe": "/tmp/app.rpm" },
+      "sources": []
+    },
+    {
+      "input": { "args": ["-i"], "file": "/tmp/app.rpm", "kind": "inno" },
+      "name": "inno \"/tmp/app.rpm\" args=[\"-i\"]",
+      "output": { "args": ["-i"], "exe": "/tmp/app.rpm" },
+      "sources": []
+    },
+    {
+      "input": { "args": "not-an-array", "file": "/tmp/app.rpm", "kind": "inno" },
+      "name": "inno \"/tmp/app.rpm\" args=\"not-an-array\"",
+      "output": { "args": ["/VERYSILENT", "/SUPPRESSMSGBOXES", "/NORESTART"], "exe": "/tmp/app.rpm" },
+      "sources": []
+    },
+    {
+      "input": {
+        "args": {},
+        "file": "/tmp/app.rpm",
+        "kind": "inno"
+      },
+      "name": "inno \"/tmp/app.rpm\" args={}",
+      "output": { "args": ["/VERYSILENT", "/SUPPRESSMSGBOXES", "/NORESTART"], "exe": "/tmp/app.rpm" },
+      "sources": []
+    },
+    {
+      "input": { "args": [""], "file": "/tmp/app.rpm", "kind": "inno" },
+      "name": "inno \"/tmp/app.rpm\" args=[\"\"]",
+      "output": { "args": [""], "exe": "/tmp/app.rpm" },
+      "sources": []
+    },
+    {
+      "input": { "file": "C:\\Users\\example\\Downloads\\Setup 1.0.exe", "kind": "inno" },
+      "name": "inno \"C:\\\\Users\\\\example\\\\Downloads\\\\Setup 1.0.exe\"",
+      "output": {
+        "args": ["/VERYSILENT", "/SUPPRESSMSGBOXES", "/NORESTART"],
+        "exe": "C:\\Users\\example\\Downloads\\Setup 1.0.exe"
+      },
+      "sources": []
+    },
+    {
+      "input": { "args": null, "file": "C:\\Users\\example\\Downloads\\Setup 1.0.exe", "kind": "inno" },
+      "name": "inno \"C:\\\\Users\\\\example\\\\Downloads\\\\Setup 1.0.exe\" args=null",
+      "output": {
+        "args": ["/VERYSILENT", "/SUPPRESSMSGBOXES", "/NORESTART"],
+        "exe": "C:\\Users\\example\\Downloads\\Setup 1.0.exe"
+      },
+      "sources": []
+    },
+    {
+      "input": { "args": [], "file": "C:\\Users\\example\\Downloads\\Setup 1.0.exe", "kind": "inno" },
+      "name": "inno \"C:\\\\Users\\\\example\\\\Downloads\\\\Setup 1.0.exe\" args=[]",
+      "output": {
+        "args": ["/VERYSILENT", "/SUPPRESSMSGBOXES", "/NORESTART"],
+        "exe": "C:\\Users\\example\\Downloads\\Setup 1.0.exe"
+      },
+      "sources": []
+    },
+    {
+      "input": { "args": ["/a"], "file": "C:\\Users\\example\\Downloads\\Setup 1.0.exe", "kind": "inno" },
+      "name": "inno \"C:\\\\Users\\\\example\\\\Downloads\\\\Setup 1.0.exe\" args=[\"/a\"]",
+      "output": { "args": ["/a"], "exe": "C:\\Users\\example\\Downloads\\Setup 1.0.exe" },
+      "sources": []
+    },
+    {
+      "input": {
+        "args": ["/quiet", "/norestart"],
+        "file": "C:\\Users\\example\\Downloads\\Setup 1.0.exe",
+        "kind": "inno"
+      },
+      "name": "inno \"C:\\\\Users\\\\example\\\\Downloads\\\\Setup 1.0.exe\" args=[\"/quiet\",\"/norestart\"]",
+      "output": { "args": ["/quiet", "/norestart"], "exe": "C:\\Users\\example\\Downloads\\Setup 1.0.exe" },
+      "sources": []
+    },
+    {
+      "input": { "args": ["-i"], "file": "C:\\Users\\example\\Downloads\\Setup 1.0.exe", "kind": "inno" },
+      "name": "inno \"C:\\\\Users\\\\example\\\\Downloads\\\\Setup 1.0.exe\" args=[\"-i\"]",
+      "output": { "args": ["-i"], "exe": "C:\\Users\\example\\Downloads\\Setup 1.0.exe" },
+      "sources": []
+    },
+    {
+      "input": { "args": "not-an-array", "file": "C:\\Users\\example\\Downloads\\Setup 1.0.exe", "kind": "inno" },
+      "name": "inno \"C:\\\\Users\\\\example\\\\Downloads\\\\Setup 1.0.exe\" args=\"not-an-array\"",
+      "output": {
+        "args": ["/VERYSILENT", "/SUPPRESSMSGBOXES", "/NORESTART"],
+        "exe": "C:\\Users\\example\\Downloads\\Setup 1.0.exe"
+      },
+      "sources": []
+    },
+    {
+      "input": {
+        "args": {},
+        "file": "C:\\Users\\example\\Downloads\\Setup 1.0.exe",
+        "kind": "inno"
+      },
+      "name": "inno \"C:\\\\Users\\\\example\\\\Downloads\\\\Setup 1.0.exe\" args={}",
+      "output": {
+        "args": ["/VERYSILENT", "/SUPPRESSMSGBOXES", "/NORESTART"],
+        "exe": "C:\\Users\\example\\Downloads\\Setup 1.0.exe"
+      },
+      "sources": []
+    },
+    {
+      "input": { "args": [""], "file": "C:\\Users\\example\\Downloads\\Setup 1.0.exe", "kind": "inno" },
+      "name": "inno \"C:\\\\Users\\\\example\\\\Downloads\\\\Setup 1.0.exe\" args=[\"\"]",
+      "output": { "args": [""], "exe": "C:\\Users\\example\\Downloads\\Setup 1.0.exe" },
+      "sources": []
+    },
+    {
+      "input": { "file": "path with space.msi", "kind": "inno" },
+      "name": "inno \"path with space.msi\"",
+      "output": { "args": ["/VERYSILENT", "/SUPPRESSMSGBOXES", "/NORESTART"], "exe": "path with space.msi" },
+      "sources": []
+    },
+    {
+      "input": { "args": null, "file": "path with space.msi", "kind": "inno" },
+      "name": "inno \"path with space.msi\" args=null",
+      "output": { "args": ["/VERYSILENT", "/SUPPRESSMSGBOXES", "/NORESTART"], "exe": "path with space.msi" },
+      "sources": []
+    },
+    {
+      "input": { "args": [], "file": "path with space.msi", "kind": "inno" },
+      "name": "inno \"path with space.msi\" args=[]",
+      "output": { "args": ["/VERYSILENT", "/SUPPRESSMSGBOXES", "/NORESTART"], "exe": "path with space.msi" },
+      "sources": []
+    },
+    {
+      "input": { "args": ["/a"], "file": "path with space.msi", "kind": "inno" },
+      "name": "inno \"path with space.msi\" args=[\"/a\"]",
+      "output": { "args": ["/a"], "exe": "path with space.msi" },
+      "sources": []
+    },
+    {
+      "input": { "args": ["/quiet", "/norestart"], "file": "path with space.msi", "kind": "inno" },
+      "name": "inno \"path with space.msi\" args=[\"/quiet\",\"/norestart\"]",
+      "output": { "args": ["/quiet", "/norestart"], "exe": "path with space.msi" },
+      "sources": []
+    },
+    {
+      "input": { "args": ["-i"], "file": "path with space.msi", "kind": "inno" },
+      "name": "inno \"path with space.msi\" args=[\"-i\"]",
+      "output": { "args": ["-i"], "exe": "path with space.msi" },
+      "sources": []
+    },
+    {
+      "input": { "args": "not-an-array", "file": "path with space.msi", "kind": "inno" },
+      "name": "inno \"path with space.msi\" args=\"not-an-array\"",
+      "output": { "args": ["/VERYSILENT", "/SUPPRESSMSGBOXES", "/NORESTART"], "exe": "path with space.msi" },
+      "sources": []
+    },
+    {
+      "input": {
+        "args": {},
+        "file": "path with space.msi",
+        "kind": "inno"
+      },
+      "name": "inno \"path with space.msi\" args={}",
+      "output": { "args": ["/VERYSILENT", "/SUPPRESSMSGBOXES", "/NORESTART"], "exe": "path with space.msi" },
+      "sources": []
+    },
+    {
+      "input": { "args": [""], "file": "path with space.msi", "kind": "inno" },
+      "name": "inno \"path with space.msi\" args=[\"\"]",
+      "output": { "args": [""], "exe": "path with space.msi" },
+      "sources": []
+    },
+    {
+      "input": { "file": "S.exe", "kind": "pkg" },
+      "name": "pkg \"S.exe\"",
+      "output": {
+        "args": ["-pkg", "S.exe", "-target", "/"],
+        "exe": "installer"
+      },
+      "sources": []
+    },
+    {
+      "input": { "args": null, "file": "S.exe", "kind": "pkg" },
+      "name": "pkg \"S.exe\" args=null",
+      "output": {
+        "args": ["-pkg", "S.exe", "-target", "/"],
+        "exe": "installer"
+      },
+      "sources": []
+    },
+    {
+      "input": { "args": [], "file": "S.exe", "kind": "pkg" },
+      "name": "pkg \"S.exe\" args=[]",
+      "output": {
+        "args": ["-pkg", "S.exe", "-target", "/"],
+        "exe": "installer"
+      },
+      "sources": []
+    },
+    {
+      "input": { "args": ["/a"], "file": "S.exe", "kind": "pkg" },
+      "name": "pkg \"S.exe\" args=[\"/a\"]",
+      "output": { "args": ["-pkg", "S.exe", "/a"], "exe": "installer" },
+      "sources": []
+    },
+    {
+      "input": { "args": ["/quiet", "/norestart"], "file": "S.exe", "kind": "pkg" },
+      "name": "pkg \"S.exe\" args=[\"/quiet\",\"/norestart\"]",
+      "output": {
+        "args": ["-pkg", "S.exe", "/quiet", "/norestart"],
+        "exe": "installer"
+      },
+      "sources": []
+    },
+    {
+      "input": { "args": ["-i"], "file": "S.exe", "kind": "pkg" },
+      "name": "pkg \"S.exe\" args=[\"-i\"]",
+      "output": { "args": ["-pkg", "S.exe", "-i"], "exe": "installer" },
+      "sources": []
+    },
+    {
+      "input": { "args": "not-an-array", "file": "S.exe", "kind": "pkg" },
+      "name": "pkg \"S.exe\" args=\"not-an-array\"",
+      "output": {
+        "args": ["-pkg", "S.exe", "-target", "/"],
+        "exe": "installer"
+      },
+      "sources": []
+    },
+    {
+      "input": {
+        "args": {},
+        "file": "S.exe",
+        "kind": "pkg"
+      },
+      "name": "pkg \"S.exe\" args={}",
+      "output": {
+        "args": ["-pkg", "S.exe", "-target", "/"],
+        "exe": "installer"
+      },
+      "sources": []
+    },
+    {
+      "input": { "args": [""], "file": "S.exe", "kind": "pkg" },
+      "name": "pkg \"S.exe\" args=[\"\"]",
+      "output": { "args": ["-pkg", "S.exe", ""], "exe": "installer" },
+      "sources": []
+    },
+    {
+      "input": { "file": "P.msi", "kind": "pkg" },
+      "name": "pkg \"P.msi\"",
+      "output": {
+        "args": ["-pkg", "P.msi", "-target", "/"],
+        "exe": "installer"
+      },
+      "sources": []
+    },
+    {
+      "input": { "args": null, "file": "P.msi", "kind": "pkg" },
+      "name": "pkg \"P.msi\" args=null",
+      "output": {
+        "args": ["-pkg", "P.msi", "-target", "/"],
+        "exe": "installer"
+      },
+      "sources": []
+    },
+    {
+      "input": { "args": [], "file": "P.msi", "kind": "pkg" },
+      "name": "pkg \"P.msi\" args=[]",
+      "output": {
+        "args": ["-pkg", "P.msi", "-target", "/"],
+        "exe": "installer"
+      },
+      "sources": []
+    },
+    {
+      "input": { "args": ["/a"], "file": "P.msi", "kind": "pkg" },
+      "name": "pkg \"P.msi\" args=[\"/a\"]",
+      "output": { "args": ["-pkg", "P.msi", "/a"], "exe": "installer" },
+      "sources": []
+    },
+    {
+      "input": { "args": ["/quiet", "/norestart"], "file": "P.msi", "kind": "pkg" },
+      "name": "pkg \"P.msi\" args=[\"/quiet\",\"/norestart\"]",
+      "output": {
+        "args": ["-pkg", "P.msi", "/quiet", "/norestart"],
+        "exe": "installer"
+      },
+      "sources": []
+    },
+    {
+      "input": { "args": ["-i"], "file": "P.msi", "kind": "pkg" },
+      "name": "pkg \"P.msi\" args=[\"-i\"]",
+      "output": { "args": ["-pkg", "P.msi", "-i"], "exe": "installer" },
+      "sources": []
+    },
+    {
+      "input": { "args": "not-an-array", "file": "P.msi", "kind": "pkg" },
+      "name": "pkg \"P.msi\" args=\"not-an-array\"",
+      "output": {
+        "args": ["-pkg", "P.msi", "-target", "/"],
+        "exe": "installer"
+      },
+      "sources": []
+    },
+    {
+      "input": {
+        "args": {},
+        "file": "P.msi",
+        "kind": "pkg"
+      },
+      "name": "pkg \"P.msi\" args={}",
+      "output": {
+        "args": ["-pkg", "P.msi", "-target", "/"],
+        "exe": "installer"
+      },
+      "sources": []
+    },
+    {
+      "input": { "args": [""], "file": "P.msi", "kind": "pkg" },
+      "name": "pkg \"P.msi\" args=[\"\"]",
+      "output": { "args": ["-pkg", "P.msi", ""], "exe": "installer" },
+      "sources": []
+    },
+    {
+      "input": { "args": null, "file": "/tmp/App.pkg", "kind": "pkg" },
+      "name": "pkg \"/tmp/App.pkg\" args=null",
+      "output": {
+        "args": ["-pkg", "/tmp/App.pkg", "-target", "/"],
+        "exe": "installer"
+      },
+      "sources": []
+    },
+    {
+      "input": { "args": [], "file": "/tmp/App.pkg", "kind": "pkg" },
+      "name": "pkg \"/tmp/App.pkg\" args=[]",
+      "output": {
+        "args": ["-pkg", "/tmp/App.pkg", "-target", "/"],
+        "exe": "installer"
+      },
+      "sources": []
+    },
+    {
+      "input": { "args": ["/a"], "file": "/tmp/App.pkg", "kind": "pkg" },
+      "name": "pkg \"/tmp/App.pkg\" args=[\"/a\"]",
+      "output": { "args": ["-pkg", "/tmp/App.pkg", "/a"], "exe": "installer" },
+      "sources": []
+    },
+    {
+      "input": { "args": ["/quiet", "/norestart"], "file": "/tmp/App.pkg", "kind": "pkg" },
+      "name": "pkg \"/tmp/App.pkg\" args=[\"/quiet\",\"/norestart\"]",
+      "output": {
+        "args": ["-pkg", "/tmp/App.pkg", "/quiet", "/norestart"],
+        "exe": "installer"
+      },
+      "sources": []
+    },
+    {
+      "input": { "args": ["-i"], "file": "/tmp/App.pkg", "kind": "pkg" },
+      "name": "pkg \"/tmp/App.pkg\" args=[\"-i\"]",
+      "output": { "args": ["-pkg", "/tmp/App.pkg", "-i"], "exe": "installer" },
+      "sources": []
+    },
+    {
+      "input": { "args": "not-an-array", "file": "/tmp/App.pkg", "kind": "pkg" },
+      "name": "pkg \"/tmp/App.pkg\" args=\"not-an-array\"",
+      "output": {
+        "args": ["-pkg", "/tmp/App.pkg", "-target", "/"],
+        "exe": "installer"
+      },
+      "sources": []
+    },
+    {
+      "input": {
+        "args": {},
+        "file": "/tmp/App.pkg",
+        "kind": "pkg"
+      },
+      "name": "pkg \"/tmp/App.pkg\" args={}",
+      "output": {
+        "args": ["-pkg", "/tmp/App.pkg", "-target", "/"],
+        "exe": "installer"
+      },
+      "sources": []
+    },
+    {
+      "input": { "args": [""], "file": "/tmp/App.pkg", "kind": "pkg" },
+      "name": "pkg \"/tmp/App.pkg\" args=[\"\"]",
+      "output": { "args": ["-pkg", "/tmp/App.pkg", ""], "exe": "installer" },
+      "sources": []
+    },
+    {
+      "input": { "file": "/tmp/app.deb", "kind": "pkg" },
+      "name": "pkg \"/tmp/app.deb\"",
+      "output": {
+        "args": ["-pkg", "/tmp/app.deb", "-target", "/"],
+        "exe": "installer"
+      },
+      "sources": []
+    },
+    {
+      "input": { "args": null, "file": "/tmp/app.deb", "kind": "pkg" },
+      "name": "pkg \"/tmp/app.deb\" args=null",
+      "output": {
+        "args": ["-pkg", "/tmp/app.deb", "-target", "/"],
+        "exe": "installer"
+      },
+      "sources": []
+    },
+    {
+      "input": { "args": [], "file": "/tmp/app.deb", "kind": "pkg" },
+      "name": "pkg \"/tmp/app.deb\" args=[]",
+      "output": {
+        "args": ["-pkg", "/tmp/app.deb", "-target", "/"],
+        "exe": "installer"
+      },
+      "sources": []
+    },
+    {
+      "input": { "args": ["/a"], "file": "/tmp/app.deb", "kind": "pkg" },
+      "name": "pkg \"/tmp/app.deb\" args=[\"/a\"]",
+      "output": { "args": ["-pkg", "/tmp/app.deb", "/a"], "exe": "installer" },
+      "sources": []
+    },
+    {
+      "input": { "args": ["/quiet", "/norestart"], "file": "/tmp/app.deb", "kind": "pkg" },
+      "name": "pkg \"/tmp/app.deb\" args=[\"/quiet\",\"/norestart\"]",
+      "output": {
+        "args": ["-pkg", "/tmp/app.deb", "/quiet", "/norestart"],
+        "exe": "installer"
+      },
+      "sources": []
+    },
+    {
+      "input": { "args": ["-i"], "file": "/tmp/app.deb", "kind": "pkg" },
+      "name": "pkg \"/tmp/app.deb\" args=[\"-i\"]",
+      "output": { "args": ["-pkg", "/tmp/app.deb", "-i"], "exe": "installer" },
+      "sources": []
+    },
+    {
+      "input": { "args": "not-an-array", "file": "/tmp/app.deb", "kind": "pkg" },
+      "name": "pkg \"/tmp/app.deb\" args=\"not-an-array\"",
+      "output": {
+        "args": ["-pkg", "/tmp/app.deb", "-target", "/"],
+        "exe": "installer"
+      },
+      "sources": []
+    },
+    {
+      "input": {
+        "args": {},
+        "file": "/tmp/app.deb",
+        "kind": "pkg"
+      },
+      "name": "pkg \"/tmp/app.deb\" args={}",
+      "output": {
+        "args": ["-pkg", "/tmp/app.deb", "-target", "/"],
+        "exe": "installer"
+      },
+      "sources": []
+    },
+    {
+      "input": { "args": [""], "file": "/tmp/app.deb", "kind": "pkg" },
+      "name": "pkg \"/tmp/app.deb\" args=[\"\"]",
+      "output": { "args": ["-pkg", "/tmp/app.deb", ""], "exe": "installer" },
+      "sources": []
+    },
+    {
+      "input": { "file": "/tmp/app.rpm", "kind": "pkg" },
+      "name": "pkg \"/tmp/app.rpm\"",
+      "output": {
+        "args": ["-pkg", "/tmp/app.rpm", "-target", "/"],
+        "exe": "installer"
+      },
+      "sources": []
+    },
+    {
+      "input": { "args": null, "file": "/tmp/app.rpm", "kind": "pkg" },
+      "name": "pkg \"/tmp/app.rpm\" args=null",
+      "output": {
+        "args": ["-pkg", "/tmp/app.rpm", "-target", "/"],
+        "exe": "installer"
+      },
+      "sources": []
+    },
+    {
+      "input": { "args": [], "file": "/tmp/app.rpm", "kind": "pkg" },
+      "name": "pkg \"/tmp/app.rpm\" args=[]",
+      "output": {
+        "args": ["-pkg", "/tmp/app.rpm", "-target", "/"],
+        "exe": "installer"
+      },
+      "sources": []
+    },
+    {
+      "input": { "args": ["/a"], "file": "/tmp/app.rpm", "kind": "pkg" },
+      "name": "pkg \"/tmp/app.rpm\" args=[\"/a\"]",
+      "output": { "args": ["-pkg", "/tmp/app.rpm", "/a"], "exe": "installer" },
+      "sources": []
+    },
+    {
+      "input": { "args": ["/quiet", "/norestart"], "file": "/tmp/app.rpm", "kind": "pkg" },
+      "name": "pkg \"/tmp/app.rpm\" args=[\"/quiet\",\"/norestart\"]",
+      "output": {
+        "args": ["-pkg", "/tmp/app.rpm", "/quiet", "/norestart"],
+        "exe": "installer"
+      },
+      "sources": []
+    },
+    {
+      "input": { "args": ["-i"], "file": "/tmp/app.rpm", "kind": "pkg" },
+      "name": "pkg \"/tmp/app.rpm\" args=[\"-i\"]",
+      "output": { "args": ["-pkg", "/tmp/app.rpm", "-i"], "exe": "installer" },
+      "sources": []
+    },
+    {
+      "input": { "args": "not-an-array", "file": "/tmp/app.rpm", "kind": "pkg" },
+      "name": "pkg \"/tmp/app.rpm\" args=\"not-an-array\"",
+      "output": {
+        "args": ["-pkg", "/tmp/app.rpm", "-target", "/"],
+        "exe": "installer"
+      },
+      "sources": []
+    },
+    {
+      "input": {
+        "args": {},
+        "file": "/tmp/app.rpm",
+        "kind": "pkg"
+      },
+      "name": "pkg \"/tmp/app.rpm\" args={}",
+      "output": {
+        "args": ["-pkg", "/tmp/app.rpm", "-target", "/"],
+        "exe": "installer"
+      },
+      "sources": []
+    },
+    {
+      "input": { "args": [""], "file": "/tmp/app.rpm", "kind": "pkg" },
+      "name": "pkg \"/tmp/app.rpm\" args=[\"\"]",
+      "output": { "args": ["-pkg", "/tmp/app.rpm", ""], "exe": "installer" },
+      "sources": []
+    },
+    {
+      "input": { "file": "C:\\Users\\example\\Downloads\\Setup 1.0.exe", "kind": "pkg" },
+      "name": "pkg \"C:\\\\Users\\\\example\\\\Downloads\\\\Setup 1.0.exe\"",
+      "output": {
+        "args": ["-pkg", "C:\\Users\\example\\Downloads\\Setup 1.0.exe", "-target", "/"],
+        "exe": "installer"
+      },
+      "sources": []
+    },
+    {
+      "input": { "args": null, "file": "C:\\Users\\example\\Downloads\\Setup 1.0.exe", "kind": "pkg" },
+      "name": "pkg \"C:\\\\Users\\\\example\\\\Downloads\\\\Setup 1.0.exe\" args=null",
+      "output": {
+        "args": ["-pkg", "C:\\Users\\example\\Downloads\\Setup 1.0.exe", "-target", "/"],
+        "exe": "installer"
+      },
+      "sources": []
+    },
+    {
+      "input": { "args": [], "file": "C:\\Users\\example\\Downloads\\Setup 1.0.exe", "kind": "pkg" },
+      "name": "pkg \"C:\\\\Users\\\\example\\\\Downloads\\\\Setup 1.0.exe\" args=[]",
+      "output": {
+        "args": ["-pkg", "C:\\Users\\example\\Downloads\\Setup 1.0.exe", "-target", "/"],
+        "exe": "installer"
+      },
+      "sources": []
+    },
+    {
+      "input": { "args": ["/a"], "file": "C:\\Users\\example\\Downloads\\Setup 1.0.exe", "kind": "pkg" },
+      "name": "pkg \"C:\\\\Users\\\\example\\\\Downloads\\\\Setup 1.0.exe\" args=[\"/a\"]",
+      "output": { "args": ["-pkg", "C:\\Users\\example\\Downloads\\Setup 1.0.exe", "/a"], "exe": "installer" },
+      "sources": []
+    },
+    {
+      "input": {
+        "args": ["/quiet", "/norestart"],
+        "file": "C:\\Users\\example\\Downloads\\Setup 1.0.exe",
+        "kind": "pkg"
+      },
+      "name": "pkg \"C:\\\\Users\\\\example\\\\Downloads\\\\Setup 1.0.exe\" args=[\"/quiet\",\"/norestart\"]",
+      "output": {
+        "args": ["-pkg", "C:\\Users\\example\\Downloads\\Setup 1.0.exe", "/quiet", "/norestart"],
+        "exe": "installer"
+      },
+      "sources": []
+    },
+    {
+      "input": { "args": ["-i"], "file": "C:\\Users\\example\\Downloads\\Setup 1.0.exe", "kind": "pkg" },
+      "name": "pkg \"C:\\\\Users\\\\example\\\\Downloads\\\\Setup 1.0.exe\" args=[\"-i\"]",
+      "output": { "args": ["-pkg", "C:\\Users\\example\\Downloads\\Setup 1.0.exe", "-i"], "exe": "installer" },
+      "sources": []
+    },
+    {
+      "input": { "args": "not-an-array", "file": "C:\\Users\\example\\Downloads\\Setup 1.0.exe", "kind": "pkg" },
+      "name": "pkg \"C:\\\\Users\\\\example\\\\Downloads\\\\Setup 1.0.exe\" args=\"not-an-array\"",
+      "output": {
+        "args": ["-pkg", "C:\\Users\\example\\Downloads\\Setup 1.0.exe", "-target", "/"],
+        "exe": "installer"
+      },
+      "sources": []
+    },
+    {
+      "input": {
+        "args": {},
+        "file": "C:\\Users\\example\\Downloads\\Setup 1.0.exe",
+        "kind": "pkg"
+      },
+      "name": "pkg \"C:\\\\Users\\\\example\\\\Downloads\\\\Setup 1.0.exe\" args={}",
+      "output": {
+        "args": ["-pkg", "C:\\Users\\example\\Downloads\\Setup 1.0.exe", "-target", "/"],
+        "exe": "installer"
+      },
+      "sources": []
+    },
+    {
+      "input": { "args": [""], "file": "C:\\Users\\example\\Downloads\\Setup 1.0.exe", "kind": "pkg" },
+      "name": "pkg \"C:\\\\Users\\\\example\\\\Downloads\\\\Setup 1.0.exe\" args=[\"\"]",
+      "output": { "args": ["-pkg", "C:\\Users\\example\\Downloads\\Setup 1.0.exe", ""], "exe": "installer" },
+      "sources": []
+    },
+    {
+      "input": { "file": "path with space.msi", "kind": "pkg" },
+      "name": "pkg \"path with space.msi\"",
+      "output": {
+        "args": ["-pkg", "path with space.msi", "-target", "/"],
+        "exe": "installer"
+      },
+      "sources": []
+    },
+    {
+      "input": { "args": null, "file": "path with space.msi", "kind": "pkg" },
+      "name": "pkg \"path with space.msi\" args=null",
+      "output": {
+        "args": ["-pkg", "path with space.msi", "-target", "/"],
+        "exe": "installer"
+      },
+      "sources": []
+    },
+    {
+      "input": { "args": [], "file": "path with space.msi", "kind": "pkg" },
+      "name": "pkg \"path with space.msi\" args=[]",
+      "output": {
+        "args": ["-pkg", "path with space.msi", "-target", "/"],
+        "exe": "installer"
+      },
+      "sources": []
+    },
+    {
+      "input": { "args": ["/a"], "file": "path with space.msi", "kind": "pkg" },
+      "name": "pkg \"path with space.msi\" args=[\"/a\"]",
+      "output": { "args": ["-pkg", "path with space.msi", "/a"], "exe": "installer" },
+      "sources": []
+    },
+    {
+      "input": { "args": ["/quiet", "/norestart"], "file": "path with space.msi", "kind": "pkg" },
+      "name": "pkg \"path with space.msi\" args=[\"/quiet\",\"/norestart\"]",
+      "output": {
+        "args": ["-pkg", "path with space.msi", "/quiet", "/norestart"],
+        "exe": "installer"
+      },
+      "sources": []
+    },
+    {
+      "input": { "args": ["-i"], "file": "path with space.msi", "kind": "pkg" },
+      "name": "pkg \"path with space.msi\" args=[\"-i\"]",
+      "output": { "args": ["-pkg", "path with space.msi", "-i"], "exe": "installer" },
+      "sources": []
+    },
+    {
+      "input": { "args": "not-an-array", "file": "path with space.msi", "kind": "pkg" },
+      "name": "pkg \"path with space.msi\" args=\"not-an-array\"",
+      "output": {
+        "args": ["-pkg", "path with space.msi", "-target", "/"],
+        "exe": "installer"
+      },
+      "sources": []
+    },
+    {
+      "input": {
+        "args": {},
+        "file": "path with space.msi",
+        "kind": "pkg"
+      },
+      "name": "pkg \"path with space.msi\" args={}",
+      "output": {
+        "args": ["-pkg", "path with space.msi", "-target", "/"],
+        "exe": "installer"
+      },
+      "sources": []
+    },
+    {
+      "input": { "args": [""], "file": "path with space.msi", "kind": "pkg" },
+      "name": "pkg \"path with space.msi\" args=[\"\"]",
+      "output": { "args": ["-pkg", "path with space.msi", ""], "exe": "installer" },
+      "sources": []
+    },
+    {
+      "input": { "file": "S.exe", "kind": "deb" },
+      "name": "deb \"S.exe\"",
+      "output": { "args": ["-i", "S.exe"], "exe": "dpkg" },
+      "sources": []
+    },
+    {
+      "input": { "args": null, "file": "S.exe", "kind": "deb" },
+      "name": "deb \"S.exe\" args=null",
+      "output": { "args": ["-i", "S.exe"], "exe": "dpkg" },
+      "sources": []
+    },
+    {
+      "input": { "args": [], "file": "S.exe", "kind": "deb" },
+      "name": "deb \"S.exe\" args=[]",
+      "output": { "args": ["-i", "S.exe"], "exe": "dpkg" },
+      "sources": []
+    },
+    {
+      "input": { "args": ["/a"], "file": "S.exe", "kind": "deb" },
+      "name": "deb \"S.exe\" args=[\"/a\"]",
+      "output": { "args": ["/a", "S.exe"], "exe": "dpkg" },
+      "sources": []
+    },
+    {
+      "input": { "args": ["/quiet", "/norestart"], "file": "S.exe", "kind": "deb" },
+      "name": "deb \"S.exe\" args=[\"/quiet\",\"/norestart\"]",
+      "output": { "args": ["/quiet", "/norestart", "S.exe"], "exe": "dpkg" },
+      "sources": []
+    },
+    {
+      "input": { "args": ["-i"], "file": "S.exe", "kind": "deb" },
+      "name": "deb \"S.exe\" args=[\"-i\"]",
+      "output": { "args": ["-i", "S.exe"], "exe": "dpkg" },
+      "sources": []
+    },
+    {
+      "input": { "args": "not-an-array", "file": "S.exe", "kind": "deb" },
+      "name": "deb \"S.exe\" args=\"not-an-array\"",
+      "output": { "args": ["-i", "S.exe"], "exe": "dpkg" },
+      "sources": []
+    },
+    {
+      "input": {
+        "args": {},
+        "file": "S.exe",
+        "kind": "deb"
+      },
+      "name": "deb \"S.exe\" args={}",
+      "output": { "args": ["-i", "S.exe"], "exe": "dpkg" },
+      "sources": []
+    },
+    {
+      "input": { "args": [""], "file": "S.exe", "kind": "deb" },
+      "name": "deb \"S.exe\" args=[\"\"]",
+      "output": { "args": ["", "S.exe"], "exe": "dpkg" },
+      "sources": []
+    },
+    {
+      "input": { "file": "P.msi", "kind": "deb" },
+      "name": "deb \"P.msi\"",
+      "output": { "args": ["-i", "P.msi"], "exe": "dpkg" },
+      "sources": []
+    },
+    {
+      "input": { "args": null, "file": "P.msi", "kind": "deb" },
+      "name": "deb \"P.msi\" args=null",
+      "output": { "args": ["-i", "P.msi"], "exe": "dpkg" },
+      "sources": []
+    },
+    {
+      "input": { "args": [], "file": "P.msi", "kind": "deb" },
+      "name": "deb \"P.msi\" args=[]",
+      "output": { "args": ["-i", "P.msi"], "exe": "dpkg" },
+      "sources": []
+    },
+    {
+      "input": { "args": ["/a"], "file": "P.msi", "kind": "deb" },
+      "name": "deb \"P.msi\" args=[\"/a\"]",
+      "output": { "args": ["/a", "P.msi"], "exe": "dpkg" },
+      "sources": []
+    },
+    {
+      "input": { "args": ["/quiet", "/norestart"], "file": "P.msi", "kind": "deb" },
+      "name": "deb \"P.msi\" args=[\"/quiet\",\"/norestart\"]",
+      "output": { "args": ["/quiet", "/norestart", "P.msi"], "exe": "dpkg" },
+      "sources": []
+    },
+    {
+      "input": { "args": ["-i"], "file": "P.msi", "kind": "deb" },
+      "name": "deb \"P.msi\" args=[\"-i\"]",
+      "output": { "args": ["-i", "P.msi"], "exe": "dpkg" },
+      "sources": []
+    },
+    {
+      "input": { "args": "not-an-array", "file": "P.msi", "kind": "deb" },
+      "name": "deb \"P.msi\" args=\"not-an-array\"",
+      "output": { "args": ["-i", "P.msi"], "exe": "dpkg" },
+      "sources": []
+    },
+    {
+      "input": {
+        "args": {},
+        "file": "P.msi",
+        "kind": "deb"
+      },
+      "name": "deb \"P.msi\" args={}",
+      "output": { "args": ["-i", "P.msi"], "exe": "dpkg" },
+      "sources": []
+    },
+    {
+      "input": { "args": [""], "file": "P.msi", "kind": "deb" },
+      "name": "deb \"P.msi\" args=[\"\"]",
+      "output": { "args": ["", "P.msi"], "exe": "dpkg" },
+      "sources": []
+    },
+    {
+      "input": { "file": "/tmp/App.pkg", "kind": "deb" },
+      "name": "deb \"/tmp/App.pkg\"",
+      "output": { "args": ["-i", "/tmp/App.pkg"], "exe": "dpkg" },
+      "sources": []
+    },
+    {
+      "input": { "args": null, "file": "/tmp/App.pkg", "kind": "deb" },
+      "name": "deb \"/tmp/App.pkg\" args=null",
+      "output": { "args": ["-i", "/tmp/App.pkg"], "exe": "dpkg" },
+      "sources": []
+    },
+    {
+      "input": { "args": [], "file": "/tmp/App.pkg", "kind": "deb" },
+      "name": "deb \"/tmp/App.pkg\" args=[]",
+      "output": { "args": ["-i", "/tmp/App.pkg"], "exe": "dpkg" },
+      "sources": []
+    },
+    {
+      "input": { "args": ["/a"], "file": "/tmp/App.pkg", "kind": "deb" },
+      "name": "deb \"/tmp/App.pkg\" args=[\"/a\"]",
+      "output": { "args": ["/a", "/tmp/App.pkg"], "exe": "dpkg" },
+      "sources": []
+    },
+    {
+      "input": { "args": ["/quiet", "/norestart"], "file": "/tmp/App.pkg", "kind": "deb" },
+      "name": "deb \"/tmp/App.pkg\" args=[\"/quiet\",\"/norestart\"]",
+      "output": { "args": ["/quiet", "/norestart", "/tmp/App.pkg"], "exe": "dpkg" },
+      "sources": []
+    },
+    {
+      "input": { "args": ["-i"], "file": "/tmp/App.pkg", "kind": "deb" },
+      "name": "deb \"/tmp/App.pkg\" args=[\"-i\"]",
+      "output": { "args": ["-i", "/tmp/App.pkg"], "exe": "dpkg" },
+      "sources": []
+    },
+    {
+      "input": { "args": "not-an-array", "file": "/tmp/App.pkg", "kind": "deb" },
+      "name": "deb \"/tmp/App.pkg\" args=\"not-an-array\"",
+      "output": { "args": ["-i", "/tmp/App.pkg"], "exe": "dpkg" },
+      "sources": []
+    },
+    {
+      "input": {
+        "args": {},
+        "file": "/tmp/App.pkg",
+        "kind": "deb"
+      },
+      "name": "deb \"/tmp/App.pkg\" args={}",
+      "output": { "args": ["-i", "/tmp/App.pkg"], "exe": "dpkg" },
+      "sources": []
+    },
+    {
+      "input": { "args": [""], "file": "/tmp/App.pkg", "kind": "deb" },
+      "name": "deb \"/tmp/App.pkg\" args=[\"\"]",
+      "output": { "args": ["", "/tmp/App.pkg"], "exe": "dpkg" },
+      "sources": []
+    },
+    {
+      "input": { "args": null, "file": "/tmp/app.deb", "kind": "deb" },
+      "name": "deb \"/tmp/app.deb\" args=null",
+      "output": { "args": ["-i", "/tmp/app.deb"], "exe": "dpkg" },
+      "sources": []
+    },
+    {
+      "input": { "args": [], "file": "/tmp/app.deb", "kind": "deb" },
+      "name": "deb \"/tmp/app.deb\" args=[]",
+      "output": { "args": ["-i", "/tmp/app.deb"], "exe": "dpkg" },
+      "sources": []
+    },
+    {
+      "input": { "args": ["/a"], "file": "/tmp/app.deb", "kind": "deb" },
+      "name": "deb \"/tmp/app.deb\" args=[\"/a\"]",
+      "output": { "args": ["/a", "/tmp/app.deb"], "exe": "dpkg" },
+      "sources": []
+    },
+    {
+      "input": { "args": ["/quiet", "/norestart"], "file": "/tmp/app.deb", "kind": "deb" },
+      "name": "deb \"/tmp/app.deb\" args=[\"/quiet\",\"/norestart\"]",
+      "output": { "args": ["/quiet", "/norestart", "/tmp/app.deb"], "exe": "dpkg" },
+      "sources": []
+    },
+    {
+      "input": { "args": ["-i"], "file": "/tmp/app.deb", "kind": "deb" },
+      "name": "deb \"/tmp/app.deb\" args=[\"-i\"]",
+      "output": { "args": ["-i", "/tmp/app.deb"], "exe": "dpkg" },
+      "sources": []
+    },
+    {
+      "input": { "args": "not-an-array", "file": "/tmp/app.deb", "kind": "deb" },
+      "name": "deb \"/tmp/app.deb\" args=\"not-an-array\"",
+      "output": { "args": ["-i", "/tmp/app.deb"], "exe": "dpkg" },
+      "sources": []
+    },
+    {
+      "input": {
+        "args": {},
+        "file": "/tmp/app.deb",
+        "kind": "deb"
+      },
+      "name": "deb \"/tmp/app.deb\" args={}",
+      "output": { "args": ["-i", "/tmp/app.deb"], "exe": "dpkg" },
+      "sources": []
+    },
+    {
+      "input": { "args": [""], "file": "/tmp/app.deb", "kind": "deb" },
+      "name": "deb \"/tmp/app.deb\" args=[\"\"]",
+      "output": { "args": ["", "/tmp/app.deb"], "exe": "dpkg" },
+      "sources": []
+    },
+    {
+      "input": { "file": "/tmp/app.rpm", "kind": "deb" },
+      "name": "deb \"/tmp/app.rpm\"",
+      "output": { "args": ["-i", "/tmp/app.rpm"], "exe": "dpkg" },
+      "sources": []
+    },
+    {
+      "input": { "args": null, "file": "/tmp/app.rpm", "kind": "deb" },
+      "name": "deb \"/tmp/app.rpm\" args=null",
+      "output": { "args": ["-i", "/tmp/app.rpm"], "exe": "dpkg" },
+      "sources": []
+    },
+    {
+      "input": { "args": [], "file": "/tmp/app.rpm", "kind": "deb" },
+      "name": "deb \"/tmp/app.rpm\" args=[]",
+      "output": { "args": ["-i", "/tmp/app.rpm"], "exe": "dpkg" },
+      "sources": []
+    },
+    {
+      "input": { "args": ["/a"], "file": "/tmp/app.rpm", "kind": "deb" },
+      "name": "deb \"/tmp/app.rpm\" args=[\"/a\"]",
+      "output": { "args": ["/a", "/tmp/app.rpm"], "exe": "dpkg" },
+      "sources": []
+    },
+    {
+      "input": { "args": ["/quiet", "/norestart"], "file": "/tmp/app.rpm", "kind": "deb" },
+      "name": "deb \"/tmp/app.rpm\" args=[\"/quiet\",\"/norestart\"]",
+      "output": { "args": ["/quiet", "/norestart", "/tmp/app.rpm"], "exe": "dpkg" },
+      "sources": []
+    },
+    {
+      "input": { "args": ["-i"], "file": "/tmp/app.rpm", "kind": "deb" },
+      "name": "deb \"/tmp/app.rpm\" args=[\"-i\"]",
+      "output": { "args": ["-i", "/tmp/app.rpm"], "exe": "dpkg" },
+      "sources": []
+    },
+    {
+      "input": { "args": "not-an-array", "file": "/tmp/app.rpm", "kind": "deb" },
+      "name": "deb \"/tmp/app.rpm\" args=\"not-an-array\"",
+      "output": { "args": ["-i", "/tmp/app.rpm"], "exe": "dpkg" },
+      "sources": []
+    },
+    {
+      "input": {
+        "args": {},
+        "file": "/tmp/app.rpm",
+        "kind": "deb"
+      },
+      "name": "deb \"/tmp/app.rpm\" args={}",
+      "output": { "args": ["-i", "/tmp/app.rpm"], "exe": "dpkg" },
+      "sources": []
+    },
+    {
+      "input": { "args": [""], "file": "/tmp/app.rpm", "kind": "deb" },
+      "name": "deb \"/tmp/app.rpm\" args=[\"\"]",
+      "output": { "args": ["", "/tmp/app.rpm"], "exe": "dpkg" },
+      "sources": []
+    },
+    {
+      "input": { "file": "C:\\Users\\example\\Downloads\\Setup 1.0.exe", "kind": "deb" },
+      "name": "deb \"C:\\\\Users\\\\example\\\\Downloads\\\\Setup 1.0.exe\"",
+      "output": { "args": ["-i", "C:\\Users\\example\\Downloads\\Setup 1.0.exe"], "exe": "dpkg" },
+      "sources": []
+    },
+    {
+      "input": { "args": null, "file": "C:\\Users\\example\\Downloads\\Setup 1.0.exe", "kind": "deb" },
+      "name": "deb \"C:\\\\Users\\\\example\\\\Downloads\\\\Setup 1.0.exe\" args=null",
+      "output": { "args": ["-i", "C:\\Users\\example\\Downloads\\Setup 1.0.exe"], "exe": "dpkg" },
+      "sources": []
+    },
+    {
+      "input": { "args": [], "file": "C:\\Users\\example\\Downloads\\Setup 1.0.exe", "kind": "deb" },
+      "name": "deb \"C:\\\\Users\\\\example\\\\Downloads\\\\Setup 1.0.exe\" args=[]",
+      "output": { "args": ["-i", "C:\\Users\\example\\Downloads\\Setup 1.0.exe"], "exe": "dpkg" },
+      "sources": []
+    },
+    {
+      "input": { "args": ["/a"], "file": "C:\\Users\\example\\Downloads\\Setup 1.0.exe", "kind": "deb" },
+      "name": "deb \"C:\\\\Users\\\\example\\\\Downloads\\\\Setup 1.0.exe\" args=[\"/a\"]",
+      "output": { "args": ["/a", "C:\\Users\\example\\Downloads\\Setup 1.0.exe"], "exe": "dpkg" },
+      "sources": []
+    },
+    {
+      "input": {
+        "args": ["/quiet", "/norestart"],
+        "file": "C:\\Users\\example\\Downloads\\Setup 1.0.exe",
+        "kind": "deb"
+      },
+      "name": "deb \"C:\\\\Users\\\\example\\\\Downloads\\\\Setup 1.0.exe\" args=[\"/quiet\",\"/norestart\"]",
+      "output": { "args": ["/quiet", "/norestart", "C:\\Users\\example\\Downloads\\Setup 1.0.exe"], "exe": "dpkg" },
+      "sources": []
+    },
+    {
+      "input": { "args": ["-i"], "file": "C:\\Users\\example\\Downloads\\Setup 1.0.exe", "kind": "deb" },
+      "name": "deb \"C:\\\\Users\\\\example\\\\Downloads\\\\Setup 1.0.exe\" args=[\"-i\"]",
+      "output": { "args": ["-i", "C:\\Users\\example\\Downloads\\Setup 1.0.exe"], "exe": "dpkg" },
+      "sources": []
+    },
+    {
+      "input": { "args": "not-an-array", "file": "C:\\Users\\example\\Downloads\\Setup 1.0.exe", "kind": "deb" },
+      "name": "deb \"C:\\\\Users\\\\example\\\\Downloads\\\\Setup 1.0.exe\" args=\"not-an-array\"",
+      "output": { "args": ["-i", "C:\\Users\\example\\Downloads\\Setup 1.0.exe"], "exe": "dpkg" },
+      "sources": []
+    },
+    {
+      "input": {
+        "args": {},
+        "file": "C:\\Users\\example\\Downloads\\Setup 1.0.exe",
+        "kind": "deb"
+      },
+      "name": "deb \"C:\\\\Users\\\\example\\\\Downloads\\\\Setup 1.0.exe\" args={}",
+      "output": { "args": ["-i", "C:\\Users\\example\\Downloads\\Setup 1.0.exe"], "exe": "dpkg" },
+      "sources": []
+    },
+    {
+      "input": { "args": [""], "file": "C:\\Users\\example\\Downloads\\Setup 1.0.exe", "kind": "deb" },
+      "name": "deb \"C:\\\\Users\\\\example\\\\Downloads\\\\Setup 1.0.exe\" args=[\"\"]",
+      "output": { "args": ["", "C:\\Users\\example\\Downloads\\Setup 1.0.exe"], "exe": "dpkg" },
+      "sources": []
+    },
+    {
+      "input": { "file": "path with space.msi", "kind": "deb" },
+      "name": "deb \"path with space.msi\"",
+      "output": { "args": ["-i", "path with space.msi"], "exe": "dpkg" },
+      "sources": []
+    },
+    {
+      "input": { "args": null, "file": "path with space.msi", "kind": "deb" },
+      "name": "deb \"path with space.msi\" args=null",
+      "output": { "args": ["-i", "path with space.msi"], "exe": "dpkg" },
+      "sources": []
+    },
+    {
+      "input": { "args": [], "file": "path with space.msi", "kind": "deb" },
+      "name": "deb \"path with space.msi\" args=[]",
+      "output": { "args": ["-i", "path with space.msi"], "exe": "dpkg" },
+      "sources": []
+    },
+    {
+      "input": { "args": ["/a"], "file": "path with space.msi", "kind": "deb" },
+      "name": "deb \"path with space.msi\" args=[\"/a\"]",
+      "output": { "args": ["/a", "path with space.msi"], "exe": "dpkg" },
+      "sources": []
+    },
+    {
+      "input": { "args": ["/quiet", "/norestart"], "file": "path with space.msi", "kind": "deb" },
+      "name": "deb \"path with space.msi\" args=[\"/quiet\",\"/norestart\"]",
+      "output": { "args": ["/quiet", "/norestart", "path with space.msi"], "exe": "dpkg" },
+      "sources": []
+    },
+    {
+      "input": { "args": ["-i"], "file": "path with space.msi", "kind": "deb" },
+      "name": "deb \"path with space.msi\" args=[\"-i\"]",
+      "output": { "args": ["-i", "path with space.msi"], "exe": "dpkg" },
+      "sources": []
+    },
+    {
+      "input": { "args": "not-an-array", "file": "path with space.msi", "kind": "deb" },
+      "name": "deb \"path with space.msi\" args=\"not-an-array\"",
+      "output": { "args": ["-i", "path with space.msi"], "exe": "dpkg" },
+      "sources": []
+    },
+    {
+      "input": {
+        "args": {},
+        "file": "path with space.msi",
+        "kind": "deb"
+      },
+      "name": "deb \"path with space.msi\" args={}",
+      "output": { "args": ["-i", "path with space.msi"], "exe": "dpkg" },
+      "sources": []
+    },
+    {
+      "input": { "args": [""], "file": "path with space.msi", "kind": "deb" },
+      "name": "deb \"path with space.msi\" args=[\"\"]",
+      "output": { "args": ["", "path with space.msi"], "exe": "dpkg" },
+      "sources": []
+    },
+    {
+      "input": { "file": "S.exe", "kind": "rpm" },
+      "name": "rpm \"S.exe\"",
+      "output": { "args": ["-U", "--quiet", "S.exe"], "exe": "rpm" },
+      "sources": []
+    },
+    {
+      "input": { "args": null, "file": "S.exe", "kind": "rpm" },
+      "name": "rpm \"S.exe\" args=null",
+      "output": { "args": ["-U", "--quiet", "S.exe"], "exe": "rpm" },
+      "sources": []
+    },
+    {
+      "input": { "args": [], "file": "S.exe", "kind": "rpm" },
+      "name": "rpm \"S.exe\" args=[]",
+      "output": { "args": ["-U", "--quiet", "S.exe"], "exe": "rpm" },
+      "sources": []
+    },
+    {
+      "input": { "args": ["/a"], "file": "S.exe", "kind": "rpm" },
+      "name": "rpm \"S.exe\" args=[\"/a\"]",
+      "output": { "args": ["/a", "S.exe"], "exe": "rpm" },
+      "sources": []
+    },
+    {
+      "input": { "args": ["/quiet", "/norestart"], "file": "S.exe", "kind": "rpm" },
+      "name": "rpm \"S.exe\" args=[\"/quiet\",\"/norestart\"]",
+      "output": { "args": ["/quiet", "/norestart", "S.exe"], "exe": "rpm" },
+      "sources": []
+    },
+    {
+      "input": { "args": ["-i"], "file": "S.exe", "kind": "rpm" },
+      "name": "rpm \"S.exe\" args=[\"-i\"]",
+      "output": { "args": ["-i", "S.exe"], "exe": "rpm" },
+      "sources": []
+    },
+    {
+      "input": { "args": "not-an-array", "file": "S.exe", "kind": "rpm" },
+      "name": "rpm \"S.exe\" args=\"not-an-array\"",
+      "output": { "args": ["-U", "--quiet", "S.exe"], "exe": "rpm" },
+      "sources": []
+    },
+    {
+      "input": {
+        "args": {},
+        "file": "S.exe",
+        "kind": "rpm"
+      },
+      "name": "rpm \"S.exe\" args={}",
+      "output": { "args": ["-U", "--quiet", "S.exe"], "exe": "rpm" },
+      "sources": []
+    },
+    {
+      "input": { "args": [""], "file": "S.exe", "kind": "rpm" },
+      "name": "rpm \"S.exe\" args=[\"\"]",
+      "output": { "args": ["", "S.exe"], "exe": "rpm" },
+      "sources": []
+    },
+    {
+      "input": { "file": "P.msi", "kind": "rpm" },
+      "name": "rpm \"P.msi\"",
+      "output": { "args": ["-U", "--quiet", "P.msi"], "exe": "rpm" },
+      "sources": []
+    },
+    {
+      "input": { "args": null, "file": "P.msi", "kind": "rpm" },
+      "name": "rpm \"P.msi\" args=null",
+      "output": { "args": ["-U", "--quiet", "P.msi"], "exe": "rpm" },
+      "sources": []
+    },
+    {
+      "input": { "args": [], "file": "P.msi", "kind": "rpm" },
+      "name": "rpm \"P.msi\" args=[]",
+      "output": { "args": ["-U", "--quiet", "P.msi"], "exe": "rpm" },
+      "sources": []
+    },
+    {
+      "input": { "args": ["/a"], "file": "P.msi", "kind": "rpm" },
+      "name": "rpm \"P.msi\" args=[\"/a\"]",
+      "output": { "args": ["/a", "P.msi"], "exe": "rpm" },
+      "sources": []
+    },
+    {
+      "input": { "args": ["/quiet", "/norestart"], "file": "P.msi", "kind": "rpm" },
+      "name": "rpm \"P.msi\" args=[\"/quiet\",\"/norestart\"]",
+      "output": { "args": ["/quiet", "/norestart", "P.msi"], "exe": "rpm" },
+      "sources": []
+    },
+    {
+      "input": { "args": ["-i"], "file": "P.msi", "kind": "rpm" },
+      "name": "rpm \"P.msi\" args=[\"-i\"]",
+      "output": { "args": ["-i", "P.msi"], "exe": "rpm" },
+      "sources": []
+    },
+    {
+      "input": { "args": "not-an-array", "file": "P.msi", "kind": "rpm" },
+      "name": "rpm \"P.msi\" args=\"not-an-array\"",
+      "output": { "args": ["-U", "--quiet", "P.msi"], "exe": "rpm" },
+      "sources": []
+    },
+    {
+      "input": {
+        "args": {},
+        "file": "P.msi",
+        "kind": "rpm"
+      },
+      "name": "rpm \"P.msi\" args={}",
+      "output": { "args": ["-U", "--quiet", "P.msi"], "exe": "rpm" },
+      "sources": []
+    },
+    {
+      "input": { "args": [""], "file": "P.msi", "kind": "rpm" },
+      "name": "rpm \"P.msi\" args=[\"\"]",
+      "output": { "args": ["", "P.msi"], "exe": "rpm" },
+      "sources": []
+    },
+    {
+      "input": { "file": "/tmp/App.pkg", "kind": "rpm" },
+      "name": "rpm \"/tmp/App.pkg\"",
+      "output": { "args": ["-U", "--quiet", "/tmp/App.pkg"], "exe": "rpm" },
+      "sources": []
+    },
+    {
+      "input": { "args": null, "file": "/tmp/App.pkg", "kind": "rpm" },
+      "name": "rpm \"/tmp/App.pkg\" args=null",
+      "output": { "args": ["-U", "--quiet", "/tmp/App.pkg"], "exe": "rpm" },
+      "sources": []
+    },
+    {
+      "input": { "args": [], "file": "/tmp/App.pkg", "kind": "rpm" },
+      "name": "rpm \"/tmp/App.pkg\" args=[]",
+      "output": { "args": ["-U", "--quiet", "/tmp/App.pkg"], "exe": "rpm" },
+      "sources": []
+    },
+    {
+      "input": { "args": ["/a"], "file": "/tmp/App.pkg", "kind": "rpm" },
+      "name": "rpm \"/tmp/App.pkg\" args=[\"/a\"]",
+      "output": { "args": ["/a", "/tmp/App.pkg"], "exe": "rpm" },
+      "sources": []
+    },
+    {
+      "input": { "args": ["/quiet", "/norestart"], "file": "/tmp/App.pkg", "kind": "rpm" },
+      "name": "rpm \"/tmp/App.pkg\" args=[\"/quiet\",\"/norestart\"]",
+      "output": { "args": ["/quiet", "/norestart", "/tmp/App.pkg"], "exe": "rpm" },
+      "sources": []
+    },
+    {
+      "input": { "args": ["-i"], "file": "/tmp/App.pkg", "kind": "rpm" },
+      "name": "rpm \"/tmp/App.pkg\" args=[\"-i\"]",
+      "output": { "args": ["-i", "/tmp/App.pkg"], "exe": "rpm" },
+      "sources": []
+    },
+    {
+      "input": { "args": "not-an-array", "file": "/tmp/App.pkg", "kind": "rpm" },
+      "name": "rpm \"/tmp/App.pkg\" args=\"not-an-array\"",
+      "output": { "args": ["-U", "--quiet", "/tmp/App.pkg"], "exe": "rpm" },
+      "sources": []
+    },
+    {
+      "input": {
+        "args": {},
+        "file": "/tmp/App.pkg",
+        "kind": "rpm"
+      },
+      "name": "rpm \"/tmp/App.pkg\" args={}",
+      "output": { "args": ["-U", "--quiet", "/tmp/App.pkg"], "exe": "rpm" },
+      "sources": []
+    },
+    {
+      "input": { "args": [""], "file": "/tmp/App.pkg", "kind": "rpm" },
+      "name": "rpm \"/tmp/App.pkg\" args=[\"\"]",
+      "output": { "args": ["", "/tmp/App.pkg"], "exe": "rpm" },
+      "sources": []
+    },
+    {
+      "input": { "file": "/tmp/app.deb", "kind": "rpm" },
+      "name": "rpm \"/tmp/app.deb\"",
+      "output": { "args": ["-U", "--quiet", "/tmp/app.deb"], "exe": "rpm" },
+      "sources": []
+    },
+    {
+      "input": { "args": null, "file": "/tmp/app.deb", "kind": "rpm" },
+      "name": "rpm \"/tmp/app.deb\" args=null",
+      "output": { "args": ["-U", "--quiet", "/tmp/app.deb"], "exe": "rpm" },
+      "sources": []
+    },
+    {
+      "input": { "args": [], "file": "/tmp/app.deb", "kind": "rpm" },
+      "name": "rpm \"/tmp/app.deb\" args=[]",
+      "output": { "args": ["-U", "--quiet", "/tmp/app.deb"], "exe": "rpm" },
+      "sources": []
+    },
+    {
+      "input": { "args": ["/a"], "file": "/tmp/app.deb", "kind": "rpm" },
+      "name": "rpm \"/tmp/app.deb\" args=[\"/a\"]",
+      "output": { "args": ["/a", "/tmp/app.deb"], "exe": "rpm" },
+      "sources": []
+    },
+    {
+      "input": { "args": ["/quiet", "/norestart"], "file": "/tmp/app.deb", "kind": "rpm" },
+      "name": "rpm \"/tmp/app.deb\" args=[\"/quiet\",\"/norestart\"]",
+      "output": { "args": ["/quiet", "/norestart", "/tmp/app.deb"], "exe": "rpm" },
+      "sources": []
+    },
+    {
+      "input": { "args": ["-i"], "file": "/tmp/app.deb", "kind": "rpm" },
+      "name": "rpm \"/tmp/app.deb\" args=[\"-i\"]",
+      "output": { "args": ["-i", "/tmp/app.deb"], "exe": "rpm" },
+      "sources": []
+    },
+    {
+      "input": { "args": "not-an-array", "file": "/tmp/app.deb", "kind": "rpm" },
+      "name": "rpm \"/tmp/app.deb\" args=\"not-an-array\"",
+      "output": { "args": ["-U", "--quiet", "/tmp/app.deb"], "exe": "rpm" },
+      "sources": []
+    },
+    {
+      "input": {
+        "args": {},
+        "file": "/tmp/app.deb",
+        "kind": "rpm"
+      },
+      "name": "rpm \"/tmp/app.deb\" args={}",
+      "output": { "args": ["-U", "--quiet", "/tmp/app.deb"], "exe": "rpm" },
+      "sources": []
+    },
+    {
+      "input": { "args": [""], "file": "/tmp/app.deb", "kind": "rpm" },
+      "name": "rpm \"/tmp/app.deb\" args=[\"\"]",
+      "output": { "args": ["", "/tmp/app.deb"], "exe": "rpm" },
+      "sources": []
+    },
+    {
+      "input": { "args": null, "file": "/tmp/app.rpm", "kind": "rpm" },
+      "name": "rpm \"/tmp/app.rpm\" args=null",
+      "output": { "args": ["-U", "--quiet", "/tmp/app.rpm"], "exe": "rpm" },
+      "sources": []
+    },
+    {
+      "input": { "args": [], "file": "/tmp/app.rpm", "kind": "rpm" },
+      "name": "rpm \"/tmp/app.rpm\" args=[]",
+      "output": { "args": ["-U", "--quiet", "/tmp/app.rpm"], "exe": "rpm" },
+      "sources": []
+    },
+    {
+      "input": { "args": ["/a"], "file": "/tmp/app.rpm", "kind": "rpm" },
+      "name": "rpm \"/tmp/app.rpm\" args=[\"/a\"]",
+      "output": { "args": ["/a", "/tmp/app.rpm"], "exe": "rpm" },
+      "sources": []
+    },
+    {
+      "input": { "args": ["/quiet", "/norestart"], "file": "/tmp/app.rpm", "kind": "rpm" },
+      "name": "rpm \"/tmp/app.rpm\" args=[\"/quiet\",\"/norestart\"]",
+      "output": { "args": ["/quiet", "/norestart", "/tmp/app.rpm"], "exe": "rpm" },
+      "sources": []
+    },
+    {
+      "input": { "args": ["-i"], "file": "/tmp/app.rpm", "kind": "rpm" },
+      "name": "rpm \"/tmp/app.rpm\" args=[\"-i\"]",
+      "output": { "args": ["-i", "/tmp/app.rpm"], "exe": "rpm" },
+      "sources": []
+    },
+    {
+      "input": { "args": "not-an-array", "file": "/tmp/app.rpm", "kind": "rpm" },
+      "name": "rpm \"/tmp/app.rpm\" args=\"not-an-array\"",
+      "output": { "args": ["-U", "--quiet", "/tmp/app.rpm"], "exe": "rpm" },
+      "sources": []
+    },
+    {
+      "input": {
+        "args": {},
+        "file": "/tmp/app.rpm",
+        "kind": "rpm"
+      },
+      "name": "rpm \"/tmp/app.rpm\" args={}",
+      "output": { "args": ["-U", "--quiet", "/tmp/app.rpm"], "exe": "rpm" },
+      "sources": []
+    },
+    {
+      "input": { "args": [""], "file": "/tmp/app.rpm", "kind": "rpm" },
+      "name": "rpm \"/tmp/app.rpm\" args=[\"\"]",
+      "output": { "args": ["", "/tmp/app.rpm"], "exe": "rpm" },
+      "sources": []
+    },
+    {
+      "input": { "file": "C:\\Users\\example\\Downloads\\Setup 1.0.exe", "kind": "rpm" },
+      "name": "rpm \"C:\\\\Users\\\\example\\\\Downloads\\\\Setup 1.0.exe\"",
+      "output": { "args": ["-U", "--quiet", "C:\\Users\\example\\Downloads\\Setup 1.0.exe"], "exe": "rpm" },
+      "sources": []
+    },
+    {
+      "input": { "args": null, "file": "C:\\Users\\example\\Downloads\\Setup 1.0.exe", "kind": "rpm" },
+      "name": "rpm \"C:\\\\Users\\\\example\\\\Downloads\\\\Setup 1.0.exe\" args=null",
+      "output": { "args": ["-U", "--quiet", "C:\\Users\\example\\Downloads\\Setup 1.0.exe"], "exe": "rpm" },
+      "sources": []
+    },
+    {
+      "input": { "args": [], "file": "C:\\Users\\example\\Downloads\\Setup 1.0.exe", "kind": "rpm" },
+      "name": "rpm \"C:\\\\Users\\\\example\\\\Downloads\\\\Setup 1.0.exe\" args=[]",
+      "output": { "args": ["-U", "--quiet", "C:\\Users\\example\\Downloads\\Setup 1.0.exe"], "exe": "rpm" },
+      "sources": []
+    },
+    {
+      "input": { "args": ["/a"], "file": "C:\\Users\\example\\Downloads\\Setup 1.0.exe", "kind": "rpm" },
+      "name": "rpm \"C:\\\\Users\\\\example\\\\Downloads\\\\Setup 1.0.exe\" args=[\"/a\"]",
+      "output": { "args": ["/a", "C:\\Users\\example\\Downloads\\Setup 1.0.exe"], "exe": "rpm" },
+      "sources": []
+    },
+    {
+      "input": {
+        "args": ["/quiet", "/norestart"],
+        "file": "C:\\Users\\example\\Downloads\\Setup 1.0.exe",
+        "kind": "rpm"
+      },
+      "name": "rpm \"C:\\\\Users\\\\example\\\\Downloads\\\\Setup 1.0.exe\" args=[\"/quiet\",\"/norestart\"]",
+      "output": { "args": ["/quiet", "/norestart", "C:\\Users\\example\\Downloads\\Setup 1.0.exe"], "exe": "rpm" },
+      "sources": []
+    },
+    {
+      "input": { "args": ["-i"], "file": "C:\\Users\\example\\Downloads\\Setup 1.0.exe", "kind": "rpm" },
+      "name": "rpm \"C:\\\\Users\\\\example\\\\Downloads\\\\Setup 1.0.exe\" args=[\"-i\"]",
+      "output": { "args": ["-i", "C:\\Users\\example\\Downloads\\Setup 1.0.exe"], "exe": "rpm" },
+      "sources": []
+    },
+    {
+      "input": { "args": "not-an-array", "file": "C:\\Users\\example\\Downloads\\Setup 1.0.exe", "kind": "rpm" },
+      "name": "rpm \"C:\\\\Users\\\\example\\\\Downloads\\\\Setup 1.0.exe\" args=\"not-an-array\"",
+      "output": { "args": ["-U", "--quiet", "C:\\Users\\example\\Downloads\\Setup 1.0.exe"], "exe": "rpm" },
+      "sources": []
+    },
+    {
+      "input": {
+        "args": {},
+        "file": "C:\\Users\\example\\Downloads\\Setup 1.0.exe",
+        "kind": "rpm"
+      },
+      "name": "rpm \"C:\\\\Users\\\\example\\\\Downloads\\\\Setup 1.0.exe\" args={}",
+      "output": { "args": ["-U", "--quiet", "C:\\Users\\example\\Downloads\\Setup 1.0.exe"], "exe": "rpm" },
+      "sources": []
+    },
+    {
+      "input": { "args": [""], "file": "C:\\Users\\example\\Downloads\\Setup 1.0.exe", "kind": "rpm" },
+      "name": "rpm \"C:\\\\Users\\\\example\\\\Downloads\\\\Setup 1.0.exe\" args=[\"\"]",
+      "output": { "args": ["", "C:\\Users\\example\\Downloads\\Setup 1.0.exe"], "exe": "rpm" },
+      "sources": []
+    },
+    {
+      "input": { "file": "path with space.msi", "kind": "rpm" },
+      "name": "rpm \"path with space.msi\"",
+      "output": { "args": ["-U", "--quiet", "path with space.msi"], "exe": "rpm" },
+      "sources": []
+    },
+    {
+      "input": { "args": null, "file": "path with space.msi", "kind": "rpm" },
+      "name": "rpm \"path with space.msi\" args=null",
+      "output": { "args": ["-U", "--quiet", "path with space.msi"], "exe": "rpm" },
+      "sources": []
+    },
+    {
+      "input": { "args": [], "file": "path with space.msi", "kind": "rpm" },
+      "name": "rpm \"path with space.msi\" args=[]",
+      "output": { "args": ["-U", "--quiet", "path with space.msi"], "exe": "rpm" },
+      "sources": []
+    },
+    {
+      "input": { "args": ["/a"], "file": "path with space.msi", "kind": "rpm" },
+      "name": "rpm \"path with space.msi\" args=[\"/a\"]",
+      "output": { "args": ["/a", "path with space.msi"], "exe": "rpm" },
+      "sources": []
+    },
+    {
+      "input": { "args": ["/quiet", "/norestart"], "file": "path with space.msi", "kind": "rpm" },
+      "name": "rpm \"path with space.msi\" args=[\"/quiet\",\"/norestart\"]",
+      "output": { "args": ["/quiet", "/norestart", "path with space.msi"], "exe": "rpm" },
+      "sources": []
+    },
+    {
+      "input": { "args": ["-i"], "file": "path with space.msi", "kind": "rpm" },
+      "name": "rpm \"path with space.msi\" args=[\"-i\"]",
+      "output": { "args": ["-i", "path with space.msi"], "exe": "rpm" },
+      "sources": []
+    },
+    {
+      "input": { "args": "not-an-array", "file": "path with space.msi", "kind": "rpm" },
+      "name": "rpm \"path with space.msi\" args=\"not-an-array\"",
+      "output": { "args": ["-U", "--quiet", "path with space.msi"], "exe": "rpm" },
+      "sources": []
+    },
+    {
+      "input": {
+        "args": {},
+        "file": "path with space.msi",
+        "kind": "rpm"
+      },
+      "name": "rpm \"path with space.msi\" args={}",
+      "output": { "args": ["-U", "--quiet", "path with space.msi"], "exe": "rpm" },
+      "sources": []
+    },
+    {
+      "input": { "args": [""], "file": "path with space.msi", "kind": "rpm" },
+      "name": "rpm \"path with space.msi\" args=[\"\"]",
+      "output": { "args": ["", "path with space.msi"], "exe": "rpm" },
+      "sources": []
+    },
+    {
+      "error": { "message": "unknown installer kind \"\" (known: msi, nsis, inno, pkg, deb, rpm)" },
+      "input": { "file": "x.exe", "kind": "" },
+      "name": " \"x.exe\"",
+      "sources": []
+    },
+    {
+      "error": { "message": "unknown installer kind \"null\" (known: msi, nsis, inno, pkg, deb, rpm)" },
+      "input": { "file": "x.exe", "kind": null },
+      "name": "null \"x.exe\"",
+      "sources": []
+    },
+    {
+      "error": { "message": "unknown installer kind \"MSI\" (known: msi, nsis, inno, pkg, deb, rpm)" },
+      "input": { "file": "x.exe", "kind": "MSI" },
+      "name": "MSI \"x.exe\"",
+      "sources": []
+    },
+    {
+      "error": { "message": "unknown installer kind \"exe\" (known: msi, nsis, inno, pkg, deb, rpm)" },
+      "input": { "file": "x.exe", "kind": "exe" },
+      "name": "exe \"x.exe\"",
+      "sources": []
+    },
+    {
+      "error": {
+        "message": "spec.cmd is not a function or its return value is not iterable",
+        "messageIsEngineSpecific": true,
+        "type": "TypeError"
+      },
+      "input": { "file": "x.exe", "kind": "toString" },
+      "name": "toString \"x.exe\"",
+      "sources": []
+    },
+    {
+      "error": {
+        "message": "spec.cmd is not a function or its return value is not iterable",
+        "messageIsEngineSpecific": true,
+        "type": "TypeError"
+      },
+      "input": { "file": "x.exe", "kind": "__proto__" },
+      "name": "__proto__ \"x.exe\"",
+      "sources": []
+    },
+    {
+      "error": {
+        "message": "spec.cmd is not a function or its return value is not iterable",
+        "messageIsEngineSpecific": true,
+        "type": "TypeError"
+      },
+      "input": { "file": "x.exe", "kind": "constructor" },
+      "name": "constructor \"x.exe\"",
+      "sources": []
+    }
+  ],
+  "function": "core.installerCmd",
+  "notes": "The program and argv to spawn for a silent install. input: { kind, file, args? }. A non-empty ARRAY of args overrides the default switches (msi and pkg keep the file argument in place; nsis and inno take args as the whole list; deb and rpm append the file). Anything else falls back to the defaults. output: { exe, args }.",
+  "source": "src/core.js",
+  "spec": {
+    "commit": "e91c02d232be844b01e99edc4f7f6cd07c21c01e",
+    "repo": "https://github.com/PlayingKarrde/git-updater"
+  }
+}

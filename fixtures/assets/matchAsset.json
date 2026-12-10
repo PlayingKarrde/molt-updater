@@ -1,0 +1,62 @@
+{
+  "cases": [
+    {
+      "error": { "message": "no asset matched \"*.exe\". Available: a.zip, b.zip" },
+      "input": { "assets": ["a.zip", "b.zip"], "pattern": "*.exe" },
+      "name": "matchAsset: zero matches throws with available names: *.exe",
+      "sources": ["core.test.js"]
+    },
+    {
+      "input": { "assets": ["app-1.2.3-setup.exe", "app-1.2.3.zip"], "pattern": "/setup\\.exe$/" },
+      "name": "matchAsset: regex single hit: /setup\\.exe$/",
+      "output": "app-1.2.3-setup.exe",
+      "sources": ["core.test.js"]
+    },
+    {
+      "input": {
+        "assets": ["OBS-Studio-32.3.0-Ubuntu-24.04-x86_64.deb", "OBS-Studio-32.3.0-Ubuntu-26.04-x86_64.deb"],
+        "pattern": "OBS-Studio-*-Ubuntu-24.04-x86_64.deb"
+      },
+      "name": "pattern: the version becomes *, so the next release matches the same file: OBS-Studio-*-Ubuntu-24.04-x86_64.deb",
+      "output": "OBS-Studio-32.3.0-Ubuntu-24.04-x86_64.deb",
+      "sources": ["assetchoice.test.js"]
+    },
+    {
+      "input": { "assets": ["tool-win-x64.zip", "tool-linux.tar.gz"], "pattern": "*-win-x64.zip" },
+      "name": "matchAsset: glob single hit: *-win-x64.zip",
+      "output": "tool-win-x64.zip",
+      "sources": ["core.test.js"]
+    },
+    {
+      "input": { "assets": ["weird*name.zip", "weirdXname.zip"], "pattern": "/^weird\\*name\\.zip$/" },
+      "name": "pattern: a name that reads as a glob is pinned with an escaped regex: /^weird\\*name\\.zip$/",
+      "output": "weird*name.zip",
+      "sources": ["assetchoice.test.js"]
+    },
+    {
+      "error": { "message": "pattern \"*-win.zip\" matched 2 assets (x-win.zip, y-win.zip); tighten it" },
+      "input": { "assets": ["x-win.zip", "y-win.zip"], "pattern": "*-win.zip" },
+      "name": "matchAsset: many matches asks to tighten: *-win.zip",
+      "sources": ["core.test.js"]
+    },
+    {
+      "error": { "message": "no asset matched \"*\". Available: (none)" },
+      "input": { "assets": null, "pattern": "*" },
+      "name": "null asset list",
+      "sources": []
+    },
+    {
+      "error": { "message": "no asset matched \"*.zip\". Available: (none)" },
+      "input": { "assets": [], "pattern": "*.zip" },
+      "name": "empty asset list",
+      "sources": []
+    }
+  ],
+  "function": "core.matchAsset",
+  "notes": "input: { assets: [names], pattern }; output: the single matching asset NAME. Errors: nothing matched, or more than one matched.",
+  "source": "src/core.js",
+  "spec": {
+    "commit": "e91c02d232be844b01e99edc4f7f6cd07c21c01e",
+    "repo": "https://github.com/PlayingKarrde/git-updater"
+  }
+}

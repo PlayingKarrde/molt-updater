@@ -1,0 +1,31 @@
+{
+  "owner": "localsend",
+  "repo": "localsend",
+  "tag": "v1.19.0",
+  "prerelease": false,
+  "assets": [
+    "LocalSend-1.19.0-android-arm32v7.apk",
+    "LocalSend-1.19.0-android-arm64v8.apk",
+    "LocalSend-1.19.0-android-google-play.apk",
+    "LocalSend-1.19.0-android-x64.apk",
+    "LocalSend-1.19.0-linux-arm-64.deb",
+    "LocalSend-1.19.0-linux-arm-64.tar.gz",
+    "LocalSend-1.19.0-linux-x86-64.AppImage",
+    "LocalSend-1.19.0-linux-x86-64.AppImage.zsync",
+    "LocalSend-1.19.0-linux-x86-64.deb",
+    "LocalSend-1.19.0-linux-x86-64.rpm",
+    "LocalSend-1.19.0-linux-x86-64.tar.gz",
+    "LocalSend-1.19.0-windows-arm-64.zip",
+    "LocalSend-1.19.0-windows-x86-64.exe",
+    "LocalSend-1.19.0-windows-x86-64.zip",
+    "LocalSend-1.19.0.dmg",
+    "LocalSend-CLI-1.19.0-linux-arm-64-musl.tar.gz",
+    "LocalSend-CLI-1.19.0-linux-arm-64.tar.gz",
+    "LocalSend-CLI-1.19.0-linux-x86-64-musl.tar.gz",
+    "LocalSend-CLI-1.19.0-linux-x86-64.tar.gz",
+    "LocalSend-CLI-1.19.0-macos-arm-64.tar.gz",
+    "LocalSend-CLI-1.19.0-macos-x86-64.tar.gz",
+    "LocalSend-CLI-1.19.0-windows-arm-64.exe",
+    "LocalSend-CLI-1.19.0-windows-x86-64.exe"
+  ]
+}

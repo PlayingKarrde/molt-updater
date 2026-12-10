@@ -1,0 +1,9 @@
+{
+  "owner": "TeeJS",
+  "repo": "tts-stt-windows",
+  "tag": "v0.3.2",
+  "prerelease": false,
+  "assets": [
+    "tts-sst-win-x64.zip"
+  ]
+}
