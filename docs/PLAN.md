@@ -1,6 +1,6 @@
 # Molt Updater — plan
 
-Status: in progress (O0 done) · Written 2026-12-10 · Reference implementation: git-updater `main` @ `e91c02d` (v0.3.0)
+Status: in progress (Phase 0: O0, O1, O2, U1 done) · Written 2026-12-10 · Reference implementation: git-updater `main` @ `e91c02d` (v0.3.0)
 
 Molt Updater ("Molt" for short) is a new, standalone native Rust application for Windows, macOS and Linux that keeps
 apps up to date from their GitHub releases. It is **not** a continuation of git-updater.
@@ -456,7 +456,7 @@ be added later without engine changes.
 
 | ID | Decision | Recommendation | Why |
 |---|---|---|---|
-| D1 | GUI toolkit | **Slint**, gated by a 2-day spike against **iced** | Declarative `.slint` markup keeps design apart from logic (agents can build screens from the spec), virtualized `ListView`/table, native-feeling Fluent/Cupertino styles, AccessKit accessibility, live preview, small binaries. iced is the fallback: MIT and very async-friendly, but accessibility is weaker and theming takes more hand-work. **Confirm Slint's royalty-free licence terms** (attribution requirement) for an MIT project. |
+| D1 | GUI toolkit | **Decided 2026-12-10: Slint** (`docs/decisions/D1-gui-toolkit.md`) | Measured in WP-O2: only Slint exposes the UI to screen readers (iced has no accessibility support, so it is not a fallback); virtualized `ListView`, Fluent/Cupertino styles, per-row model updates. Royalty-free licence 2.0 fits an MIT app: show `AboutSlint` in the About dialog and the "Made with Slint" badge on the download page. Gaps for O7/U4: no table/row/cell roles, `StyledText` needs explicit accessibility labels. |
 | D2 | Windows self-update | Keep the launcher model | Proven against EDR; the cost argument (270 MB launcher) disappears. |
 | D3 | macOS self-update | New-bundle-as-helper swap (§5.5) | Needs measurement on a real notarized build. |
 | D4 | Repo layout | **Decided:** a new standalone repository (`PlayingKarrde/molt-updater`) with a fresh history. git-updater is referenced only at a pinned commit by the fixture exporter. | git-updater is a fork with its own lineage; Molt is a new product, not a continuation. |

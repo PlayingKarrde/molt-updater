@@ -1,5 +1,7 @@
 # D1: GUI toolkit
 
+> **Status: accepted 2026-12-10.**
+
 **Decision: Slint** (as PLAN §6 recommended), with two gaps that WP-O7 and WP-U4 must
 handle: no table/row/cell accessibility semantics, and `StyledText` is not exposed to
 screen readers by itself. iced is **not** a viable fallback while it has no
