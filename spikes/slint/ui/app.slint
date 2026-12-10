@@ -1,0 +1,588 @@
+// Molt Updater, toolkit spike O2: Slint prototype.
+// All state lives in Rust; this file only renders the `Ui` global and forwards input.
+
+import { Button, LineEdit, ListView, ProgressIndicator, Palette, ScrollView } from "std-widgets.slint";
+
+export struct AppRow {
+    id: int,
+    name: string,
+    owner: string,
+    kind: string,       // badge letter
+    kind-name: string,  // spoken name of the badge
+    current: string,
+    available: string,
+    status: string,
+    status-kind: int,   // 0 up to date, 1 update, 2 failed, 3 not installed, 4 skipped, 5 downloading
+    progress: float,
+    selected: bool,
+}
+
+export struct NavItem {
+    label: string,
+    count: int,
+}
+
+export struct MdBlock {
+    kind: int,          // 0 paragraph, 1 h1, 2 h2+, 3 code block, 4 list item, 5 quote
+    text: styled-text,
+    plain: string,
+    marker: string,
+}
+
+export struct Detail {
+    valid: bool,
+    name: string,
+    owner: string,
+    kind-name: string,
+    category: string,
+    current: string,
+    available: string,
+    status: string,
+    status-kind: int,
+    progress: float,
+}
+
+export global Ui {
+    in property <[AppRow]> rows;
+    in property <[NavItem]> views;
+    in property <[NavItem]> categories;
+    in property <int> active-view: 0;
+    in property <int> active-category: -1;
+    in property <int> sort-column: 0;
+    in property <bool> sort-ascending: true;
+    in property <int> cursor: -1;
+    in property <Detail> detail;
+    in property <[MdBlock]> notes;
+    in property <string> toast;
+    in property <int> running;
+    in property <int> update-count;
+    in property <int> selected-count;
+    in property <int> total;
+
+    callback search-edited(string);
+    callback sort-by(int);
+    callback row-pressed(int, bool, bool); // row, ctrl, shift
+    callback move-cursor(int, bool);       // delta, shift
+    callback toggle-cursor();
+    callback select-view(int);
+    callback select-category(int);
+    callback add-app(string);
+    callback link-clicked(string);
+
+    public pure function status-color(kind: int) -> color {
+        if kind == 1 { return Palette.color-scheme == ColorScheme.dark ? #6cb6ff : #0b5cad; }
+        if kind == 2 { return Palette.color-scheme == ColorScheme.dark ? #ff8a80 : #b3261e; }
+        if kind == 5 { return Palette.color-scheme == ColorScheme.dark ? #7ee0a0 : #1d6b38; }
+        return Palette.foreground.transparentize(0.35);
+    }
+    public pure function status-glyph(kind: int) -> string {
+        if kind == 0 { return "✓"; }
+        if kind == 1 { return "↑"; }
+        if kind == 2 { return "✕"; }
+        if kind == 3 { return "○"; }
+        if kind == 4 { return "⏸"; }
+        return "↓";
+    }
+}
+
+component NavButton inherits Rectangle {
+    in property <string> label;
+    in property <int> count;
+    in property <bool> active;
+    callback clicked();
+    height: 28px;
+    border-radius: 6px;
+    background: active ? Palette.accent-background.transparentize(0.75) : touch.has-hover ? Palette.foreground.transparentize(0.93) : transparent;
+    accessible-role: button;
+    accessible-label: label + ", " + count + " apps";
+    accessible-checkable: true;
+    accessible-checked: active;
+    accessible-action-default => { clicked(); }
+    forward-focus: fs;
+    fs := FocusScope {
+        key-pressed(e) => {
+            if e.text == " " || e.text == "\n" { root.clicked(); return accept; }
+            reject
+        }
+    }
+    touch := TouchArea { clicked => { fs.focus(); root.clicked(); } }
+    HorizontalLayout {
+        padding-left: 10px;
+        padding-right: 10px;
+        Text { text: label; vertical-alignment: center; font-weight: active ? 600 : 400; }
+        Text { text: count; vertical-alignment: center; horizontal-alignment: right; color: Palette.foreground.transparentize(0.4); }
+    }
+    if fs.has-focus: Rectangle { border-width: 2px; border-color: Palette.accent-background; border-radius: 6px; }
+}
+
+component Chip inherits Rectangle {
+    in property <string> label;
+    in property <bool> active;
+    callback clicked();
+    height: 28px;
+    min-width: chip-text.preferred-width + 24px;
+    border-radius: 14px;
+    border-width: 1px;
+    border-color: active ? Palette.accent-background : Palette.border;
+    background: active ? Palette.accent-background.transparentize(0.8) : transparent;
+    accessible-role: button;
+    accessible-label: label;
+    accessible-checkable: true;
+    accessible-checked: active;
+    accessible-action-default => { clicked(); }
+    forward-focus: fs;
+    fs := FocusScope {
+        key-pressed(e) => {
+            if e.text == " " || e.text == "\n" { root.clicked(); return accept; }
+            reject
+        }
+    }
+    TouchArea { clicked => { fs.focus(); root.clicked(); } }
+    chip-text := Text { text: label; horizontal-alignment: center; vertical-alignment: center; }
+    if fs.has-focus: Rectangle { border-width: 2px; border-color: Palette.accent-background; border-radius: 14px; }
+}
+
+component HeaderCell inherits Rectangle {
+    in property <string> label;
+    in property <int> column;
+    accessible-role: button;
+    accessible-label: "Sort by " + label + (Ui.sort-column == column ? (Ui.sort-ascending ? ", sorted ascending" : ", sorted descending") : "");
+    accessible-action-default => { Ui.sort-by(column); }
+    touch := TouchArea { clicked => { Ui.sort-by(column); } }
+    background: touch.has-hover ? Palette.foreground.transparentize(0.94) : transparent;
+    HorizontalLayout {
+        padding-left: 8px;
+        spacing: 4px;
+        Text { text: label; font-weight: 600; vertical-alignment: center; color: Palette.foreground.transparentize(0.2); }
+        Text {
+            text: Ui.sort-column == column ? (Ui.sort-ascending ? "▲" : "▼") : "";
+            vertical-alignment: center;
+            font-size: 9px;
+            horizontal-stretch: 1;
+        }
+    }
+}
+
+component TableRow inherits Rectangle {
+    in property <AppRow> app;
+    in property <int> index;
+    in property <int> count;
+    in property <bool> is-cursor;
+    in property <bool> table-focused;
+    callback pressed(bool, bool);
+    callback activated();
+    height: 32px;
+    background: app.selected ? Palette.selection-background : Math.mod(index, 2) == 1 ? Palette.alternate-background : transparent;
+
+    accessible-role: list-item;
+    accessible-label: app.name + ", " + app.owner + ", " + app.kind-name + ", " + app.current
+        + (app.available != app.current ? " to " + app.available : "") + ", " + app.status;
+    accessible-item-selectable: true;
+    accessible-item-selected: app.selected;
+    accessible-item-index: index;
+    accessible-item-count: count;
+
+    property <color> fg: app.selected ? Palette.selection-foreground : Palette.foreground;
+
+    TouchArea {
+        pointer-event(e) => {
+            if e.kind == PointerEventKind.down && e.button == PointerEventButton.left {
+                root.pressed(e.modifiers.control, e.modifiers.shift);
+            }
+        }
+        double-clicked => { root.activated(); }
+    }
+    HorizontalLayout {
+        padding-left: 8px;
+        padding-right: 8px;
+        spacing: 0px;
+        HorizontalLayout {
+            horizontal-stretch: 1;
+            min-width: 160px;
+            spacing: 6px;
+            padding-left: 8px;
+            Text { text: app.name; vertical-alignment: center; overflow: elide; color: fg; }
+            Rectangle {
+                width: 18px;
+                height: 18px;
+                y: (parent.height - self.height) / 2;
+                border-radius: 4px;
+                border-width: 1px;
+                border-color: fg.transparentize(0.5);
+                Text { text: app.kind; font-size: 10px; font-weight: 600; color: fg; }
+            }
+            Rectangle { horizontal-stretch: 1; }
+        }
+        Text { width: 150px; text: app.owner; vertical-alignment: center; overflow: elide; color: fg.transparentize(0.25); }
+        Text { width: 90px; text: app.current; vertical-alignment: center; color: fg; }
+        Text { width: 90px; text: app.available; vertical-alignment: center; color: fg; }
+        HorizontalLayout {
+            width: 190px;
+            spacing: 8px;
+            if app.status-kind == 5: HorizontalLayout {
+                spacing: 8px;
+                ProgressIndicator {
+                    progress: app.progress;
+                    accessible-label: "Download progress for " + app.name;
+                    height: 6px;
+                    y: (parent.height - self.height) / 2;
+                    min-width: 110px;
+                }
+                Text { text: Math.round(app.progress * 100) + "%"; vertical-alignment: center; color: fg; min-width: 36px; }
+            }
+            if app.status-kind != 5: Text {
+                text: Ui.status-glyph(app.status-kind) + "  " + app.status;
+                vertical-alignment: center;
+                color: app.selected ? fg : Ui.status-color(app.status-kind);
+            }
+        }
+    }
+    if is-cursor: Rectangle {
+        border-width: table-focused ? 2px : 1px;
+        border-color: table-focused ? Palette.accent-background : Palette.border;
+    }
+}
+
+component NoteBlock inherits VerticalLayout {
+    in property <MdBlock> block;
+    callback link(string);
+    if block.kind == 1: Text { text: block.plain; font-size: 20px; font-weight: 700; wrap: word-wrap; accessible-role: text; }
+    if block.kind == 2: VerticalLayout {
+        padding-top: 8px;
+        Text { text: block.plain; font-size: 15px; font-weight: 700; wrap: word-wrap; }
+    }
+    if block.kind == 0 || block.kind == 5: HorizontalLayout {
+        padding-left: block.kind == 5 ? 12px : 0px;
+        if block.kind == 5: Rectangle { width: 3px; background: Palette.border; }
+        StyledText {
+            // StyledText is not exposed to AT-SPI by itself (measured), so label it.
+            accessible-role: text;
+            accessible-label: block.plain;
+            text: block.text;
+            default-color: block.kind == 5 ? Palette.foreground.transparentize(0.3) : Palette.foreground;
+            link-color: Palette.accent-background;
+            link-clicked(url) => { root.link(url); }
+        }
+    }
+    if block.kind == 4: HorizontalLayout {
+        padding-left: 8px;
+        spacing: 6px;
+        Text { text: block.marker; width: 18px; horizontal-alignment: right; }
+        StyledText {
+            // StyledText is not exposed to AT-SPI by itself (measured), so label it.
+            accessible-role: text;
+            accessible-label: block.plain;
+            text: block.text;
+            default-color: Palette.foreground;
+            link-color: Palette.accent-background;
+            link-clicked(url) => { root.link(url); }
+        }
+    }
+    if block.kind == 3: Rectangle {
+        background: Palette.alternate-background;
+        border-radius: 6px;
+        border-width: 1px;
+        border-color: Palette.border;
+        HorizontalLayout {
+            padding: 8px;
+            Text { text: block.plain; font-family: "monospace"; font-size: 12px; accessible-role: text; accessible-label: "Code: " + block.plain; }
+        }
+    }
+}
+
+component DetailsPane inherits Rectangle {
+    callback link(string);
+    background: Palette.background;
+    accessible-role: groupbox;
+    accessible-label: "Details";
+    Rectangle { x: 0; width: 1px; background: Palette.border; }
+    if !Ui.detail.valid: Text {
+        text: "Select an app to see its details";
+        color: Palette.foreground.transparentize(0.4);
+    }
+    if Ui.detail.valid: ScrollView {
+        VerticalLayout {
+            padding: 16px;
+            spacing: 6px;
+            alignment: start;
+            Text { text: Ui.detail.name; font-size: 20px; font-weight: 700; }
+            Text { text: Ui.detail.owner + "/" + Ui.detail.name; color: Palette.foreground.transparentize(0.35); }
+            Text { text: Ui.detail.kind-name + " · " + Ui.detail.category; color: Palette.foreground.transparentize(0.35); }
+            Text { text: Ui.detail.current + " → " + Ui.detail.available; font-size: 15px; }
+            Text {
+                text: Ui.status-glyph(Ui.detail.status-kind) + "  " + Ui.detail.status;
+                color: Ui.status-color(Ui.detail.status-kind);
+            }
+            if Ui.detail.status-kind == 5: ProgressIndicator {
+                progress: Ui.detail.progress;
+                accessible-label: "Download progress";
+            }
+            HorizontalLayout {
+                spacing: 8px;
+                alignment: start;
+                Button { text: "Update"; primary: true; enabled: Ui.detail.status-kind == 1; }
+                Button { text: "Change download…"; }
+            }
+            Rectangle { height: 8px; }
+            Text { text: "What's new"; font-weight: 700; color: Palette.foreground.transparentize(0.3); }
+            Rectangle { height: 1px; background: Palette.border; }
+            for b in Ui.notes: NoteBlock {
+                block: b;
+                link(url) => { root.link(url); }
+            }
+        }
+    }
+}
+
+component Sheet inherits Rectangle {
+    callback close();
+    callback add(string);
+    // Dimmed backdrop that swallows clicks.
+    background: #00000088;
+    TouchArea { }
+    card := Rectangle {
+        width: 440px;
+        height: layout.preferred-height;
+        background: Palette.background;
+        border-radius: 10px;
+        border-width: 1px;
+        border-color: Palette.border;
+        drop-shadow-blur: 24px;
+        drop-shadow-color: #00000066;
+        accessible-role: groupbox;
+        accessible-label: "Add app";
+        layout := VerticalLayout {
+            padding: 20px;
+            spacing: 12px;
+            Text { text: "Add app"; font-size: 18px; font-weight: 700; }
+            Text { text: "Paste a GitHub URL or type owner/repo."; color: Palette.foreground.transparentize(0.35); }
+            input := LineEdit {
+                placeholder-text: "owner/repo";
+                accessible-label: "Repository";
+                accepted(t) => { if t != "" { root.add(t); } }
+                init => { self.focus(); }
+            }
+            HorizontalLayout {
+                alignment: end;
+                spacing: 8px;
+                Button { text: "Cancel"; clicked => { root.close(); } }
+                Button {
+                    text: "Add";
+                    primary: true;
+                    enabled: input.text != "";
+                    clicked => { root.add(input.text); }
+                }
+            }
+        }
+    }
+}
+
+export component MainWindow inherits Window {
+    title: "Molt Updater: Slint spike";
+    preferred-width: 1280px;
+    preferred-height: 800px;
+    min-width: 900px;
+    min-height: 500px;
+    background: Palette.background;
+
+    in-out property <bool> details-open: false;
+    in-out property <bool> sheet-open: false;
+    in property <string> scheme: "system";
+
+    changed scheme => {
+        if scheme == "dark" { Palette.color-scheme = ColorScheme.dark; }
+        else if scheme == "light" { Palette.color-scheme = ColorScheme.light; }
+    }
+
+    public function reveal(row: int) {
+        app-list.ensure-row-visible(row, ScrollBehavior.instant);
+    }
+    public function focus-table() {
+        table-focus.focus();
+    }
+
+    // Window-wide shortcuts: capture-key-pressed runs before the focused widget.
+    FocusScope {
+        capture-key-pressed(e) => {
+            if e.modifiers.control && (e.text == "f" || e.text == "F") && !sheet-open {
+                search.focus();
+                search.select-all();
+                return accept;
+            }
+            if e.modifiers.control && (e.text == "n" || e.text == "N") && !sheet-open {
+                sheet-open = true;
+                return accept;
+            }
+            if e.text == Key.Escape {
+                if sheet-open { sheet-open = false; table-focus.focus(); return accept; }
+                if details-open { details-open = false; table-focus.focus(); return accept; }
+            }
+            reject
+        }
+
+        VerticalLayout {
+            // Toolbar
+            Rectangle {
+                height: 52px;
+                background: Palette.alternate-background;
+                accessible-role: groupbox;
+                accessible-label: "Toolbar";
+                HorizontalLayout {
+                    padding: 10px;
+                    spacing: 8px;
+                    Text { text: "Molt"; font-size: 18px; font-weight: 700; vertical-alignment: center; width: 180px; }
+                    search := LineEdit {
+                        width: 260px;
+                        placeholder-text: "Search apps…   Ctrl+F";
+                        accessible-label: "Search apps";
+                        edited(t) => { Ui.search-edited(t); }
+                        accepted => { table-focus.focus(); }
+                    }
+                    for v[i] in Ui.views: Chip {
+                        y: (parent.height - self.height) / 2;
+                        label: v.label + " " + v.count;
+                        active: Ui.active-view == i && Ui.active-category < 0;
+                        clicked => { Ui.select-view(i); }
+                    }
+                    Rectangle { horizontal-stretch: 1; }
+                    Button { text: "Check all"; }
+                    Button { text: "Update " + Ui.update-count; primary: true; }
+                    Button {
+                        text: details-open ? "Hide details" : "Details";
+                        clicked => { details-open = !details-open; }
+                    }
+                }
+            }
+            Rectangle { height: 1px; background: Palette.border; }
+
+            HorizontalLayout {
+                vertical-stretch: 1;
+                // Sidebar
+                Rectangle {
+                    width: 200px;
+                    background: Palette.alternate-background;
+                    accessible-role: groupbox;
+                    accessible-label: "Library";
+                    VerticalLayout {
+                        padding: 10px;
+                        spacing: 2px;
+                        alignment: start;
+                        Text { text: "LIBRARY"; font-size: 11px; font-weight: 700; color: Palette.foreground.transparentize(0.45); }
+                        for v[i] in Ui.views: NavButton {
+                            label: v.label;
+                            count: v.count;
+                            active: Ui.active-view == i && Ui.active-category < 0;
+                            clicked => { Ui.select-view(i); }
+                        }
+                        Rectangle { height: 10px; }
+                        Text { text: "CATEGORIES"; font-size: 11px; font-weight: 700; color: Palette.foreground.transparentize(0.45); }
+                        for c[i] in Ui.categories: NavButton {
+                            label: c.label;
+                            count: c.count;
+                            active: Ui.active-category == i;
+                            clicked => { Ui.select-category(i); }
+                        }
+                        Rectangle { height: 16px; }
+                        Button { text: "+ Add app"; clicked => { sheet-open = true; } }
+                    }
+                }
+                Rectangle { width: 1px; background: Palette.border; }
+
+                // Table
+                VerticalLayout {
+                    horizontal-stretch: 1;
+                    Rectangle {
+                        height: 30px;
+                        HorizontalLayout {
+                            padding-left: 8px;
+                            padding-right: 8px;
+                            HeaderCell { label: "App"; column: 0; horizontal-stretch: 1; min-width: 160px; }
+                            HeaderCell { label: "Owner"; column: 1; width: 150px; }
+                            HeaderCell { label: "Current"; column: 2; width: 90px; }
+                            HeaderCell { label: "Available"; column: 3; width: 90px; }
+                            HeaderCell { label: "Status"; column: 4; width: 190px; }
+                        }
+                    }
+                    Rectangle { height: 1px; background: Palette.border; }
+                    table-focus := FocusScope {
+                        vertical-stretch: 1;
+                        accessible-role: list;
+                        accessible-label: "Apps, " + Ui.rows.length + " shown";
+                        key-pressed(e) => {
+                            if e.text == Key.UpArrow { Ui.move-cursor(-1, e.modifiers.shift); return accept; }
+                            if e.text == Key.DownArrow { Ui.move-cursor(1, e.modifiers.shift); return accept; }
+                            if e.text == Key.PageUp { Ui.move-cursor(-15, e.modifiers.shift); return accept; }
+                            if e.text == Key.PageDown { Ui.move-cursor(15, e.modifiers.shift); return accept; }
+                            if e.text == Key.Home { Ui.move-cursor(-100000, e.modifiers.shift); return accept; }
+                            if e.text == Key.End { Ui.move-cursor(100000, e.modifiers.shift); return accept; }
+                            if e.text == " " { Ui.toggle-cursor(); return accept; }
+                            if e.text == Key.Return { details-open = true; return accept; }
+                            reject
+                        }
+                        app-list := ListView {
+                            for r[i] in Ui.rows: TableRow {
+                                app: r;
+                                index: i;
+                                count: Ui.rows.length;
+                                is-cursor: i == Ui.cursor;
+                                table-focused: table-focus.has-focus;
+                                pressed(ctrl, shift) => {
+                                    table-focus.focus();
+                                    Ui.row-pressed(i, ctrl, shift);
+                                }
+                                activated => { details-open = true; }
+                            }
+                        }
+                    }
+                }
+
+                if details-open: Rectangle { width: 1px; background: Palette.border; }
+                if details-open: DetailsPane {
+                    width: 380px;
+                    link(url) => { Ui.link-clicked(url); }
+                }
+            }
+
+            // Status bar
+            Rectangle { height: 1px; background: Palette.border; }
+            Rectangle {
+                height: 28px;
+                background: Palette.alternate-background;
+                accessible-role: groupbox;
+                accessible-label: "Status";
+                HorizontalLayout {
+                    padding-left: 12px;
+                    padding-right: 12px;
+                    spacing: 20px;
+                    Text { text: Ui.running + " running · 0 queued"; vertical-alignment: center; }
+                    Text { text: Ui.rows.length + " of " + Ui.total + " shown · " + Ui.selected-count + " selected"; vertical-alignment: center; }
+                    Rectangle { horizontal-stretch: 1; }
+                    Text { text: "GitHub 4,812/5,000 left"; vertical-alignment: center; color: Palette.foreground.transparentize(0.35); }
+                    Text { text: "Checked 2 min ago"; vertical-alignment: center; color: Palette.foreground.transparentize(0.35); }
+                }
+            }
+        }
+
+        if sheet-open: Sheet {
+            close => { sheet-open = false; table-focus.focus(); }
+            add(repo) => {
+                sheet-open = false;
+                Ui.add-app(repo);
+                table-focus.focus();
+            }
+        }
+
+        if Ui.toast != "": Rectangle {
+            x: (root.width - self.width) / 2;
+            y: root.height - 80px;
+            width: toast-text.preferred-width + 32px;
+            height: 40px;
+            border-radius: 8px;
+            background: Palette.foreground;
+            accessible-role: text;
+            accessible-label: Ui.toast;
+            accessible-live-region: AccessibleLiveness.polite;
+            toast-text := Text { text: Ui.toast; color: Palette.background; }
+        }
+    }
+}

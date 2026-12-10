@@ -1,0 +1,22 @@
+[package]
+name = "molt-spike-iced"
+version = "0.0.0"
+edition = "2024"
+publish = false
+license = "MIT"
+
+[dependencies]
+iced = { version = "=0.14.0", features = ["tokio", "markdown"] }
+tokio = { version = "1", features = ["rt-multi-thread", "time", "sync", "macros"] }
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+strip = "symbols"
+
+# Standalone project: not part of the root workspace.
+[workspace]
+
+[features]
+# iced devtools (F12): frame timings and a time-travel debugger.
+debug = ["iced/debug"]
