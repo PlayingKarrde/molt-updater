@@ -33,7 +33,7 @@ pub enum Phase {
     Downloading,
     Verifying,
     Installing,
-    Relocating,
+    Moving,
 }
 
 /// A job as the status bar lists it ("2 running · 1 queued [Cancel]").

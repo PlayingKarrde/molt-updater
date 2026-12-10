@@ -20,7 +20,7 @@ use std::path::{Path, PathBuf};
 use molt_core::activity::ActivityEntry;
 use molt_core::config::Config;
 use molt_core::state::{CheckCache, StateFile};
-use molt_core::{Extra, MoltError};
+use molt_core::{Extra, MoltError, Timestamp};
 use serde::{Deserialize, Serialize};
 
 /// Config backups kept (`config.json.<stamp>.bak`); older ones are deleted (U15).
@@ -117,7 +117,8 @@ impl Store {
     }
 
     /// The config, or `Config::default()` if there is none yet. A newer `version` is
-    /// `MoltError::Config { NewerVersion }`: refused, never overwritten. Validation is
+    /// `MoltError::Config { NewerVersion }`: refused, never overwritten. Invalid JSON is
+    /// `MoltError::Config { Syntax }` with line and column (D8). Validation is
     /// `molt_core::config::validate`, called by the engine.
     pub fn load_config(&self) -> Result<Config, MoltError> {
         todo!("WP-S6")
@@ -125,6 +126,13 @@ impl Store {
 
     /// Back up the current file (keeping [`BACKUPS_KEPT`]), then write atomically.
     pub fn save_config(&self, config: &Config) -> Result<(), MoltError> {
+        todo!("WP-S6")
+    }
+
+    /// Restore last backup (Q14, D8): replace config.json with the newest backup that
+    /// parses and validates, keeping the broken file beside it as
+    /// `config.broken-{timestamp}.json`. Returns the restored config, or `NoConfigBackup`.
+    pub fn restore_config_backup(&self, now: Timestamp) -> Result<Config, MoltError> {
         todo!("WP-S6")
     }
 
@@ -168,6 +176,12 @@ impl Store {
     /// a dead process is taken over; a live holder is `UpdateLocked { pid }`. Checks don't
     /// need it; installs, relocations and state writes do.
     pub fn acquire_update_lock(&self) -> Result<UpdateLock, MoltError> {
+        todo!("WP-S6")
+    }
+
+    /// Non-blocking probe for banner B6: the pid holding the lock, if it is a live process
+    /// other than this one.
+    pub fn update_lock_holder(&self) -> Option<u32> {
         todo!("WP-S6")
     }
 }

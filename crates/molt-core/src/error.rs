@@ -9,6 +9,11 @@
 //!
 //! The `Display` strings are plain-English fallbacks for logs and the CLI. The GUI words
 //! its own copy from the variant (WP-U3), so these are not the final UX text.
+//!
+//! Every row of the UX spec's failure table (`docs/ux/copy.md` §2.3) maps to exactly one
+//! variant (plus a sub-kind field where one variant has several rows). The table in
+//! ARCHITECTURE.md §3 lists the mapping; [`crate::status::RowState::for_failure`] gives the
+//! row state and [`MoltError::action`] the suggested fix.
 
 use serde::{Deserialize, Serialize};
 
@@ -45,9 +50,9 @@ pub enum MoltError {
     /// The repository is gone: deleted, renamed or private (a 404 on the repo itself).
     #[error("repository not found (deleted, renamed, or private)")]
     RepoMissing,
-    /// The repository exists but has no (matching) releases.
-    #[error("no releases found{}", .tag_prefix.as_ref().map(|p| format!(" with tag prefix \"{p}\"")).unwrap_or_default())]
-    NoReleases { tag_prefix: Option<String> },
+    /// The repository exists but has nothing to follow (copy.md: three "No releases" rows).
+    #[error("{why}")]
+    NoReleases { why: NoReleasesReason },
 
     // ---- GitHub / network ---------------------------------------------------------------
     /// Quota exhausted (primary) or requests too fast (secondary). Stops the run.
@@ -60,9 +65,12 @@ pub enum MoltError {
     /// GitHub rejected the token (401 while authenticated). Stops the run.
     #[error("GitHub rejected the access token (expired or revoked?)")]
     BadToken { token: TokenSource },
-    /// A non-success HTTP status not covered above.
+    /// A non-success API status not covered above ("GitHub error {status}").
     #[error("GitHub {status} for {url}")]
     Http { status: u16, url: String },
+    /// The asset download itself failed ("Download failed ({status})"). Nothing installed.
+    #[error("download failed{}: {detail}", .status.map(|s| format!(" ({s})")).unwrap_or_default())]
+    DownloadFailed { status: Option<u16>, detail: String },
     /// DNS, TLS, reset or refused connection, after automatic retries.
     #[error("network error reaching {host}: {detail}")]
     Network {
@@ -72,8 +80,8 @@ pub enum MoltError {
         tls_untrusted: bool,
     },
     /// The asset is over the download cap (git-updater: 500 MB).
-    #[error("asset too large: {bytes} bytes (cap {cap})")]
-    AssetTooLarge { bytes: u64, cap: u64 },
+    #[error("{file} is too large: {bytes} bytes (cap {cap})")]
+    AssetTooLarge { file: String, bytes: u64, cap: u64 },
 
     // ---- verification ---------------------------------------------------------------------
     /// The download's hash differs from GitHub's digest or the release's checksums file.
@@ -104,21 +112,43 @@ pub enum MoltError {
     /// This install has to happen in the installer's own window: it needs elevation, its
     /// kind can't be identified from its bytes, or (macOS) the dmg has a licence agreement.
     /// The engine catches this, opens the window and moves the row to
-    /// `WaitingForInstaller`; it surfaces as an error only when nothing could be opened.
+    /// `waiting-installer`; it surfaces as an error only when nothing could be opened
+    /// ("Needs administrator rights" on Windows and Linux, "Unknown installer type"), or,
+    /// for `LicenceAgreement`, as the `finish-by-hand` state. `file` is the downloaded file.
     #[error("this installer has to run in its own window ({why})")]
-    InstallerNeedsWindow { why: WindowReason },
-    /// A silent installer exited non-zero for a reason other than elevation.
+    InstallerNeedsWindow { why: WindowReason, file: String },
+    /// A silent installer exited non-zero for a reason other than elevation. `exit`
+    /// classifies the code (copy.md: 1602, 1618, 1619, 1620, other).
     #[error("installer failed{}: {message}", .exit_code.map(|c| format!(" (exit {c})")).unwrap_or_default())]
     InstallerFailed {
         exit_code: Option<i32>,
+        exit: InstallerExit,
         message: String,
     },
-    /// A disk image whose payload is a `.pkg`: refused with advice to switch to Installer.
-    #[error("this disk image holds an installer package; change the app's type to Installer")]
+    /// Molt watched an installer window for 10 minutes without the version changing
+    /// (`installer-unfinished`). Not a failure of the install itself.
+    #[error("the installer hasn't finished after 10 minutes")]
+    InstallerTimedOut,
+    /// A disk image whose payload is a `.pkg` rather than an app: install it by hand.
+    #[error(
+        "this disk image holds an installer package, which Molt can't install as a portable app"
+    )]
     DmgContainsPkg,
-    /// Extraction failed or produced nothing.
-    #[error("couldn't unpack the download: {detail}")]
-    Extract { detail: String },
+    /// macOS: mounting a disk image, or copying the app out of it, failed or timed out.
+    #[error("disk image {step} failed for {file}: {reason}")]
+    DiskImage {
+        step: DiskImageStep,
+        file: String,
+        timed_out: bool,
+        reason: String,
+    },
+    /// Extraction failed, timed out, or produced nothing ("Couldn't extract").
+    #[error("couldn't unpack {file}: {detail}")]
+    Extract {
+        file: String,
+        timed_out: bool,
+        detail: String,
+    },
 
     // ---- config, folders, relocation ---------------------------------------------------------
     /// The config is invalid. `at` locates it (`apps[3]`, `categories[1]`).
@@ -135,10 +165,20 @@ pub enum MoltError {
         to: String,
         why: RelocationFailure,
     },
-    /// An edit touched an install-affecting field (folder, type, category) of an app whose
-    /// update job is running (PLAN §5.3, per-app locking).
-    #[error("wait for {app} to finish updating, then change its folder, type or category")]
+    /// An edit touched an install field, or Stop tracking was asked, while the app is in a
+    /// locking state (row-states.md §5; toast `t.lock.refused`).
+    #[error("{app} is updating; you can change this when it finishes")]
     AppBusy { app: AppKey },
+    /// Removing a category that still has apps is not allowed (Q18).
+    #[error("move the {apps} apps out of {category} first")]
+    CategoryNotEmpty { category: String, apps: usize },
+    /// Undo refused: nothing to undo, the app is now locked, or the move back failed
+    /// (toast `t.undo.unavailable`). Nothing changed.
+    #[error("couldn't undo: {reason}")]
+    UndoUnavailable { reason: String },
+    /// Restore last backup (D8) found no backup that parses.
+    #[error("there is no usable config backup")]
+    NoConfigBackup,
     /// The cross-process update lock is held by another Molt (GUI or CLI).
     #[error("another update is already in progress")]
     UpdateLocked { pid: Option<u32> },
@@ -191,6 +231,48 @@ pub enum ChooseAssetReason {
     /// The saved pattern matches several assets.
     #[error("pattern \"{pattern}\" matched {count} assets; tighten it")]
     PatternAmbiguous { pattern: String, count: usize },
+}
+
+/// Which "No releases" row applies.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, thiserror::Error)]
+#[serde(
+    tag = "kind",
+    rename_all = "camelCase",
+    rename_all_fields = "camelCase"
+)]
+pub enum NoReleasesReason {
+    #[error("no releases yet")]
+    None,
+    #[error("no releases with tag prefix \"{prefix}\"")]
+    NoneWithPrefix { prefix: String },
+    /// Only pre-releases exist and beta is off. Fix: turn on beta.
+    #[error("only pre-releases, and beta versions are off")]
+    OnlyPrereleases,
+}
+
+/// A silent installer's exit, classified (Windows Installer codes on Windows; `Other`
+/// everywhere else).
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub enum InstallerExit {
+    /// 1602: the user cancelled.
+    Cancelled,
+    /// 1618: another installer is running.
+    AnotherRunning,
+    /// 1619: the installer file couldn't be opened.
+    CantOpen,
+    /// 1620: the installer file is invalid.
+    Invalid,
+    Other,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, thiserror::Error)]
+#[serde(rename_all = "camelCase")]
+pub enum DiskImageStep {
+    #[error("mount")]
+    Mount,
+    #[error("copy")]
+    Copy,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
@@ -250,7 +332,10 @@ pub enum RelocationFailure {
     Io { detail: String },
 }
 
-/// What the user can do about an error; drives the row's primary action.
+/// The fix an error suggests, in the spec's words (row-states.md §3 extra actions, copy.md
+/// §2.3 long text). The row's single button comes from
+/// [`crate::status::RowState::primary_action`]; this is the error-specific advice the
+/// details pane and the CLI add.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(
     tag = "action",
@@ -259,36 +344,50 @@ pub enum RelocationFailure {
 )]
 pub enum UserAction {
     Retry,
-    /// Close the app (graceful, then force after a second confirmation) and retry.
-    CloseAppAndRetry,
+    /// Close & retry: close the app (D1, then force-close D2) and retry.
+    CloseAndRetry,
+    /// Open the download chooser.
     ChooseDownload,
-    ChangeType {
+    /// Switch to the other type, then check.
+    SwitchType {
         to: AppType,
     },
-    /// Add a token (unauthenticated) or wait until `reset`.
+    /// Add a token (`authenticated == false`) or wait until `reset`.
     AddTokenOrWait {
         reset: Option<Timestamp>,
     },
     WaitAndRetry {
         retry_after_secs: Option<u64>,
     },
-    ReplaceToken {
+    /// Fix token…: Settings › GitHub access. For `Env` the fix is outside Molt.
+    FixToken {
         token: TokenSource,
     },
+    /// Change repo…: the repository field in edit mode.
+    ChangeRepo,
+    /// Turn on beta: the repo has only pre-releases.
+    TurnOnBeta,
+    /// Edit the tag prefix in Advanced.
+    EditTagPrefix,
+    /// Set the installer type in Advanced.
+    SetInstallerKind,
+    /// Install it yourself: open the release page, the file, or the disk image.
+    InstallByHand,
+    /// Check when the user has finished by hand (`installer-unfinished`, `finish-by-hand`).
+    CheckWhenDone,
     SetPortableFolder,
     /// Open the config or the details pane at `at`.
     FixConfig {
         at: Option<String>,
     },
-    /// The previous version is intact; the user can retry later or report the project.
-    None,
 }
 
 impl MoltError {
     /// Errors after which every later API call in the run would fail the same way and burn
     /// more quota: git-updater's `stopRun` (`e.rateLimited || e.badToken`). The engine
-    /// stops scheduling new network work. For a primary rate limit it pauses queued
-    /// checks until `reset` instead of failing them (PLAN §5.3).
+    /// stops scheduling new network work. A rate limit pauses API-needing jobs
+    /// (`waiting-github`); a bad token returns them to their previous result
+    /// (interactions.md §6.2). Downloads already running continue in both cases.
     pub fn stops_run(&self) -> bool {
         matches!(
             self,
@@ -296,16 +395,39 @@ impl MoltError {
         )
     }
 
-    /// Whether this needs the user to do something specific. `None` means nothing the user
-    /// can fix from Molt (it is still shown and logged).
+    /// Errors that refuse a command instead of ending a job. They are reported in the
+    /// command's reply (a toast) and never change a row's state.
+    pub fn refuses_command(&self) -> bool {
+        matches!(
+            self,
+            MoltError::AppBusy { .. }
+                | MoltError::CategoryNotEmpty { .. }
+                | MoltError::UndoUnavailable { .. }
+                | MoltError::NoConfigBackup
+                | MoltError::AlreadyTracked { .. }
+                | MoltError::UnknownApp { .. }
+                | MoltError::RelocationFailed { .. }
+                | MoltError::Config(_)
+                | MoltError::NoCredentialStore
+                | MoltError::Import { .. }
+                | MoltError::SelfUpdate { .. }
+        )
+    }
+
+    /// The fix the spec suggests. `None`: nothing specific beyond the state's own buttons
+    /// (the message is still shown and logged).
     pub fn action(&self) -> Option<UserAction> {
         use MoltError as E;
         Some(match self {
             E::ChooseAsset { .. } => UserAction::ChooseDownload,
-            E::OnlyShipsOtherType { ships } => UserAction::ChangeType { to: *ships },
-            E::DmgContainsPkg => UserAction::ChangeType {
-                to: AppType::Installer,
-            },
+            E::OnlyShipsOtherType { ships } => UserAction::SwitchType { to: *ships },
+            E::RepoMissing => UserAction::ChangeRepo,
+            E::NoReleases {
+                why: NoReleasesReason::OnlyPrereleases,
+            } => UserAction::TurnOnBeta,
+            E::NoReleases {
+                why: NoReleasesReason::NoneWithPrefix { .. },
+            } => UserAction::EditTagPrefix,
             E::RateLimited {
                 limit: RateLimitKind::Primary { reset },
                 ..
@@ -316,35 +438,54 @@ impl MoltError {
             } => UserAction::WaitAndRetry {
                 retry_after_secs: *retry_after_secs,
             },
-            E::BadToken { token } => UserAction::ReplaceToken { token: *token },
-            E::AppRunning { .. } | E::FilesInUse => UserAction::CloseAppAndRetry,
+            E::BadToken { token } => UserAction::FixToken { token: *token },
+            E::AppRunning { .. } | E::FilesInUse => UserAction::CloseAndRetry,
             E::RelocationFailed {
                 why: RelocationFailure::InUse,
                 ..
-            } => UserAction::CloseAppAndRetry,
+            } => UserAction::CloseAndRetry,
+            E::InstallerNeedsWindow {
+                why: WindowReason::UnknownKind,
+                ..
+            } => UserAction::SetInstallerKind,
+            E::InstallerNeedsWindow {
+                why: WindowReason::NeedsElevation,
+                ..
+            }
+            | E::DmgContainsPkg => UserAction::InstallByHand,
+            E::InstallerNeedsWindow {
+                why: WindowReason::LicenceAgreement,
+                ..
+            }
+            | E::InstallerTimedOut => UserAction::CheckWhenDone,
             E::Network { .. }
             | E::Http { .. }
+            | E::DownloadFailed { .. }
             | E::VerificationFailed { .. }
             | E::Extract { .. }
             | E::InstallerFailed { .. }
-            | E::AppBusy { .. }
-            | E::UpdateLocked { .. } => UserAction::Retry,
+            | E::DiskImage { .. }
+            | E::UpdateLocked { .. }
+            | E::Io { .. }
+            | E::Internal { .. } => UserAction::Retry,
             E::PortableFolderUnset => UserAction::SetPortableFolder,
             E::Config(c) => UserAction::FixConfig { at: c.at.clone() },
-            E::RepoMissing
-            | E::NoReleases { .. }
+            E::NoReleases {
+                why: NoReleasesReason::None,
+            }
             | E::AssetTooLarge { .. }
             | E::SignatureBroken { .. }
-            | E::InstallerNeedsWindow { .. }
             | E::RelocationFailed { .. }
+            | E::AppBusy { .. }
+            | E::CategoryNotEmpty { .. }
+            | E::UndoUnavailable { .. }
+            | E::NoConfigBackup
             | E::AlreadyTracked { .. }
             | E::UnknownApp { .. }
             | E::Cancelled
             | E::NoCredentialStore
             | E::Import { .. }
-            | E::SelfUpdate { .. }
-            | E::Io { .. }
-            | E::Internal { .. } => return None,
+            | E::SelfUpdate { .. } => return None,
         })
     }
 }

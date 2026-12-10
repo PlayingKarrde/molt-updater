@@ -58,9 +58,12 @@ pub struct EngineSettings {
 }
 
 /// Start the engine on the current tokio runtime. Loads config, state and the check cache,
-/// recovers interrupted swaps, emits `Hello`, the cached `AppState`s and `Ready`, starts
-/// the background inventory scan, then serves commands until `Shutdown` or until every
-/// handle is dropped.
+/// recovers interrupted swaps, emits `Hello`, the cached `AppState`s (flagged `stale`; rows
+/// without a cached result are `loading`) and `Ready`, then starts the background inventory
+/// scan and the free `/rate_limit` quota fetch (Q5), and serves commands until `Shutdown`
+/// or until every handle is dropped. If config.json can't be read it emits
+/// `ConfigUnreadable { at_launch: true }` instead of rows, and still serves commands
+/// (`RestoreConfigBackup`, `ReloadConfig`, settings, activity).
 pub fn spawn<P, R, F, S, C>(
     deps: EngineDeps<P, R, F, S, C>,
     settings: EngineSettings,
@@ -213,7 +216,7 @@ mod tests {
     use crate::protocol::{Line, decode, encode};
     use molt_core::error::{ChooseAssetReason, RateLimitKind};
     use molt_core::outcome::{AppResult, Outcome};
-    use molt_core::status::{AppSnapshot, RowState};
+    use molt_core::status::{AppSnapshot, RowFlags, RowState};
     use molt_core::{AppKey, AppType, Timestamp};
 
     #[tokio::test]
@@ -259,6 +262,34 @@ mod tests {
     }
 
     #[test]
+    fn quit_asks_only_when_more_than_checks_run() {
+        use crate::command::QuitImpact;
+        let checks_only = QuitImpact {
+            checks: 4,
+            ..QuitImpact::default()
+        };
+        assert!(!checks_only.needs_confirmation());
+        let installing = QuitImpact {
+            installs: 1,
+            ..QuitImpact::default()
+        };
+        assert!(installing.needs_confirmation());
+    }
+
+    #[test]
+    fn banners_use_u1_kinds() {
+        use crate::event::{Banner, SelfUpdatePhase};
+        let b = Banner::SelfUpdate {
+            version: "1.2.0".into(),
+            phase: SelfUpdatePhase::Downloading { percent: 40 },
+        };
+        let v = serde_json::to_value(&b).unwrap();
+        assert_eq!(v["kind"], "selfUpdate");
+        assert_eq!(v["phase"]["phase"], "downloading");
+        assert_eq!(serde_json::from_value::<Banner>(v).unwrap(), b);
+    }
+
+    #[test]
     fn protocol_lines_round_trip() {
         let key: AppKey = "ShareX/ShareX#portable".parse().unwrap();
         let events = vec![
@@ -269,16 +300,22 @@ mod tests {
             Event::AppState {
                 app: AppSnapshot {
                     key: key.clone(),
-                    state: RowState::NeedsChooseDownload {
+                    state: RowState::ChooseDownload {
                         reason: ChooseAssetReason::PatternMatchesNothing {
                             pattern: "ShareX-*-portable.zip".into(),
                         },
                     },
+                    flags: RowFlags {
+                        stale: true,
+                        ..RowFlags::default()
+                    },
                     installed: None,
                     latest: None,
+                    releases_behind: None,
                     asset: None,
+                    skip_version: None,
                     checked_at: Some(Timestamp(1_765_360_000_000)),
-                    retyped: None,
+                    notice: None,
                 },
             },
             Event::Progress {

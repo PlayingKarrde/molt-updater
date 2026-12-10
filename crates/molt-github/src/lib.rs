@@ -68,7 +68,8 @@ pub struct DownloadProgress {
 /// this trait, not on [`GithubClient`], so another forge or a test fake slots in (PLAN §5.4).
 ///
 /// Errors use the shared taxonomy: `RepoMissing`, `NoReleases`, `RateLimited`, `BadToken`,
-/// `Http`, `Network`, `AssetTooLarge`, `Cancelled`. Network failures are retried inside
+/// `Http` (API calls), `DownloadFailed` (asset downloads), `Network`, `AssetTooLarge`,
+/// `Cancelled`. Network failures are retried inside
 /// (3 tries, 400 ms then 800 ms; never for TLS trust failures) before they surface.
 pub trait ReleaseSource: Send + Sync + 'static {
     /// The release a query selects. A 404 is told apart: `RepoMissing` if the repo itself is
@@ -79,6 +80,16 @@ pub trait ReleaseSource: Send + Sync + 'static {
         repo: &RepoRef,
         query: &ReleaseQuery,
     ) -> impl Future<Output = Result<Release, MoltError>> + Send;
+
+    /// The releases newer than `installed_tag` that `query` would follow, newest first, from
+    /// one page of `/releases` (Q7 "Show all notes"; also how a check can count
+    /// `releases_behind`, see ARCHITECTURE.md open questions). Drafts are excluded.
+    fn releases_since(
+        &self,
+        repo: &RepoRef,
+        query: &ReleaseQuery,
+        installed_tag: &str,
+    ) -> impl Future<Output = Result<Vec<Release>, MoltError>> + Send;
 
     /// Current quota. `/rate_limit` does not count against it. With `token`, tests a
     /// candidate token without adopting it (Settings → token → Save).
@@ -158,6 +169,15 @@ impl ReleaseSource for GithubClient {
         repo: &RepoRef,
         query: &ReleaseQuery,
     ) -> Result<Release, MoltError> {
+        todo!()
+    }
+
+    async fn releases_since(
+        &self,
+        repo: &RepoRef,
+        query: &ReleaseQuery,
+        installed_tag: &str,
+    ) -> Result<Vec<Release>, MoltError> {
         todo!()
     }
 

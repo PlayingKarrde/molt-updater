@@ -265,6 +265,13 @@ pub struct ConfigError {
     rename_all_fields = "camelCase"
 )]
 pub enum ConfigProblem {
+    /// The file isn't valid JSON (or a field has the wrong type). D8 shows this at launch.
+    #[error("line {line}, column {column}: {detail}")]
+    Syntax {
+        line: usize,
+        column: usize,
+        detail: String,
+    },
     #[error("config version {found} is newer than this Molt understands ({supported})")]
     NewerVersion { found: u32, supported: u32 },
     #[error("\"owner\" and \"repo\" are required")]
