@@ -1,5 +1,9 @@
 # Open questions for sign-off
 
+> **Signed off 2026-12-10: every recommendation below is accepted as written.** The spec
+> stands as is. Related O1 decision, also accepted: app keys (`owner/repo#type`) compare
+> case-insensitively, as GitHub does.
+
 Each question is a decision the spec has already made (so builders aren't blocked),
 marked with my recommendation. Sign-off means "accept the recommendation" unless you
 say otherwise. Where you pick the alternative, the files to change are listed.
