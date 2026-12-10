@@ -1,6 +1,6 @@
 # Molt Updater — plan
 
-Status: in progress (Phase 0: O0, O1, O2, U1 done) · Written 2026-12-10 · Reference implementation: git-updater `main` @ `e91c02d` (v0.3.0)
+Status: in progress (Phase 0 done) · Written 2026-12-10 · Reference implementation: git-updater `main` @ `e91c02d` (v0.3.0)
 
 Molt Updater ("Molt" for short) is a new, standalone native Rust application for Windows, macOS and Linux that keeps
 apps up to date from their GitHub releases. It is **not** a continuation of git-updater.
@@ -463,6 +463,7 @@ be added later without engine changes.
 | D5 | Release tooling | Hand-written Actions matrix | Notarization and signing traps are easier to control by hand than through cargo-dist's abstractions. |
 | D6 | GraphQL batching | Defer; measure ETag REST first | Simplicity. |
 | D7 | Process model | Single process; engine on tokio threads | No IPC needed in-app; the CLI gives external hosts a protocol. |
+| D8 | Departures from git-updater's behaviour | **Decided 2026-12-10** (`docs/decisions/D8-parity-deviations.md`): eight fixes (crashes, duplicates, `undefined` text, host-dependent inputs, big version numbers, git-for-windows rebuilds, mutation, `null/x`), five behaviours kept as-is | Fixtures record what git-updater does; this lists the only deliberate exceptions. |
 
 ---
 
@@ -510,7 +511,8 @@ Copy these into every brief. They come from INTERNALS.md "Checking a change actu
 works", where most of the port's defects were found:
 
 1. **git-updater @ `e91c02d` and the golden fixtures are the spec** for every behaviour in §2.
-   Port behaviour, not structure. Where they disagree, stop and report. Where this plan
+   Port behaviour, not structure. Where they disagree, stop and report. The only accepted
+   departures from the fixtures are listed in `docs/decisions/D8-parity-deviations.md`. Where this plan
    deliberately changes a behaviour (the UX in §4, Molt's schema), the plan wins.
 2. **Revert the fix and expect red.** For every test written to prove a behaviour, show
    that breaking the behaviour makes that exact test fail.
