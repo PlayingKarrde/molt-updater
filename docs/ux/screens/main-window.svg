@@ -1,0 +1,131 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" font-family="sans-serif" font-size="12">
+  <title>Molt Updater main window, low-fidelity wireframe (greyscale)</title>
+  <style>
+    .frame{fill:#fff;stroke:#333;stroke-width:1.5}
+    .region{fill:#f4f4f4;stroke:#999}
+    .box{fill:#fff;stroke:#888}
+    .dark{fill:#555;stroke:#333}
+    .t{fill:#222}
+    .m{fill:#777}
+    .w{fill:#fff}
+    .lbl{fill:#999;font-size:10px;font-style:italic}
+    .h{font-weight:bold}
+    .line{stroke:#ccc}
+  </style>
+  <rect class="frame" x="0" y="0" width="1200" height="760"/>
+
+  <!-- Toolbar -->
+  <rect class="region" x="0" y="0" width="1200" height="48"/>
+  <rect class="box" x="12" y="10" width="240" height="28" rx="4"/>
+  <text class="m" x="22" y="28">⌕ Search apps</text><text class="m" x="205" y="28">Ctrl+F</text>
+  <rect class="dark" x="262" y="12" width="56" height="24" rx="12"/><text class="w" x="272" y="28">All 23</text>
+  <rect class="box" x="324" y="12" width="82" height="24" rx="12"/><text class="t" x="334" y="28">Updates 4</text>
+  <rect class="box" x="412" y="12" width="70" height="24" rx="12"/><text class="t" x="422" y="28">Failed 1</text>
+  <rect class="box" x="488" y="12" width="118" height="24" rx="12"/><text class="t" x="498" y="28">Not installed 2</text>
+  <rect class="box" x="878" y="10" width="96" height="28" rx="4"/><text class="t" x="890" y="28">⟳ Check all</text>
+  <rect class="dark" x="980" y="10" width="90" height="28" rx="4"/><text class="w h" x="992" y="28">⬆ Update 4</text>
+  <rect class="box" x="1076" y="10" width="70" height="28" rx="4"/><text class="t" x="1086" y="28">Install 2</text>
+  <rect class="box" x="1154" y="10" width="32" height="28" rx="4"/><text class="t" x="1163" y="28">⚙</text>
+  <text class="lbl" x="640" y="28">toolbar (main-window §2)</text>
+
+  <!-- Banner -->
+  <rect class="box" x="0" y="48" width="1200" height="40" fill="#e8e8e8"/>
+  <text class="t" x="14" y="72">⚠ GitHub's rate limit is used up. Checks resume at 14:32 (in 11:42).</text>
+  <rect class="box" x="1060" y="56" width="110" height="24" rx="4"/><text class="t" x="1070" y="72">Cancel waiting</text>
+  <text class="lbl" x="700" y="72">banner area (§3)</text>
+
+  <!-- Sidebar -->
+  <rect class="region" x="0" y="88" width="200" height="644"/>
+  <text class="m h" x="14" y="112" font-size="10">APPS</text>
+  <rect class="dark" x="6" y="120" width="188" height="26" rx="4"/>
+  <text class="w" x="16" y="138">All apps</text><text class="w" x="170" y="138">23</text>
+  <text class="m h" x="14" y="168" font-size="10">CATEGORIES</text>
+  <text class="t" x="16" y="190">Apps</text><text class="m" x="140" y="190">4  ⬆1</text>
+  <text class="t" x="16" y="216">Games</text><text class="m" x="140" y="216">3</text>
+  <text class="t" x="16" y="242">Artcraft</text><text class="m" x="140" y="242">16 ⬆3</text>
+  <text class="m" x="16" y="268">+ New category</text>
+  <line class="line" x1="10" y1="660" x2="190" y2="660"/>
+  <text class="t" x="16" y="682">☰ Activity</text><text class="m" x="150" y="682">⚠ 2</text>
+  <rect class="box" x="12" y="694" width="176" height="28" rx="4"/><text class="t" x="66" y="712">+ Add app</text>
+  <text class="lbl" x="16" y="320">sidebar (§4)</text>
+
+  <!-- Table -->
+  <rect class="box" x="200" y="88" width="660" height="644"/>
+  <g class="m h" font-size="10">
+    <text x="212" y="108">☐</text><text x="232" y="108">APP</text><text x="400" y="108">OWNER</text>
+    <text x="490" y="108">CURRENT</text><text x="560" y="108">AVAILABLE</text><text x="640" y="108">STATUS</text><text x="780" y="108">ACTION</text>
+  </g>
+  <line class="line" x1="200" y1="116" x2="860" y2="116"/>
+  <text class="m h" x="212" y="136" font-size="10">▾ APPS · 4 apps · 1 update</text><text class="m" x="760" y="136" font-size="10">C:\PortableApps\Apps</text>
+  <rect x="201" y="144" width="658" height="40" fill="#e0e0e0"/>
+  <text class="t" x="212" y="168">☑</text><text class="t h" x="232" y="168">ShareX</text>
+  <rect class="box" x="282" y="156" width="54" height="16" rx="8"/><text class="m" x="288" y="168" font-size="10">Portable</text>
+  <text class="m" x="400" y="168">ShareX</text><text class="t" x="490" y="168">16.1.0</text><text class="t h" x="560" y="168">17.0.0</text>
+  <text class="t" x="640" y="168">⬆ Update available</text>
+  <rect class="dark" x="770" y="152" width="58" height="24" rx="4"/><text class="w" x="780" y="168">Update</text><text class="t" x="838" y="168">⋯</text>
+  <text class="t" x="212" y="208">☐</text><text class="t" x="232" y="208">Cartwrite</text>
+  <rect class="box" x="292" y="196" width="34" height="16" rx="8"/><text class="m" x="298" y="208" font-size="10">Beta</text>
+  <text class="m" x="400" y="208">PlayingKarrde</text><text class="t" x="490" y="208">0.9.2</text><text class="t" x="560" y="208">0.9.2</text>
+  <text class="t" x="640" y="208">✓ Up to date</text>
+  <rect class="box" x="770" y="192" width="58" height="24" rx="4"/><text class="t" x="782" y="208">Check</text><text class="t" x="838" y="208">⋯</text>
+  <text class="m h" x="212" y="244" font-size="10">▾ GAMES · 3 apps</text><text class="m" x="790" y="244" font-size="10">D:\Games</text>
+  <text class="t" x="212" y="276">☐</text><text class="t" x="232" y="276">rusty-psn</text>
+  <text class="m" x="400" y="276">RainbowCookie32</text><text class="t" x="490" y="276">0.6.1</text><text class="t" x="560" y="276">0.7.0</text>
+  <rect class="box" x="640" y="268" width="80" height="10"/><rect class="dark" x="640" y="268" width="50" height="10"/><text class="t" x="726" y="277">62%</text>
+  <rect class="box" x="770" y="262" width="58" height="24" rx="4"/><text class="t" x="779" y="278">Cancel</text><text class="t" x="838" y="278">⋯</text>
+  <text class="t" x="212" y="316">☐</text><text class="t" x="232" y="316">SWMM</text>
+  <text class="m" x="400" y="316">ustruct</text><text class="m" x="490" y="316">Unknown</text><text class="t" x="560" y="316">2.1.0</text>
+  <text class="t" x="640" y="316">⚠ SWMM is running</text>
+  <rect class="box" x="742" y="302" width="88" height="24" rx="4"/><text class="t" x="748" y="318">Close &amp; retry</text><text class="t" x="838" y="318">⋯</text>
+  <text class="m h" x="212" y="352" font-size="10">▾ ARTCRAFT · 16 apps · 3 updates</text>
+  <text class="t" x="212" y="384">☐</text><text class="t" x="232" y="384">photocraft</text>
+  <text class="m" x="400" y="384">storytold</text><text class="t" x="490" y="384">1.4.0</text><text class="t" x="560" y="384">1.5.0</text>
+  <text class="t" x="640" y="384">◌ Checking…</text>
+  <rect class="box" x="770" y="370" width="58" height="24" rx="4"/><text class="t" x="779" y="386">Cancel</text>
+  <text class="lbl" x="232" y="430">… virtualized rows (table §5) …</text>
+
+  <!-- Toast -->
+  <rect class="box" x="490" y="640" width="360" height="56" rx="6" fill="#eee"/>
+  <text class="t" x="502" y="662">Stopped tracking deskflow. Its files are</text>
+  <text class="t" x="502" y="680">still installed.</text>
+  <rect class="box" x="760" y="656" width="50" height="24" rx="4"/><text class="t" x="770" y="672">Undo</text><text class="t" x="828" y="672">✕</text>
+  <text class="lbl" x="560" y="632">toast stack (dialogs-and-toasts T1)</text>
+
+  <!-- Details pane -->
+  <rect class="region" x="860" y="88" width="340" height="644"/>
+  <text class="t h" x="874" y="114" font-size="16">ShareX</text><text class="t" x="1178" y="114">✕</text>
+  <text class="m" x="874" y="134">ShareX/ShareX ↗   Portable · Apps</text>
+  <line class="line" x1="868" y1="146" x2="1192" y2="146"/>
+  <text class="t h" x="874" y="168">⬆ Update available</text>
+  <text class="t" x="874" y="188">16.1.0 → 17.0.0 · released 3 days ago</text>
+  <rect class="dark" x="874" y="198" width="64" height="26" rx="4"/><text class="w" x="884" y="215">Update</text>
+  <rect class="box" x="946" y="198" width="92" height="26" rx="4"/><text class="t" x="954" y="215">Skip 17.0.0</text>
+  <text class="m" x="874" y="242">Checked 2 min ago</text>
+  <line class="line" x1="868" y1="254" x2="1192" y2="254"/>
+  <text class="m h" x="874" y="274" font-size="10">WHAT'S NEW IN 17.0.0</text>
+  <text class="t" x="874" y="294">• Added scrolling capture</text><text class="t" x="874" y="312">• Fixed hotkeys on Windows 11</text>
+  <text class="m" x="874" y="332">Show more · View on GitHub ↗</text>
+  <line class="line" x1="868" y1="344" x2="1192" y2="344"/>
+  <text class="m h" x="874" y="364" font-size="10">DOWNLOAD</text>
+  <text class="t" x="874" y="384">ShareX-17.0.0-portable.zip · 12.4 MB</text>
+  <text class="m" x="874" y="402">Picked automatically</text>
+  <rect class="box" x="1110" y="390" width="70" height="22" rx="4"/><text class="t" x="1118" y="405">Change…</text>
+  <line class="line" x1="868" y1="420" x2="1192" y2="420"/>
+  <text class="m h" x="874" y="440" font-size="10">SETTINGS</text>
+  <text class="m" x="874" y="462">Type</text><text class="t" x="960" y="462">(•) Portable  ( ) Installer</text>
+  <text class="m" x="874" y="486">Category</text><rect class="box" x="960" y="474" width="150" height="20"/><text class="t" x="966" y="488">Apps ▾</text>
+  <text class="m" x="874" y="510">Folder</text><text class="t" x="960" y="510">C:\PortableApps\Apps\ShareX</text>
+  <text class="m" x="874" y="534">Updates</text><text class="t" x="960" y="534">☐ Include beta  ☐ Pause</text>
+  <text class="t" x="874" y="560">▸ Advanced</text>
+  <line class="line" x1="868" y1="572" x2="1192" y2="572"/>
+  <text class="m h" x="874" y="592" font-size="10">HISTORY</text>
+  <text class="t" x="874" y="612">Today 09:14 · Updated 16.0.1 → 16.1.0</text>
+  <text class="m" x="874" y="712">Stop tracking ShareX</text>
+  <text class="lbl" x="1060" y="134">details pane</text>
+
+  <!-- Status bar -->
+  <rect class="region" x="0" y="732" width="1200" height="28"/>
+  <text class="t" x="12" y="751">Updating · 2 running · 1 queued   Cancel all</text>
+  <text class="t" x="480" y="751">GitHub: 4,812 of 5,000 left</text>
+  <text class="t" x="960" y="751">Checked 2 min ago · Activity</text>
+</svg>
