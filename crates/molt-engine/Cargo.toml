@@ -19,3 +19,10 @@ molt-github.workspace = true
 molt-platform.workspace = true
 molt-install.workspace = true
 molt-catalog.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tokio = { workspace = true, features = ["sync", "rt", "time"] }
+tokio-util.workspace = true
+
+[dev-dependencies]
+tokio = { workspace = true, features = ["sync", "rt", "macros"] }

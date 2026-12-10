@@ -22,14 +22,17 @@ molt-install = { path = "crates/molt-install" }
 molt-engine = { path = "crates/molt-engine" }
 molt-catalog = { path = "crates/molt-catalog" }
 
+# External dependencies. Only what the contracts need; later work packages add their own
+# (reqwest, sha2, archive crates, platform crates) next to the code that uses them.
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+tokio = { version = "1", default-features = false }
+tokio-util = { version = "0.7", default-features = false }
+
 [workspace.lints.rust]
 unsafe_code = "deny"
 missing_debug_implementations = "warn"
-
-# The crates are still empty stubs, so the dependency graph laid down in O0 is not
-# used by any code yet. Remove this once O1 lands real contracts between the crates.
-[workspace.lints.cargo]
-unused_dependencies = "allow"
 
 [workspace.lints.clippy]
 all = { level = "warn", priority = -1 }

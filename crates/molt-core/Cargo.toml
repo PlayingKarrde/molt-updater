@@ -11,4 +11,10 @@ publish.workspace = true
 [lints]
 workspace = true
 
+# No tokio, no filesystem, no network: everything here must be testable for every
+# platform from any host. serde_json is here only for `Extra` (unknown-field
+# preservation) and is pure.
 [dependencies]
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
