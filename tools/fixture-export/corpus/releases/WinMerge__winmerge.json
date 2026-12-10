@@ -1,0 +1,21 @@
+{
+  "owner": "WinMerge",
+  "repo": "winmerge",
+  "tag": "v2.16.60.2",
+  "prerelease": false,
+  "assets": [
+    "WinMerge-2.16.60.2-ARM64-Setup.exe",
+    "WinMerge-2.16.60.2-Setup.exe",
+    "WinMerge-2.16.60.2-x64-PerUser-Setup.exe",
+    "WinMerge-2.16.60.2-x64-Setup.exe",
+    "winmerge-2.16.60.2-ARM-exe.zip",
+    "winmerge-2.16.60.2-ARM-pdb.7z",
+    "winmerge-2.16.60.2-ARM64-exe.zip",
+    "winmerge-2.16.60.2-ARM64-pdb.7z",
+    "winmerge-2.16.60.2-exe.zip",
+    "winmerge-2.16.60.2-full-src.7z",
+    "winmerge-2.16.60.2-pdb.7z",
+    "winmerge-2.16.60.2-x64-exe.zip",
+    "winmerge-2.16.60.2-x64-pdb.7z"
+  ]
+}

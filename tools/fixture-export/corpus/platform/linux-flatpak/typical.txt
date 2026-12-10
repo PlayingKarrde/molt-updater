@@ -1,0 +1,7 @@
+OBS Studio	31.0.2
+GIMP	3.0.4
+Firefox	140.0
+Bitwarden	2026.11.0
+Steam	
+No Version Column
+Spaced Name  	 1.2.3 

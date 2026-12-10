@@ -1,0 +1,83 @@
+{
+  "cases": [
+    {
+      "emptyReason": "the input holds no row the parser accepts; the case name says what the input is",
+      "input": { "text": "" },
+      "name": "test: linux: an absent package manager contributes nothing, it does not throw",
+      "output": [],
+      "sources": ["platform.test.js"]
+    },
+    {
+      "input": {
+        "text": "ii \tnotepadqq\t2.0.0-1build3\nii \tfirefox\t2:140.0-1\nrc \tremoved-but-configured\t1.0-1\niU \thalf-configured\t3.0-1\nbroken\n"
+      },
+      "name": "test: linux: parses dpkg-query output and keeps only installed packages",
+      "output": [
+        { "flavor": "deb", "name": "notepadqq", "version": "2.0.0" },
+        { "flavor": "deb", "name": "firefox", "version": "140.0" }
+      ],
+      "sources": ["platform.test.js"]
+    },
+    {
+      "emptyReason": "the input holds no row the parser accepts; the case name says what the input is",
+      "input": { "corpusFile": "corpus/platform/linux-dpkg/empty.txt", "text": "" },
+      "name": "corpus: empty",
+      "output": [],
+      "sources": []
+    },
+    {
+      "input": {
+        "corpusFile": "corpus/platform/linux-dpkg/malformed.txt",
+        "text": "ii \tonly-two-fields\r\n\tmissing-status\t1.0\r\nii \t\t1.0\r\nii\tno-trailing-space-in-status\t2.0-1\r\nii \tempty-version\t\r\nii \ttrailing-space \t 3.0-1 \r\nbroken\r\n"
+      },
+      "name": "corpus: malformed",
+      "output": [
+        { "flavor": "deb", "name": "no-trailing-space-in-status", "version": "2.0" },
+        { "flavor": "deb", "name": "trailing-space", "version": "3.0" }
+      ],
+      "sources": []
+    },
+    {
+      "input": {
+        "corpusFile": "corpus/platform/linux-dpkg/typical.txt",
+        "text": "ii \tbash\t5.2.21-2ubuntu4\r\nii \tobs-studio\t32.2.2-1~noble1\r\nii \tfirefox\t2:140.0+build1-0ubuntu0.24.04.1\r\nii \tlibtesseract5\t5.3.4-1build5\r\nii \ttesseract-ocr\t5.3.4-1build5\r\nii \t7zip\t24.05+dfsg-2\r\nii \tp7zip-full\t16.02+transitional.1\r\nii \tgit\t1:2.43.0-1ubuntu7.1\r\nii \tgit-updater\t0.3.0\r\nii \ted\t1.20.1-1\r\nii \tjoplin-desktop\t3.7.24\r\nii \tlibc6\t2.39-0ubuntu8.3\r\nii \tlibc6\t2.39-0ubuntu8.3\r\nrc \told-removed\t1.0-1\r\nun \tnever-installed\t<none>\r\niU \thalf-configured\t3.0-1\r\nhi \theld-package\t4.0-1\r\nii \tnative-no-revision\t1.2.3\r\nii \tprerelease-tilde\t1.2.3~rc1-1\r\nii \tepoch-only\t3:7.0\r\nii \tmulti-hyphen\t1.2-3-4ubuntu1\r\n"
+      },
+      "name": "corpus: typical",
+      "output": [
+        { "flavor": "deb", "name": "bash", "version": "5.2.21" },
+        { "flavor": "deb", "name": "obs-studio", "version": "32.2.2" },
+        { "flavor": "deb", "name": "firefox", "version": "140.0+build1" },
+        { "flavor": "deb", "name": "libtesseract5", "version": "5.3.4" },
+        { "flavor": "deb", "name": "tesseract-ocr", "version": "5.3.4" },
+        { "flavor": "deb", "name": "7zip", "version": "24.05+dfsg" },
+        { "flavor": "deb", "name": "p7zip-full", "version": "16.02+transitional.1" },
+        { "flavor": "deb", "name": "git", "version": "2.43.0" },
+        { "flavor": "deb", "name": "git-updater", "version": "0.3.0" },
+        { "flavor": "deb", "name": "ed", "version": "1.20.1" },
+        { "flavor": "deb", "name": "joplin-desktop", "version": "3.7.24" },
+        { "flavor": "deb", "name": "libc6", "version": "2.39" },
+        { "flavor": "deb", "name": "libc6", "version": "2.39" },
+        { "flavor": "deb", "name": "native-no-revision", "version": "1.2.3" },
+        { "flavor": "deb", "name": "prerelease-tilde", "version": "1.2.3-rc1" },
+        { "flavor": "deb", "name": "epoch-only", "version": "7.0" },
+        { "flavor": "deb", "name": "multi-hyphen", "version": "1.2-3" }
+      ],
+      "sources": []
+    },
+    {
+      "emptyReason": "the input holds no row the parser accepts; the case name says what the input is",
+      "input": { "text": "\n\n  \n" },
+      "name": "blank lines only",
+      "output": [],
+      "sources": []
+    }
+  ],
+  "emptyOutputs": "the input holds no row the parser accepts; the case name says what the input is",
+  "function": "platform/linux.parseDpkg",
+  "notes": "Parses dpkg-query -W -f=${db:Status-Abbrev}\\t${Package}\\t${Version}\\n. Only status \"ii\" counts. Epoch, revision dropped, ~ becomes -. output is [{ name, version, flavor }] (parsePs: [{ name, pid }]).",
+  "source": "src/platform/linux.js",
+  "spec": {
+    "commit": "e91c02d232be844b01e99edc4f7f6cd07c21c01e",
+    "repo": "https://github.com/PlayingKarrde/git-updater"
+  }
+}

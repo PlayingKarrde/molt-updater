@@ -1,0 +1,24 @@
+{
+  "owner": "ollama",
+  "repo": "ollama",
+  "tag": "v0.40.21",
+  "prerelease": false,
+  "assets": [
+    "Ollama-darwin.zip",
+    "Ollama.dmg",
+    "OllamaSetup.exe",
+    "install.ps1",
+    "install.sh",
+    "ollama-darwin.tgz",
+    "ollama-linux-amd64-mlx.tar.zst",
+    "ollama-linux-amd64-rocm.tar.zst",
+    "ollama-linux-amd64.tar.zst",
+    "ollama-linux-arm64-jetpack6.tar.zst",
+    "ollama-linux-arm64.tar.zst",
+    "ollama-windows-amd64-mlx.zip",
+    "ollama-windows-amd64-rocm.zip",
+    "ollama-windows-amd64.zip",
+    "ollama-windows-arm64.zip",
+    "sha256sum.txt"
+  ]
+}

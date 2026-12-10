@@ -1,0 +1,20 @@
+{
+  "owner": "TeeJS",
+  "repo": "open-quake",
+  "tag": "v1.0.1",
+  "prerelease": false,
+  "assets": [
+    "bedrock-panel-arm64.dmg",
+    "bedrock-panel-arm64.dmg.blockmap",
+    "bedrock-panel-arm64.zip",
+    "bedrock-panel-arm64.zip.blockmap",
+    "bedrock-panel-portable.exe",
+    "bedrock-panel-setup.exe",
+    "bedrock-panel-setup.exe.blockmap",
+    "bedrock-panel-x86_64.AppImage",
+    "bedrock-panel_amd64.deb",
+    "latest-linux.yml",
+    "latest-mac.yml",
+    "latest.yml"
+  ]
+}

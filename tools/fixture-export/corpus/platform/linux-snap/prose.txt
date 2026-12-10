@@ -1,0 +1,2 @@
+No snaps are installed yet. Get started with:
+  snap find

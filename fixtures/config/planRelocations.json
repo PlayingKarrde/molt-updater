@@ -1,0 +1,2425 @@
+{
+  "cases": [
+    {
+      "emptyReason": "installer apps and new apps never move [win32]",
+      "input": {
+        "newConfig": {
+          "categories": [
+            { "dir": "C:/Games", "name": "Games" }
+          ],
+          "portableRoot": "C:/Apps",
+          "repos": [
+            { "category": "Games", "owner": "o", "repo": "r", "type": "installer" },
+            { "category": "Games", "owner": "TeeJS", "repo": "open-quake", "type": "portable" }
+          ]
+        },
+        "oldConfig": {
+          "categories": [
+            { "dir": "C:/Games", "name": "Games" }
+          ],
+          "portableRoot": "C:/Apps",
+          "repos": [
+            { "owner": "o", "repo": "r", "type": "installer" }
+          ]
+        },
+        "platform": "win32"
+      },
+      "name": "installer apps and new apps never move [win32]",
+      "output": [],
+      "sources": ["categories.test.js"]
+    },
+    {
+      "emptyReason": "installer apps and new apps never move [darwin]",
+      "input": {
+        "newConfig": {
+          "categories": [
+            { "dir": "C:/Games", "name": "Games" }
+          ],
+          "portableRoot": "C:/Apps",
+          "repos": [
+            { "category": "Games", "owner": "o", "repo": "r", "type": "installer" },
+            { "category": "Games", "owner": "TeeJS", "repo": "open-quake", "type": "portable" }
+          ]
+        },
+        "oldConfig": {
+          "categories": [
+            { "dir": "C:/Games", "name": "Games" }
+          ],
+          "portableRoot": "C:/Apps",
+          "repos": [
+            { "owner": "o", "repo": "r", "type": "installer" }
+          ]
+        },
+        "platform": "darwin"
+      },
+      "name": "installer apps and new apps never move [darwin]",
+      "output": [],
+      "sources": ["categories.test.js"]
+    },
+    {
+      "emptyReason": "installer apps and new apps never move [linux]",
+      "input": {
+        "newConfig": {
+          "categories": [
+            { "dir": "C:/Games", "name": "Games" }
+          ],
+          "portableRoot": "C:/Apps",
+          "repos": [
+            { "category": "Games", "owner": "o", "repo": "r", "type": "installer" },
+            { "category": "Games", "owner": "TeeJS", "repo": "open-quake", "type": "portable" }
+          ]
+        },
+        "oldConfig": {
+          "categories": [
+            { "dir": "C:/Games", "name": "Games" }
+          ],
+          "portableRoot": "C:/Apps",
+          "repos": [
+            { "owner": "o", "repo": "r", "type": "installer" }
+          ]
+        },
+        "platform": "linux"
+      },
+      "name": "installer apps and new apps never move [linux]",
+      "output": [],
+      "sources": ["categories.test.js"]
+    },
+    {
+      "input": {
+        "newConfig": {
+          "categories": [
+            { "dir": "C:/Games", "name": "Games" }
+          ],
+          "portableRoot": "C:/Apps",
+          "repos": [
+            { "category": "Games", "owner": "TeeJS", "repo": "open-quake", "type": "portable" }
+          ]
+        },
+        "oldConfig": {
+          "categories": [
+            { "dir": "C:/Games", "name": "Games" }
+          ],
+          "portableRoot": "C:/Apps",
+          "repos": [
+            {
+              "category": "Games",
+              "install": { "dir": "E:/Quake" },
+              "owner": "TeeJS",
+              "repo": "open-quake",
+              "type": "portable"
+            }
+          ]
+        },
+        "platform": "win32"
+      },
+      "name": "clearing an app's own folder moves it back to the default [win32]",
+      "output": [
+        { "from": "E:/Quake", "key": "TeeJS/open-quake#portable", "to": "C:/Games/open-quake" }
+      ],
+      "sources": ["categories.test.js"]
+    },
+    {
+      "input": {
+        "newConfig": {
+          "categories": [
+            { "dir": "C:/Games", "name": "Games" }
+          ],
+          "portableRoot": "C:/Apps",
+          "repos": [
+            { "category": "Games", "owner": "TeeJS", "repo": "open-quake", "type": "portable" }
+          ]
+        },
+        "oldConfig": {
+          "categories": [
+            { "dir": "C:/Games", "name": "Games" }
+          ],
+          "portableRoot": "C:/Apps",
+          "repos": [
+            {
+              "category": "Games",
+              "install": { "dir": "E:/Quake" },
+              "owner": "TeeJS",
+              "repo": "open-quake",
+              "type": "portable"
+            }
+          ]
+        },
+        "platform": "darwin"
+      },
+      "name": "clearing an app's own folder moves it back to the default [darwin]",
+      "output": [
+        { "from": "E:/Quake", "key": "TeeJS/open-quake#portable", "to": "C:/Games/open-quake" }
+      ],
+      "sources": ["categories.test.js"]
+    },
+    {
+      "input": {
+        "newConfig": {
+          "categories": [
+            { "dir": "C:/Games", "name": "Games" }
+          ],
+          "portableRoot": "C:/Apps",
+          "repos": [
+            { "category": "Games", "owner": "TeeJS", "repo": "open-quake", "type": "portable" }
+          ]
+        },
+        "oldConfig": {
+          "categories": [
+            { "dir": "C:/Games", "name": "Games" }
+          ],
+          "portableRoot": "C:/Apps",
+          "repos": [
+            {
+              "category": "Games",
+              "install": { "dir": "E:/Quake" },
+              "owner": "TeeJS",
+              "repo": "open-quake",
+              "type": "portable"
+            }
+          ]
+        },
+        "platform": "linux"
+      },
+      "name": "clearing an app's own folder moves it back to the default [linux]",
+      "output": [
+        { "from": "E:/Quake", "key": "TeeJS/open-quake#portable", "to": "C:/Games/open-quake" }
+      ],
+      "sources": ["categories.test.js"]
+    },
+    {
+      "emptyReason": "a folder just set to the default location is kept, and nothing moves [win32]",
+      "input": {
+        "newConfig": {
+          "categories": [
+            { "dir": "C:/Games", "name": "Games" }
+          ],
+          "portableRoot": "C:/Apps",
+          "repos": [
+            {
+              "category": "Games",
+              "install": { "dir": "C:/Games/open-quake" },
+              "owner": "TeeJS",
+              "repo": "open-quake",
+              "type": "portable"
+            }
+          ]
+        },
+        "oldConfig": {
+          "categories": [
+            { "dir": "C:/Games", "name": "Games" }
+          ],
+          "portableRoot": "C:/Apps",
+          "repos": [
+            { "category": "Games", "owner": "TeeJS", "repo": "open-quake", "type": "portable" }
+          ]
+        },
+        "platform": "win32"
+      },
+      "name": "a folder just set to the default location is kept, and nothing moves [win32]",
+      "output": [],
+      "sources": ["categories.test.js"]
+    },
+    {
+      "emptyReason": "a folder just set to the default location is kept, and nothing moves [darwin]",
+      "input": {
+        "newConfig": {
+          "categories": [
+            { "dir": "C:/Games", "name": "Games" }
+          ],
+          "portableRoot": "C:/Apps",
+          "repos": [
+            {
+              "category": "Games",
+              "install": { "dir": "C:/Games/open-quake" },
+              "owner": "TeeJS",
+              "repo": "open-quake",
+              "type": "portable"
+            }
+          ]
+        },
+        "oldConfig": {
+          "categories": [
+            { "dir": "C:/Games", "name": "Games" }
+          ],
+          "portableRoot": "C:/Apps",
+          "repos": [
+            { "category": "Games", "owner": "TeeJS", "repo": "open-quake", "type": "portable" }
+          ]
+        },
+        "platform": "darwin"
+      },
+      "name": "a folder just set to the default location is kept, and nothing moves [darwin]",
+      "output": [],
+      "sources": ["categories.test.js"]
+    },
+    {
+      "emptyReason": "a folder just set to the default location is kept, and nothing moves [linux]",
+      "input": {
+        "newConfig": {
+          "categories": [
+            { "dir": "C:/Games", "name": "Games" }
+          ],
+          "portableRoot": "C:/Apps",
+          "repos": [
+            {
+              "category": "Games",
+              "install": { "dir": "C:/Games/open-quake" },
+              "owner": "TeeJS",
+              "repo": "open-quake",
+              "type": "portable"
+            }
+          ]
+        },
+        "oldConfig": {
+          "categories": [
+            { "dir": "C:/Games", "name": "Games" }
+          ],
+          "portableRoot": "C:/Apps",
+          "repos": [
+            { "category": "Games", "owner": "TeeJS", "repo": "open-quake", "type": "portable" }
+          ]
+        },
+        "platform": "linux"
+      },
+      "name": "a folder just set to the default location is kept, and nothing moves [linux]",
+      "output": [],
+      "sources": ["categories.test.js"]
+    },
+    {
+      "input": {
+        "newConfig": {
+          "categories": [
+            { "dir": "C:/Games", "name": "Games" }
+          ],
+          "portableRoot": "C:/Apps",
+          "repos": [
+            { "owner": "TeeJS", "repo": "open-quake", "type": "portable" }
+          ]
+        },
+        "oldConfig": {
+          "categories": [
+            { "dir": "C:/Games", "name": "Games" }
+          ],
+          "portableRoot": "C:/Apps",
+          "repos": [
+            { "category": "Games", "owner": "TeeJS", "repo": "open-quake", "type": "portable" }
+          ]
+        },
+        "platform": "win32"
+      },
+      "name": "taking an app out of a category moves it back to portableRoot [win32]",
+      "output": [
+        { "from": "C:/Games/open-quake", "key": "TeeJS/open-quake#portable", "to": "C:/Apps/open-quake" }
+      ],
+      "sources": ["categories.test.js"]
+    },
+    {
+      "input": {
+        "newConfig": {
+          "categories": [
+            { "dir": "C:/Games", "name": "Games" }
+          ],
+          "portableRoot": "C:/Apps",
+          "repos": [
+            { "owner": "TeeJS", "repo": "open-quake", "type": "portable" }
+          ]
+        },
+        "oldConfig": {
+          "categories": [
+            { "dir": "C:/Games", "name": "Games" }
+          ],
+          "portableRoot": "C:/Apps",
+          "repos": [
+            { "category": "Games", "owner": "TeeJS", "repo": "open-quake", "type": "portable" }
+          ]
+        },
+        "platform": "darwin"
+      },
+      "name": "taking an app out of a category moves it back to portableRoot [darwin]",
+      "output": [
+        { "from": "C:/Games/open-quake", "key": "TeeJS/open-quake#portable", "to": "C:/Apps/open-quake" }
+      ],
+      "sources": ["categories.test.js"]
+    },
+    {
+      "input": {
+        "newConfig": {
+          "categories": [
+            { "dir": "C:/Games", "name": "Games" }
+          ],
+          "portableRoot": "C:/Apps",
+          "repos": [
+            { "owner": "TeeJS", "repo": "open-quake", "type": "portable" }
+          ]
+        },
+        "oldConfig": {
+          "categories": [
+            { "dir": "C:/Games", "name": "Games" }
+          ],
+          "portableRoot": "C:/Apps",
+          "repos": [
+            { "category": "Games", "owner": "TeeJS", "repo": "open-quake", "type": "portable" }
+          ]
+        },
+        "platform": "linux"
+      },
+      "name": "taking an app out of a category moves it back to portableRoot [linux]",
+      "output": [
+        { "from": "C:/Games/open-quake", "key": "TeeJS/open-quake#portable", "to": "C:/Apps/open-quake" }
+      ],
+      "sources": ["categories.test.js"]
+    },
+    {
+      "emptyReason": "the same folder spelled differently on Windows is not a move [win32]",
+      "input": {
+        "newConfig": {
+          "categories": [
+            { "dir": "c:\\games\\", "name": "Games" }
+          ],
+          "portableRoot": "C:/Apps",
+          "repos": [
+            { "category": "Games", "owner": "TeeJS", "repo": "open-quake", "type": "portable" }
+          ]
+        },
+        "oldConfig": {
+          "categories": [
+            { "dir": "C:/Games", "name": "Games" }
+          ],
+          "portableRoot": "C:/Apps",
+          "repos": [
+            { "category": "Games", "owner": "TeeJS", "repo": "open-quake", "type": "portable" }
+          ]
+        },
+        "platform": "win32"
+      },
+      "name": "the same folder spelled differently on Windows is not a move [win32]",
+      "output": [],
+      "sources": ["categories.test.js"]
+    },
+    {
+      "input": {
+        "newConfig": {
+          "categories": [
+            { "dir": "c:\\games\\", "name": "Games" }
+          ],
+          "portableRoot": "C:/Apps",
+          "repos": [
+            { "category": "Games", "owner": "TeeJS", "repo": "open-quake", "type": "portable" }
+          ]
+        },
+        "oldConfig": {
+          "categories": [
+            { "dir": "C:/Games", "name": "Games" }
+          ],
+          "portableRoot": "C:/Apps",
+          "repos": [
+            { "category": "Games", "owner": "TeeJS", "repo": "open-quake", "type": "portable" }
+          ]
+        },
+        "platform": "darwin"
+      },
+      "name": "the same folder spelled differently on Windows is not a move [darwin]",
+      "output": [
+        { "from": "C:/Games/open-quake", "key": "TeeJS/open-quake#portable", "to": "c:\\games\\open-quake" }
+      ],
+      "sources": ["categories.test.js"]
+    },
+    {
+      "input": {
+        "newConfig": {
+          "categories": [
+            { "dir": "c:\\games\\", "name": "Games" }
+          ],
+          "portableRoot": "C:/Apps",
+          "repos": [
+            { "category": "Games", "owner": "TeeJS", "repo": "open-quake", "type": "portable" }
+          ]
+        },
+        "oldConfig": {
+          "categories": [
+            { "dir": "C:/Games", "name": "Games" }
+          ],
+          "portableRoot": "C:/Apps",
+          "repos": [
+            { "category": "Games", "owner": "TeeJS", "repo": "open-quake", "type": "portable" }
+          ]
+        },
+        "platform": "linux"
+      },
+      "name": "the same folder spelled differently on Windows is not a move [linux]",
+      "output": [
+        { "from": "C:/Games/open-quake", "key": "TeeJS/open-quake#portable", "to": "c:\\games\\open-quake" }
+      ],
+      "sources": ["categories.test.js"]
+    },
+    {
+      "input": {
+        "newConfig": {
+          "categories": [
+            { "dir": "D:/Games", "name": "Games" }
+          ],
+          "portableRoot": "C:/Apps",
+          "repos": [
+            { "category": "Games", "owner": "TeeJS", "repo": "open-quake", "type": "portable" }
+          ]
+        },
+        "oldConfig": {
+          "categories": [
+            { "dir": "C:/Games", "name": "Games" }
+          ],
+          "portableRoot": "C:/Apps",
+          "repos": [
+            { "category": "Games", "owner": "TeeJS", "repo": "open-quake", "type": "portable" }
+          ]
+        },
+        "platform": "win32"
+      },
+      "name": "changing a category's folder moves its apps [win32]",
+      "output": [
+        { "from": "C:/Games/open-quake", "key": "TeeJS/open-quake#portable", "to": "D:/Games/open-quake" }
+      ],
+      "sources": ["categories.test.js"]
+    },
+    {
+      "input": {
+        "newConfig": {
+          "categories": [
+            { "dir": "D:/Games", "name": "Games" }
+          ],
+          "portableRoot": "C:/Apps",
+          "repos": [
+            { "category": "Games", "owner": "TeeJS", "repo": "open-quake", "type": "portable" }
+          ]
+        },
+        "oldConfig": {
+          "categories": [
+            { "dir": "C:/Games", "name": "Games" }
+          ],
+          "portableRoot": "C:/Apps",
+          "repos": [
+            { "category": "Games", "owner": "TeeJS", "repo": "open-quake", "type": "portable" }
+          ]
+        },
+        "platform": "darwin"
+      },
+      "name": "changing a category's folder moves its apps [darwin]",
+      "output": [
+        { "from": "C:/Games/open-quake", "key": "TeeJS/open-quake#portable", "to": "D:/Games/open-quake" }
+      ],
+      "sources": ["categories.test.js"]
+    },
+    {
+      "input": {
+        "newConfig": {
+          "categories": [
+            { "dir": "D:/Games", "name": "Games" }
+          ],
+          "portableRoot": "C:/Apps",
+          "repos": [
+            { "category": "Games", "owner": "TeeJS", "repo": "open-quake", "type": "portable" }
+          ]
+        },
+        "oldConfig": {
+          "categories": [
+            { "dir": "C:/Games", "name": "Games" }
+          ],
+          "portableRoot": "C:/Apps",
+          "repos": [
+            { "category": "Games", "owner": "TeeJS", "repo": "open-quake", "type": "portable" }
+          ]
+        },
+        "platform": "linux"
+      },
+      "name": "changing a category's folder moves its apps [linux]",
+      "output": [
+        { "from": "C:/Games/open-quake", "key": "TeeJS/open-quake#portable", "to": "D:/Games/open-quake" }
+      ],
+      "sources": ["categories.test.js"]
+    },
+    {
+      "input": {
+        "newConfig": {
+          "categories": [
+            { "dir": "C:/Games", "name": "Games" }
+          ],
+          "portableRoot": "C:/Apps",
+          "repos": [
+            {
+              "category": "Games",
+              "install": { "dir": "C:/Apps/open-quake" },
+              "owner": "TeeJS",
+              "repo": "open-quake",
+              "type": "portable"
+            }
+          ]
+        },
+        "oldConfig": {
+          "categories": [
+            { "dir": "C:/Games", "name": "Games" }
+          ],
+          "portableRoot": "C:/Apps",
+          "repos": [
+            {
+              "install": { "dir": "C:/Apps/open-quake" },
+              "owner": "TeeJS",
+              "repo": "open-quake",
+              "type": "portable"
+            }
+          ]
+        },
+        "platform": "win32"
+      },
+      "name": "an install.dir that only repeats the old default is dropped and the app follows its category [win32]",
+      "newConfigAfter": {
+        "categories": [
+          { "dir": "C:/Games", "name": "Games" }
+        ],
+        "portableRoot": "C:/Apps",
+        "repos": [
+          { "category": "Games", "owner": "TeeJS", "repo": "open-quake", "type": "portable" }
+        ]
+      },
+      "output": [
+        { "from": "C:/Apps/open-quake", "key": "TeeJS/open-quake#portable", "to": "C:/Games/open-quake" }
+      ],
+      "sources": ["categories.test.js"]
+    },
+    {
+      "input": {
+        "newConfig": {
+          "categories": [
+            { "dir": "C:/Games", "name": "Games" }
+          ],
+          "portableRoot": "C:/Apps",
+          "repos": [
+            {
+              "category": "Games",
+              "install": { "dir": "C:/Apps/open-quake" },
+              "owner": "TeeJS",
+              "repo": "open-quake",
+              "type": "portable"
+            }
+          ]
+        },
+        "oldConfig": {
+          "categories": [
+            { "dir": "C:/Games", "name": "Games" }
+          ],
+          "portableRoot": "C:/Apps",
+          "repos": [
+            {
+              "install": { "dir": "C:/Apps/open-quake" },
+              "owner": "TeeJS",
+              "repo": "open-quake",
+              "type": "portable"
+            }
+          ]
+        },
+        "platform": "darwin"
+      },
+      "name": "an install.dir that only repeats the old default is dropped and the app follows its category [darwin]",
+      "newConfigAfter": {
+        "categories": [
+          { "dir": "C:/Games", "name": "Games" }
+        ],
+        "portableRoot": "C:/Apps",
+        "repos": [
+          { "category": "Games", "owner": "TeeJS", "repo": "open-quake", "type": "portable" }
+        ]
+      },
+      "output": [
+        { "from": "C:/Apps/open-quake", "key": "TeeJS/open-quake#portable", "to": "C:/Games/open-quake" }
+      ],
+      "sources": ["categories.test.js"]
+    },
+    {
+      "input": {
+        "newConfig": {
+          "categories": [
+            { "dir": "C:/Games", "name": "Games" }
+          ],
+          "portableRoot": "C:/Apps",
+          "repos": [
+            {
+              "category": "Games",
+              "install": { "dir": "C:/Apps/open-quake" },
+              "owner": "TeeJS",
+              "repo": "open-quake",
+              "type": "portable"
+            }
+          ]
+        },
+        "oldConfig": {
+          "categories": [
+            { "dir": "C:/Games", "name": "Games" }
+          ],
+          "portableRoot": "C:/Apps",
+          "repos": [
+            {
+              "install": { "dir": "C:/Apps/open-quake" },
+              "owner": "TeeJS",
+              "repo": "open-quake",
+              "type": "portable"
+            }
+          ]
+        },
+        "platform": "linux"
+      },
+      "name": "an install.dir that only repeats the old default is dropped and the app follows its category [linux]",
+      "newConfigAfter": {
+        "categories": [
+          { "dir": "C:/Games", "name": "Games" }
+        ],
+        "portableRoot": "C:/Apps",
+        "repos": [
+          { "category": "Games", "owner": "TeeJS", "repo": "open-quake", "type": "portable" }
+        ]
+      },
+      "output": [
+        { "from": "C:/Apps/open-quake", "key": "TeeJS/open-quake#portable", "to": "C:/Games/open-quake" }
+      ],
+      "sources": ["categories.test.js"]
+    },
+    {
+      "emptyReason": "a hand-set install.dir is left alone [win32]",
+      "input": {
+        "newConfig": {
+          "categories": [
+            { "dir": "C:/Games", "name": "Games" }
+          ],
+          "portableRoot": "C:/Apps",
+          "repos": [
+            {
+              "category": "Games",
+              "install": { "dir": "E:/Quake" },
+              "owner": "TeeJS",
+              "repo": "open-quake",
+              "type": "portable"
+            }
+          ]
+        },
+        "oldConfig": {
+          "categories": [
+            { "dir": "C:/Games", "name": "Games" }
+          ],
+          "portableRoot": "C:/Apps",
+          "repos": [
+            {
+              "install": { "dir": "E:/Quake" },
+              "owner": "TeeJS",
+              "repo": "open-quake",
+              "type": "portable"
+            }
+          ]
+        },
+        "platform": "win32"
+      },
+      "name": "a hand-set install.dir is left alone [win32]",
+      "output": [],
+      "sources": ["categories.test.js"]
+    },
+    {
+      "emptyReason": "a hand-set install.dir is left alone [darwin]",
+      "input": {
+        "newConfig": {
+          "categories": [
+            { "dir": "C:/Games", "name": "Games" }
+          ],
+          "portableRoot": "C:/Apps",
+          "repos": [
+            {
+              "category": "Games",
+              "install": { "dir": "E:/Quake" },
+              "owner": "TeeJS",
+              "repo": "open-quake",
+              "type": "portable"
+            }
+          ]
+        },
+        "oldConfig": {
+          "categories": [
+            { "dir": "C:/Games", "name": "Games" }
+          ],
+          "portableRoot": "C:/Apps",
+          "repos": [
+            {
+              "install": { "dir": "E:/Quake" },
+              "owner": "TeeJS",
+              "repo": "open-quake",
+              "type": "portable"
+            }
+          ]
+        },
+        "platform": "darwin"
+      },
+      "name": "a hand-set install.dir is left alone [darwin]",
+      "output": [],
+      "sources": ["categories.test.js"]
+    },
+    {
+      "emptyReason": "a hand-set install.dir is left alone [linux]",
+      "input": {
+        "newConfig": {
+          "categories": [
+            { "dir": "C:/Games", "name": "Games" }
+          ],
+          "portableRoot": "C:/Apps",
+          "repos": [
+            {
+              "category": "Games",
+              "install": { "dir": "E:/Quake" },
+              "owner": "TeeJS",
+              "repo": "open-quake",
+              "type": "portable"
+            }
+          ]
+        },
+        "oldConfig": {
+          "categories": [
+            { "dir": "C:/Games", "name": "Games" }
+          ],
+          "portableRoot": "C:/Apps",
+          "repos": [
+            {
+              "install": { "dir": "E:/Quake" },
+              "owner": "TeeJS",
+              "repo": "open-quake",
+              "type": "portable"
+            }
+          ]
+        },
+        "platform": "linux"
+      },
+      "name": "a hand-set install.dir is left alone [linux]",
+      "output": [],
+      "sources": ["categories.test.js"]
+    },
+    {
+      "input": {
+        "newConfig": {
+          "categories": [
+            { "dir": "C:/Games", "name": "Games" }
+          ],
+          "portableRoot": "C:/Apps",
+          "repos": [
+            {
+              "install": { "dir": "F:/Quake" },
+              "owner": "TeeJS",
+              "repo": "open-quake",
+              "type": "portable"
+            }
+          ]
+        },
+        "oldConfig": {
+          "categories": [
+            { "dir": "C:/Games", "name": "Games" }
+          ],
+          "portableRoot": "C:/Apps",
+          "repos": [
+            {
+              "install": { "dir": "E:/Quake" },
+              "owner": "TeeJS",
+              "repo": "open-quake",
+              "type": "portable"
+            }
+          ]
+        },
+        "platform": "win32"
+      },
+      "name": "changing an app's own folder moves it from the old one [win32]",
+      "output": [
+        { "from": "E:/Quake", "key": "TeeJS/open-quake#portable", "to": "F:/Quake" }
+      ],
+      "sources": ["categories.test.js"]
+    },
+    {
+      "input": {
+        "newConfig": {
+          "categories": [
+            { "dir": "C:/Games", "name": "Games" }
+          ],
+          "portableRoot": "C:/Apps",
+          "repos": [
+            {
+              "install": { "dir": "F:/Quake" },
+              "owner": "TeeJS",
+              "repo": "open-quake",
+              "type": "portable"
+            }
+          ]
+        },
+        "oldConfig": {
+          "categories": [
+            { "dir": "C:/Games", "name": "Games" }
+          ],
+          "portableRoot": "C:/Apps",
+          "repos": [
+            {
+              "install": { "dir": "E:/Quake" },
+              "owner": "TeeJS",
+              "repo": "open-quake",
+              "type": "portable"
+            }
+          ]
+        },
+        "platform": "darwin"
+      },
+      "name": "changing an app's own folder moves it from the old one [darwin]",
+      "output": [
+        { "from": "E:/Quake", "key": "TeeJS/open-quake#portable", "to": "F:/Quake" }
+      ],
+      "sources": ["categories.test.js"]
+    },
+    {
+      "input": {
+        "newConfig": {
+          "categories": [
+            { "dir": "C:/Games", "name": "Games" }
+          ],
+          "portableRoot": "C:/Apps",
+          "repos": [
+            {
+              "install": { "dir": "F:/Quake" },
+              "owner": "TeeJS",
+              "repo": "open-quake",
+              "type": "portable"
+            }
+          ]
+        },
+        "oldConfig": {
+          "categories": [
+            { "dir": "C:/Games", "name": "Games" }
+          ],
+          "portableRoot": "C:/Apps",
+          "repos": [
+            {
+              "install": { "dir": "E:/Quake" },
+              "owner": "TeeJS",
+              "repo": "open-quake",
+              "type": "portable"
+            }
+          ]
+        },
+        "platform": "linux"
+      },
+      "name": "changing an app's own folder moves it from the old one [linux]",
+      "output": [
+        { "from": "E:/Quake", "key": "TeeJS/open-quake#portable", "to": "F:/Quake" }
+      ],
+      "sources": ["categories.test.js"]
+    },
+    {
+      "input": {
+        "newConfig": {
+          "categories": [
+            { "dir": "C:/Games", "name": "Games" }
+          ],
+          "portableRoot": "C:/Apps",
+          "repos": [
+            { "category": "Games", "owner": "TeeJS", "repo": "open-quake", "type": "portable" }
+          ]
+        },
+        "oldConfig": {
+          "categories": [
+            { "dir": "C:/Games", "name": "Games" }
+          ],
+          "portableRoot": "C:/Apps",
+          "repos": [
+            { "owner": "TeeJS", "repo": "open-quake", "type": "portable" }
+          ]
+        },
+        "platform": "win32"
+      },
+      "name": "moving an app into a category plans a folder move [win32]",
+      "output": [
+        { "from": "C:/Apps/open-quake", "key": "TeeJS/open-quake#portable", "to": "C:/Games/open-quake" }
+      ],
+      "sources": ["categories.test.js"]
+    },
+    {
+      "input": {
+        "newConfig": {
+          "categories": [
+            { "dir": "C:/Games", "name": "Games" }
+          ],
+          "portableRoot": "C:/Apps",
+          "repos": [
+            { "category": "Games", "owner": "TeeJS", "repo": "open-quake", "type": "portable" }
+          ]
+        },
+        "oldConfig": {
+          "categories": [
+            { "dir": "C:/Games", "name": "Games" }
+          ],
+          "portableRoot": "C:/Apps",
+          "repos": [
+            { "owner": "TeeJS", "repo": "open-quake", "type": "portable" }
+          ]
+        },
+        "platform": "darwin"
+      },
+      "name": "moving an app into a category plans a folder move [darwin]",
+      "output": [
+        { "from": "C:/Apps/open-quake", "key": "TeeJS/open-quake#portable", "to": "C:/Games/open-quake" }
+      ],
+      "sources": ["categories.test.js"]
+    },
+    {
+      "input": {
+        "newConfig": {
+          "categories": [
+            { "dir": "C:/Games", "name": "Games" }
+          ],
+          "portableRoot": "C:/Apps",
+          "repos": [
+            { "category": "Games", "owner": "TeeJS", "repo": "open-quake", "type": "portable" }
+          ]
+        },
+        "oldConfig": {
+          "categories": [
+            { "dir": "C:/Games", "name": "Games" }
+          ],
+          "portableRoot": "C:/Apps",
+          "repos": [
+            { "owner": "TeeJS", "repo": "open-quake", "type": "portable" }
+          ]
+        },
+        "platform": "linux"
+      },
+      "name": "moving an app into a category plans a folder move [linux]",
+      "output": [
+        { "from": "C:/Apps/open-quake", "key": "TeeJS/open-quake#portable", "to": "C:/Games/open-quake" }
+      ],
+      "sources": ["categories.test.js"]
+    },
+    {
+      "input": {
+        "newConfig": {
+          "categories": [
+            { "dir": "C:/Games", "name": "Games" }
+          ],
+          "portableRoot": "C:/Apps",
+          "repos": [
+            {
+              "install": { "dir": "E:/Quake" },
+              "owner": "TeeJS",
+              "repo": "open-quake",
+              "type": "portable"
+            }
+          ]
+        },
+        "oldConfig": {
+          "categories": [
+            { "dir": "C:/Games", "name": "Games" }
+          ],
+          "portableRoot": "C:/Apps",
+          "repos": [
+            { "owner": "TeeJS", "repo": "open-quake", "type": "portable" }
+          ]
+        },
+        "platform": "win32"
+      },
+      "name": "setting an app its own folder moves it there [win32]",
+      "output": [
+        { "from": "C:/Apps/open-quake", "key": "TeeJS/open-quake#portable", "to": "E:/Quake" }
+      ],
+      "sources": ["categories.test.js"]
+    },
+    {
+      "input": {
+        "newConfig": {
+          "categories": [
+            { "dir": "C:/Games", "name": "Games" }
+          ],
+          "portableRoot": "C:/Apps",
+          "repos": [
+            {
+              "install": { "dir": "E:/Quake" },
+              "owner": "TeeJS",
+              "repo": "open-quake",
+              "type": "portable"
+            }
+          ]
+        },
+        "oldConfig": {
+          "categories": [
+            { "dir": "C:/Games", "name": "Games" }
+          ],
+          "portableRoot": "C:/Apps",
+          "repos": [
+            { "owner": "TeeJS", "repo": "open-quake", "type": "portable" }
+          ]
+        },
+        "platform": "darwin"
+      },
+      "name": "setting an app its own folder moves it there [darwin]",
+      "output": [
+        { "from": "C:/Apps/open-quake", "key": "TeeJS/open-quake#portable", "to": "E:/Quake" }
+      ],
+      "sources": ["categories.test.js"]
+    },
+    {
+      "input": {
+        "newConfig": {
+          "categories": [
+            { "dir": "C:/Games", "name": "Games" }
+          ],
+          "portableRoot": "C:/Apps",
+          "repos": [
+            {
+              "install": { "dir": "E:/Quake" },
+              "owner": "TeeJS",
+              "repo": "open-quake",
+              "type": "portable"
+            }
+          ]
+        },
+        "oldConfig": {
+          "categories": [
+            { "dir": "C:/Games", "name": "Games" }
+          ],
+          "portableRoot": "C:/Apps",
+          "repos": [
+            { "owner": "TeeJS", "repo": "open-quake", "type": "portable" }
+          ]
+        },
+        "platform": "linux"
+      },
+      "name": "setting an app its own folder moves it there [linux]",
+      "output": [
+        { "from": "C:/Apps/open-quake", "key": "TeeJS/open-quake#portable", "to": "E:/Quake" }
+      ],
+      "sources": ["categories.test.js"]
+    },
+    {
+      "emptyReason": "a plain portableRoot change moves nothing [win32]",
+      "input": {
+        "newConfig": {
+          "categories": [
+            { "dir": "C:/Games", "name": "Games" }
+          ],
+          "portableRoot": "D:/Apps",
+          "repos": [
+            { "owner": "TeeJS", "repo": "open-quake", "type": "portable" }
+          ]
+        },
+        "oldConfig": {
+          "categories": [
+            { "dir": "C:/Games", "name": "Games" }
+          ],
+          "portableRoot": "C:/Apps",
+          "repos": [
+            { "owner": "TeeJS", "repo": "open-quake", "type": "portable" }
+          ]
+        },
+        "platform": "win32"
+      },
+      "name": "a plain portableRoot change moves nothing [win32]",
+      "output": [],
+      "sources": ["categories.test.js"]
+    },
+    {
+      "emptyReason": "a plain portableRoot change moves nothing [darwin]",
+      "input": {
+        "newConfig": {
+          "categories": [
+            { "dir": "C:/Games", "name": "Games" }
+          ],
+          "portableRoot": "D:/Apps",
+          "repos": [
+            { "owner": "TeeJS", "repo": "open-quake", "type": "portable" }
+          ]
+        },
+        "oldConfig": {
+          "categories": [
+            { "dir": "C:/Games", "name": "Games" }
+          ],
+          "portableRoot": "C:/Apps",
+          "repos": [
+            { "owner": "TeeJS", "repo": "open-quake", "type": "portable" }
+          ]
+        },
+        "platform": "darwin"
+      },
+      "name": "a plain portableRoot change moves nothing [darwin]",
+      "output": [],
+      "sources": ["categories.test.js"]
+    },
+    {
+      "emptyReason": "a plain portableRoot change moves nothing [linux]",
+      "input": {
+        "newConfig": {
+          "categories": [
+            { "dir": "C:/Games", "name": "Games" }
+          ],
+          "portableRoot": "D:/Apps",
+          "repos": [
+            { "owner": "TeeJS", "repo": "open-quake", "type": "portable" }
+          ]
+        },
+        "oldConfig": {
+          "categories": [
+            { "dir": "C:/Games", "name": "Games" }
+          ],
+          "portableRoot": "C:/Apps",
+          "repos": [
+            { "owner": "TeeJS", "repo": "open-quake", "type": "portable" }
+          ]
+        },
+        "platform": "linux"
+      },
+      "name": "a plain portableRoot change moves nothing [linux]",
+      "output": [],
+      "sources": ["categories.test.js"]
+    },
+    {
+      "input": {
+        "newConfig": {
+          "categories": [
+            { "dir": "C:/A", "name": "A" },
+            { "dir": "C:/B", "name": "B" }
+          ],
+          "portableRoot": "C:/Apps",
+          "repos": [
+            { "category": "B", "owner": "o", "repo": "r", "type": "portable" }
+          ]
+        },
+        "oldConfig": {
+          "categories": [
+            { "dir": "C:/A", "name": "A" },
+            { "dir": "C:/B", "name": "B" }
+          ],
+          "portableRoot": "C:/Apps",
+          "repos": [
+            { "category": "A", "owner": "o", "repo": "r", "type": "portable" }
+          ]
+        },
+        "platform": "win32"
+      },
+      "name": "a plain move between two categories [win32]",
+      "output": [
+        { "from": "C:/A/r", "key": "o/r#portable", "to": "C:/B/r" }
+      ],
+      "sources": []
+    },
+    {
+      "input": {
+        "newConfig": {
+          "categories": [
+            { "dir": "C:/A", "name": "A" },
+            { "dir": "C:/B", "name": "B" }
+          ],
+          "portableRoot": "C:/Apps",
+          "repos": [
+            { "category": "B", "owner": "o", "repo": "r", "type": "portable" }
+          ]
+        },
+        "oldConfig": {
+          "categories": [
+            { "dir": "C:/A", "name": "A" },
+            { "dir": "C:/B", "name": "B" }
+          ],
+          "portableRoot": "C:/Apps",
+          "repos": [
+            { "category": "A", "owner": "o", "repo": "r", "type": "portable" }
+          ]
+        },
+        "platform": "darwin"
+      },
+      "name": "a plain move between two categories [darwin]",
+      "output": [
+        { "from": "C:/A/r", "key": "o/r#portable", "to": "C:/B/r" }
+      ],
+      "sources": []
+    },
+    {
+      "input": {
+        "newConfig": {
+          "categories": [
+            { "dir": "C:/A", "name": "A" },
+            { "dir": "C:/B", "name": "B" }
+          ],
+          "portableRoot": "C:/Apps",
+          "repos": [
+            { "category": "B", "owner": "o", "repo": "r", "type": "portable" }
+          ]
+        },
+        "oldConfig": {
+          "categories": [
+            { "dir": "C:/A", "name": "A" },
+            { "dir": "C:/B", "name": "B" }
+          ],
+          "portableRoot": "C:/Apps",
+          "repos": [
+            { "category": "A", "owner": "o", "repo": "r", "type": "portable" }
+          ]
+        },
+        "platform": "linux"
+      },
+      "name": "a plain move between two categories [linux]",
+      "output": [
+        { "from": "C:/A/r", "key": "o/r#portable", "to": "C:/B/r" }
+      ],
+      "sources": []
+    },
+    {
+      "emptyReason": "category dir changes only in case: a move on Linux and macOS, not on Windows [win32]",
+      "input": {
+        "newConfig": {
+          "categories": [
+            { "dir": "C:/GAMES", "name": "G" }
+          ],
+          "repos": [
+            { "category": "G", "owner": "o", "repo": "r", "type": "portable" }
+          ]
+        },
+        "oldConfig": {
+          "categories": [
+            { "dir": "C:/Games", "name": "G" }
+          ],
+          "repos": [
+            { "category": "G", "owner": "o", "repo": "r", "type": "portable" }
+          ]
+        },
+        "platform": "win32"
+      },
+      "name": "category dir changes only in case: a move on Linux and macOS, not on Windows [win32]",
+      "output": [],
+      "sources": []
+    },
+    {
+      "input": {
+        "newConfig": {
+          "categories": [
+            { "dir": "C:/GAMES", "name": "G" }
+          ],
+          "repos": [
+            { "category": "G", "owner": "o", "repo": "r", "type": "portable" }
+          ]
+        },
+        "oldConfig": {
+          "categories": [
+            { "dir": "C:/Games", "name": "G" }
+          ],
+          "repos": [
+            { "category": "G", "owner": "o", "repo": "r", "type": "portable" }
+          ]
+        },
+        "platform": "darwin"
+      },
+      "name": "category dir changes only in case: a move on Linux and macOS, not on Windows [darwin]",
+      "output": [
+        { "from": "C:/Games/r", "key": "o/r#portable", "to": "C:/GAMES/r" }
+      ],
+      "sources": []
+    },
+    {
+      "input": {
+        "newConfig": {
+          "categories": [
+            { "dir": "C:/GAMES", "name": "G" }
+          ],
+          "repos": [
+            { "category": "G", "owner": "o", "repo": "r", "type": "portable" }
+          ]
+        },
+        "oldConfig": {
+          "categories": [
+            { "dir": "C:/Games", "name": "G" }
+          ],
+          "repos": [
+            { "category": "G", "owner": "o", "repo": "r", "type": "portable" }
+          ]
+        },
+        "platform": "linux"
+      },
+      "name": "category dir changes only in case: a move on Linux and macOS, not on Windows [linux]",
+      "output": [
+        { "from": "C:/Games/r", "key": "o/r#portable", "to": "C:/GAMES/r" }
+      ],
+      "sources": []
+    },
+    {
+      "emptyReason": "category dir changes only in trailing slash: never a move [win32]",
+      "input": {
+        "newConfig": {
+          "categories": [
+            { "dir": "/g/", "name": "G" }
+          ],
+          "repos": [
+            { "category": "G", "owner": "o", "repo": "r", "type": "portable" }
+          ]
+        },
+        "oldConfig": {
+          "categories": [
+            { "dir": "/g", "name": "G" }
+          ],
+          "repos": [
+            { "category": "G", "owner": "o", "repo": "r", "type": "portable" }
+          ]
+        },
+        "platform": "win32"
+      },
+      "name": "category dir changes only in trailing slash: never a move [win32]",
+      "output": [],
+      "sources": []
+    },
+    {
+      "emptyReason": "category dir changes only in trailing slash: never a move [darwin]",
+      "input": {
+        "newConfig": {
+          "categories": [
+            { "dir": "/g/", "name": "G" }
+          ],
+          "repos": [
+            { "category": "G", "owner": "o", "repo": "r", "type": "portable" }
+          ]
+        },
+        "oldConfig": {
+          "categories": [
+            { "dir": "/g", "name": "G" }
+          ],
+          "repos": [
+            { "category": "G", "owner": "o", "repo": "r", "type": "portable" }
+          ]
+        },
+        "platform": "darwin"
+      },
+      "name": "category dir changes only in trailing slash: never a move [darwin]",
+      "output": [],
+      "sources": []
+    },
+    {
+      "emptyReason": "category dir changes only in trailing slash: never a move [linux]",
+      "input": {
+        "newConfig": {
+          "categories": [
+            { "dir": "/g/", "name": "G" }
+          ],
+          "repos": [
+            { "category": "G", "owner": "o", "repo": "r", "type": "portable" }
+          ]
+        },
+        "oldConfig": {
+          "categories": [
+            { "dir": "/g", "name": "G" }
+          ],
+          "repos": [
+            { "category": "G", "owner": "o", "repo": "r", "type": "portable" }
+          ]
+        },
+        "platform": "linux"
+      },
+      "name": "category dir changes only in trailing slash: never a move [linux]",
+      "output": [],
+      "sources": []
+    },
+    {
+      "emptyReason": "backslashes and slashes are the same folder [win32]",
+      "input": {
+        "newConfig": {
+          "categories": [
+            { "dir": "\\g\\sub", "name": "G" }
+          ],
+          "repos": [
+            { "category": "G", "owner": "o", "repo": "r", "type": "portable" }
+          ]
+        },
+        "oldConfig": {
+          "categories": [
+            { "dir": "/g/sub", "name": "G" }
+          ],
+          "repos": [
+            { "category": "G", "owner": "o", "repo": "r", "type": "portable" }
+          ]
+        },
+        "platform": "win32"
+      },
+      "name": "backslashes and slashes are the same folder [win32]",
+      "output": [],
+      "sources": []
+    },
+    {
+      "emptyReason": "backslashes and slashes are the same folder [darwin]",
+      "input": {
+        "newConfig": {
+          "categories": [
+            { "dir": "\\g\\sub", "name": "G" }
+          ],
+          "repos": [
+            { "category": "G", "owner": "o", "repo": "r", "type": "portable" }
+          ]
+        },
+        "oldConfig": {
+          "categories": [
+            { "dir": "/g/sub", "name": "G" }
+          ],
+          "repos": [
+            { "category": "G", "owner": "o", "repo": "r", "type": "portable" }
+          ]
+        },
+        "platform": "darwin"
+      },
+      "name": "backslashes and slashes are the same folder [darwin]",
+      "output": [],
+      "sources": []
+    },
+    {
+      "emptyReason": "backslashes and slashes are the same folder [linux]",
+      "input": {
+        "newConfig": {
+          "categories": [
+            { "dir": "\\g\\sub", "name": "G" }
+          ],
+          "repos": [
+            { "category": "G", "owner": "o", "repo": "r", "type": "portable" }
+          ]
+        },
+        "oldConfig": {
+          "categories": [
+            { "dir": "/g/sub", "name": "G" }
+          ],
+          "repos": [
+            { "category": "G", "owner": "o", "repo": "r", "type": "portable" }
+          ]
+        },
+        "platform": "linux"
+      },
+      "name": "backslashes and slashes are the same folder [linux]",
+      "output": [],
+      "sources": []
+    },
+    {
+      "emptyReason": "app removed from the new config [win32]",
+      "input": {
+        "newConfig": { "portableRoot": "/a", "repos": [] },
+        "oldConfig": {
+          "portableRoot": "/a",
+          "repos": [
+            { "owner": "o", "repo": "r", "type": "portable" }
+          ]
+        },
+        "platform": "win32"
+      },
+      "name": "app removed from the new config [win32]",
+      "output": [],
+      "sources": []
+    },
+    {
+      "emptyReason": "app removed from the new config [darwin]",
+      "input": {
+        "newConfig": { "portableRoot": "/a", "repos": [] },
+        "oldConfig": {
+          "portableRoot": "/a",
+          "repos": [
+            { "owner": "o", "repo": "r", "type": "portable" }
+          ]
+        },
+        "platform": "darwin"
+      },
+      "name": "app removed from the new config [darwin]",
+      "output": [],
+      "sources": []
+    },
+    {
+      "emptyReason": "app removed from the new config [linux]",
+      "input": {
+        "newConfig": { "portableRoot": "/a", "repos": [] },
+        "oldConfig": {
+          "portableRoot": "/a",
+          "repos": [
+            { "owner": "o", "repo": "r", "type": "portable" }
+          ]
+        },
+        "platform": "linux"
+      },
+      "name": "app removed from the new config [linux]",
+      "output": [],
+      "sources": []
+    },
+    {
+      "emptyReason": "app type changed from portable to installer: not a relocation [win32]",
+      "input": {
+        "newConfig": {
+          "categories": [
+            { "dir": "/g", "name": "G" }
+          ],
+          "portableRoot": "/a",
+          "repos": [
+            { "category": "G", "owner": "o", "repo": "r", "type": "installer" }
+          ]
+        },
+        "oldConfig": {
+          "categories": [
+            { "dir": "/g", "name": "G" }
+          ],
+          "portableRoot": "/a",
+          "repos": [
+            { "owner": "o", "repo": "r", "type": "portable" }
+          ]
+        },
+        "platform": "win32"
+      },
+      "name": "app type changed from portable to installer: not a relocation [win32]",
+      "output": [],
+      "sources": []
+    },
+    {
+      "emptyReason": "app type changed from portable to installer: not a relocation [darwin]",
+      "input": {
+        "newConfig": {
+          "categories": [
+            { "dir": "/g", "name": "G" }
+          ],
+          "portableRoot": "/a",
+          "repos": [
+            { "category": "G", "owner": "o", "repo": "r", "type": "installer" }
+          ]
+        },
+        "oldConfig": {
+          "categories": [
+            { "dir": "/g", "name": "G" }
+          ],
+          "portableRoot": "/a",
+          "repos": [
+            { "owner": "o", "repo": "r", "type": "portable" }
+          ]
+        },
+        "platform": "darwin"
+      },
+      "name": "app type changed from portable to installer: not a relocation [darwin]",
+      "output": [],
+      "sources": []
+    },
+    {
+      "emptyReason": "app type changed from portable to installer: not a relocation [linux]",
+      "input": {
+        "newConfig": {
+          "categories": [
+            { "dir": "/g", "name": "G" }
+          ],
+          "portableRoot": "/a",
+          "repos": [
+            { "category": "G", "owner": "o", "repo": "r", "type": "installer" }
+          ]
+        },
+        "oldConfig": {
+          "categories": [
+            { "dir": "/g", "name": "G" }
+          ],
+          "portableRoot": "/a",
+          "repos": [
+            { "owner": "o", "repo": "r", "type": "portable" }
+          ]
+        },
+        "platform": "linux"
+      },
+      "name": "app type changed from portable to installer: not a relocation [linux]",
+      "output": [],
+      "sources": []
+    },
+    {
+      "input": {
+        "newConfig": {
+          "categories": [
+            { "dir": "/g", "name": "G" }
+          ],
+          "portableRoot": "/a",
+          "repos": [
+            { "category": "G", "owner": "o", "repo": "r", "type": "portable" },
+            { "category": "G", "owner": "o", "repo": "r", "type": "installer" }
+          ]
+        },
+        "oldConfig": {
+          "categories": [
+            { "dir": "/g", "name": "G" }
+          ],
+          "portableRoot": "/a",
+          "repos": [
+            { "owner": "o", "repo": "r", "type": "portable" },
+            { "owner": "o", "repo": "r", "type": "installer" }
+          ]
+        },
+        "platform": "win32"
+      },
+      "name": "same repo tracked both ways: only the portable entry moves [win32]",
+      "output": [
+        { "from": "/a/r", "key": "o/r#portable", "to": "/g/r" }
+      ],
+      "sources": []
+    },
+    {
+      "input": {
+        "newConfig": {
+          "categories": [
+            { "dir": "/g", "name": "G" }
+          ],
+          "portableRoot": "/a",
+          "repos": [
+            { "category": "G", "owner": "o", "repo": "r", "type": "portable" },
+            { "category": "G", "owner": "o", "repo": "r", "type": "installer" }
+          ]
+        },
+        "oldConfig": {
+          "categories": [
+            { "dir": "/g", "name": "G" }
+          ],
+          "portableRoot": "/a",
+          "repos": [
+            { "owner": "o", "repo": "r", "type": "portable" },
+            { "owner": "o", "repo": "r", "type": "installer" }
+          ]
+        },
+        "platform": "darwin"
+      },
+      "name": "same repo tracked both ways: only the portable entry moves [darwin]",
+      "output": [
+        { "from": "/a/r", "key": "o/r#portable", "to": "/g/r" }
+      ],
+      "sources": []
+    },
+    {
+      "input": {
+        "newConfig": {
+          "categories": [
+            { "dir": "/g", "name": "G" }
+          ],
+          "portableRoot": "/a",
+          "repos": [
+            { "category": "G", "owner": "o", "repo": "r", "type": "portable" },
+            { "category": "G", "owner": "o", "repo": "r", "type": "installer" }
+          ]
+        },
+        "oldConfig": {
+          "categories": [
+            { "dir": "/g", "name": "G" }
+          ],
+          "portableRoot": "/a",
+          "repos": [
+            { "owner": "o", "repo": "r", "type": "portable" },
+            { "owner": "o", "repo": "r", "type": "installer" }
+          ]
+        },
+        "platform": "linux"
+      },
+      "name": "same repo tracked both ways: only the portable entry moves [linux]",
+      "output": [
+        { "from": "/a/r", "key": "o/r#portable", "to": "/g/r" }
+      ],
+      "sources": []
+    },
+    {
+      "input": {
+        "newConfig": {
+          "categories": [
+            { "dir": "/g", "name": "G" }
+          ],
+          "portableRoot": "/a",
+          "repos": [
+            { "category": "G", "owner": "o", "repo": "two", "type": "portable" },
+            { "category": "G", "owner": "o", "repo": "one", "type": "portable" }
+          ]
+        },
+        "oldConfig": {
+          "categories": [
+            { "dir": "/g", "name": "G" }
+          ],
+          "portableRoot": "/a",
+          "repos": [
+            { "owner": "o", "repo": "one", "type": "portable" },
+            { "owner": "o", "repo": "two", "type": "portable" }
+          ]
+        },
+        "platform": "win32"
+      },
+      "name": "two apps move in one plan, in new-config order [win32]",
+      "output": [
+        { "from": "/a/two", "key": "o/two#portable", "to": "/g/two" },
+        { "from": "/a/one", "key": "o/one#portable", "to": "/g/one" }
+      ],
+      "sources": []
+    },
+    {
+      "input": {
+        "newConfig": {
+          "categories": [
+            { "dir": "/g", "name": "G" }
+          ],
+          "portableRoot": "/a",
+          "repos": [
+            { "category": "G", "owner": "o", "repo": "two", "type": "portable" },
+            { "category": "G", "owner": "o", "repo": "one", "type": "portable" }
+          ]
+        },
+        "oldConfig": {
+          "categories": [
+            { "dir": "/g", "name": "G" }
+          ],
+          "portableRoot": "/a",
+          "repos": [
+            { "owner": "o", "repo": "one", "type": "portable" },
+            { "owner": "o", "repo": "two", "type": "portable" }
+          ]
+        },
+        "platform": "darwin"
+      },
+      "name": "two apps move in one plan, in new-config order [darwin]",
+      "output": [
+        { "from": "/a/two", "key": "o/two#portable", "to": "/g/two" },
+        { "from": "/a/one", "key": "o/one#portable", "to": "/g/one" }
+      ],
+      "sources": []
+    },
+    {
+      "input": {
+        "newConfig": {
+          "categories": [
+            { "dir": "/g", "name": "G" }
+          ],
+          "portableRoot": "/a",
+          "repos": [
+            { "category": "G", "owner": "o", "repo": "two", "type": "portable" },
+            { "category": "G", "owner": "o", "repo": "one", "type": "portable" }
+          ]
+        },
+        "oldConfig": {
+          "categories": [
+            { "dir": "/g", "name": "G" }
+          ],
+          "portableRoot": "/a",
+          "repos": [
+            { "owner": "o", "repo": "one", "type": "portable" },
+            { "owner": "o", "repo": "two", "type": "portable" }
+          ]
+        },
+        "platform": "linux"
+      },
+      "name": "two apps move in one plan, in new-config order [linux]",
+      "output": [
+        { "from": "/a/two", "key": "o/two#portable", "to": "/g/two" },
+        { "from": "/a/one", "key": "o/one#portable", "to": "/g/one" }
+      ],
+      "sources": []
+    },
+    {
+      "input": {
+        "newConfig": {
+          "portableRoot": "/a",
+          "repos": [
+            { "owner": "o", "repo": "r", "type": "portable" }
+          ]
+        },
+        "oldConfig": {
+          "portableRoot": "/a",
+          "repos": [
+            {
+              "install": { "dir": "/elsewhere/r" },
+              "owner": "o",
+              "repo": "r",
+              "type": "portable"
+            }
+          ]
+        },
+        "platform": "win32"
+      },
+      "name": "install.dir cleared with no category: nothing to move to but the root default [win32]",
+      "output": [
+        { "from": "/elsewhere/r", "key": "o/r#portable", "to": "/a/r" }
+      ],
+      "sources": []
+    },
+    {
+      "input": {
+        "newConfig": {
+          "portableRoot": "/a",
+          "repos": [
+            { "owner": "o", "repo": "r", "type": "portable" }
+          ]
+        },
+        "oldConfig": {
+          "portableRoot": "/a",
+          "repos": [
+            {
+              "install": { "dir": "/elsewhere/r" },
+              "owner": "o",
+              "repo": "r",
+              "type": "portable"
+            }
+          ]
+        },
+        "platform": "darwin"
+      },
+      "name": "install.dir cleared with no category: nothing to move to but the root default [darwin]",
+      "output": [
+        { "from": "/elsewhere/r", "key": "o/r#portable", "to": "/a/r" }
+      ],
+      "sources": []
+    },
+    {
+      "input": {
+        "newConfig": {
+          "portableRoot": "/a",
+          "repos": [
+            { "owner": "o", "repo": "r", "type": "portable" }
+          ]
+        },
+        "oldConfig": {
+          "portableRoot": "/a",
+          "repos": [
+            {
+              "install": { "dir": "/elsewhere/r" },
+              "owner": "o",
+              "repo": "r",
+              "type": "portable"
+            }
+          ]
+        },
+        "platform": "linux"
+      },
+      "name": "install.dir cleared with no category: nothing to move to but the root default [linux]",
+      "output": [
+        { "from": "/elsewhere/r", "key": "o/r#portable", "to": "/a/r" }
+      ],
+      "sources": []
+    },
+    {
+      "input": {
+        "newConfig": {
+          "categories": [
+            { "dir": "/g", "name": "G" }
+          ],
+          "portableRoot": "/a",
+          "repos": [
+            { "category": "G", "owner": "o", "repo": "r", "type": "portable" }
+          ]
+        },
+        "oldConfig": {
+          "categories": [
+            { "dir": "/g", "name": "G" }
+          ],
+          "portableRoot": "/a",
+          "repos": [
+            {
+              "category": "G",
+              "install": { "dir": "/elsewhere/r" },
+              "owner": "o",
+              "repo": "r",
+              "type": "portable"
+            }
+          ]
+        },
+        "platform": "win32"
+      },
+      "name": "install.dir cleared, moving back to the default under the root [win32]",
+      "output": [
+        { "from": "/elsewhere/r", "key": "o/r#portable", "to": "/g/r" }
+      ],
+      "sources": []
+    },
+    {
+      "input": {
+        "newConfig": {
+          "categories": [
+            { "dir": "/g", "name": "G" }
+          ],
+          "portableRoot": "/a",
+          "repos": [
+            { "category": "G", "owner": "o", "repo": "r", "type": "portable" }
+          ]
+        },
+        "oldConfig": {
+          "categories": [
+            { "dir": "/g", "name": "G" }
+          ],
+          "portableRoot": "/a",
+          "repos": [
+            {
+              "category": "G",
+              "install": { "dir": "/elsewhere/r" },
+              "owner": "o",
+              "repo": "r",
+              "type": "portable"
+            }
+          ]
+        },
+        "platform": "darwin"
+      },
+      "name": "install.dir cleared, moving back to the default under the root [darwin]",
+      "output": [
+        { "from": "/elsewhere/r", "key": "o/r#portable", "to": "/g/r" }
+      ],
+      "sources": []
+    },
+    {
+      "input": {
+        "newConfig": {
+          "categories": [
+            { "dir": "/g", "name": "G" }
+          ],
+          "portableRoot": "/a",
+          "repos": [
+            { "category": "G", "owner": "o", "repo": "r", "type": "portable" }
+          ]
+        },
+        "oldConfig": {
+          "categories": [
+            { "dir": "/g", "name": "G" }
+          ],
+          "portableRoot": "/a",
+          "repos": [
+            {
+              "category": "G",
+              "install": { "dir": "/elsewhere/r" },
+              "owner": "o",
+              "repo": "r",
+              "type": "portable"
+            }
+          ]
+        },
+        "platform": "linux"
+      },
+      "name": "install.dir cleared, moving back to the default under the root [linux]",
+      "output": [
+        { "from": "/elsewhere/r", "key": "o/r#portable", "to": "/g/r" }
+      ],
+      "sources": []
+    },
+    {
+      "input": {
+        "newConfig": {
+          "categories": [
+            { "dir": "/g", "name": "G" }
+          ],
+          "portableRoot": "/a",
+          "repos": [
+            {
+              "category": "G",
+              "install": { "args": ["x"], "dir": "/a/r" },
+              "owner": "o",
+              "repo": "r",
+              "type": "portable"
+            }
+          ]
+        },
+        "oldConfig": {
+          "categories": [
+            { "dir": "/g", "name": "G" }
+          ],
+          "portableRoot": "/a",
+          "repos": [
+            {
+              "install": { "args": ["x"], "dir": "/a/r" },
+              "owner": "o",
+              "repo": "r",
+              "type": "portable"
+            }
+          ]
+        },
+        "platform": "win32"
+      },
+      "name": "a repeated default pin is dropped but keeps the other install keys [win32]",
+      "newConfigAfter": {
+        "categories": [
+          { "dir": "/g", "name": "G" }
+        ],
+        "portableRoot": "/a",
+        "repos": [
+          {
+            "category": "G",
+            "install": { "args": ["x"] },
+            "owner": "o",
+            "repo": "r",
+            "type": "portable"
+          }
+        ]
+      },
+      "output": [
+        { "from": "/a/r", "key": "o/r#portable", "to": "/g/r" }
+      ],
+      "sources": []
+    },
+    {
+      "input": {
+        "newConfig": {
+          "categories": [
+            { "dir": "/g", "name": "G" }
+          ],
+          "portableRoot": "/a",
+          "repos": [
+            {
+              "category": "G",
+              "install": { "args": ["x"], "dir": "/a/r" },
+              "owner": "o",
+              "repo": "r",
+              "type": "portable"
+            }
+          ]
+        },
+        "oldConfig": {
+          "categories": [
+            { "dir": "/g", "name": "G" }
+          ],
+          "portableRoot": "/a",
+          "repos": [
+            {
+              "install": { "args": ["x"], "dir": "/a/r" },
+              "owner": "o",
+              "repo": "r",
+              "type": "portable"
+            }
+          ]
+        },
+        "platform": "darwin"
+      },
+      "name": "a repeated default pin is dropped but keeps the other install keys [darwin]",
+      "newConfigAfter": {
+        "categories": [
+          { "dir": "/g", "name": "G" }
+        ],
+        "portableRoot": "/a",
+        "repos": [
+          {
+            "category": "G",
+            "install": { "args": ["x"] },
+            "owner": "o",
+            "repo": "r",
+            "type": "portable"
+          }
+        ]
+      },
+      "output": [
+        { "from": "/a/r", "key": "o/r#portable", "to": "/g/r" }
+      ],
+      "sources": []
+    },
+    {
+      "input": {
+        "newConfig": {
+          "categories": [
+            { "dir": "/g", "name": "G" }
+          ],
+          "portableRoot": "/a",
+          "repos": [
+            {
+              "category": "G",
+              "install": { "args": ["x"], "dir": "/a/r" },
+              "owner": "o",
+              "repo": "r",
+              "type": "portable"
+            }
+          ]
+        },
+        "oldConfig": {
+          "categories": [
+            { "dir": "/g", "name": "G" }
+          ],
+          "portableRoot": "/a",
+          "repos": [
+            {
+              "install": { "args": ["x"], "dir": "/a/r" },
+              "owner": "o",
+              "repo": "r",
+              "type": "portable"
+            }
+          ]
+        },
+        "platform": "linux"
+      },
+      "name": "a repeated default pin is dropped but keeps the other install keys [linux]",
+      "newConfigAfter": {
+        "categories": [
+          { "dir": "/g", "name": "G" }
+        ],
+        "portableRoot": "/a",
+        "repos": [
+          {
+            "category": "G",
+            "install": { "args": ["x"] },
+            "owner": "o",
+            "repo": "r",
+            "type": "portable"
+          }
+        ]
+      },
+      "output": [
+        { "from": "/a/r", "key": "o/r#portable", "to": "/g/r" }
+      ],
+      "sources": []
+    },
+    {
+      "emptyReason": "old config has no repos key [win32]",
+      "input": {
+        "newConfig": {
+          "categories": [
+            { "dir": "/g", "name": "G" }
+          ],
+          "portableRoot": "/a",
+          "repos": [
+            { "category": "G", "owner": "o", "repo": "r", "type": "portable" }
+          ]
+        },
+        "oldConfig": { "portableRoot": "/a" },
+        "platform": "win32"
+      },
+      "name": "old config has no repos key [win32]",
+      "output": [],
+      "sources": []
+    },
+    {
+      "emptyReason": "old config has no repos key [darwin]",
+      "input": {
+        "newConfig": {
+          "categories": [
+            { "dir": "/g", "name": "G" }
+          ],
+          "portableRoot": "/a",
+          "repos": [
+            { "category": "G", "owner": "o", "repo": "r", "type": "portable" }
+          ]
+        },
+        "oldConfig": { "portableRoot": "/a" },
+        "platform": "darwin"
+      },
+      "name": "old config has no repos key [darwin]",
+      "output": [],
+      "sources": []
+    },
+    {
+      "emptyReason": "old config has no repos key [linux]",
+      "input": {
+        "newConfig": {
+          "categories": [
+            { "dir": "/g", "name": "G" }
+          ],
+          "portableRoot": "/a",
+          "repos": [
+            { "category": "G", "owner": "o", "repo": "r", "type": "portable" }
+          ]
+        },
+        "oldConfig": { "portableRoot": "/a" },
+        "platform": "linux"
+      },
+      "name": "old config has no repos key [linux]",
+      "output": [],
+      "sources": []
+    },
+    {
+      "emptyReason": "new config has no repos key [win32]",
+      "input": {
+        "newConfig": { "portableRoot": "/a" },
+        "oldConfig": {
+          "portableRoot": "/a",
+          "repos": [
+            { "owner": "o", "repo": "r", "type": "portable" }
+          ]
+        },
+        "platform": "win32"
+      },
+      "name": "new config has no repos key [win32]",
+      "output": [],
+      "sources": []
+    },
+    {
+      "emptyReason": "new config has no repos key [darwin]",
+      "input": {
+        "newConfig": { "portableRoot": "/a" },
+        "oldConfig": {
+          "portableRoot": "/a",
+          "repos": [
+            { "owner": "o", "repo": "r", "type": "portable" }
+          ]
+        },
+        "platform": "darwin"
+      },
+      "name": "new config has no repos key [darwin]",
+      "output": [],
+      "sources": []
+    },
+    {
+      "emptyReason": "new config has no repos key [linux]",
+      "input": {
+        "newConfig": { "portableRoot": "/a" },
+        "oldConfig": {
+          "portableRoot": "/a",
+          "repos": [
+            { "owner": "o", "repo": "r", "type": "portable" }
+          ]
+        },
+        "platform": "linux"
+      },
+      "name": "new config has no repos key [linux]",
+      "output": [],
+      "sources": []
+    },
+    {
+      "input": {
+        "newConfig": {
+          "repos": [
+            {
+              "install": { "dir": "/y/r" },
+              "owner": "o",
+              "repo": "r",
+              "type": "portable"
+            }
+          ]
+        },
+        "oldConfig": {
+          "repos": [
+            {
+              "install": { "dir": "/x/r" },
+              "owner": "o",
+              "repo": "r",
+              "type": "portable"
+            }
+          ]
+        },
+        "platform": "win32"
+      },
+      "name": "portable app with no root and no category on either side [win32]",
+      "output": [
+        { "from": "/x/r", "key": "o/r#portable", "to": "/y/r" }
+      ],
+      "sources": []
+    },
+    {
+      "input": {
+        "newConfig": {
+          "repos": [
+            {
+              "install": { "dir": "/y/r" },
+              "owner": "o",
+              "repo": "r",
+              "type": "portable"
+            }
+          ]
+        },
+        "oldConfig": {
+          "repos": [
+            {
+              "install": { "dir": "/x/r" },
+              "owner": "o",
+              "repo": "r",
+              "type": "portable"
+            }
+          ]
+        },
+        "platform": "darwin"
+      },
+      "name": "portable app with no root and no category on either side [darwin]",
+      "output": [
+        { "from": "/x/r", "key": "o/r#portable", "to": "/y/r" }
+      ],
+      "sources": []
+    },
+    {
+      "input": {
+        "newConfig": {
+          "repos": [
+            {
+              "install": { "dir": "/y/r" },
+              "owner": "o",
+              "repo": "r",
+              "type": "portable"
+            }
+          ]
+        },
+        "oldConfig": {
+          "repos": [
+            {
+              "install": { "dir": "/x/r" },
+              "owner": "o",
+              "repo": "r",
+              "type": "portable"
+            }
+          ]
+        },
+        "platform": "linux"
+      },
+      "name": "portable app with no root and no category on either side [linux]",
+      "output": [
+        { "from": "/x/r", "key": "o/r#portable", "to": "/y/r" }
+      ],
+      "sources": []
+    },
+    {
+      "input": {
+        "newConfig": {
+          "categories": [
+            { "dir": "/g", "name": "G" }
+          ],
+          "repos": [
+            { "category": "G", "owner": "o", "repo": "r", "type": "portable" }
+          ]
+        },
+        "oldConfig": {
+          "portableRoot": "/a",
+          "repos": [
+            { "owner": "o", "repo": "r", "type": "portable" }
+          ]
+        },
+        "platform": "win32"
+      },
+      "name": "moving into a category that has no folder resolves to nothing: no move [win32]",
+      "output": [
+        { "from": "/a/r", "key": "o/r#portable", "to": "/g/r" }
+      ],
+      "sources": []
+    },
+    {
+      "input": {
+        "newConfig": {
+          "categories": [
+            { "dir": "/g", "name": "G" }
+          ],
+          "repos": [
+            { "category": "G", "owner": "o", "repo": "r", "type": "portable" }
+          ]
+        },
+        "oldConfig": {
+          "portableRoot": "/a",
+          "repos": [
+            { "owner": "o", "repo": "r", "type": "portable" }
+          ]
+        },
+        "platform": "darwin"
+      },
+      "name": "moving into a category that has no folder resolves to nothing: no move [darwin]",
+      "output": [
+        { "from": "/a/r", "key": "o/r#portable", "to": "/g/r" }
+      ],
+      "sources": []
+    },
+    {
+      "input": {
+        "newConfig": {
+          "categories": [
+            { "dir": "/g", "name": "G" }
+          ],
+          "repos": [
+            { "category": "G", "owner": "o", "repo": "r", "type": "portable" }
+          ]
+        },
+        "oldConfig": {
+          "portableRoot": "/a",
+          "repos": [
+            { "owner": "o", "repo": "r", "type": "portable" }
+          ]
+        },
+        "platform": "linux"
+      },
+      "name": "moving into a category that has no folder resolves to nothing: no move [linux]",
+      "output": [
+        { "from": "/a/r", "key": "o/r#portable", "to": "/g/r" }
+      ],
+      "sources": []
+    }
+  ],
+  "emptyOutputs": "each empty result carries an emptyReason; where it equals the case name, the name states why nothing is expected",
+  "function": "core.planRelocations",
+  "notes": "input: { oldConfig, newConfig, platform }. platform only matters for the case-folding of folders (win32 folds, the others do not). planRelocations MUTATES newConfig (it drops an install.dir that merely repeats the old default); newConfigAfter shows the result when it changed. Every case runs on all three platforms.",
+  "source": "src/core.js",
+  "spec": {
+    "commit": "e91c02d232be844b01e99edc4f7f6cd07c21c01e",
+    "repo": "https://github.com/PlayingKarrde/git-updater"
+  }
+}

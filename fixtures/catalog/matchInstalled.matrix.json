@@ -1,0 +1,5114 @@
+{
+  "cases": [
+    {
+      "input": {
+        "installed": [
+          { "DisplayName": "7-Zip 26.02 (x64 edition)", "DisplayVersion": "26.02" },
+          { "DisplayName": "Notepad++ (64-bit x64)", "DisplayVersion": "8.9.9.1" },
+          { "DisplayName": "Git", "DisplayVersion": "2.56.1" },
+          { "DisplayName": "Brave", "DisplayVersion": "152.1.94.117" },
+          { "DisplayName": "ShareX", "DisplayVersion": "22.5.0" },
+          { "DisplayName": "Mozilla Firefox (x64 en-US)", "DisplayVersion": "140.0" },
+          {
+            "DisplayName": "Microsoft Visual C++ 2015-2022 Redistributable (x86) - 14.40.33810",
+            "DisplayVersion": "14.40.33810.0"
+          },
+          { "DisplayName": "Eclipse Temurin JRE with Hotspot 21.0.5+11 (x64)", "DisplayVersion": "21.0.5.11" },
+          {
+            "DisplayName": "Eclipse Temurin JDK with Hotspot 17.0.13+11 (x64)",
+            "DisplayVersion": "17.0.13.11"
+          },
+          { "DisplayName": "PowerToys (Preview) x64", "DisplayVersion": "0.102.3290" },
+          { "DisplayName": "OBS Studio", "DisplayVersion": "32.2.2" },
+          { "DisplayName": "Tesseract-OCR", "DisplayVersion": "5.5.3.20260724" },
+          { "DisplayName": "Paint.NET", "DisplayVersion": "5.1.9" },
+          { "DisplayName": "NVDA 2025.3", "DisplayVersion": "2025.3" },
+          { "DisplayName": "WinMerge 2.16.60.2 x64", "DisplayVersion": "2.16.60.2" },
+          { "DisplayName": "Bunch of Tools", "DisplayVersion": "1" },
+          { "DisplayName": "uvex Driver", "DisplayVersion": "1" }
+        ],
+        "platform": "win32",
+        "trackedRepos": ["brave/brave-browser", "paintdotnet/release", "sharex/sharex"]
+      },
+      "name": "win32: inventory:typical",
+      "output": [
+        {
+          "displayName": "Brave",
+          "name": "Brave",
+          "repo": "brave/brave-browser",
+          "tracked": true,
+          "version": "152.1.94.117"
+        },
+        {
+          "displayName": "Paint.NET",
+          "name": "Paint.NET",
+          "repo": "paintdotnet/release",
+          "tracked": true,
+          "version": "5.1.9"
+        },
+        {
+          "displayName": "ShareX",
+          "name": "ShareX",
+          "repo": "ShareX/ShareX",
+          "tracked": true,
+          "version": "22.5.0"
+        },
+        {
+          "displayName": "NVDA 2025.3",
+          "name": "NVDA",
+          "repo": "nvaccess/nvda",
+          "tracked": false,
+          "version": "2025.3"
+        },
+        {
+          "displayName": "Notepad++ (64-bit x64)",
+          "name": "Notepad++",
+          "repo": "notepad-plus-plus/notepad-plus-plus",
+          "tracked": false,
+          "version": "8.9.9.1"
+        },
+        {
+          "displayName": "WinMerge 2.16.60.2 x64",
+          "name": "WinMerge",
+          "repo": "WinMerge/winmerge",
+          "tracked": false,
+          "version": "2.16.60.2"
+        },
+        {
+          "displayName": "Eclipse Temurin JDK with Hotspot 17.0.13+11 (x64)",
+          "name": "Temurin 17",
+          "repo": "adoptium/temurin17-binaries",
+          "tracked": false,
+          "version": "17.0.13.11"
+        },
+        {
+          "displayName": "Eclipse Temurin JRE with Hotspot 21.0.5+11 (x64)",
+          "name": "Temurin 21",
+          "repo": "adoptium/temurin21-binaries",
+          "tracked": false,
+          "version": "21.0.5.11"
+        },
+        {
+          "displayName": "7-Zip 26.02 (x64 edition)",
+          "name": "7-Zip",
+          "repo": "ip7z/7zip",
+          "tracked": false,
+          "version": "26.02"
+        },
+        {
+          "displayName": "OBS Studio",
+          "name": "OBS Studio",
+          "repo": "obsproject/obs-studio",
+          "tracked": false,
+          "version": "32.2.2"
+        },
+        {
+          "displayName": "PowerToys (Preview) x64",
+          "name": "PowerToys",
+          "repo": "microsoft/PowerToys",
+          "tracked": false,
+          "version": "0.102.3290"
+        },
+        {
+          "displayName": "Tesseract-OCR",
+          "name": "Tesseract OCR",
+          "repo": "tesseract-ocr/tesseract",
+          "tracked": false,
+          "version": "5.5.3.20260724"
+        }
+      ]
+    },
+    {
+      "input": {
+        "installed": [
+          { "DisplayName": "7-Zip 23.01 (x64 edition)", "DisplayVersion": "23.01" },
+          { "DisplayName": "7-Zip 26.02 (x64 edition)", "DisplayVersion": "26.02" },
+          { "DisplayName": "7-Zip 26.01 (x64 edition)", "DisplayVersion": "26.01" },
+          { "DisplayName": "Brave", "DisplayVersion": "152.1.94.117" },
+          { "DisplayName": "Brave Nightly", "DisplayVersion": "153.1.95.1" }
+        ],
+        "platform": "win32",
+        "trackedRepos": ["brave/brave-browser", "ip7z/7zip"]
+      },
+      "name": "win32: inventory:duplicates-and-flavors",
+      "output": [
+        {
+          "displayName": "Brave",
+          "name": "Brave",
+          "repo": "brave/brave-browser",
+          "tracked": true,
+          "version": "152.1.94.117"
+        },
+        {
+          "displayName": "7-Zip 23.01 (x64 edition)",
+          "name": "7-Zip",
+          "repo": "ip7z/7zip",
+          "tracked": true,
+          "version": "23.01"
+        }
+      ]
+    },
+    {
+      "input": {
+        "installed": [
+          { "DisplayName": "Brave", "DisplayVersion": "1.0" },
+          { "DisplayName": "Audacity", "DisplayVersion": "1.0" },
+          { "DisplayName": "HandBrake", "DisplayVersion": "1.0" },
+          { "DisplayName": "Paint.NET", "DisplayVersion": "1.0" },
+          { "DisplayName": "Greenshot", "DisplayVersion": "1.0" },
+          { "DisplayName": "ShareX", "DisplayVersion": "1.0" },
+          { "DisplayName": "qBittorrent", "DisplayVersion": "1.0" },
+          { "DisplayName": "NVDA", "DisplayVersion": "1.0" },
+          { "DisplayName": "Git", "DisplayVersion": "1.0" },
+          { "DisplayName": "Notepad++", "DisplayVersion": "1.0" },
+          { "DisplayName": "WinMerge", "DisplayVersion": "1.0" },
+          { "DisplayName": "Temurin 8", "DisplayVersion": "1.0" },
+          { "DisplayName": "Temurin 11", "DisplayVersion": "1.0" },
+          { "DisplayName": "Temurin 17", "DisplayVersion": "1.0" },
+          { "DisplayName": "Temurin 21", "DisplayVersion": "1.0" },
+          { "DisplayName": "Temurin 25", "DisplayVersion": "1.0" },
+          { "DisplayName": "WinDirStat", "DisplayVersion": "1.0" },
+          { "DisplayName": "Open-Shell", "DisplayVersion": "1.0" },
+          { "DisplayName": "7-Zip", "DisplayVersion": "1.0" },
+          { "DisplayName": "PeaZip", "DisplayVersion": "1.0" },
+          { "DisplayName": "OpenCode", "DisplayVersion": "1.0" },
+          { "DisplayName": "Claude Code", "DisplayVersion": "1.0" },
+          { "DisplayName": "Ollama", "DisplayVersion": "1.0" },
+          { "DisplayName": "ComfyUI", "DisplayVersion": "1.0" },
+          { "DisplayName": "CC Switch", "DisplayVersion": "1.0" },
+          { "DisplayName": "OpenAI Codex", "DisplayVersion": "1.0" },
+          { "DisplayName": "MoneyPrinterTurbo", "DisplayVersion": "1.0" },
+          { "DisplayName": "Pi", "DisplayVersion": "1.0" },
+          { "DisplayName": "Open Design", "DisplayVersion": "1.0" },
+          { "DisplayName": "OpenHands", "DisplayVersion": "1.0" },
+          { "DisplayName": "LobeHub", "DisplayVersion": "1.0" },
+          { "DisplayName": "GPT4All", "DisplayVersion": "1.0" },
+          { "DisplayName": "Unsloth", "DisplayVersion": "1.0" },
+          { "DisplayName": "GPT Academic", "DisplayVersion": "1.0" },
+          { "DisplayName": "yt-dlp", "DisplayVersion": "1.0" },
+          { "DisplayName": "youtube-dl", "DisplayVersion": "1.0" },
+          { "DisplayName": "OBS Studio", "DisplayVersion": "1.0" },
+          { "DisplayName": "Clash Verge Rev", "DisplayVersion": "1.0" },
+          { "DisplayName": "RustDesk", "DisplayVersion": "1.0" },
+          { "DisplayName": "v2rayN", "DisplayVersion": "1.0" },
+          { "DisplayName": "frp", "DisplayVersion": "1.0" },
+          { "DisplayName": "RTK", "DisplayVersion": "1.0" },
+          { "DisplayName": "Syncthing", "DisplayVersion": "1.0" },
+          { "DisplayName": "LocalSend", "DisplayVersion": "1.0" },
+          { "DisplayName": "Caddy", "DisplayVersion": "1.0" },
+          { "DisplayName": "Netdata", "DisplayVersion": "1.0" },
+          { "DisplayName": "PowerToys", "DisplayVersion": "1.0" },
+          { "DisplayName": "Windows Terminal", "DisplayVersion": "1.0" },
+          { "DisplayName": "scrcpy", "DisplayVersion": "1.0" },
+          { "DisplayName": "Stirling PDF", "DisplayVersion": "1.0" },
+          { "DisplayName": "Ventoy", "DisplayVersion": "1.0" },
+          { "DisplayName": "AppFlowy", "DisplayVersion": "1.0" },
+          { "DisplayName": "AFFiNE", "DisplayVersion": "1.0" },
+          { "DisplayName": "Tabby", "DisplayVersion": "1.0" },
+          { "DisplayName": "OpenBB", "DisplayVersion": "1.0" },
+          { "DisplayName": "World Monitor", "DisplayVersion": "1.0" },
+          { "DisplayName": "Godot", "DisplayVersion": "1.0" },
+          { "DisplayName": "Neovim", "DisplayVersion": "1.0" },
+          { "DisplayName": "Zed", "DisplayVersion": "1.0" },
+          { "DisplayName": "Deno", "DisplayVersion": "1.0" },
+          { "DisplayName": "Bun", "DisplayVersion": "1.0" },
+          { "DisplayName": "uv", "DisplayVersion": "1.0" },
+          { "DisplayName": "Hugo", "DisplayVersion": "1.0" },
+          { "DisplayName": "fzf", "DisplayVersion": "1.0" },
+          { "DisplayName": "lazygit", "DisplayVersion": "1.0" },
+          { "DisplayName": "act", "DisplayVersion": "1.0" },
+          { "DisplayName": "Daytona", "DisplayVersion": "1.0" },
+          { "DisplayName": "Tailwind CSS CLI", "DisplayVersion": "1.0" },
+          { "DisplayName": "Tesseract OCR", "DisplayVersion": "1.0" },
+          { "DisplayName": "CodeGraph", "DisplayVersion": "1.0" },
+          { "DisplayName": "Open Interpreter", "DisplayVersion": "1.0" },
+          { "DisplayName": "Cline", "DisplayVersion": "1.0" },
+          { "DisplayName": "gpt4free", "DisplayVersion": "1.0" },
+          { "DisplayName": "AnythingLLM", "DisplayVersion": "1.0" },
+          { "DisplayName": "Daily Stock Analysis", "DisplayVersion": "1.0" },
+          { "DisplayName": "Strix", "DisplayVersion": "1.0" },
+          { "DisplayName": "Orca", "DisplayVersion": "1.0" },
+          { "DisplayName": "Faceswap", "DisplayVersion": "1.0" },
+          { "DisplayName": "ChatGPT Desktop", "DisplayVersion": "1.0" },
+          { "DisplayName": "Goose", "DisplayVersion": "1.0" },
+          { "DisplayName": "Voicebox", "DisplayVersion": "1.0" },
+          { "DisplayName": "Cherry Studio", "DisplayVersion": "1.0" },
+          { "DisplayName": "CLIProxyAPI", "DisplayVersion": "1.0" },
+          { "DisplayName": "Upscayl", "DisplayVersion": "1.0" },
+          { "DisplayName": "AIRI", "DisplayVersion": "1.0" },
+          { "DisplayName": "Multica", "DisplayVersion": "1.0" },
+          { "DisplayName": "Text Generation WebUI", "DisplayVersion": "1.0" },
+          { "DisplayName": "whisper.cpp", "DisplayVersion": "1.0" },
+          { "DisplayName": "Atom", "DisplayVersion": "1.0" },
+          { "DisplayName": "MarkText", "DisplayVersion": "1.0" },
+          { "DisplayName": "Joplin", "DisplayVersion": "1.0" },
+          { "DisplayName": "draw.io Desktop", "DisplayVersion": "1.0" },
+          { "DisplayName": "Typst", "DisplayVersion": "1.0" },
+          { "DisplayName": "DBeaver", "DisplayVersion": "1.0" },
+          { "DisplayName": "ImHex", "DisplayVersion": "1.0" },
+          { "DisplayName": "Memos", "DisplayVersion": "1.0" },
+          { "DisplayName": "Alacritty", "DisplayVersion": "1.0" },
+          { "DisplayName": "PowerShell", "DisplayVersion": "1.0" },
+          { "DisplayName": "Starship", "DisplayVersion": "1.0" },
+          { "DisplayName": "ripgrep", "DisplayVersion": "1.0" },
+          { "DisplayName": "bat", "DisplayVersion": "1.0" },
+          { "DisplayName": "mkcert", "DisplayVersion": "1.0" },
+          { "DisplayName": "lazydocker", "DisplayVersion": "1.0" },
+          { "DisplayName": "Dive", "DisplayVersion": "1.0" },
+          { "DisplayName": "Ruff", "DisplayVersion": "1.0" },
+          { "DisplayName": "NVM for Windows", "DisplayVersion": "1.0" },
+          { "DisplayName": "Kotlin", "DisplayVersion": "1.0" },
+          { "DisplayName": "Prometheus", "DisplayVersion": "1.0" },
+          { "DisplayName": "Traefik", "DisplayVersion": "1.0" },
+          { "DisplayName": "PocketBase", "DisplayVersion": "1.0" },
+          { "DisplayName": "Meilisearch", "DisplayVersion": "1.0" },
+          { "DisplayName": "Gitea", "DisplayVersion": "1.0" },
+          { "DisplayName": "Gogs", "DisplayVersion": "1.0" },
+          { "DisplayName": "etcd", "DisplayVersion": "1.0" },
+          { "DisplayName": "rclone", "DisplayVersion": "1.0" },
+          { "DisplayName": "AList", "DisplayVersion": "1.0" },
+          { "DisplayName": "Motrix", "DisplayVersion": "1.0" },
+          { "DisplayName": "LX Music Desktop", "DisplayVersion": "1.0" },
+          { "DisplayName": "Spotube", "DisplayVersion": "1.0" },
+          { "DisplayName": "FlClash", "DisplayVersion": "1.0" }
+        ],
+        "platform": "win32",
+        "trackedRepos": ["audacity/audacity", "brave/brave-browser", "handbrake/handbrake"]
+      },
+      "name": "win32: every entry name",
+      "output": [
+        {
+          "displayName": "Brave",
+          "name": "Brave",
+          "repo": "brave/brave-browser",
+          "tracked": true,
+          "version": "1.0"
+        },
+        {
+          "displayName": "Audacity",
+          "name": "Audacity",
+          "repo": "audacity/audacity",
+          "tracked": true,
+          "version": "1.0"
+        },
+        {
+          "displayName": "HandBrake",
+          "name": "HandBrake",
+          "repo": "HandBrake/HandBrake",
+          "tracked": true,
+          "version": "1.0"
+        },
+        {
+          "displayName": "Paint.NET",
+          "name": "Paint.NET",
+          "repo": "paintdotnet/release",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "Greenshot",
+          "name": "Greenshot",
+          "repo": "greenshot/greenshot",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "ShareX",
+          "name": "ShareX",
+          "repo": "ShareX/ShareX",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "qBittorrent",
+          "name": "qBittorrent",
+          "repo": "qbittorrent/qBittorrent",
+          "tracked": false,
+          "version": "1.0"
+        },
+        { "displayName": "NVDA", "name": "NVDA", "repo": "nvaccess/nvda", "tracked": false, "version": "1.0" },
+        {
+          "displayName": "Notepad++",
+          "name": "Notepad++",
+          "repo": "notepad-plus-plus/notepad-plus-plus",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "WinMerge",
+          "name": "WinMerge",
+          "repo": "WinMerge/winmerge",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "Temurin 8",
+          "name": "Temurin 8",
+          "repo": "adoptium/temurin8-binaries",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "Temurin 11",
+          "name": "Temurin 11",
+          "repo": "adoptium/temurin11-binaries",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "Temurin 17",
+          "name": "Temurin 17",
+          "repo": "adoptium/temurin17-binaries",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "Temurin 21",
+          "name": "Temurin 21",
+          "repo": "adoptium/temurin21-binaries",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "Temurin 25",
+          "name": "Temurin 25",
+          "repo": "adoptium/temurin25-binaries",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "WinDirStat",
+          "name": "WinDirStat",
+          "repo": "windirstat/windirstat",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "Open-Shell",
+          "name": "Open-Shell",
+          "repo": "Open-Shell/Open-Shell-Menu",
+          "tracked": false,
+          "version": "1.0"
+        },
+        { "displayName": "7-Zip", "name": "7-Zip", "repo": "ip7z/7zip", "tracked": false, "version": "1.0" },
+        {
+          "displayName": "PeaZip",
+          "name": "PeaZip",
+          "repo": "peazip/PeaZip",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "OpenCode",
+          "name": "OpenCode",
+          "repo": "anomalyco/opencode",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "Claude Code",
+          "name": "Claude Code",
+          "repo": "anthropics/claude-code",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "Ollama",
+          "name": "Ollama",
+          "repo": "ollama/ollama",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "ComfyUI",
+          "name": "ComfyUI",
+          "repo": "Comfy-Org/ComfyUI",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "CC Switch",
+          "name": "CC Switch",
+          "repo": "farion1231/cc-switch",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "OpenAI Codex",
+          "name": "OpenAI Codex",
+          "repo": "openai/codex",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "MoneyPrinterTurbo",
+          "name": "MoneyPrinterTurbo",
+          "repo": "harry0703/MoneyPrinterTurbo",
+          "tracked": false,
+          "version": "1.0"
+        },
+        { "displayName": "Pi", "name": "Pi", "repo": "earendil-works/pi", "tracked": false, "version": "1.0" },
+        {
+          "displayName": "Open Design",
+          "name": "Open Design",
+          "repo": "nexu-io/open-design",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "OpenHands",
+          "name": "OpenHands",
+          "repo": "OpenHands/OpenHands",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "LobeHub",
+          "name": "LobeHub",
+          "repo": "lobehub/lobehub",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "GPT4All",
+          "name": "GPT4All",
+          "repo": "nomic-ai/gpt4all",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "Unsloth",
+          "name": "Unsloth",
+          "repo": "unslothai/unsloth",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "GPT Academic",
+          "name": "GPT Academic",
+          "repo": "binary-husky/gpt_academic",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "yt-dlp",
+          "name": "yt-dlp",
+          "repo": "yt-dlp/yt-dlp",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "youtube-dl",
+          "name": "youtube-dl",
+          "repo": "ytdl-org/youtube-dl",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "OBS Studio",
+          "name": "OBS Studio",
+          "repo": "obsproject/obs-studio",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "Clash Verge Rev",
+          "name": "Clash Verge Rev",
+          "repo": "clash-verge-rev/clash-verge-rev",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "RustDesk",
+          "name": "RustDesk",
+          "repo": "rustdesk/rustdesk",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "v2rayN",
+          "name": "v2rayN",
+          "repo": "2dust/v2rayN",
+          "tracked": false,
+          "version": "1.0"
+        },
+        { "displayName": "frp", "name": "frp", "repo": "fatedier/frp", "tracked": false, "version": "1.0" },
+        { "displayName": "RTK", "name": "RTK", "repo": "rtk-ai/rtk", "tracked": false, "version": "1.0" },
+        {
+          "displayName": "Syncthing",
+          "name": "Syncthing",
+          "repo": "syncthing/syncthing",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "LocalSend",
+          "name": "LocalSend",
+          "repo": "localsend/localsend",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "Caddy",
+          "name": "Caddy",
+          "repo": "caddyserver/caddy",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "Netdata",
+          "name": "Netdata",
+          "repo": "netdata/netdata",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "PowerToys",
+          "name": "PowerToys",
+          "repo": "microsoft/PowerToys",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "Windows Terminal",
+          "name": "Windows Terminal",
+          "repo": "microsoft/terminal",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "scrcpy",
+          "name": "scrcpy",
+          "repo": "Genymobile/scrcpy",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "Stirling PDF",
+          "name": "Stirling PDF",
+          "repo": "Stirling-Tools/Stirling-PDF",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "Ventoy",
+          "name": "Ventoy",
+          "repo": "ventoy/Ventoy",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "AppFlowy",
+          "name": "AppFlowy",
+          "repo": "AppFlowy-IO/AppFlowy",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "AFFiNE",
+          "name": "AFFiNE",
+          "repo": "toeverything/AFFiNE",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "Tabby",
+          "name": "Tabby",
+          "repo": "Eugeny/tabby",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "OpenBB",
+          "name": "OpenBB",
+          "repo": "OpenBB-finance/OpenBB",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "World Monitor",
+          "name": "World Monitor",
+          "repo": "koala73/worldmonitor",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "Godot",
+          "name": "Godot",
+          "repo": "godotengine/godot",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "Neovim",
+          "name": "Neovim",
+          "repo": "neovim/neovim",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "Zed",
+          "name": "Zed",
+          "repo": "zed-industries/zed",
+          "tracked": false,
+          "version": "1.0"
+        },
+        { "displayName": "Deno", "name": "Deno", "repo": "denoland/deno", "tracked": false, "version": "1.0" },
+        { "displayName": "Bun", "name": "Bun", "repo": "oven-sh/bun", "tracked": false, "version": "1.0" },
+        { "displayName": "uv", "name": "uv", "repo": "astral-sh/uv", "tracked": false, "version": "1.0" },
+        { "displayName": "Hugo", "name": "Hugo", "repo": "gohugoio/hugo", "tracked": false, "version": "1.0" },
+        { "displayName": "fzf", "name": "fzf", "repo": "junegunn/fzf", "tracked": false, "version": "1.0" },
+        {
+          "displayName": "lazygit",
+          "name": "lazygit",
+          "repo": "jesseduffield/lazygit",
+          "tracked": false,
+          "version": "1.0"
+        },
+        { "displayName": "act", "name": "act", "repo": "nektos/act", "tracked": false, "version": "1.0" },
+        {
+          "displayName": "Daytona",
+          "name": "Daytona",
+          "repo": "daytonaio/daytona",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "Tailwind CSS CLI",
+          "name": "Tailwind CSS CLI",
+          "repo": "tailwindlabs/tailwindcss",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "Tesseract OCR",
+          "name": "Tesseract OCR",
+          "repo": "tesseract-ocr/tesseract",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "CodeGraph",
+          "name": "CodeGraph",
+          "repo": "colbymchenry/codegraph",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "Open Interpreter",
+          "name": "Open Interpreter",
+          "repo": "openinterpreter/openinterpreter",
+          "tracked": false,
+          "version": "1.0"
+        },
+        { "displayName": "Cline", "name": "Cline", "repo": "cline/cline", "tracked": false, "version": "1.0" },
+        {
+          "displayName": "gpt4free",
+          "name": "gpt4free",
+          "repo": "xtekky/gpt4free",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "AnythingLLM",
+          "name": "AnythingLLM",
+          "repo": "Mintplex-Labs/anything-llm",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "Daily Stock Analysis",
+          "name": "Daily Stock Analysis",
+          "repo": "ZhuLinsen/daily_stock_analysis",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "Strix",
+          "name": "Strix",
+          "repo": "usestrix/strix",
+          "tracked": false,
+          "version": "1.0"
+        },
+        { "displayName": "Orca", "name": "Orca", "repo": "stablyai/orca", "tracked": false, "version": "1.0" },
+        {
+          "displayName": "Faceswap",
+          "name": "Faceswap",
+          "repo": "deepfakes/faceswap",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "Goose",
+          "name": "Goose",
+          "repo": "aaif-goose/goose",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "Voicebox",
+          "name": "Voicebox",
+          "repo": "jamiepine/voicebox",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "Cherry Studio",
+          "name": "Cherry Studio",
+          "repo": "CherryHQ/cherry-studio",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "CLIProxyAPI",
+          "name": "CLIProxyAPI",
+          "repo": "router-for-me/CLIProxyAPI",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "Upscayl",
+          "name": "Upscayl",
+          "repo": "upscayl/upscayl",
+          "tracked": false,
+          "version": "1.0"
+        },
+        { "displayName": "AIRI", "name": "AIRI", "repo": "moeru-ai/airi", "tracked": false, "version": "1.0" },
+        {
+          "displayName": "Multica",
+          "name": "Multica",
+          "repo": "multica-ai/multica",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "Text Generation WebUI",
+          "name": "Text Generation WebUI",
+          "repo": "oobabooga/textgen",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "whisper.cpp",
+          "name": "whisper.cpp",
+          "repo": "ggml-org/whisper.cpp",
+          "tracked": false,
+          "version": "1.0"
+        },
+        { "displayName": "Atom", "name": "Atom", "repo": "atom/atom", "tracked": false, "version": "1.0" },
+        {
+          "displayName": "MarkText",
+          "name": "MarkText",
+          "repo": "marktext/marktext",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "Joplin",
+          "name": "Joplin",
+          "repo": "laurent22/joplin",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "draw.io Desktop",
+          "name": "draw.io Desktop",
+          "repo": "jgraph/drawio-desktop",
+          "tracked": false,
+          "version": "1.0"
+        },
+        { "displayName": "Typst", "name": "Typst", "repo": "typst/typst", "tracked": false, "version": "1.0" },
+        {
+          "displayName": "DBeaver",
+          "name": "DBeaver",
+          "repo": "dbeaver/dbeaver",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "ImHex",
+          "name": "ImHex",
+          "repo": "WerWolv/ImHex",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "Memos",
+          "name": "Memos",
+          "repo": "usememos/memos",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "Alacritty",
+          "name": "Alacritty",
+          "repo": "alacritty/alacritty",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "Starship",
+          "name": "Starship",
+          "repo": "starship/starship",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "ripgrep",
+          "name": "ripgrep",
+          "repo": "BurntSushi/ripgrep",
+          "tracked": false,
+          "version": "1.0"
+        },
+        { "displayName": "bat", "name": "bat", "repo": "sharkdp/bat", "tracked": false, "version": "1.0" },
+        {
+          "displayName": "mkcert",
+          "name": "mkcert",
+          "repo": "FiloSottile/mkcert",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "lazydocker",
+          "name": "lazydocker",
+          "repo": "jesseduffield/lazydocker",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "Dive",
+          "name": "Dive",
+          "repo": "wagoodman/dive",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "Ruff",
+          "name": "Ruff",
+          "repo": "astral-sh/ruff",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "NVM for Windows",
+          "name": "NVM for Windows",
+          "repo": "coreybutler/nvm-windows",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "Kotlin",
+          "name": "Kotlin",
+          "repo": "JetBrains/kotlin",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "Prometheus",
+          "name": "Prometheus",
+          "repo": "prometheus/prometheus",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "Traefik",
+          "name": "Traefik",
+          "repo": "traefik/traefik",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "PocketBase",
+          "name": "PocketBase",
+          "repo": "pocketbase/pocketbase",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "Meilisearch",
+          "name": "Meilisearch",
+          "repo": "meilisearch/meilisearch",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "Gitea",
+          "name": "Gitea",
+          "repo": "go-gitea/gitea",
+          "tracked": false,
+          "version": "1.0"
+        },
+        { "displayName": "Gogs", "name": "Gogs", "repo": "gogs/gogs", "tracked": false, "version": "1.0" },
+        { "displayName": "etcd", "name": "etcd", "repo": "etcd-io/etcd", "tracked": false, "version": "1.0" },
+        {
+          "displayName": "rclone",
+          "name": "rclone",
+          "repo": "rclone/rclone",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "AList",
+          "name": "AList",
+          "repo": "AlistGo/alist",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "Motrix",
+          "name": "Motrix",
+          "repo": "agalwood/Motrix",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "LX Music Desktop",
+          "name": "LX Music Desktop",
+          "repo": "lyswhut/lx-music-desktop",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "Spotube",
+          "name": "Spotube",
+          "repo": "KRTirtho/spotube",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "FlClash",
+          "name": "FlClash",
+          "repo": "chen08209/FlClash",
+          "tracked": false,
+          "version": "1.0"
+        }
+      ]
+    },
+    {
+      "input": {
+        "installed": [
+          { "DisplayName": "audacity", "DisplayVersion": "1.0" },
+          { "DisplayName": "Audacity", "DisplayVersion": "1.0" },
+          { "DisplayName": "handbrake", "DisplayVersion": "1.0" },
+          { "DisplayName": "handbrake-cli", "DisplayVersion": "1.0" },
+          { "DisplayName": "handbrake-gtk", "DisplayVersion": "1.0" },
+          { "DisplayName": "HandBrake", "DisplayVersion": "1.0" },
+          { "DisplayName": "qbittorrent", "DisplayVersion": "1.0" },
+          { "DisplayName": "qBittorrent", "DisplayVersion": "1.0" },
+          { "DisplayName": "7zip", "DisplayVersion": "1.0" },
+          { "DisplayName": "peazip", "DisplayVersion": "1.0" },
+          { "DisplayName": "PeaZip", "DisplayVersion": "1.0" },
+          { "DisplayName": "ollama", "DisplayVersion": "1.0" },
+          { "DisplayName": "yt-dlp", "DisplayVersion": "1.0" },
+          { "DisplayName": "youtube-dl", "DisplayVersion": "1.0" },
+          { "DisplayName": "obs-studio", "DisplayVersion": "1.0" },
+          { "DisplayName": "OBS Studio", "DisplayVersion": "1.0" },
+          { "DisplayName": "rustdesk", "DisplayVersion": "1.0" },
+          { "DisplayName": "RustDesk", "DisplayVersion": "1.0" },
+          { "DisplayName": "syncthing", "DisplayVersion": "1.0" },
+          { "DisplayName": "Syncthing", "DisplayVersion": "1.0" },
+          { "DisplayName": "localsend", "DisplayVersion": "1.0" },
+          { "DisplayName": "LocalSend", "DisplayVersion": "1.0" },
+          { "DisplayName": "caddy", "DisplayVersion": "1.0" },
+          { "DisplayName": "netdata", "DisplayVersion": "1.0" },
+          { "DisplayName": "scrcpy", "DisplayVersion": "1.0" },
+          { "DisplayName": "godot", "DisplayVersion": "1.0" },
+          { "DisplayName": "godot3", "DisplayVersion": "1.0" },
+          { "DisplayName": "Godot Engine", "DisplayVersion": "1.0" },
+          { "DisplayName": "neovim", "DisplayVersion": "1.0" },
+          { "DisplayName": "Neovim", "DisplayVersion": "1.0" },
+          { "DisplayName": "deno", "DisplayVersion": "1.0" },
+          { "DisplayName": "hugo", "DisplayVersion": "1.0" },
+          { "DisplayName": "fzf", "DisplayVersion": "1.0" },
+          { "DisplayName": "lazygit", "DisplayVersion": "1.0" },
+          { "DisplayName": "tesseract-ocr", "DisplayVersion": "1.0" },
+          { "DisplayName": "joplin", "DisplayVersion": "1.0" },
+          { "DisplayName": "joplin-desktop", "DisplayVersion": "1.0" },
+          { "DisplayName": "Joplin", "DisplayVersion": "1.0" },
+          { "DisplayName": "drawio", "DisplayVersion": "1.0" },
+          { "DisplayName": "draw.io", "DisplayVersion": "1.0" },
+          { "DisplayName": "dbeaver-ce", "DisplayVersion": "1.0" },
+          { "DisplayName": "DBeaver Community", "DisplayVersion": "1.0" },
+          { "DisplayName": "imhex", "DisplayVersion": "1.0" },
+          { "DisplayName": "ImHex", "DisplayVersion": "1.0" },
+          { "DisplayName": "alacritty", "DisplayVersion": "1.0" },
+          { "DisplayName": "Alacritty", "DisplayVersion": "1.0" },
+          { "DisplayName": "powershell", "DisplayVersion": "1.0" },
+          { "DisplayName": "PowerShell", "DisplayVersion": "1.0" },
+          { "DisplayName": "starship", "DisplayVersion": "1.0" },
+          { "DisplayName": "ripgrep", "DisplayVersion": "1.0" },
+          { "DisplayName": "bat", "DisplayVersion": "1.0" },
+          { "DisplayName": "mkcert", "DisplayVersion": "1.0" },
+          { "DisplayName": "lazydocker", "DisplayVersion": "1.0" },
+          { "DisplayName": "ruff", "DisplayVersion": "1.0" },
+          { "DisplayName": "prometheus", "DisplayVersion": "1.0" },
+          { "DisplayName": "traefik", "DisplayVersion": "1.0" },
+          { "DisplayName": "gitea", "DisplayVersion": "1.0" },
+          { "DisplayName": "etcd", "DisplayVersion": "1.0" },
+          { "DisplayName": "etcd-server", "DisplayVersion": "1.0" },
+          { "DisplayName": "rclone", "DisplayVersion": "1.0" },
+          { "DisplayName": "motrix", "DisplayVersion": "1.0" },
+          { "DisplayName": "Motrix", "DisplayVersion": "1.0" }
+        ],
+        "platform": "win32",
+        "trackedRepos": ["audacity/audacity", "handbrake/handbrake", "qbittorrent/qbittorrent"]
+      },
+      "name": "win32: every linux id",
+      "output": [
+        {
+          "displayName": "audacity",
+          "name": "Audacity",
+          "repo": "audacity/audacity",
+          "tracked": true,
+          "version": "1.0"
+        },
+        {
+          "displayName": "handbrake",
+          "name": "HandBrake",
+          "repo": "HandBrake/HandBrake",
+          "tracked": true,
+          "version": "1.0"
+        },
+        {
+          "displayName": "qbittorrent",
+          "name": "qBittorrent",
+          "repo": "qbittorrent/qBittorrent",
+          "tracked": true,
+          "version": "1.0"
+        },
+        {
+          "displayName": "peazip",
+          "name": "PeaZip",
+          "repo": "peazip/PeaZip",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "ollama",
+          "name": "Ollama",
+          "repo": "ollama/ollama",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "yt-dlp",
+          "name": "yt-dlp",
+          "repo": "yt-dlp/yt-dlp",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "youtube-dl",
+          "name": "youtube-dl",
+          "repo": "ytdl-org/youtube-dl",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "OBS Studio",
+          "name": "OBS Studio",
+          "repo": "obsproject/obs-studio",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "rustdesk",
+          "name": "RustDesk",
+          "repo": "rustdesk/rustdesk",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "syncthing",
+          "name": "Syncthing",
+          "repo": "syncthing/syncthing",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "localsend",
+          "name": "LocalSend",
+          "repo": "localsend/localsend",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "caddy",
+          "name": "Caddy",
+          "repo": "caddyserver/caddy",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "netdata",
+          "name": "Netdata",
+          "repo": "netdata/netdata",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "scrcpy",
+          "name": "scrcpy",
+          "repo": "Genymobile/scrcpy",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "godot",
+          "name": "Godot",
+          "repo": "godotengine/godot",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "neovim",
+          "name": "Neovim",
+          "repo": "neovim/neovim",
+          "tracked": false,
+          "version": "1.0"
+        },
+        { "displayName": "deno", "name": "Deno", "repo": "denoland/deno", "tracked": false, "version": "1.0" },
+        { "displayName": "hugo", "name": "Hugo", "repo": "gohugoio/hugo", "tracked": false, "version": "1.0" },
+        { "displayName": "fzf", "name": "fzf", "repo": "junegunn/fzf", "tracked": false, "version": "1.0" },
+        {
+          "displayName": "lazygit",
+          "name": "lazygit",
+          "repo": "jesseduffield/lazygit",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "tesseract-ocr",
+          "name": "Tesseract OCR",
+          "repo": "tesseract-ocr/tesseract",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "joplin",
+          "name": "Joplin",
+          "repo": "laurent22/joplin",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "draw.io",
+          "name": "draw.io Desktop",
+          "repo": "jgraph/drawio-desktop",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "dbeaver-ce",
+          "name": "DBeaver",
+          "repo": "dbeaver/dbeaver",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "imhex",
+          "name": "ImHex",
+          "repo": "WerWolv/ImHex",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "alacritty",
+          "name": "Alacritty",
+          "repo": "alacritty/alacritty",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "starship",
+          "name": "Starship",
+          "repo": "starship/starship",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "ripgrep",
+          "name": "ripgrep",
+          "repo": "BurntSushi/ripgrep",
+          "tracked": false,
+          "version": "1.0"
+        },
+        { "displayName": "bat", "name": "bat", "repo": "sharkdp/bat", "tracked": false, "version": "1.0" },
+        {
+          "displayName": "mkcert",
+          "name": "mkcert",
+          "repo": "FiloSottile/mkcert",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "lazydocker",
+          "name": "lazydocker",
+          "repo": "jesseduffield/lazydocker",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "ruff",
+          "name": "Ruff",
+          "repo": "astral-sh/ruff",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "prometheus",
+          "name": "Prometheus",
+          "repo": "prometheus/prometheus",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "traefik",
+          "name": "Traefik",
+          "repo": "traefik/traefik",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "gitea",
+          "name": "Gitea",
+          "repo": "go-gitea/gitea",
+          "tracked": false,
+          "version": "1.0"
+        },
+        { "displayName": "etcd", "name": "etcd", "repo": "etcd-io/etcd", "tracked": false, "version": "1.0" },
+        {
+          "displayName": "rclone",
+          "name": "rclone",
+          "repo": "rclone/rclone",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "motrix",
+          "name": "Motrix",
+          "repo": "agalwood/Motrix",
+          "tracked": false,
+          "version": "1.0"
+        }
+      ]
+    },
+    {
+      "input": {
+        "installed": [
+          { "DisplayName": "BRAVE", "DisplayVersion": "1.0" },
+          { "DisplayName": "AUDACITY", "DisplayVersion": "1.0" },
+          { "DisplayName": "HANDBRAKE", "DisplayVersion": "1.0" },
+          { "DisplayName": "PAINT.NET", "DisplayVersion": "1.0" },
+          { "DisplayName": "GREENSHOT", "DisplayVersion": "1.0" },
+          { "DisplayName": "SHAREX", "DisplayVersion": "1.0" },
+          { "DisplayName": "QBITTORRENT", "DisplayVersion": "1.0" },
+          { "DisplayName": "NVDA", "DisplayVersion": "1.0" },
+          { "DisplayName": "GIT", "DisplayVersion": "1.0" },
+          { "DisplayName": "NOTEPAD++", "DisplayVersion": "1.0" },
+          { "DisplayName": "WINMERGE", "DisplayVersion": "1.0" },
+          { "DisplayName": "TEMURIN 8", "DisplayVersion": "1.0" },
+          { "DisplayName": "TEMURIN 11", "DisplayVersion": "1.0" },
+          { "DisplayName": "TEMURIN 17", "DisplayVersion": "1.0" },
+          { "DisplayName": "TEMURIN 21", "DisplayVersion": "1.0" },
+          { "DisplayName": "TEMURIN 25", "DisplayVersion": "1.0" },
+          { "DisplayName": "WINDIRSTAT", "DisplayVersion": "1.0" },
+          { "DisplayName": "OPEN-SHELL", "DisplayVersion": "1.0" },
+          { "DisplayName": "7-ZIP", "DisplayVersion": "1.0" },
+          { "DisplayName": "PEAZIP", "DisplayVersion": "1.0" },
+          { "DisplayName": "OPENCODE", "DisplayVersion": "1.0" },
+          { "DisplayName": "CLAUDE CODE", "DisplayVersion": "1.0" },
+          { "DisplayName": "OLLAMA", "DisplayVersion": "1.0" },
+          { "DisplayName": "COMFYUI", "DisplayVersion": "1.0" },
+          { "DisplayName": "CC SWITCH", "DisplayVersion": "1.0" },
+          { "DisplayName": "OPENAI CODEX", "DisplayVersion": "1.0" },
+          { "DisplayName": "MONEYPRINTERTURBO", "DisplayVersion": "1.0" },
+          { "DisplayName": "PI", "DisplayVersion": "1.0" },
+          { "DisplayName": "OPEN DESIGN", "DisplayVersion": "1.0" },
+          { "DisplayName": "OPENHANDS", "DisplayVersion": "1.0" },
+          { "DisplayName": "LOBEHUB", "DisplayVersion": "1.0" },
+          { "DisplayName": "GPT4ALL", "DisplayVersion": "1.0" },
+          { "DisplayName": "UNSLOTH", "DisplayVersion": "1.0" },
+          { "DisplayName": "GPT ACADEMIC", "DisplayVersion": "1.0" },
+          { "DisplayName": "YT-DLP", "DisplayVersion": "1.0" },
+          { "DisplayName": "YOUTUBE-DL", "DisplayVersion": "1.0" },
+          { "DisplayName": "OBS STUDIO", "DisplayVersion": "1.0" },
+          { "DisplayName": "CLASH VERGE REV", "DisplayVersion": "1.0" },
+          { "DisplayName": "RUSTDESK", "DisplayVersion": "1.0" },
+          { "DisplayName": "V2RAYN", "DisplayVersion": "1.0" },
+          { "DisplayName": "FRP", "DisplayVersion": "1.0" },
+          { "DisplayName": "RTK", "DisplayVersion": "1.0" },
+          { "DisplayName": "SYNCTHING", "DisplayVersion": "1.0" },
+          { "DisplayName": "LOCALSEND", "DisplayVersion": "1.0" },
+          { "DisplayName": "CADDY", "DisplayVersion": "1.0" },
+          { "DisplayName": "NETDATA", "DisplayVersion": "1.0" },
+          { "DisplayName": "POWERTOYS", "DisplayVersion": "1.0" },
+          { "DisplayName": "WINDOWS TERMINAL", "DisplayVersion": "1.0" },
+          { "DisplayName": "SCRCPY", "DisplayVersion": "1.0" },
+          { "DisplayName": "STIRLING PDF", "DisplayVersion": "1.0" },
+          { "DisplayName": "VENTOY", "DisplayVersion": "1.0" },
+          { "DisplayName": "APPFLOWY", "DisplayVersion": "1.0" },
+          { "DisplayName": "AFFINE", "DisplayVersion": "1.0" },
+          { "DisplayName": "TABBY", "DisplayVersion": "1.0" },
+          { "DisplayName": "OPENBB", "DisplayVersion": "1.0" },
+          { "DisplayName": "WORLD MONITOR", "DisplayVersion": "1.0" },
+          { "DisplayName": "GODOT", "DisplayVersion": "1.0" },
+          { "DisplayName": "NEOVIM", "DisplayVersion": "1.0" },
+          { "DisplayName": "ZED", "DisplayVersion": "1.0" },
+          { "DisplayName": "DENO", "DisplayVersion": "1.0" },
+          { "DisplayName": "BUN", "DisplayVersion": "1.0" },
+          { "DisplayName": "UV", "DisplayVersion": "1.0" },
+          { "DisplayName": "HUGO", "DisplayVersion": "1.0" },
+          { "DisplayName": "FZF", "DisplayVersion": "1.0" },
+          { "DisplayName": "LAZYGIT", "DisplayVersion": "1.0" },
+          { "DisplayName": "ACT", "DisplayVersion": "1.0" },
+          { "DisplayName": "DAYTONA", "DisplayVersion": "1.0" },
+          { "DisplayName": "TAILWIND CSS CLI", "DisplayVersion": "1.0" },
+          { "DisplayName": "TESSERACT OCR", "DisplayVersion": "1.0" },
+          { "DisplayName": "CODEGRAPH", "DisplayVersion": "1.0" },
+          { "DisplayName": "OPEN INTERPRETER", "DisplayVersion": "1.0" },
+          { "DisplayName": "CLINE", "DisplayVersion": "1.0" },
+          { "DisplayName": "GPT4FREE", "DisplayVersion": "1.0" },
+          { "DisplayName": "ANYTHINGLLM", "DisplayVersion": "1.0" },
+          { "DisplayName": "DAILY STOCK ANALYSIS", "DisplayVersion": "1.0" },
+          { "DisplayName": "STRIX", "DisplayVersion": "1.0" },
+          { "DisplayName": "ORCA", "DisplayVersion": "1.0" },
+          { "DisplayName": "FACESWAP", "DisplayVersion": "1.0" },
+          { "DisplayName": "CHATGPT DESKTOP", "DisplayVersion": "1.0" },
+          { "DisplayName": "GOOSE", "DisplayVersion": "1.0" },
+          { "DisplayName": "VOICEBOX", "DisplayVersion": "1.0" },
+          { "DisplayName": "CHERRY STUDIO", "DisplayVersion": "1.0" },
+          { "DisplayName": "CLIPROXYAPI", "DisplayVersion": "1.0" },
+          { "DisplayName": "UPSCAYL", "DisplayVersion": "1.0" },
+          { "DisplayName": "AIRI", "DisplayVersion": "1.0" },
+          { "DisplayName": "MULTICA", "DisplayVersion": "1.0" },
+          { "DisplayName": "TEXT GENERATION WEBUI", "DisplayVersion": "1.0" },
+          { "DisplayName": "WHISPER.CPP", "DisplayVersion": "1.0" },
+          { "DisplayName": "ATOM", "DisplayVersion": "1.0" },
+          { "DisplayName": "MARKTEXT", "DisplayVersion": "1.0" },
+          { "DisplayName": "JOPLIN", "DisplayVersion": "1.0" },
+          { "DisplayName": "DRAW.IO DESKTOP", "DisplayVersion": "1.0" },
+          { "DisplayName": "TYPST", "DisplayVersion": "1.0" },
+          { "DisplayName": "DBEAVER", "DisplayVersion": "1.0" },
+          { "DisplayName": "IMHEX", "DisplayVersion": "1.0" },
+          { "DisplayName": "MEMOS", "DisplayVersion": "1.0" },
+          { "DisplayName": "ALACRITTY", "DisplayVersion": "1.0" },
+          { "DisplayName": "POWERSHELL", "DisplayVersion": "1.0" },
+          { "DisplayName": "STARSHIP", "DisplayVersion": "1.0" },
+          { "DisplayName": "RIPGREP", "DisplayVersion": "1.0" },
+          { "DisplayName": "BAT", "DisplayVersion": "1.0" },
+          { "DisplayName": "MKCERT", "DisplayVersion": "1.0" },
+          { "DisplayName": "LAZYDOCKER", "DisplayVersion": "1.0" },
+          { "DisplayName": "DIVE", "DisplayVersion": "1.0" },
+          { "DisplayName": "RUFF", "DisplayVersion": "1.0" },
+          { "DisplayName": "NVM FOR WINDOWS", "DisplayVersion": "1.0" },
+          { "DisplayName": "KOTLIN", "DisplayVersion": "1.0" },
+          { "DisplayName": "PROMETHEUS", "DisplayVersion": "1.0" },
+          { "DisplayName": "TRAEFIK", "DisplayVersion": "1.0" },
+          { "DisplayName": "POCKETBASE", "DisplayVersion": "1.0" },
+          { "DisplayName": "MEILISEARCH", "DisplayVersion": "1.0" },
+          { "DisplayName": "GITEA", "DisplayVersion": "1.0" },
+          { "DisplayName": "GOGS", "DisplayVersion": "1.0" },
+          { "DisplayName": "ETCD", "DisplayVersion": "1.0" },
+          { "DisplayName": "RCLONE", "DisplayVersion": "1.0" },
+          { "DisplayName": "ALIST", "DisplayVersion": "1.0" },
+          { "DisplayName": "MOTRIX", "DisplayVersion": "1.0" },
+          { "DisplayName": "LX MUSIC DESKTOP", "DisplayVersion": "1.0" },
+          { "DisplayName": "SPOTUBE", "DisplayVersion": "1.0" },
+          { "DisplayName": "FLCLASH", "DisplayVersion": "1.0" }
+        ],
+        "platform": "win32",
+        "trackedRepos": ["audacity/audacity", "brave/brave-browser", "handbrake/handbrake"]
+      },
+      "name": "win32: entry names upper-cased",
+      "output": [
+        {
+          "displayName": "BRAVE",
+          "name": "Brave",
+          "repo": "brave/brave-browser",
+          "tracked": true,
+          "version": "1.0"
+        },
+        {
+          "displayName": "AUDACITY",
+          "name": "Audacity",
+          "repo": "audacity/audacity",
+          "tracked": true,
+          "version": "1.0"
+        },
+        {
+          "displayName": "HANDBRAKE",
+          "name": "HandBrake",
+          "repo": "HandBrake/HandBrake",
+          "tracked": true,
+          "version": "1.0"
+        },
+        {
+          "displayName": "PAINT.NET",
+          "name": "Paint.NET",
+          "repo": "paintdotnet/release",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "GREENSHOT",
+          "name": "Greenshot",
+          "repo": "greenshot/greenshot",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "SHAREX",
+          "name": "ShareX",
+          "repo": "ShareX/ShareX",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "QBITTORRENT",
+          "name": "qBittorrent",
+          "repo": "qbittorrent/qBittorrent",
+          "tracked": false,
+          "version": "1.0"
+        },
+        { "displayName": "NVDA", "name": "NVDA", "repo": "nvaccess/nvda", "tracked": false, "version": "1.0" },
+        {
+          "displayName": "NOTEPAD++",
+          "name": "Notepad++",
+          "repo": "notepad-plus-plus/notepad-plus-plus",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "WINMERGE",
+          "name": "WinMerge",
+          "repo": "WinMerge/winmerge",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "TEMURIN 8",
+          "name": "Temurin 8",
+          "repo": "adoptium/temurin8-binaries",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "TEMURIN 11",
+          "name": "Temurin 11",
+          "repo": "adoptium/temurin11-binaries",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "TEMURIN 17",
+          "name": "Temurin 17",
+          "repo": "adoptium/temurin17-binaries",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "TEMURIN 21",
+          "name": "Temurin 21",
+          "repo": "adoptium/temurin21-binaries",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "TEMURIN 25",
+          "name": "Temurin 25",
+          "repo": "adoptium/temurin25-binaries",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "WINDIRSTAT",
+          "name": "WinDirStat",
+          "repo": "windirstat/windirstat",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "OPEN-SHELL",
+          "name": "Open-Shell",
+          "repo": "Open-Shell/Open-Shell-Menu",
+          "tracked": false,
+          "version": "1.0"
+        },
+        { "displayName": "7-ZIP", "name": "7-Zip", "repo": "ip7z/7zip", "tracked": false, "version": "1.0" },
+        {
+          "displayName": "PEAZIP",
+          "name": "PeaZip",
+          "repo": "peazip/PeaZip",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "OPENCODE",
+          "name": "OpenCode",
+          "repo": "anomalyco/opencode",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "CLAUDE CODE",
+          "name": "Claude Code",
+          "repo": "anthropics/claude-code",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "OLLAMA",
+          "name": "Ollama",
+          "repo": "ollama/ollama",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "COMFYUI",
+          "name": "ComfyUI",
+          "repo": "Comfy-Org/ComfyUI",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "CC SWITCH",
+          "name": "CC Switch",
+          "repo": "farion1231/cc-switch",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "OPENAI CODEX",
+          "name": "OpenAI Codex",
+          "repo": "openai/codex",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "MONEYPRINTERTURBO",
+          "name": "MoneyPrinterTurbo",
+          "repo": "harry0703/MoneyPrinterTurbo",
+          "tracked": false,
+          "version": "1.0"
+        },
+        { "displayName": "PI", "name": "Pi", "repo": "earendil-works/pi", "tracked": false, "version": "1.0" },
+        {
+          "displayName": "OPEN DESIGN",
+          "name": "Open Design",
+          "repo": "nexu-io/open-design",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "OPENHANDS",
+          "name": "OpenHands",
+          "repo": "OpenHands/OpenHands",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "LOBEHUB",
+          "name": "LobeHub",
+          "repo": "lobehub/lobehub",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "GPT4ALL",
+          "name": "GPT4All",
+          "repo": "nomic-ai/gpt4all",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "UNSLOTH",
+          "name": "Unsloth",
+          "repo": "unslothai/unsloth",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "GPT ACADEMIC",
+          "name": "GPT Academic",
+          "repo": "binary-husky/gpt_academic",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "YT-DLP",
+          "name": "yt-dlp",
+          "repo": "yt-dlp/yt-dlp",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "YOUTUBE-DL",
+          "name": "youtube-dl",
+          "repo": "ytdl-org/youtube-dl",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "OBS STUDIO",
+          "name": "OBS Studio",
+          "repo": "obsproject/obs-studio",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "CLASH VERGE REV",
+          "name": "Clash Verge Rev",
+          "repo": "clash-verge-rev/clash-verge-rev",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "RUSTDESK",
+          "name": "RustDesk",
+          "repo": "rustdesk/rustdesk",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "V2RAYN",
+          "name": "v2rayN",
+          "repo": "2dust/v2rayN",
+          "tracked": false,
+          "version": "1.0"
+        },
+        { "displayName": "FRP", "name": "frp", "repo": "fatedier/frp", "tracked": false, "version": "1.0" },
+        { "displayName": "RTK", "name": "RTK", "repo": "rtk-ai/rtk", "tracked": false, "version": "1.0" },
+        {
+          "displayName": "SYNCTHING",
+          "name": "Syncthing",
+          "repo": "syncthing/syncthing",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "LOCALSEND",
+          "name": "LocalSend",
+          "repo": "localsend/localsend",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "CADDY",
+          "name": "Caddy",
+          "repo": "caddyserver/caddy",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "NETDATA",
+          "name": "Netdata",
+          "repo": "netdata/netdata",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "POWERTOYS",
+          "name": "PowerToys",
+          "repo": "microsoft/PowerToys",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "WINDOWS TERMINAL",
+          "name": "Windows Terminal",
+          "repo": "microsoft/terminal",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "SCRCPY",
+          "name": "scrcpy",
+          "repo": "Genymobile/scrcpy",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "STIRLING PDF",
+          "name": "Stirling PDF",
+          "repo": "Stirling-Tools/Stirling-PDF",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "VENTOY",
+          "name": "Ventoy",
+          "repo": "ventoy/Ventoy",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "APPFLOWY",
+          "name": "AppFlowy",
+          "repo": "AppFlowy-IO/AppFlowy",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "AFFINE",
+          "name": "AFFiNE",
+          "repo": "toeverything/AFFiNE",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "TABBY",
+          "name": "Tabby",
+          "repo": "Eugeny/tabby",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "OPENBB",
+          "name": "OpenBB",
+          "repo": "OpenBB-finance/OpenBB",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "WORLD MONITOR",
+          "name": "World Monitor",
+          "repo": "koala73/worldmonitor",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "GODOT",
+          "name": "Godot",
+          "repo": "godotengine/godot",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "NEOVIM",
+          "name": "Neovim",
+          "repo": "neovim/neovim",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "ZED",
+          "name": "Zed",
+          "repo": "zed-industries/zed",
+          "tracked": false,
+          "version": "1.0"
+        },
+        { "displayName": "DENO", "name": "Deno", "repo": "denoland/deno", "tracked": false, "version": "1.0" },
+        { "displayName": "BUN", "name": "Bun", "repo": "oven-sh/bun", "tracked": false, "version": "1.0" },
+        { "displayName": "UV", "name": "uv", "repo": "astral-sh/uv", "tracked": false, "version": "1.0" },
+        { "displayName": "HUGO", "name": "Hugo", "repo": "gohugoio/hugo", "tracked": false, "version": "1.0" },
+        { "displayName": "FZF", "name": "fzf", "repo": "junegunn/fzf", "tracked": false, "version": "1.0" },
+        {
+          "displayName": "LAZYGIT",
+          "name": "lazygit",
+          "repo": "jesseduffield/lazygit",
+          "tracked": false,
+          "version": "1.0"
+        },
+        { "displayName": "ACT", "name": "act", "repo": "nektos/act", "tracked": false, "version": "1.0" },
+        {
+          "displayName": "DAYTONA",
+          "name": "Daytona",
+          "repo": "daytonaio/daytona",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "TAILWIND CSS CLI",
+          "name": "Tailwind CSS CLI",
+          "repo": "tailwindlabs/tailwindcss",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "TESSERACT OCR",
+          "name": "Tesseract OCR",
+          "repo": "tesseract-ocr/tesseract",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "CODEGRAPH",
+          "name": "CodeGraph",
+          "repo": "colbymchenry/codegraph",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "OPEN INTERPRETER",
+          "name": "Open Interpreter",
+          "repo": "openinterpreter/openinterpreter",
+          "tracked": false,
+          "version": "1.0"
+        },
+        { "displayName": "CLINE", "name": "Cline", "repo": "cline/cline", "tracked": false, "version": "1.0" },
+        {
+          "displayName": "GPT4FREE",
+          "name": "gpt4free",
+          "repo": "xtekky/gpt4free",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "ANYTHINGLLM",
+          "name": "AnythingLLM",
+          "repo": "Mintplex-Labs/anything-llm",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "DAILY STOCK ANALYSIS",
+          "name": "Daily Stock Analysis",
+          "repo": "ZhuLinsen/daily_stock_analysis",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "STRIX",
+          "name": "Strix",
+          "repo": "usestrix/strix",
+          "tracked": false,
+          "version": "1.0"
+        },
+        { "displayName": "ORCA", "name": "Orca", "repo": "stablyai/orca", "tracked": false, "version": "1.0" },
+        {
+          "displayName": "FACESWAP",
+          "name": "Faceswap",
+          "repo": "deepfakes/faceswap",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "GOOSE",
+          "name": "Goose",
+          "repo": "aaif-goose/goose",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "VOICEBOX",
+          "name": "Voicebox",
+          "repo": "jamiepine/voicebox",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "CHERRY STUDIO",
+          "name": "Cherry Studio",
+          "repo": "CherryHQ/cherry-studio",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "CLIPROXYAPI",
+          "name": "CLIProxyAPI",
+          "repo": "router-for-me/CLIProxyAPI",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "UPSCAYL",
+          "name": "Upscayl",
+          "repo": "upscayl/upscayl",
+          "tracked": false,
+          "version": "1.0"
+        },
+        { "displayName": "AIRI", "name": "AIRI", "repo": "moeru-ai/airi", "tracked": false, "version": "1.0" },
+        {
+          "displayName": "MULTICA",
+          "name": "Multica",
+          "repo": "multica-ai/multica",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "TEXT GENERATION WEBUI",
+          "name": "Text Generation WebUI",
+          "repo": "oobabooga/textgen",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "WHISPER.CPP",
+          "name": "whisper.cpp",
+          "repo": "ggml-org/whisper.cpp",
+          "tracked": false,
+          "version": "1.0"
+        },
+        { "displayName": "ATOM", "name": "Atom", "repo": "atom/atom", "tracked": false, "version": "1.0" },
+        {
+          "displayName": "MARKTEXT",
+          "name": "MarkText",
+          "repo": "marktext/marktext",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "JOPLIN",
+          "name": "Joplin",
+          "repo": "laurent22/joplin",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "DRAW.IO DESKTOP",
+          "name": "draw.io Desktop",
+          "repo": "jgraph/drawio-desktop",
+          "tracked": false,
+          "version": "1.0"
+        },
+        { "displayName": "TYPST", "name": "Typst", "repo": "typst/typst", "tracked": false, "version": "1.0" },
+        {
+          "displayName": "DBEAVER",
+          "name": "DBeaver",
+          "repo": "dbeaver/dbeaver",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "IMHEX",
+          "name": "ImHex",
+          "repo": "WerWolv/ImHex",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "MEMOS",
+          "name": "Memos",
+          "repo": "usememos/memos",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "ALACRITTY",
+          "name": "Alacritty",
+          "repo": "alacritty/alacritty",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "STARSHIP",
+          "name": "Starship",
+          "repo": "starship/starship",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "RIPGREP",
+          "name": "ripgrep",
+          "repo": "BurntSushi/ripgrep",
+          "tracked": false,
+          "version": "1.0"
+        },
+        { "displayName": "BAT", "name": "bat", "repo": "sharkdp/bat", "tracked": false, "version": "1.0" },
+        {
+          "displayName": "MKCERT",
+          "name": "mkcert",
+          "repo": "FiloSottile/mkcert",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "LAZYDOCKER",
+          "name": "lazydocker",
+          "repo": "jesseduffield/lazydocker",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "DIVE",
+          "name": "Dive",
+          "repo": "wagoodman/dive",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "RUFF",
+          "name": "Ruff",
+          "repo": "astral-sh/ruff",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "NVM FOR WINDOWS",
+          "name": "NVM for Windows",
+          "repo": "coreybutler/nvm-windows",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "KOTLIN",
+          "name": "Kotlin",
+          "repo": "JetBrains/kotlin",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "PROMETHEUS",
+          "name": "Prometheus",
+          "repo": "prometheus/prometheus",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "TRAEFIK",
+          "name": "Traefik",
+          "repo": "traefik/traefik",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "POCKETBASE",
+          "name": "PocketBase",
+          "repo": "pocketbase/pocketbase",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "MEILISEARCH",
+          "name": "Meilisearch",
+          "repo": "meilisearch/meilisearch",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "GITEA",
+          "name": "Gitea",
+          "repo": "go-gitea/gitea",
+          "tracked": false,
+          "version": "1.0"
+        },
+        { "displayName": "GOGS", "name": "Gogs", "repo": "gogs/gogs", "tracked": false, "version": "1.0" },
+        { "displayName": "ETCD", "name": "etcd", "repo": "etcd-io/etcd", "tracked": false, "version": "1.0" },
+        {
+          "displayName": "RCLONE",
+          "name": "rclone",
+          "repo": "rclone/rclone",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "ALIST",
+          "name": "AList",
+          "repo": "AlistGo/alist",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "MOTRIX",
+          "name": "Motrix",
+          "repo": "agalwood/Motrix",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "LX MUSIC DESKTOP",
+          "name": "LX Music Desktop",
+          "repo": "lyswhut/lx-music-desktop",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "SPOTUBE",
+          "name": "Spotube",
+          "repo": "KRTirtho/spotube",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "FLCLASH",
+          "name": "FlClash",
+          "repo": "chen08209/FlClash",
+          "tracked": false,
+          "version": "1.0"
+        }
+      ]
+    },
+    {
+      "input": {
+        "installed": [
+          { "DisplayName": "ShareX", "DisplayVersion": "21.0.0" },
+          { "DisplayName": "OBS Studio", "DisplayVersion": "32.2.2" },
+          { "DisplayName": "Docker", "DisplayVersion": "4.90.0" },
+          { "DisplayName": "zoom.us", "DisplayVersion": "7.1.5 (84650)" },
+          { "DisplayName": "Claude", "DisplayVersion": "1.4.2" },
+          { "DisplayName": "Deskflow", "DisplayVersion": "1.26.0.0" },
+          { "DisplayName": "Visual Studio Code", "DisplayVersion": "1.98.2" },
+          { "DisplayName": "Brave Browser", "DisplayVersion": "1.94.117" },
+          { "DisplayName": "Godot", "DisplayVersion": "4.8" }
+        ],
+        "platform": "darwin",
+        "trackedRepos": ["brave/brave-browser", "godotengine/godot", "obsproject/obs-studio"]
+      },
+      "name": "darwin: inventory:typical",
+      "output": [
+        {
+          "displayName": "Brave Browser",
+          "name": "Brave",
+          "repo": "brave/brave-browser",
+          "tracked": true,
+          "version": "1.94.117"
+        },
+        {
+          "displayName": "OBS Studio",
+          "name": "OBS Studio",
+          "repo": "obsproject/obs-studio",
+          "tracked": true,
+          "version": "32.2.2"
+        },
+        {
+          "displayName": "Godot",
+          "name": "Godot",
+          "repo": "godotengine/godot",
+          "tracked": true,
+          "version": "4.8"
+        }
+      ]
+    },
+    {
+      "input": {
+        "installed": [
+          { "DisplayName": "Brave", "DisplayVersion": "1.0" },
+          { "DisplayName": "Audacity", "DisplayVersion": "1.0" },
+          { "DisplayName": "HandBrake", "DisplayVersion": "1.0" },
+          { "DisplayName": "Paint.NET", "DisplayVersion": "1.0" },
+          { "DisplayName": "Greenshot", "DisplayVersion": "1.0" },
+          { "DisplayName": "ShareX", "DisplayVersion": "1.0" },
+          { "DisplayName": "qBittorrent", "DisplayVersion": "1.0" },
+          { "DisplayName": "NVDA", "DisplayVersion": "1.0" },
+          { "DisplayName": "Git", "DisplayVersion": "1.0" },
+          { "DisplayName": "Notepad++", "DisplayVersion": "1.0" },
+          { "DisplayName": "WinMerge", "DisplayVersion": "1.0" },
+          { "DisplayName": "Temurin 8", "DisplayVersion": "1.0" },
+          { "DisplayName": "Temurin 11", "DisplayVersion": "1.0" },
+          { "DisplayName": "Temurin 17", "DisplayVersion": "1.0" },
+          { "DisplayName": "Temurin 21", "DisplayVersion": "1.0" },
+          { "DisplayName": "Temurin 25", "DisplayVersion": "1.0" },
+          { "DisplayName": "WinDirStat", "DisplayVersion": "1.0" },
+          { "DisplayName": "Open-Shell", "DisplayVersion": "1.0" },
+          { "DisplayName": "7-Zip", "DisplayVersion": "1.0" },
+          { "DisplayName": "PeaZip", "DisplayVersion": "1.0" },
+          { "DisplayName": "OpenCode", "DisplayVersion": "1.0" },
+          { "DisplayName": "Claude Code", "DisplayVersion": "1.0" },
+          { "DisplayName": "Ollama", "DisplayVersion": "1.0" },
+          { "DisplayName": "ComfyUI", "DisplayVersion": "1.0" },
+          { "DisplayName": "CC Switch", "DisplayVersion": "1.0" },
+          { "DisplayName": "OpenAI Codex", "DisplayVersion": "1.0" },
+          { "DisplayName": "MoneyPrinterTurbo", "DisplayVersion": "1.0" },
+          { "DisplayName": "Pi", "DisplayVersion": "1.0" },
+          { "DisplayName": "Open Design", "DisplayVersion": "1.0" },
+          { "DisplayName": "OpenHands", "DisplayVersion": "1.0" },
+          { "DisplayName": "LobeHub", "DisplayVersion": "1.0" },
+          { "DisplayName": "GPT4All", "DisplayVersion": "1.0" },
+          { "DisplayName": "Unsloth", "DisplayVersion": "1.0" },
+          { "DisplayName": "GPT Academic", "DisplayVersion": "1.0" },
+          { "DisplayName": "yt-dlp", "DisplayVersion": "1.0" },
+          { "DisplayName": "youtube-dl", "DisplayVersion": "1.0" },
+          { "DisplayName": "OBS Studio", "DisplayVersion": "1.0" },
+          { "DisplayName": "Clash Verge Rev", "DisplayVersion": "1.0" },
+          { "DisplayName": "RustDesk", "DisplayVersion": "1.0" },
+          { "DisplayName": "v2rayN", "DisplayVersion": "1.0" },
+          { "DisplayName": "frp", "DisplayVersion": "1.0" },
+          { "DisplayName": "RTK", "DisplayVersion": "1.0" },
+          { "DisplayName": "Syncthing", "DisplayVersion": "1.0" },
+          { "DisplayName": "LocalSend", "DisplayVersion": "1.0" },
+          { "DisplayName": "Caddy", "DisplayVersion": "1.0" },
+          { "DisplayName": "Netdata", "DisplayVersion": "1.0" },
+          { "DisplayName": "PowerToys", "DisplayVersion": "1.0" },
+          { "DisplayName": "Windows Terminal", "DisplayVersion": "1.0" },
+          { "DisplayName": "scrcpy", "DisplayVersion": "1.0" },
+          { "DisplayName": "Stirling PDF", "DisplayVersion": "1.0" },
+          { "DisplayName": "Ventoy", "DisplayVersion": "1.0" },
+          { "DisplayName": "AppFlowy", "DisplayVersion": "1.0" },
+          { "DisplayName": "AFFiNE", "DisplayVersion": "1.0" },
+          { "DisplayName": "Tabby", "DisplayVersion": "1.0" },
+          { "DisplayName": "OpenBB", "DisplayVersion": "1.0" },
+          { "DisplayName": "World Monitor", "DisplayVersion": "1.0" },
+          { "DisplayName": "Godot", "DisplayVersion": "1.0" },
+          { "DisplayName": "Neovim", "DisplayVersion": "1.0" },
+          { "DisplayName": "Zed", "DisplayVersion": "1.0" },
+          { "DisplayName": "Deno", "DisplayVersion": "1.0" },
+          { "DisplayName": "Bun", "DisplayVersion": "1.0" },
+          { "DisplayName": "uv", "DisplayVersion": "1.0" },
+          { "DisplayName": "Hugo", "DisplayVersion": "1.0" },
+          { "DisplayName": "fzf", "DisplayVersion": "1.0" },
+          { "DisplayName": "lazygit", "DisplayVersion": "1.0" },
+          { "DisplayName": "act", "DisplayVersion": "1.0" },
+          { "DisplayName": "Daytona", "DisplayVersion": "1.0" },
+          { "DisplayName": "Tailwind CSS CLI", "DisplayVersion": "1.0" },
+          { "DisplayName": "Tesseract OCR", "DisplayVersion": "1.0" },
+          { "DisplayName": "CodeGraph", "DisplayVersion": "1.0" },
+          { "DisplayName": "Open Interpreter", "DisplayVersion": "1.0" },
+          { "DisplayName": "Cline", "DisplayVersion": "1.0" },
+          { "DisplayName": "gpt4free", "DisplayVersion": "1.0" },
+          { "DisplayName": "AnythingLLM", "DisplayVersion": "1.0" },
+          { "DisplayName": "Daily Stock Analysis", "DisplayVersion": "1.0" },
+          { "DisplayName": "Strix", "DisplayVersion": "1.0" },
+          { "DisplayName": "Orca", "DisplayVersion": "1.0" },
+          { "DisplayName": "Faceswap", "DisplayVersion": "1.0" },
+          { "DisplayName": "ChatGPT Desktop", "DisplayVersion": "1.0" },
+          { "DisplayName": "Goose", "DisplayVersion": "1.0" },
+          { "DisplayName": "Voicebox", "DisplayVersion": "1.0" },
+          { "DisplayName": "Cherry Studio", "DisplayVersion": "1.0" },
+          { "DisplayName": "CLIProxyAPI", "DisplayVersion": "1.0" },
+          { "DisplayName": "Upscayl", "DisplayVersion": "1.0" },
+          { "DisplayName": "AIRI", "DisplayVersion": "1.0" },
+          { "DisplayName": "Multica", "DisplayVersion": "1.0" },
+          { "DisplayName": "Text Generation WebUI", "DisplayVersion": "1.0" },
+          { "DisplayName": "whisper.cpp", "DisplayVersion": "1.0" },
+          { "DisplayName": "Atom", "DisplayVersion": "1.0" },
+          { "DisplayName": "MarkText", "DisplayVersion": "1.0" },
+          { "DisplayName": "Joplin", "DisplayVersion": "1.0" },
+          { "DisplayName": "draw.io Desktop", "DisplayVersion": "1.0" },
+          { "DisplayName": "Typst", "DisplayVersion": "1.0" },
+          { "DisplayName": "DBeaver", "DisplayVersion": "1.0" },
+          { "DisplayName": "ImHex", "DisplayVersion": "1.0" },
+          { "DisplayName": "Memos", "DisplayVersion": "1.0" },
+          { "DisplayName": "Alacritty", "DisplayVersion": "1.0" },
+          { "DisplayName": "PowerShell", "DisplayVersion": "1.0" },
+          { "DisplayName": "Starship", "DisplayVersion": "1.0" },
+          { "DisplayName": "ripgrep", "DisplayVersion": "1.0" },
+          { "DisplayName": "bat", "DisplayVersion": "1.0" },
+          { "DisplayName": "mkcert", "DisplayVersion": "1.0" },
+          { "DisplayName": "lazydocker", "DisplayVersion": "1.0" },
+          { "DisplayName": "Dive", "DisplayVersion": "1.0" },
+          { "DisplayName": "Ruff", "DisplayVersion": "1.0" },
+          { "DisplayName": "NVM for Windows", "DisplayVersion": "1.0" },
+          { "DisplayName": "Kotlin", "DisplayVersion": "1.0" },
+          { "DisplayName": "Prometheus", "DisplayVersion": "1.0" },
+          { "DisplayName": "Traefik", "DisplayVersion": "1.0" },
+          { "DisplayName": "PocketBase", "DisplayVersion": "1.0" },
+          { "DisplayName": "Meilisearch", "DisplayVersion": "1.0" },
+          { "DisplayName": "Gitea", "DisplayVersion": "1.0" },
+          { "DisplayName": "Gogs", "DisplayVersion": "1.0" },
+          { "DisplayName": "etcd", "DisplayVersion": "1.0" },
+          { "DisplayName": "rclone", "DisplayVersion": "1.0" },
+          { "DisplayName": "AList", "DisplayVersion": "1.0" },
+          { "DisplayName": "Motrix", "DisplayVersion": "1.0" },
+          { "DisplayName": "LX Music Desktop", "DisplayVersion": "1.0" },
+          { "DisplayName": "Spotube", "DisplayVersion": "1.0" },
+          { "DisplayName": "FlClash", "DisplayVersion": "1.0" }
+        ],
+        "platform": "darwin",
+        "trackedRepos": ["audacity/audacity", "brave/brave-browser", "handbrake/handbrake"]
+      },
+      "name": "darwin: every entry name",
+      "output": [
+        {
+          "displayName": "Brave",
+          "name": "Brave",
+          "repo": "brave/brave-browser",
+          "tracked": true,
+          "version": "1.0"
+        },
+        {
+          "displayName": "Audacity",
+          "name": "Audacity",
+          "repo": "audacity/audacity",
+          "tracked": true,
+          "version": "1.0"
+        },
+        {
+          "displayName": "HandBrake",
+          "name": "HandBrake",
+          "repo": "HandBrake/HandBrake",
+          "tracked": true,
+          "version": "1.0"
+        },
+        {
+          "displayName": "qBittorrent",
+          "name": "qBittorrent",
+          "repo": "qbittorrent/qBittorrent",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "Temurin 8",
+          "name": "Temurin 8",
+          "repo": "adoptium/temurin8-binaries",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "Temurin 11",
+          "name": "Temurin 11",
+          "repo": "adoptium/temurin11-binaries",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "Temurin 17",
+          "name": "Temurin 17",
+          "repo": "adoptium/temurin17-binaries",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "Temurin 21",
+          "name": "Temurin 21",
+          "repo": "adoptium/temurin21-binaries",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "Temurin 25",
+          "name": "Temurin 25",
+          "repo": "adoptium/temurin25-binaries",
+          "tracked": false,
+          "version": "1.0"
+        },
+        { "displayName": "7-Zip", "name": "7-Zip", "repo": "ip7z/7zip", "tracked": false, "version": "1.0" },
+        {
+          "displayName": "PeaZip",
+          "name": "PeaZip",
+          "repo": "peazip/PeaZip",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "OpenCode",
+          "name": "OpenCode",
+          "repo": "anomalyco/opencode",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "Claude Code",
+          "name": "Claude Code",
+          "repo": "anthropics/claude-code",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "Ollama",
+          "name": "Ollama",
+          "repo": "ollama/ollama",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "ComfyUI",
+          "name": "ComfyUI",
+          "repo": "Comfy-Org/ComfyUI",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "CC Switch",
+          "name": "CC Switch",
+          "repo": "farion1231/cc-switch",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "OpenAI Codex",
+          "name": "OpenAI Codex",
+          "repo": "openai/codex",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "MoneyPrinterTurbo",
+          "name": "MoneyPrinterTurbo",
+          "repo": "harry0703/MoneyPrinterTurbo",
+          "tracked": false,
+          "version": "1.0"
+        },
+        { "displayName": "Pi", "name": "Pi", "repo": "earendil-works/pi", "tracked": false, "version": "1.0" },
+        {
+          "displayName": "Open Design",
+          "name": "Open Design",
+          "repo": "nexu-io/open-design",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "OpenHands",
+          "name": "OpenHands",
+          "repo": "OpenHands/OpenHands",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "LobeHub",
+          "name": "LobeHub",
+          "repo": "lobehub/lobehub",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "GPT4All",
+          "name": "GPT4All",
+          "repo": "nomic-ai/gpt4all",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "Unsloth",
+          "name": "Unsloth",
+          "repo": "unslothai/unsloth",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "GPT Academic",
+          "name": "GPT Academic",
+          "repo": "binary-husky/gpt_academic",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "yt-dlp",
+          "name": "yt-dlp",
+          "repo": "yt-dlp/yt-dlp",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "youtube-dl",
+          "name": "youtube-dl",
+          "repo": "ytdl-org/youtube-dl",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "OBS Studio",
+          "name": "OBS Studio",
+          "repo": "obsproject/obs-studio",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "Clash Verge Rev",
+          "name": "Clash Verge Rev",
+          "repo": "clash-verge-rev/clash-verge-rev",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "RustDesk",
+          "name": "RustDesk",
+          "repo": "rustdesk/rustdesk",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "v2rayN",
+          "name": "v2rayN",
+          "repo": "2dust/v2rayN",
+          "tracked": false,
+          "version": "1.0"
+        },
+        { "displayName": "frp", "name": "frp", "repo": "fatedier/frp", "tracked": false, "version": "1.0" },
+        { "displayName": "RTK", "name": "RTK", "repo": "rtk-ai/rtk", "tracked": false, "version": "1.0" },
+        {
+          "displayName": "Syncthing",
+          "name": "Syncthing",
+          "repo": "syncthing/syncthing",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "LocalSend",
+          "name": "LocalSend",
+          "repo": "localsend/localsend",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "Caddy",
+          "name": "Caddy",
+          "repo": "caddyserver/caddy",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "Netdata",
+          "name": "Netdata",
+          "repo": "netdata/netdata",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "scrcpy",
+          "name": "scrcpy",
+          "repo": "Genymobile/scrcpy",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "Stirling PDF",
+          "name": "Stirling PDF",
+          "repo": "Stirling-Tools/Stirling-PDF",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "Ventoy",
+          "name": "Ventoy",
+          "repo": "ventoy/Ventoy",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "AppFlowy",
+          "name": "AppFlowy",
+          "repo": "AppFlowy-IO/AppFlowy",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "AFFiNE",
+          "name": "AFFiNE",
+          "repo": "toeverything/AFFiNE",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "Tabby",
+          "name": "Tabby",
+          "repo": "Eugeny/tabby",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "OpenBB",
+          "name": "OpenBB",
+          "repo": "OpenBB-finance/OpenBB",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "World Monitor",
+          "name": "World Monitor",
+          "repo": "koala73/worldmonitor",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "Godot",
+          "name": "Godot",
+          "repo": "godotengine/godot",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "Neovim",
+          "name": "Neovim",
+          "repo": "neovim/neovim",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "Zed",
+          "name": "Zed",
+          "repo": "zed-industries/zed",
+          "tracked": false,
+          "version": "1.0"
+        },
+        { "displayName": "Deno", "name": "Deno", "repo": "denoland/deno", "tracked": false, "version": "1.0" },
+        { "displayName": "Bun", "name": "Bun", "repo": "oven-sh/bun", "tracked": false, "version": "1.0" },
+        { "displayName": "uv", "name": "uv", "repo": "astral-sh/uv", "tracked": false, "version": "1.0" },
+        { "displayName": "Hugo", "name": "Hugo", "repo": "gohugoio/hugo", "tracked": false, "version": "1.0" },
+        { "displayName": "fzf", "name": "fzf", "repo": "junegunn/fzf", "tracked": false, "version": "1.0" },
+        {
+          "displayName": "lazygit",
+          "name": "lazygit",
+          "repo": "jesseduffield/lazygit",
+          "tracked": false,
+          "version": "1.0"
+        },
+        { "displayName": "act", "name": "act", "repo": "nektos/act", "tracked": false, "version": "1.0" },
+        {
+          "displayName": "Daytona",
+          "name": "Daytona",
+          "repo": "daytonaio/daytona",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "Tailwind CSS CLI",
+          "name": "Tailwind CSS CLI",
+          "repo": "tailwindlabs/tailwindcss",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "Tesseract OCR",
+          "name": "Tesseract OCR",
+          "repo": "tesseract-ocr/tesseract",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "CodeGraph",
+          "name": "CodeGraph",
+          "repo": "colbymchenry/codegraph",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "Open Interpreter",
+          "name": "Open Interpreter",
+          "repo": "openinterpreter/openinterpreter",
+          "tracked": false,
+          "version": "1.0"
+        },
+        { "displayName": "Cline", "name": "Cline", "repo": "cline/cline", "tracked": false, "version": "1.0" },
+        {
+          "displayName": "gpt4free",
+          "name": "gpt4free",
+          "repo": "xtekky/gpt4free",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "AnythingLLM",
+          "name": "AnythingLLM",
+          "repo": "Mintplex-Labs/anything-llm",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "Daily Stock Analysis",
+          "name": "Daily Stock Analysis",
+          "repo": "ZhuLinsen/daily_stock_analysis",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "Strix",
+          "name": "Strix",
+          "repo": "usestrix/strix",
+          "tracked": false,
+          "version": "1.0"
+        },
+        { "displayName": "Orca", "name": "Orca", "repo": "stablyai/orca", "tracked": false, "version": "1.0" },
+        {
+          "displayName": "Faceswap",
+          "name": "Faceswap",
+          "repo": "deepfakes/faceswap",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "Goose",
+          "name": "Goose",
+          "repo": "aaif-goose/goose",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "Voicebox",
+          "name": "Voicebox",
+          "repo": "jamiepine/voicebox",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "Cherry Studio",
+          "name": "Cherry Studio",
+          "repo": "CherryHQ/cherry-studio",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "CLIProxyAPI",
+          "name": "CLIProxyAPI",
+          "repo": "router-for-me/CLIProxyAPI",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "Upscayl",
+          "name": "Upscayl",
+          "repo": "upscayl/upscayl",
+          "tracked": false,
+          "version": "1.0"
+        },
+        { "displayName": "AIRI", "name": "AIRI", "repo": "moeru-ai/airi", "tracked": false, "version": "1.0" },
+        {
+          "displayName": "Multica",
+          "name": "Multica",
+          "repo": "multica-ai/multica",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "Text Generation WebUI",
+          "name": "Text Generation WebUI",
+          "repo": "oobabooga/textgen",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "whisper.cpp",
+          "name": "whisper.cpp",
+          "repo": "ggml-org/whisper.cpp",
+          "tracked": false,
+          "version": "1.0"
+        },
+        { "displayName": "Atom", "name": "Atom", "repo": "atom/atom", "tracked": false, "version": "1.0" },
+        {
+          "displayName": "MarkText",
+          "name": "MarkText",
+          "repo": "marktext/marktext",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "Joplin",
+          "name": "Joplin",
+          "repo": "laurent22/joplin",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "draw.io Desktop",
+          "name": "draw.io Desktop",
+          "repo": "jgraph/drawio-desktop",
+          "tracked": false,
+          "version": "1.0"
+        },
+        { "displayName": "Typst", "name": "Typst", "repo": "typst/typst", "tracked": false, "version": "1.0" },
+        {
+          "displayName": "DBeaver",
+          "name": "DBeaver",
+          "repo": "dbeaver/dbeaver",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "ImHex",
+          "name": "ImHex",
+          "repo": "WerWolv/ImHex",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "Memos",
+          "name": "Memos",
+          "repo": "usememos/memos",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "Alacritty",
+          "name": "Alacritty",
+          "repo": "alacritty/alacritty",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "Starship",
+          "name": "Starship",
+          "repo": "starship/starship",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "ripgrep",
+          "name": "ripgrep",
+          "repo": "BurntSushi/ripgrep",
+          "tracked": false,
+          "version": "1.0"
+        },
+        { "displayName": "bat", "name": "bat", "repo": "sharkdp/bat", "tracked": false, "version": "1.0" },
+        {
+          "displayName": "mkcert",
+          "name": "mkcert",
+          "repo": "FiloSottile/mkcert",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "lazydocker",
+          "name": "lazydocker",
+          "repo": "jesseduffield/lazydocker",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "Dive",
+          "name": "Dive",
+          "repo": "wagoodman/dive",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "Ruff",
+          "name": "Ruff",
+          "repo": "astral-sh/ruff",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "Kotlin",
+          "name": "Kotlin",
+          "repo": "JetBrains/kotlin",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "Prometheus",
+          "name": "Prometheus",
+          "repo": "prometheus/prometheus",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "Traefik",
+          "name": "Traefik",
+          "repo": "traefik/traefik",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "PocketBase",
+          "name": "PocketBase",
+          "repo": "pocketbase/pocketbase",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "Meilisearch",
+          "name": "Meilisearch",
+          "repo": "meilisearch/meilisearch",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "Gitea",
+          "name": "Gitea",
+          "repo": "go-gitea/gitea",
+          "tracked": false,
+          "version": "1.0"
+        },
+        { "displayName": "Gogs", "name": "Gogs", "repo": "gogs/gogs", "tracked": false, "version": "1.0" },
+        { "displayName": "etcd", "name": "etcd", "repo": "etcd-io/etcd", "tracked": false, "version": "1.0" },
+        {
+          "displayName": "rclone",
+          "name": "rclone",
+          "repo": "rclone/rclone",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "AList",
+          "name": "AList",
+          "repo": "AlistGo/alist",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "Motrix",
+          "name": "Motrix",
+          "repo": "agalwood/Motrix",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "LX Music Desktop",
+          "name": "LX Music Desktop",
+          "repo": "lyswhut/lx-music-desktop",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "Spotube",
+          "name": "Spotube",
+          "repo": "KRTirtho/spotube",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "FlClash",
+          "name": "FlClash",
+          "repo": "chen08209/FlClash",
+          "tracked": false,
+          "version": "1.0"
+        }
+      ]
+    },
+    {
+      "input": {
+        "installed": [
+          { "DisplayName": "audacity", "DisplayVersion": "1.0" },
+          { "DisplayName": "Audacity", "DisplayVersion": "1.0" },
+          { "DisplayName": "handbrake", "DisplayVersion": "1.0" },
+          { "DisplayName": "handbrake-cli", "DisplayVersion": "1.0" },
+          { "DisplayName": "handbrake-gtk", "DisplayVersion": "1.0" },
+          { "DisplayName": "HandBrake", "DisplayVersion": "1.0" },
+          { "DisplayName": "qbittorrent", "DisplayVersion": "1.0" },
+          { "DisplayName": "qBittorrent", "DisplayVersion": "1.0" },
+          { "DisplayName": "7zip", "DisplayVersion": "1.0" },
+          { "DisplayName": "peazip", "DisplayVersion": "1.0" },
+          { "DisplayName": "PeaZip", "DisplayVersion": "1.0" },
+          { "DisplayName": "ollama", "DisplayVersion": "1.0" },
+          { "DisplayName": "yt-dlp", "DisplayVersion": "1.0" },
+          { "DisplayName": "youtube-dl", "DisplayVersion": "1.0" },
+          { "DisplayName": "obs-studio", "DisplayVersion": "1.0" },
+          { "DisplayName": "OBS Studio", "DisplayVersion": "1.0" },
+          { "DisplayName": "rustdesk", "DisplayVersion": "1.0" },
+          { "DisplayName": "RustDesk", "DisplayVersion": "1.0" },
+          { "DisplayName": "syncthing", "DisplayVersion": "1.0" },
+          { "DisplayName": "Syncthing", "DisplayVersion": "1.0" },
+          { "DisplayName": "localsend", "DisplayVersion": "1.0" },
+          { "DisplayName": "LocalSend", "DisplayVersion": "1.0" },
+          { "DisplayName": "caddy", "DisplayVersion": "1.0" },
+          { "DisplayName": "netdata", "DisplayVersion": "1.0" },
+          { "DisplayName": "scrcpy", "DisplayVersion": "1.0" },
+          { "DisplayName": "godot", "DisplayVersion": "1.0" },
+          { "DisplayName": "godot3", "DisplayVersion": "1.0" },
+          { "DisplayName": "Godot Engine", "DisplayVersion": "1.0" },
+          { "DisplayName": "neovim", "DisplayVersion": "1.0" },
+          { "DisplayName": "Neovim", "DisplayVersion": "1.0" },
+          { "DisplayName": "deno", "DisplayVersion": "1.0" },
+          { "DisplayName": "hugo", "DisplayVersion": "1.0" },
+          { "DisplayName": "fzf", "DisplayVersion": "1.0" },
+          { "DisplayName": "lazygit", "DisplayVersion": "1.0" },
+          { "DisplayName": "tesseract-ocr", "DisplayVersion": "1.0" },
+          { "DisplayName": "joplin", "DisplayVersion": "1.0" },
+          { "DisplayName": "joplin-desktop", "DisplayVersion": "1.0" },
+          { "DisplayName": "Joplin", "DisplayVersion": "1.0" },
+          { "DisplayName": "drawio", "DisplayVersion": "1.0" },
+          { "DisplayName": "draw.io", "DisplayVersion": "1.0" },
+          { "DisplayName": "dbeaver-ce", "DisplayVersion": "1.0" },
+          { "DisplayName": "DBeaver Community", "DisplayVersion": "1.0" },
+          { "DisplayName": "imhex", "DisplayVersion": "1.0" },
+          { "DisplayName": "ImHex", "DisplayVersion": "1.0" },
+          { "DisplayName": "alacritty", "DisplayVersion": "1.0" },
+          { "DisplayName": "Alacritty", "DisplayVersion": "1.0" },
+          { "DisplayName": "powershell", "DisplayVersion": "1.0" },
+          { "DisplayName": "PowerShell", "DisplayVersion": "1.0" },
+          { "DisplayName": "starship", "DisplayVersion": "1.0" },
+          { "DisplayName": "ripgrep", "DisplayVersion": "1.0" },
+          { "DisplayName": "bat", "DisplayVersion": "1.0" },
+          { "DisplayName": "mkcert", "DisplayVersion": "1.0" },
+          { "DisplayName": "lazydocker", "DisplayVersion": "1.0" },
+          { "DisplayName": "ruff", "DisplayVersion": "1.0" },
+          { "DisplayName": "prometheus", "DisplayVersion": "1.0" },
+          { "DisplayName": "traefik", "DisplayVersion": "1.0" },
+          { "DisplayName": "gitea", "DisplayVersion": "1.0" },
+          { "DisplayName": "etcd", "DisplayVersion": "1.0" },
+          { "DisplayName": "etcd-server", "DisplayVersion": "1.0" },
+          { "DisplayName": "rclone", "DisplayVersion": "1.0" },
+          { "DisplayName": "motrix", "DisplayVersion": "1.0" },
+          { "DisplayName": "Motrix", "DisplayVersion": "1.0" }
+        ],
+        "platform": "darwin",
+        "trackedRepos": ["audacity/audacity", "handbrake/handbrake", "qbittorrent/qbittorrent"]
+      },
+      "name": "darwin: every linux id",
+      "output": [
+        {
+          "displayName": "audacity",
+          "name": "Audacity",
+          "repo": "audacity/audacity",
+          "tracked": true,
+          "version": "1.0"
+        },
+        {
+          "displayName": "handbrake",
+          "name": "HandBrake",
+          "repo": "HandBrake/HandBrake",
+          "tracked": true,
+          "version": "1.0"
+        },
+        {
+          "displayName": "qbittorrent",
+          "name": "qBittorrent",
+          "repo": "qbittorrent/qBittorrent",
+          "tracked": true,
+          "version": "1.0"
+        },
+        {
+          "displayName": "peazip",
+          "name": "PeaZip",
+          "repo": "peazip/PeaZip",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "ollama",
+          "name": "Ollama",
+          "repo": "ollama/ollama",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "yt-dlp",
+          "name": "yt-dlp",
+          "repo": "yt-dlp/yt-dlp",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "youtube-dl",
+          "name": "youtube-dl",
+          "repo": "ytdl-org/youtube-dl",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "OBS Studio",
+          "name": "OBS Studio",
+          "repo": "obsproject/obs-studio",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "rustdesk",
+          "name": "RustDesk",
+          "repo": "rustdesk/rustdesk",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "syncthing",
+          "name": "Syncthing",
+          "repo": "syncthing/syncthing",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "localsend",
+          "name": "LocalSend",
+          "repo": "localsend/localsend",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "caddy",
+          "name": "Caddy",
+          "repo": "caddyserver/caddy",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "netdata",
+          "name": "Netdata",
+          "repo": "netdata/netdata",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "scrcpy",
+          "name": "scrcpy",
+          "repo": "Genymobile/scrcpy",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "godot",
+          "name": "Godot",
+          "repo": "godotengine/godot",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "neovim",
+          "name": "Neovim",
+          "repo": "neovim/neovim",
+          "tracked": false,
+          "version": "1.0"
+        },
+        { "displayName": "deno", "name": "Deno", "repo": "denoland/deno", "tracked": false, "version": "1.0" },
+        { "displayName": "hugo", "name": "Hugo", "repo": "gohugoio/hugo", "tracked": false, "version": "1.0" },
+        { "displayName": "fzf", "name": "fzf", "repo": "junegunn/fzf", "tracked": false, "version": "1.0" },
+        {
+          "displayName": "lazygit",
+          "name": "lazygit",
+          "repo": "jesseduffield/lazygit",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "tesseract-ocr",
+          "name": "Tesseract OCR",
+          "repo": "tesseract-ocr/tesseract",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "joplin",
+          "name": "Joplin",
+          "repo": "laurent22/joplin",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "draw.io",
+          "name": "draw.io Desktop",
+          "repo": "jgraph/drawio-desktop",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "dbeaver-ce",
+          "name": "DBeaver",
+          "repo": "dbeaver/dbeaver",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "imhex",
+          "name": "ImHex",
+          "repo": "WerWolv/ImHex",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "alacritty",
+          "name": "Alacritty",
+          "repo": "alacritty/alacritty",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "starship",
+          "name": "Starship",
+          "repo": "starship/starship",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "ripgrep",
+          "name": "ripgrep",
+          "repo": "BurntSushi/ripgrep",
+          "tracked": false,
+          "version": "1.0"
+        },
+        { "displayName": "bat", "name": "bat", "repo": "sharkdp/bat", "tracked": false, "version": "1.0" },
+        {
+          "displayName": "mkcert",
+          "name": "mkcert",
+          "repo": "FiloSottile/mkcert",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "lazydocker",
+          "name": "lazydocker",
+          "repo": "jesseduffield/lazydocker",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "ruff",
+          "name": "Ruff",
+          "repo": "astral-sh/ruff",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "prometheus",
+          "name": "Prometheus",
+          "repo": "prometheus/prometheus",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "traefik",
+          "name": "Traefik",
+          "repo": "traefik/traefik",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "gitea",
+          "name": "Gitea",
+          "repo": "go-gitea/gitea",
+          "tracked": false,
+          "version": "1.0"
+        },
+        { "displayName": "etcd", "name": "etcd", "repo": "etcd-io/etcd", "tracked": false, "version": "1.0" },
+        {
+          "displayName": "rclone",
+          "name": "rclone",
+          "repo": "rclone/rclone",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "motrix",
+          "name": "Motrix",
+          "repo": "agalwood/Motrix",
+          "tracked": false,
+          "version": "1.0"
+        }
+      ]
+    },
+    {
+      "input": {
+        "installed": [
+          { "DisplayName": "BRAVE", "DisplayVersion": "1.0" },
+          { "DisplayName": "AUDACITY", "DisplayVersion": "1.0" },
+          { "DisplayName": "HANDBRAKE", "DisplayVersion": "1.0" },
+          { "DisplayName": "PAINT.NET", "DisplayVersion": "1.0" },
+          { "DisplayName": "GREENSHOT", "DisplayVersion": "1.0" },
+          { "DisplayName": "SHAREX", "DisplayVersion": "1.0" },
+          { "DisplayName": "QBITTORRENT", "DisplayVersion": "1.0" },
+          { "DisplayName": "NVDA", "DisplayVersion": "1.0" },
+          { "DisplayName": "GIT", "DisplayVersion": "1.0" },
+          { "DisplayName": "NOTEPAD++", "DisplayVersion": "1.0" },
+          { "DisplayName": "WINMERGE", "DisplayVersion": "1.0" },
+          { "DisplayName": "TEMURIN 8", "DisplayVersion": "1.0" },
+          { "DisplayName": "TEMURIN 11", "DisplayVersion": "1.0" },
+          { "DisplayName": "TEMURIN 17", "DisplayVersion": "1.0" },
+          { "DisplayName": "TEMURIN 21", "DisplayVersion": "1.0" },
+          { "DisplayName": "TEMURIN 25", "DisplayVersion": "1.0" },
+          { "DisplayName": "WINDIRSTAT", "DisplayVersion": "1.0" },
+          { "DisplayName": "OPEN-SHELL", "DisplayVersion": "1.0" },
+          { "DisplayName": "7-ZIP", "DisplayVersion": "1.0" },
+          { "DisplayName": "PEAZIP", "DisplayVersion": "1.0" },
+          { "DisplayName": "OPENCODE", "DisplayVersion": "1.0" },
+          { "DisplayName": "CLAUDE CODE", "DisplayVersion": "1.0" },
+          { "DisplayName": "OLLAMA", "DisplayVersion": "1.0" },
+          { "DisplayName": "COMFYUI", "DisplayVersion": "1.0" },
+          { "DisplayName": "CC SWITCH", "DisplayVersion": "1.0" },
+          { "DisplayName": "OPENAI CODEX", "DisplayVersion": "1.0" },
+          { "DisplayName": "MONEYPRINTERTURBO", "DisplayVersion": "1.0" },
+          { "DisplayName": "PI", "DisplayVersion": "1.0" },
+          { "DisplayName": "OPEN DESIGN", "DisplayVersion": "1.0" },
+          { "DisplayName": "OPENHANDS", "DisplayVersion": "1.0" },
+          { "DisplayName": "LOBEHUB", "DisplayVersion": "1.0" },
+          { "DisplayName": "GPT4ALL", "DisplayVersion": "1.0" },
+          { "DisplayName": "UNSLOTH", "DisplayVersion": "1.0" },
+          { "DisplayName": "GPT ACADEMIC", "DisplayVersion": "1.0" },
+          { "DisplayName": "YT-DLP", "DisplayVersion": "1.0" },
+          { "DisplayName": "YOUTUBE-DL", "DisplayVersion": "1.0" },
+          { "DisplayName": "OBS STUDIO", "DisplayVersion": "1.0" },
+          { "DisplayName": "CLASH VERGE REV", "DisplayVersion": "1.0" },
+          { "DisplayName": "RUSTDESK", "DisplayVersion": "1.0" },
+          { "DisplayName": "V2RAYN", "DisplayVersion": "1.0" },
+          { "DisplayName": "FRP", "DisplayVersion": "1.0" },
+          { "DisplayName": "RTK", "DisplayVersion": "1.0" },
+          { "DisplayName": "SYNCTHING", "DisplayVersion": "1.0" },
+          { "DisplayName": "LOCALSEND", "DisplayVersion": "1.0" },
+          { "DisplayName": "CADDY", "DisplayVersion": "1.0" },
+          { "DisplayName": "NETDATA", "DisplayVersion": "1.0" },
+          { "DisplayName": "POWERTOYS", "DisplayVersion": "1.0" },
+          { "DisplayName": "WINDOWS TERMINAL", "DisplayVersion": "1.0" },
+          { "DisplayName": "SCRCPY", "DisplayVersion": "1.0" },
+          { "DisplayName": "STIRLING PDF", "DisplayVersion": "1.0" },
+          { "DisplayName": "VENTOY", "DisplayVersion": "1.0" },
+          { "DisplayName": "APPFLOWY", "DisplayVersion": "1.0" },
+          { "DisplayName": "AFFINE", "DisplayVersion": "1.0" },
+          { "DisplayName": "TABBY", "DisplayVersion": "1.0" },
+          { "DisplayName": "OPENBB", "DisplayVersion": "1.0" },
+          { "DisplayName": "WORLD MONITOR", "DisplayVersion": "1.0" },
+          { "DisplayName": "GODOT", "DisplayVersion": "1.0" },
+          { "DisplayName": "NEOVIM", "DisplayVersion": "1.0" },
+          { "DisplayName": "ZED", "DisplayVersion": "1.0" },
+          { "DisplayName": "DENO", "DisplayVersion": "1.0" },
+          { "DisplayName": "BUN", "DisplayVersion": "1.0" },
+          { "DisplayName": "UV", "DisplayVersion": "1.0" },
+          { "DisplayName": "HUGO", "DisplayVersion": "1.0" },
+          { "DisplayName": "FZF", "DisplayVersion": "1.0" },
+          { "DisplayName": "LAZYGIT", "DisplayVersion": "1.0" },
+          { "DisplayName": "ACT", "DisplayVersion": "1.0" },
+          { "DisplayName": "DAYTONA", "DisplayVersion": "1.0" },
+          { "DisplayName": "TAILWIND CSS CLI", "DisplayVersion": "1.0" },
+          { "DisplayName": "TESSERACT OCR", "DisplayVersion": "1.0" },
+          { "DisplayName": "CODEGRAPH", "DisplayVersion": "1.0" },
+          { "DisplayName": "OPEN INTERPRETER", "DisplayVersion": "1.0" },
+          { "DisplayName": "CLINE", "DisplayVersion": "1.0" },
+          { "DisplayName": "GPT4FREE", "DisplayVersion": "1.0" },
+          { "DisplayName": "ANYTHINGLLM", "DisplayVersion": "1.0" },
+          { "DisplayName": "DAILY STOCK ANALYSIS", "DisplayVersion": "1.0" },
+          { "DisplayName": "STRIX", "DisplayVersion": "1.0" },
+          { "DisplayName": "ORCA", "DisplayVersion": "1.0" },
+          { "DisplayName": "FACESWAP", "DisplayVersion": "1.0" },
+          { "DisplayName": "CHATGPT DESKTOP", "DisplayVersion": "1.0" },
+          { "DisplayName": "GOOSE", "DisplayVersion": "1.0" },
+          { "DisplayName": "VOICEBOX", "DisplayVersion": "1.0" },
+          { "DisplayName": "CHERRY STUDIO", "DisplayVersion": "1.0" },
+          { "DisplayName": "CLIPROXYAPI", "DisplayVersion": "1.0" },
+          { "DisplayName": "UPSCAYL", "DisplayVersion": "1.0" },
+          { "DisplayName": "AIRI", "DisplayVersion": "1.0" },
+          { "DisplayName": "MULTICA", "DisplayVersion": "1.0" },
+          { "DisplayName": "TEXT GENERATION WEBUI", "DisplayVersion": "1.0" },
+          { "DisplayName": "WHISPER.CPP", "DisplayVersion": "1.0" },
+          { "DisplayName": "ATOM", "DisplayVersion": "1.0" },
+          { "DisplayName": "MARKTEXT", "DisplayVersion": "1.0" },
+          { "DisplayName": "JOPLIN", "DisplayVersion": "1.0" },
+          { "DisplayName": "DRAW.IO DESKTOP", "DisplayVersion": "1.0" },
+          { "DisplayName": "TYPST", "DisplayVersion": "1.0" },
+          { "DisplayName": "DBEAVER", "DisplayVersion": "1.0" },
+          { "DisplayName": "IMHEX", "DisplayVersion": "1.0" },
+          { "DisplayName": "MEMOS", "DisplayVersion": "1.0" },
+          { "DisplayName": "ALACRITTY", "DisplayVersion": "1.0" },
+          { "DisplayName": "POWERSHELL", "DisplayVersion": "1.0" },
+          { "DisplayName": "STARSHIP", "DisplayVersion": "1.0" },
+          { "DisplayName": "RIPGREP", "DisplayVersion": "1.0" },
+          { "DisplayName": "BAT", "DisplayVersion": "1.0" },
+          { "DisplayName": "MKCERT", "DisplayVersion": "1.0" },
+          { "DisplayName": "LAZYDOCKER", "DisplayVersion": "1.0" },
+          { "DisplayName": "DIVE", "DisplayVersion": "1.0" },
+          { "DisplayName": "RUFF", "DisplayVersion": "1.0" },
+          { "DisplayName": "NVM FOR WINDOWS", "DisplayVersion": "1.0" },
+          { "DisplayName": "KOTLIN", "DisplayVersion": "1.0" },
+          { "DisplayName": "PROMETHEUS", "DisplayVersion": "1.0" },
+          { "DisplayName": "TRAEFIK", "DisplayVersion": "1.0" },
+          { "DisplayName": "POCKETBASE", "DisplayVersion": "1.0" },
+          { "DisplayName": "MEILISEARCH", "DisplayVersion": "1.0" },
+          { "DisplayName": "GITEA", "DisplayVersion": "1.0" },
+          { "DisplayName": "GOGS", "DisplayVersion": "1.0" },
+          { "DisplayName": "ETCD", "DisplayVersion": "1.0" },
+          { "DisplayName": "RCLONE", "DisplayVersion": "1.0" },
+          { "DisplayName": "ALIST", "DisplayVersion": "1.0" },
+          { "DisplayName": "MOTRIX", "DisplayVersion": "1.0" },
+          { "DisplayName": "LX MUSIC DESKTOP", "DisplayVersion": "1.0" },
+          { "DisplayName": "SPOTUBE", "DisplayVersion": "1.0" },
+          { "DisplayName": "FLCLASH", "DisplayVersion": "1.0" }
+        ],
+        "platform": "darwin",
+        "trackedRepos": ["audacity/audacity", "brave/brave-browser", "handbrake/handbrake"]
+      },
+      "name": "darwin: entry names upper-cased",
+      "output": [
+        {
+          "displayName": "BRAVE",
+          "name": "Brave",
+          "repo": "brave/brave-browser",
+          "tracked": true,
+          "version": "1.0"
+        },
+        {
+          "displayName": "AUDACITY",
+          "name": "Audacity",
+          "repo": "audacity/audacity",
+          "tracked": true,
+          "version": "1.0"
+        },
+        {
+          "displayName": "HANDBRAKE",
+          "name": "HandBrake",
+          "repo": "HandBrake/HandBrake",
+          "tracked": true,
+          "version": "1.0"
+        },
+        {
+          "displayName": "QBITTORRENT",
+          "name": "qBittorrent",
+          "repo": "qbittorrent/qBittorrent",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "TEMURIN 8",
+          "name": "Temurin 8",
+          "repo": "adoptium/temurin8-binaries",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "TEMURIN 11",
+          "name": "Temurin 11",
+          "repo": "adoptium/temurin11-binaries",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "TEMURIN 17",
+          "name": "Temurin 17",
+          "repo": "adoptium/temurin17-binaries",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "TEMURIN 21",
+          "name": "Temurin 21",
+          "repo": "adoptium/temurin21-binaries",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "TEMURIN 25",
+          "name": "Temurin 25",
+          "repo": "adoptium/temurin25-binaries",
+          "tracked": false,
+          "version": "1.0"
+        },
+        { "displayName": "7-ZIP", "name": "7-Zip", "repo": "ip7z/7zip", "tracked": false, "version": "1.0" },
+        {
+          "displayName": "PEAZIP",
+          "name": "PeaZip",
+          "repo": "peazip/PeaZip",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "OPENCODE",
+          "name": "OpenCode",
+          "repo": "anomalyco/opencode",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "CLAUDE CODE",
+          "name": "Claude Code",
+          "repo": "anthropics/claude-code",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "OLLAMA",
+          "name": "Ollama",
+          "repo": "ollama/ollama",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "COMFYUI",
+          "name": "ComfyUI",
+          "repo": "Comfy-Org/ComfyUI",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "CC SWITCH",
+          "name": "CC Switch",
+          "repo": "farion1231/cc-switch",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "OPENAI CODEX",
+          "name": "OpenAI Codex",
+          "repo": "openai/codex",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "MONEYPRINTERTURBO",
+          "name": "MoneyPrinterTurbo",
+          "repo": "harry0703/MoneyPrinterTurbo",
+          "tracked": false,
+          "version": "1.0"
+        },
+        { "displayName": "PI", "name": "Pi", "repo": "earendil-works/pi", "tracked": false, "version": "1.0" },
+        {
+          "displayName": "OPEN DESIGN",
+          "name": "Open Design",
+          "repo": "nexu-io/open-design",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "OPENHANDS",
+          "name": "OpenHands",
+          "repo": "OpenHands/OpenHands",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "LOBEHUB",
+          "name": "LobeHub",
+          "repo": "lobehub/lobehub",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "GPT4ALL",
+          "name": "GPT4All",
+          "repo": "nomic-ai/gpt4all",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "UNSLOTH",
+          "name": "Unsloth",
+          "repo": "unslothai/unsloth",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "GPT ACADEMIC",
+          "name": "GPT Academic",
+          "repo": "binary-husky/gpt_academic",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "YT-DLP",
+          "name": "yt-dlp",
+          "repo": "yt-dlp/yt-dlp",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "YOUTUBE-DL",
+          "name": "youtube-dl",
+          "repo": "ytdl-org/youtube-dl",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "OBS STUDIO",
+          "name": "OBS Studio",
+          "repo": "obsproject/obs-studio",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "CLASH VERGE REV",
+          "name": "Clash Verge Rev",
+          "repo": "clash-verge-rev/clash-verge-rev",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "RUSTDESK",
+          "name": "RustDesk",
+          "repo": "rustdesk/rustdesk",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "V2RAYN",
+          "name": "v2rayN",
+          "repo": "2dust/v2rayN",
+          "tracked": false,
+          "version": "1.0"
+        },
+        { "displayName": "FRP", "name": "frp", "repo": "fatedier/frp", "tracked": false, "version": "1.0" },
+        { "displayName": "RTK", "name": "RTK", "repo": "rtk-ai/rtk", "tracked": false, "version": "1.0" },
+        {
+          "displayName": "SYNCTHING",
+          "name": "Syncthing",
+          "repo": "syncthing/syncthing",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "LOCALSEND",
+          "name": "LocalSend",
+          "repo": "localsend/localsend",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "CADDY",
+          "name": "Caddy",
+          "repo": "caddyserver/caddy",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "NETDATA",
+          "name": "Netdata",
+          "repo": "netdata/netdata",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "SCRCPY",
+          "name": "scrcpy",
+          "repo": "Genymobile/scrcpy",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "STIRLING PDF",
+          "name": "Stirling PDF",
+          "repo": "Stirling-Tools/Stirling-PDF",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "VENTOY",
+          "name": "Ventoy",
+          "repo": "ventoy/Ventoy",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "APPFLOWY",
+          "name": "AppFlowy",
+          "repo": "AppFlowy-IO/AppFlowy",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "AFFINE",
+          "name": "AFFiNE",
+          "repo": "toeverything/AFFiNE",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "TABBY",
+          "name": "Tabby",
+          "repo": "Eugeny/tabby",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "OPENBB",
+          "name": "OpenBB",
+          "repo": "OpenBB-finance/OpenBB",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "WORLD MONITOR",
+          "name": "World Monitor",
+          "repo": "koala73/worldmonitor",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "GODOT",
+          "name": "Godot",
+          "repo": "godotengine/godot",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "NEOVIM",
+          "name": "Neovim",
+          "repo": "neovim/neovim",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "ZED",
+          "name": "Zed",
+          "repo": "zed-industries/zed",
+          "tracked": false,
+          "version": "1.0"
+        },
+        { "displayName": "DENO", "name": "Deno", "repo": "denoland/deno", "tracked": false, "version": "1.0" },
+        { "displayName": "BUN", "name": "Bun", "repo": "oven-sh/bun", "tracked": false, "version": "1.0" },
+        { "displayName": "UV", "name": "uv", "repo": "astral-sh/uv", "tracked": false, "version": "1.0" },
+        { "displayName": "HUGO", "name": "Hugo", "repo": "gohugoio/hugo", "tracked": false, "version": "1.0" },
+        { "displayName": "FZF", "name": "fzf", "repo": "junegunn/fzf", "tracked": false, "version": "1.0" },
+        {
+          "displayName": "LAZYGIT",
+          "name": "lazygit",
+          "repo": "jesseduffield/lazygit",
+          "tracked": false,
+          "version": "1.0"
+        },
+        { "displayName": "ACT", "name": "act", "repo": "nektos/act", "tracked": false, "version": "1.0" },
+        {
+          "displayName": "DAYTONA",
+          "name": "Daytona",
+          "repo": "daytonaio/daytona",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "TAILWIND CSS CLI",
+          "name": "Tailwind CSS CLI",
+          "repo": "tailwindlabs/tailwindcss",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "TESSERACT OCR",
+          "name": "Tesseract OCR",
+          "repo": "tesseract-ocr/tesseract",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "CODEGRAPH",
+          "name": "CodeGraph",
+          "repo": "colbymchenry/codegraph",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "OPEN INTERPRETER",
+          "name": "Open Interpreter",
+          "repo": "openinterpreter/openinterpreter",
+          "tracked": false,
+          "version": "1.0"
+        },
+        { "displayName": "CLINE", "name": "Cline", "repo": "cline/cline", "tracked": false, "version": "1.0" },
+        {
+          "displayName": "GPT4FREE",
+          "name": "gpt4free",
+          "repo": "xtekky/gpt4free",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "ANYTHINGLLM",
+          "name": "AnythingLLM",
+          "repo": "Mintplex-Labs/anything-llm",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "DAILY STOCK ANALYSIS",
+          "name": "Daily Stock Analysis",
+          "repo": "ZhuLinsen/daily_stock_analysis",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "STRIX",
+          "name": "Strix",
+          "repo": "usestrix/strix",
+          "tracked": false,
+          "version": "1.0"
+        },
+        { "displayName": "ORCA", "name": "Orca", "repo": "stablyai/orca", "tracked": false, "version": "1.0" },
+        {
+          "displayName": "FACESWAP",
+          "name": "Faceswap",
+          "repo": "deepfakes/faceswap",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "GOOSE",
+          "name": "Goose",
+          "repo": "aaif-goose/goose",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "VOICEBOX",
+          "name": "Voicebox",
+          "repo": "jamiepine/voicebox",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "CHERRY STUDIO",
+          "name": "Cherry Studio",
+          "repo": "CherryHQ/cherry-studio",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "CLIPROXYAPI",
+          "name": "CLIProxyAPI",
+          "repo": "router-for-me/CLIProxyAPI",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "UPSCAYL",
+          "name": "Upscayl",
+          "repo": "upscayl/upscayl",
+          "tracked": false,
+          "version": "1.0"
+        },
+        { "displayName": "AIRI", "name": "AIRI", "repo": "moeru-ai/airi", "tracked": false, "version": "1.0" },
+        {
+          "displayName": "MULTICA",
+          "name": "Multica",
+          "repo": "multica-ai/multica",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "TEXT GENERATION WEBUI",
+          "name": "Text Generation WebUI",
+          "repo": "oobabooga/textgen",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "WHISPER.CPP",
+          "name": "whisper.cpp",
+          "repo": "ggml-org/whisper.cpp",
+          "tracked": false,
+          "version": "1.0"
+        },
+        { "displayName": "ATOM", "name": "Atom", "repo": "atom/atom", "tracked": false, "version": "1.0" },
+        {
+          "displayName": "MARKTEXT",
+          "name": "MarkText",
+          "repo": "marktext/marktext",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "JOPLIN",
+          "name": "Joplin",
+          "repo": "laurent22/joplin",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "DRAW.IO DESKTOP",
+          "name": "draw.io Desktop",
+          "repo": "jgraph/drawio-desktop",
+          "tracked": false,
+          "version": "1.0"
+        },
+        { "displayName": "TYPST", "name": "Typst", "repo": "typst/typst", "tracked": false, "version": "1.0" },
+        {
+          "displayName": "DBEAVER",
+          "name": "DBeaver",
+          "repo": "dbeaver/dbeaver",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "IMHEX",
+          "name": "ImHex",
+          "repo": "WerWolv/ImHex",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "MEMOS",
+          "name": "Memos",
+          "repo": "usememos/memos",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "ALACRITTY",
+          "name": "Alacritty",
+          "repo": "alacritty/alacritty",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "STARSHIP",
+          "name": "Starship",
+          "repo": "starship/starship",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "RIPGREP",
+          "name": "ripgrep",
+          "repo": "BurntSushi/ripgrep",
+          "tracked": false,
+          "version": "1.0"
+        },
+        { "displayName": "BAT", "name": "bat", "repo": "sharkdp/bat", "tracked": false, "version": "1.0" },
+        {
+          "displayName": "MKCERT",
+          "name": "mkcert",
+          "repo": "FiloSottile/mkcert",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "LAZYDOCKER",
+          "name": "lazydocker",
+          "repo": "jesseduffield/lazydocker",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "DIVE",
+          "name": "Dive",
+          "repo": "wagoodman/dive",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "RUFF",
+          "name": "Ruff",
+          "repo": "astral-sh/ruff",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "KOTLIN",
+          "name": "Kotlin",
+          "repo": "JetBrains/kotlin",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "PROMETHEUS",
+          "name": "Prometheus",
+          "repo": "prometheus/prometheus",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "TRAEFIK",
+          "name": "Traefik",
+          "repo": "traefik/traefik",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "POCKETBASE",
+          "name": "PocketBase",
+          "repo": "pocketbase/pocketbase",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "MEILISEARCH",
+          "name": "Meilisearch",
+          "repo": "meilisearch/meilisearch",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "GITEA",
+          "name": "Gitea",
+          "repo": "go-gitea/gitea",
+          "tracked": false,
+          "version": "1.0"
+        },
+        { "displayName": "GOGS", "name": "Gogs", "repo": "gogs/gogs", "tracked": false, "version": "1.0" },
+        { "displayName": "ETCD", "name": "etcd", "repo": "etcd-io/etcd", "tracked": false, "version": "1.0" },
+        {
+          "displayName": "RCLONE",
+          "name": "rclone",
+          "repo": "rclone/rclone",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "ALIST",
+          "name": "AList",
+          "repo": "AlistGo/alist",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "MOTRIX",
+          "name": "Motrix",
+          "repo": "agalwood/Motrix",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "LX MUSIC DESKTOP",
+          "name": "LX Music Desktop",
+          "repo": "lyswhut/lx-music-desktop",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "SPOTUBE",
+          "name": "Spotube",
+          "repo": "KRTirtho/spotube",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "FLCLASH",
+          "name": "FlClash",
+          "repo": "chen08209/FlClash",
+          "tracked": false,
+          "version": "1.0"
+        }
+      ]
+    },
+    {
+      "input": {
+        "installed": [
+          { "DisplayName": "bash", "DisplayVersion": "5.2.21" },
+          { "DisplayName": "obs-studio", "DisplayVersion": "32.2.2" },
+          { "DisplayName": "ed", "DisplayVersion": "1.20.1" },
+          { "DisplayName": "git", "DisplayVersion": "2.43.0" },
+          { "DisplayName": "libtesseract5", "DisplayVersion": "5.3.4" },
+          { "DisplayName": "tesseract-ocr", "DisplayVersion": "5.3.4" },
+          { "DisplayName": "7zip", "DisplayVersion": "24.05" },
+          { "DisplayName": "p7zip-full", "DisplayVersion": "16.02" },
+          { "DisplayName": "joplin-desktop", "DisplayVersion": "3.7.24" },
+          { "DisplayName": "orca", "DisplayVersion": "46.0" },
+          { "DisplayName": "bedrock-panel", "DisplayVersion": "0.9.6" },
+          { "DisplayName": "OBS Studio", "DisplayVersion": "31.0.2" },
+          { "DisplayName": "GIMP", "DisplayVersion": "3.0.4" },
+          { "DisplayName": "code", "DisplayVersion": "1.98.2" },
+          { "DisplayName": "firefox", "DisplayVersion": "140.0" },
+          { "DisplayName": "obs-studio", "DisplayVersion": "32.2.1" },
+          { "DisplayName": "gpg-pubkey", "DisplayVersion": "c7e5ed3c" }
+        ],
+        "platform": "linux",
+        "trackedRepos": ["ip7z/7zip", "obsproject/obs-studio", "tesseract-ocr/tesseract"]
+      },
+      "name": "linux: inventory:typical",
+      "output": [
+        { "displayName": "7zip", "name": "7-Zip", "repo": "ip7z/7zip", "tracked": true, "version": "24.05" },
+        {
+          "displayName": "obs-studio",
+          "name": "OBS Studio",
+          "repo": "obsproject/obs-studio",
+          "tracked": true,
+          "version": "32.2.2"
+        },
+        {
+          "displayName": "tesseract-ocr",
+          "name": "Tesseract OCR",
+          "repo": "tesseract-ocr/tesseract",
+          "tracked": true,
+          "version": "5.3.4"
+        },
+        {
+          "displayName": "joplin-desktop",
+          "name": "Joplin",
+          "repo": "laurent22/joplin",
+          "tracked": false,
+          "version": "3.7.24"
+        }
+      ]
+    },
+    {
+      "input": {
+        "installed": [
+          { "DisplayName": "obs-studio", "DisplayVersion": "31.0.0" },
+          { "DisplayName": "obs-studio", "DisplayVersion": "32.2.2" },
+          { "DisplayName": "OBS Studio", "DisplayVersion": "32.1.0" }
+        ],
+        "platform": "linux",
+        "trackedRepos": ["obsproject/obs-studio"]
+      },
+      "name": "linux: inventory:same-app-three-ways",
+      "output": [
+        {
+          "displayName": "obs-studio",
+          "name": "OBS Studio",
+          "repo": "obsproject/obs-studio",
+          "tracked": true,
+          "version": "31.0.0"
+        }
+      ]
+    },
+    {
+      "input": {
+        "installed": [
+          { "DisplayName": "Brave", "DisplayVersion": "1.0" },
+          { "DisplayName": "Audacity", "DisplayVersion": "1.0" },
+          { "DisplayName": "HandBrake", "DisplayVersion": "1.0" },
+          { "DisplayName": "Paint.NET", "DisplayVersion": "1.0" },
+          { "DisplayName": "Greenshot", "DisplayVersion": "1.0" },
+          { "DisplayName": "ShareX", "DisplayVersion": "1.0" },
+          { "DisplayName": "qBittorrent", "DisplayVersion": "1.0" },
+          { "DisplayName": "NVDA", "DisplayVersion": "1.0" },
+          { "DisplayName": "Git", "DisplayVersion": "1.0" },
+          { "DisplayName": "Notepad++", "DisplayVersion": "1.0" },
+          { "DisplayName": "WinMerge", "DisplayVersion": "1.0" },
+          { "DisplayName": "Temurin 8", "DisplayVersion": "1.0" },
+          { "DisplayName": "Temurin 11", "DisplayVersion": "1.0" },
+          { "DisplayName": "Temurin 17", "DisplayVersion": "1.0" },
+          { "DisplayName": "Temurin 21", "DisplayVersion": "1.0" },
+          { "DisplayName": "Temurin 25", "DisplayVersion": "1.0" },
+          { "DisplayName": "WinDirStat", "DisplayVersion": "1.0" },
+          { "DisplayName": "Open-Shell", "DisplayVersion": "1.0" },
+          { "DisplayName": "7-Zip", "DisplayVersion": "1.0" },
+          { "DisplayName": "PeaZip", "DisplayVersion": "1.0" },
+          { "DisplayName": "OpenCode", "DisplayVersion": "1.0" },
+          { "DisplayName": "Claude Code", "DisplayVersion": "1.0" },
+          { "DisplayName": "Ollama", "DisplayVersion": "1.0" },
+          { "DisplayName": "ComfyUI", "DisplayVersion": "1.0" },
+          { "DisplayName": "CC Switch", "DisplayVersion": "1.0" },
+          { "DisplayName": "OpenAI Codex", "DisplayVersion": "1.0" },
+          { "DisplayName": "MoneyPrinterTurbo", "DisplayVersion": "1.0" },
+          { "DisplayName": "Pi", "DisplayVersion": "1.0" },
+          { "DisplayName": "Open Design", "DisplayVersion": "1.0" },
+          { "DisplayName": "OpenHands", "DisplayVersion": "1.0" },
+          { "DisplayName": "LobeHub", "DisplayVersion": "1.0" },
+          { "DisplayName": "GPT4All", "DisplayVersion": "1.0" },
+          { "DisplayName": "Unsloth", "DisplayVersion": "1.0" },
+          { "DisplayName": "GPT Academic", "DisplayVersion": "1.0" },
+          { "DisplayName": "yt-dlp", "DisplayVersion": "1.0" },
+          { "DisplayName": "youtube-dl", "DisplayVersion": "1.0" },
+          { "DisplayName": "OBS Studio", "DisplayVersion": "1.0" },
+          { "DisplayName": "Clash Verge Rev", "DisplayVersion": "1.0" },
+          { "DisplayName": "RustDesk", "DisplayVersion": "1.0" },
+          { "DisplayName": "v2rayN", "DisplayVersion": "1.0" },
+          { "DisplayName": "frp", "DisplayVersion": "1.0" },
+          { "DisplayName": "RTK", "DisplayVersion": "1.0" },
+          { "DisplayName": "Syncthing", "DisplayVersion": "1.0" },
+          { "DisplayName": "LocalSend", "DisplayVersion": "1.0" },
+          { "DisplayName": "Caddy", "DisplayVersion": "1.0" },
+          { "DisplayName": "Netdata", "DisplayVersion": "1.0" },
+          { "DisplayName": "PowerToys", "DisplayVersion": "1.0" },
+          { "DisplayName": "Windows Terminal", "DisplayVersion": "1.0" },
+          { "DisplayName": "scrcpy", "DisplayVersion": "1.0" },
+          { "DisplayName": "Stirling PDF", "DisplayVersion": "1.0" },
+          { "DisplayName": "Ventoy", "DisplayVersion": "1.0" },
+          { "DisplayName": "AppFlowy", "DisplayVersion": "1.0" },
+          { "DisplayName": "AFFiNE", "DisplayVersion": "1.0" },
+          { "DisplayName": "Tabby", "DisplayVersion": "1.0" },
+          { "DisplayName": "OpenBB", "DisplayVersion": "1.0" },
+          { "DisplayName": "World Monitor", "DisplayVersion": "1.0" },
+          { "DisplayName": "Godot", "DisplayVersion": "1.0" },
+          { "DisplayName": "Neovim", "DisplayVersion": "1.0" },
+          { "DisplayName": "Zed", "DisplayVersion": "1.0" },
+          { "DisplayName": "Deno", "DisplayVersion": "1.0" },
+          { "DisplayName": "Bun", "DisplayVersion": "1.0" },
+          { "DisplayName": "uv", "DisplayVersion": "1.0" },
+          { "DisplayName": "Hugo", "DisplayVersion": "1.0" },
+          { "DisplayName": "fzf", "DisplayVersion": "1.0" },
+          { "DisplayName": "lazygit", "DisplayVersion": "1.0" },
+          { "DisplayName": "act", "DisplayVersion": "1.0" },
+          { "DisplayName": "Daytona", "DisplayVersion": "1.0" },
+          { "DisplayName": "Tailwind CSS CLI", "DisplayVersion": "1.0" },
+          { "DisplayName": "Tesseract OCR", "DisplayVersion": "1.0" },
+          { "DisplayName": "CodeGraph", "DisplayVersion": "1.0" },
+          { "DisplayName": "Open Interpreter", "DisplayVersion": "1.0" },
+          { "DisplayName": "Cline", "DisplayVersion": "1.0" },
+          { "DisplayName": "gpt4free", "DisplayVersion": "1.0" },
+          { "DisplayName": "AnythingLLM", "DisplayVersion": "1.0" },
+          { "DisplayName": "Daily Stock Analysis", "DisplayVersion": "1.0" },
+          { "DisplayName": "Strix", "DisplayVersion": "1.0" },
+          { "DisplayName": "Orca", "DisplayVersion": "1.0" },
+          { "DisplayName": "Faceswap", "DisplayVersion": "1.0" },
+          { "DisplayName": "ChatGPT Desktop", "DisplayVersion": "1.0" },
+          { "DisplayName": "Goose", "DisplayVersion": "1.0" },
+          { "DisplayName": "Voicebox", "DisplayVersion": "1.0" },
+          { "DisplayName": "Cherry Studio", "DisplayVersion": "1.0" },
+          { "DisplayName": "CLIProxyAPI", "DisplayVersion": "1.0" },
+          { "DisplayName": "Upscayl", "DisplayVersion": "1.0" },
+          { "DisplayName": "AIRI", "DisplayVersion": "1.0" },
+          { "DisplayName": "Multica", "DisplayVersion": "1.0" },
+          { "DisplayName": "Text Generation WebUI", "DisplayVersion": "1.0" },
+          { "DisplayName": "whisper.cpp", "DisplayVersion": "1.0" },
+          { "DisplayName": "Atom", "DisplayVersion": "1.0" },
+          { "DisplayName": "MarkText", "DisplayVersion": "1.0" },
+          { "DisplayName": "Joplin", "DisplayVersion": "1.0" },
+          { "DisplayName": "draw.io Desktop", "DisplayVersion": "1.0" },
+          { "DisplayName": "Typst", "DisplayVersion": "1.0" },
+          { "DisplayName": "DBeaver", "DisplayVersion": "1.0" },
+          { "DisplayName": "ImHex", "DisplayVersion": "1.0" },
+          { "DisplayName": "Memos", "DisplayVersion": "1.0" },
+          { "DisplayName": "Alacritty", "DisplayVersion": "1.0" },
+          { "DisplayName": "PowerShell", "DisplayVersion": "1.0" },
+          { "DisplayName": "Starship", "DisplayVersion": "1.0" },
+          { "DisplayName": "ripgrep", "DisplayVersion": "1.0" },
+          { "DisplayName": "bat", "DisplayVersion": "1.0" },
+          { "DisplayName": "mkcert", "DisplayVersion": "1.0" },
+          { "DisplayName": "lazydocker", "DisplayVersion": "1.0" },
+          { "DisplayName": "Dive", "DisplayVersion": "1.0" },
+          { "DisplayName": "Ruff", "DisplayVersion": "1.0" },
+          { "DisplayName": "NVM for Windows", "DisplayVersion": "1.0" },
+          { "DisplayName": "Kotlin", "DisplayVersion": "1.0" },
+          { "DisplayName": "Prometheus", "DisplayVersion": "1.0" },
+          { "DisplayName": "Traefik", "DisplayVersion": "1.0" },
+          { "DisplayName": "PocketBase", "DisplayVersion": "1.0" },
+          { "DisplayName": "Meilisearch", "DisplayVersion": "1.0" },
+          { "DisplayName": "Gitea", "DisplayVersion": "1.0" },
+          { "DisplayName": "Gogs", "DisplayVersion": "1.0" },
+          { "DisplayName": "etcd", "DisplayVersion": "1.0" },
+          { "DisplayName": "rclone", "DisplayVersion": "1.0" },
+          { "DisplayName": "AList", "DisplayVersion": "1.0" },
+          { "DisplayName": "Motrix", "DisplayVersion": "1.0" },
+          { "DisplayName": "LX Music Desktop", "DisplayVersion": "1.0" },
+          { "DisplayName": "Spotube", "DisplayVersion": "1.0" },
+          { "DisplayName": "FlClash", "DisplayVersion": "1.0" }
+        ],
+        "platform": "linux",
+        "trackedRepos": ["audacity/audacity", "handbrake/handbrake", "qbittorrent/qbittorrent"]
+      },
+      "name": "linux: every entry name",
+      "output": [
+        {
+          "displayName": "Audacity",
+          "name": "Audacity",
+          "repo": "audacity/audacity",
+          "tracked": true,
+          "version": "1.0"
+        },
+        {
+          "displayName": "HandBrake",
+          "name": "HandBrake",
+          "repo": "HandBrake/HandBrake",
+          "tracked": true,
+          "version": "1.0"
+        },
+        {
+          "displayName": "qBittorrent",
+          "name": "qBittorrent",
+          "repo": "qbittorrent/qBittorrent",
+          "tracked": true,
+          "version": "1.0"
+        },
+        {
+          "displayName": "PeaZip",
+          "name": "PeaZip",
+          "repo": "peazip/PeaZip",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "Ollama",
+          "name": "Ollama",
+          "repo": "ollama/ollama",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "yt-dlp",
+          "name": "yt-dlp",
+          "repo": "yt-dlp/yt-dlp",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "youtube-dl",
+          "name": "youtube-dl",
+          "repo": "ytdl-org/youtube-dl",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "OBS Studio",
+          "name": "OBS Studio",
+          "repo": "obsproject/obs-studio",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "RustDesk",
+          "name": "RustDesk",
+          "repo": "rustdesk/rustdesk",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "Syncthing",
+          "name": "Syncthing",
+          "repo": "syncthing/syncthing",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "LocalSend",
+          "name": "LocalSend",
+          "repo": "localsend/localsend",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "Caddy",
+          "name": "Caddy",
+          "repo": "caddyserver/caddy",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "Netdata",
+          "name": "Netdata",
+          "repo": "netdata/netdata",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "scrcpy",
+          "name": "scrcpy",
+          "repo": "Genymobile/scrcpy",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "Godot",
+          "name": "Godot",
+          "repo": "godotengine/godot",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "Neovim",
+          "name": "Neovim",
+          "repo": "neovim/neovim",
+          "tracked": false,
+          "version": "1.0"
+        },
+        { "displayName": "Deno", "name": "Deno", "repo": "denoland/deno", "tracked": false, "version": "1.0" },
+        { "displayName": "Hugo", "name": "Hugo", "repo": "gohugoio/hugo", "tracked": false, "version": "1.0" },
+        { "displayName": "fzf", "name": "fzf", "repo": "junegunn/fzf", "tracked": false, "version": "1.0" },
+        {
+          "displayName": "lazygit",
+          "name": "lazygit",
+          "repo": "jesseduffield/lazygit",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "Joplin",
+          "name": "Joplin",
+          "repo": "laurent22/joplin",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "ImHex",
+          "name": "ImHex",
+          "repo": "WerWolv/ImHex",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "Alacritty",
+          "name": "Alacritty",
+          "repo": "alacritty/alacritty",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "PowerShell",
+          "name": "PowerShell",
+          "repo": "PowerShell/PowerShell",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "Starship",
+          "name": "Starship",
+          "repo": "starship/starship",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "ripgrep",
+          "name": "ripgrep",
+          "repo": "BurntSushi/ripgrep",
+          "tracked": false,
+          "version": "1.0"
+        },
+        { "displayName": "bat", "name": "bat", "repo": "sharkdp/bat", "tracked": false, "version": "1.0" },
+        {
+          "displayName": "mkcert",
+          "name": "mkcert",
+          "repo": "FiloSottile/mkcert",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "lazydocker",
+          "name": "lazydocker",
+          "repo": "jesseduffield/lazydocker",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "Ruff",
+          "name": "Ruff",
+          "repo": "astral-sh/ruff",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "Prometheus",
+          "name": "Prometheus",
+          "repo": "prometheus/prometheus",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "Traefik",
+          "name": "Traefik",
+          "repo": "traefik/traefik",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "Gitea",
+          "name": "Gitea",
+          "repo": "go-gitea/gitea",
+          "tracked": false,
+          "version": "1.0"
+        },
+        { "displayName": "etcd", "name": "etcd", "repo": "etcd-io/etcd", "tracked": false, "version": "1.0" },
+        {
+          "displayName": "rclone",
+          "name": "rclone",
+          "repo": "rclone/rclone",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "Motrix",
+          "name": "Motrix",
+          "repo": "agalwood/Motrix",
+          "tracked": false,
+          "version": "1.0"
+        }
+      ]
+    },
+    {
+      "input": {
+        "installed": [
+          { "DisplayName": "audacity", "DisplayVersion": "1.0" },
+          { "DisplayName": "Audacity", "DisplayVersion": "1.0" },
+          { "DisplayName": "handbrake", "DisplayVersion": "1.0" },
+          { "DisplayName": "handbrake-cli", "DisplayVersion": "1.0" },
+          { "DisplayName": "handbrake-gtk", "DisplayVersion": "1.0" },
+          { "DisplayName": "HandBrake", "DisplayVersion": "1.0" },
+          { "DisplayName": "qbittorrent", "DisplayVersion": "1.0" },
+          { "DisplayName": "qBittorrent", "DisplayVersion": "1.0" },
+          { "DisplayName": "7zip", "DisplayVersion": "1.0" },
+          { "DisplayName": "peazip", "DisplayVersion": "1.0" },
+          { "DisplayName": "PeaZip", "DisplayVersion": "1.0" },
+          { "DisplayName": "ollama", "DisplayVersion": "1.0" },
+          { "DisplayName": "yt-dlp", "DisplayVersion": "1.0" },
+          { "DisplayName": "youtube-dl", "DisplayVersion": "1.0" },
+          { "DisplayName": "obs-studio", "DisplayVersion": "1.0" },
+          { "DisplayName": "OBS Studio", "DisplayVersion": "1.0" },
+          { "DisplayName": "rustdesk", "DisplayVersion": "1.0" },
+          { "DisplayName": "RustDesk", "DisplayVersion": "1.0" },
+          { "DisplayName": "syncthing", "DisplayVersion": "1.0" },
+          { "DisplayName": "Syncthing", "DisplayVersion": "1.0" },
+          { "DisplayName": "localsend", "DisplayVersion": "1.0" },
+          { "DisplayName": "LocalSend", "DisplayVersion": "1.0" },
+          { "DisplayName": "caddy", "DisplayVersion": "1.0" },
+          { "DisplayName": "netdata", "DisplayVersion": "1.0" },
+          { "DisplayName": "scrcpy", "DisplayVersion": "1.0" },
+          { "DisplayName": "godot", "DisplayVersion": "1.0" },
+          { "DisplayName": "godot3", "DisplayVersion": "1.0" },
+          { "DisplayName": "Godot Engine", "DisplayVersion": "1.0" },
+          { "DisplayName": "neovim", "DisplayVersion": "1.0" },
+          { "DisplayName": "Neovim", "DisplayVersion": "1.0" },
+          { "DisplayName": "deno", "DisplayVersion": "1.0" },
+          { "DisplayName": "hugo", "DisplayVersion": "1.0" },
+          { "DisplayName": "fzf", "DisplayVersion": "1.0" },
+          { "DisplayName": "lazygit", "DisplayVersion": "1.0" },
+          { "DisplayName": "tesseract-ocr", "DisplayVersion": "1.0" },
+          { "DisplayName": "joplin", "DisplayVersion": "1.0" },
+          { "DisplayName": "joplin-desktop", "DisplayVersion": "1.0" },
+          { "DisplayName": "Joplin", "DisplayVersion": "1.0" },
+          { "DisplayName": "drawio", "DisplayVersion": "1.0" },
+          { "DisplayName": "draw.io", "DisplayVersion": "1.0" },
+          { "DisplayName": "dbeaver-ce", "DisplayVersion": "1.0" },
+          { "DisplayName": "DBeaver Community", "DisplayVersion": "1.0" },
+          { "DisplayName": "imhex", "DisplayVersion": "1.0" },
+          { "DisplayName": "ImHex", "DisplayVersion": "1.0" },
+          { "DisplayName": "alacritty", "DisplayVersion": "1.0" },
+          { "DisplayName": "Alacritty", "DisplayVersion": "1.0" },
+          { "DisplayName": "powershell", "DisplayVersion": "1.0" },
+          { "DisplayName": "PowerShell", "DisplayVersion": "1.0" },
+          { "DisplayName": "starship", "DisplayVersion": "1.0" },
+          { "DisplayName": "ripgrep", "DisplayVersion": "1.0" },
+          { "DisplayName": "bat", "DisplayVersion": "1.0" },
+          { "DisplayName": "mkcert", "DisplayVersion": "1.0" },
+          { "DisplayName": "lazydocker", "DisplayVersion": "1.0" },
+          { "DisplayName": "ruff", "DisplayVersion": "1.0" },
+          { "DisplayName": "prometheus", "DisplayVersion": "1.0" },
+          { "DisplayName": "traefik", "DisplayVersion": "1.0" },
+          { "DisplayName": "gitea", "DisplayVersion": "1.0" },
+          { "DisplayName": "etcd", "DisplayVersion": "1.0" },
+          { "DisplayName": "etcd-server", "DisplayVersion": "1.0" },
+          { "DisplayName": "rclone", "DisplayVersion": "1.0" },
+          { "DisplayName": "motrix", "DisplayVersion": "1.0" },
+          { "DisplayName": "Motrix", "DisplayVersion": "1.0" }
+        ],
+        "platform": "linux",
+        "trackedRepos": ["audacity/audacity", "handbrake/handbrake", "qbittorrent/qbittorrent"]
+      },
+      "name": "linux: every linux id",
+      "output": [
+        {
+          "displayName": "audacity",
+          "name": "Audacity",
+          "repo": "audacity/audacity",
+          "tracked": true,
+          "version": "1.0"
+        },
+        {
+          "displayName": "handbrake",
+          "name": "HandBrake",
+          "repo": "HandBrake/HandBrake",
+          "tracked": true,
+          "version": "1.0"
+        },
+        {
+          "displayName": "qbittorrent",
+          "name": "qBittorrent",
+          "repo": "qbittorrent/qBittorrent",
+          "tracked": true,
+          "version": "1.0"
+        },
+        { "displayName": "7zip", "name": "7-Zip", "repo": "ip7z/7zip", "tracked": false, "version": "1.0" },
+        {
+          "displayName": "peazip",
+          "name": "PeaZip",
+          "repo": "peazip/PeaZip",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "ollama",
+          "name": "Ollama",
+          "repo": "ollama/ollama",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "yt-dlp",
+          "name": "yt-dlp",
+          "repo": "yt-dlp/yt-dlp",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "youtube-dl",
+          "name": "youtube-dl",
+          "repo": "ytdl-org/youtube-dl",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "obs-studio",
+          "name": "OBS Studio",
+          "repo": "obsproject/obs-studio",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "rustdesk",
+          "name": "RustDesk",
+          "repo": "rustdesk/rustdesk",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "syncthing",
+          "name": "Syncthing",
+          "repo": "syncthing/syncthing",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "localsend",
+          "name": "LocalSend",
+          "repo": "localsend/localsend",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "caddy",
+          "name": "Caddy",
+          "repo": "caddyserver/caddy",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "netdata",
+          "name": "Netdata",
+          "repo": "netdata/netdata",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "scrcpy",
+          "name": "scrcpy",
+          "repo": "Genymobile/scrcpy",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "godot",
+          "name": "Godot",
+          "repo": "godotengine/godot",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "neovim",
+          "name": "Neovim",
+          "repo": "neovim/neovim",
+          "tracked": false,
+          "version": "1.0"
+        },
+        { "displayName": "deno", "name": "Deno", "repo": "denoland/deno", "tracked": false, "version": "1.0" },
+        { "displayName": "hugo", "name": "Hugo", "repo": "gohugoio/hugo", "tracked": false, "version": "1.0" },
+        { "displayName": "fzf", "name": "fzf", "repo": "junegunn/fzf", "tracked": false, "version": "1.0" },
+        {
+          "displayName": "lazygit",
+          "name": "lazygit",
+          "repo": "jesseduffield/lazygit",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "tesseract-ocr",
+          "name": "Tesseract OCR",
+          "repo": "tesseract-ocr/tesseract",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "joplin",
+          "name": "Joplin",
+          "repo": "laurent22/joplin",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "drawio",
+          "name": "draw.io Desktop",
+          "repo": "jgraph/drawio-desktop",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "dbeaver-ce",
+          "name": "DBeaver",
+          "repo": "dbeaver/dbeaver",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "imhex",
+          "name": "ImHex",
+          "repo": "WerWolv/ImHex",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "alacritty",
+          "name": "Alacritty",
+          "repo": "alacritty/alacritty",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "powershell",
+          "name": "PowerShell",
+          "repo": "PowerShell/PowerShell",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "starship",
+          "name": "Starship",
+          "repo": "starship/starship",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "ripgrep",
+          "name": "ripgrep",
+          "repo": "BurntSushi/ripgrep",
+          "tracked": false,
+          "version": "1.0"
+        },
+        { "displayName": "bat", "name": "bat", "repo": "sharkdp/bat", "tracked": false, "version": "1.0" },
+        {
+          "displayName": "mkcert",
+          "name": "mkcert",
+          "repo": "FiloSottile/mkcert",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "lazydocker",
+          "name": "lazydocker",
+          "repo": "jesseduffield/lazydocker",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "ruff",
+          "name": "Ruff",
+          "repo": "astral-sh/ruff",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "prometheus",
+          "name": "Prometheus",
+          "repo": "prometheus/prometheus",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "traefik",
+          "name": "Traefik",
+          "repo": "traefik/traefik",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "gitea",
+          "name": "Gitea",
+          "repo": "go-gitea/gitea",
+          "tracked": false,
+          "version": "1.0"
+        },
+        { "displayName": "etcd", "name": "etcd", "repo": "etcd-io/etcd", "tracked": false, "version": "1.0" },
+        {
+          "displayName": "rclone",
+          "name": "rclone",
+          "repo": "rclone/rclone",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "motrix",
+          "name": "Motrix",
+          "repo": "agalwood/Motrix",
+          "tracked": false,
+          "version": "1.0"
+        }
+      ]
+    },
+    {
+      "input": {
+        "installed": [
+          { "DisplayName": "BRAVE", "DisplayVersion": "1.0" },
+          { "DisplayName": "AUDACITY", "DisplayVersion": "1.0" },
+          { "DisplayName": "HANDBRAKE", "DisplayVersion": "1.0" },
+          { "DisplayName": "PAINT.NET", "DisplayVersion": "1.0" },
+          { "DisplayName": "GREENSHOT", "DisplayVersion": "1.0" },
+          { "DisplayName": "SHAREX", "DisplayVersion": "1.0" },
+          { "DisplayName": "QBITTORRENT", "DisplayVersion": "1.0" },
+          { "DisplayName": "NVDA", "DisplayVersion": "1.0" },
+          { "DisplayName": "GIT", "DisplayVersion": "1.0" },
+          { "DisplayName": "NOTEPAD++", "DisplayVersion": "1.0" },
+          { "DisplayName": "WINMERGE", "DisplayVersion": "1.0" },
+          { "DisplayName": "TEMURIN 8", "DisplayVersion": "1.0" },
+          { "DisplayName": "TEMURIN 11", "DisplayVersion": "1.0" },
+          { "DisplayName": "TEMURIN 17", "DisplayVersion": "1.0" },
+          { "DisplayName": "TEMURIN 21", "DisplayVersion": "1.0" },
+          { "DisplayName": "TEMURIN 25", "DisplayVersion": "1.0" },
+          { "DisplayName": "WINDIRSTAT", "DisplayVersion": "1.0" },
+          { "DisplayName": "OPEN-SHELL", "DisplayVersion": "1.0" },
+          { "DisplayName": "7-ZIP", "DisplayVersion": "1.0" },
+          { "DisplayName": "PEAZIP", "DisplayVersion": "1.0" },
+          { "DisplayName": "OPENCODE", "DisplayVersion": "1.0" },
+          { "DisplayName": "CLAUDE CODE", "DisplayVersion": "1.0" },
+          { "DisplayName": "OLLAMA", "DisplayVersion": "1.0" },
+          { "DisplayName": "COMFYUI", "DisplayVersion": "1.0" },
+          { "DisplayName": "CC SWITCH", "DisplayVersion": "1.0" },
+          { "DisplayName": "OPENAI CODEX", "DisplayVersion": "1.0" },
+          { "DisplayName": "MONEYPRINTERTURBO", "DisplayVersion": "1.0" },
+          { "DisplayName": "PI", "DisplayVersion": "1.0" },
+          { "DisplayName": "OPEN DESIGN", "DisplayVersion": "1.0" },
+          { "DisplayName": "OPENHANDS", "DisplayVersion": "1.0" },
+          { "DisplayName": "LOBEHUB", "DisplayVersion": "1.0" },
+          { "DisplayName": "GPT4ALL", "DisplayVersion": "1.0" },
+          { "DisplayName": "UNSLOTH", "DisplayVersion": "1.0" },
+          { "DisplayName": "GPT ACADEMIC", "DisplayVersion": "1.0" },
+          { "DisplayName": "YT-DLP", "DisplayVersion": "1.0" },
+          { "DisplayName": "YOUTUBE-DL", "DisplayVersion": "1.0" },
+          { "DisplayName": "OBS STUDIO", "DisplayVersion": "1.0" },
+          { "DisplayName": "CLASH VERGE REV", "DisplayVersion": "1.0" },
+          { "DisplayName": "RUSTDESK", "DisplayVersion": "1.0" },
+          { "DisplayName": "V2RAYN", "DisplayVersion": "1.0" },
+          { "DisplayName": "FRP", "DisplayVersion": "1.0" },
+          { "DisplayName": "RTK", "DisplayVersion": "1.0" },
+          { "DisplayName": "SYNCTHING", "DisplayVersion": "1.0" },
+          { "DisplayName": "LOCALSEND", "DisplayVersion": "1.0" },
+          { "DisplayName": "CADDY", "DisplayVersion": "1.0" },
+          { "DisplayName": "NETDATA", "DisplayVersion": "1.0" },
+          { "DisplayName": "POWERTOYS", "DisplayVersion": "1.0" },
+          { "DisplayName": "WINDOWS TERMINAL", "DisplayVersion": "1.0" },
+          { "DisplayName": "SCRCPY", "DisplayVersion": "1.0" },
+          { "DisplayName": "STIRLING PDF", "DisplayVersion": "1.0" },
+          { "DisplayName": "VENTOY", "DisplayVersion": "1.0" },
+          { "DisplayName": "APPFLOWY", "DisplayVersion": "1.0" },
+          { "DisplayName": "AFFINE", "DisplayVersion": "1.0" },
+          { "DisplayName": "TABBY", "DisplayVersion": "1.0" },
+          { "DisplayName": "OPENBB", "DisplayVersion": "1.0" },
+          { "DisplayName": "WORLD MONITOR", "DisplayVersion": "1.0" },
+          { "DisplayName": "GODOT", "DisplayVersion": "1.0" },
+          { "DisplayName": "NEOVIM", "DisplayVersion": "1.0" },
+          { "DisplayName": "ZED", "DisplayVersion": "1.0" },
+          { "DisplayName": "DENO", "DisplayVersion": "1.0" },
+          { "DisplayName": "BUN", "DisplayVersion": "1.0" },
+          { "DisplayName": "UV", "DisplayVersion": "1.0" },
+          { "DisplayName": "HUGO", "DisplayVersion": "1.0" },
+          { "DisplayName": "FZF", "DisplayVersion": "1.0" },
+          { "DisplayName": "LAZYGIT", "DisplayVersion": "1.0" },
+          { "DisplayName": "ACT", "DisplayVersion": "1.0" },
+          { "DisplayName": "DAYTONA", "DisplayVersion": "1.0" },
+          { "DisplayName": "TAILWIND CSS CLI", "DisplayVersion": "1.0" },
+          { "DisplayName": "TESSERACT OCR", "DisplayVersion": "1.0" },
+          { "DisplayName": "CODEGRAPH", "DisplayVersion": "1.0" },
+          { "DisplayName": "OPEN INTERPRETER", "DisplayVersion": "1.0" },
+          { "DisplayName": "CLINE", "DisplayVersion": "1.0" },
+          { "DisplayName": "GPT4FREE", "DisplayVersion": "1.0" },
+          { "DisplayName": "ANYTHINGLLM", "DisplayVersion": "1.0" },
+          { "DisplayName": "DAILY STOCK ANALYSIS", "DisplayVersion": "1.0" },
+          { "DisplayName": "STRIX", "DisplayVersion": "1.0" },
+          { "DisplayName": "ORCA", "DisplayVersion": "1.0" },
+          { "DisplayName": "FACESWAP", "DisplayVersion": "1.0" },
+          { "DisplayName": "CHATGPT DESKTOP", "DisplayVersion": "1.0" },
+          { "DisplayName": "GOOSE", "DisplayVersion": "1.0" },
+          { "DisplayName": "VOICEBOX", "DisplayVersion": "1.0" },
+          { "DisplayName": "CHERRY STUDIO", "DisplayVersion": "1.0" },
+          { "DisplayName": "CLIPROXYAPI", "DisplayVersion": "1.0" },
+          { "DisplayName": "UPSCAYL", "DisplayVersion": "1.0" },
+          { "DisplayName": "AIRI", "DisplayVersion": "1.0" },
+          { "DisplayName": "MULTICA", "DisplayVersion": "1.0" },
+          { "DisplayName": "TEXT GENERATION WEBUI", "DisplayVersion": "1.0" },
+          { "DisplayName": "WHISPER.CPP", "DisplayVersion": "1.0" },
+          { "DisplayName": "ATOM", "DisplayVersion": "1.0" },
+          { "DisplayName": "MARKTEXT", "DisplayVersion": "1.0" },
+          { "DisplayName": "JOPLIN", "DisplayVersion": "1.0" },
+          { "DisplayName": "DRAW.IO DESKTOP", "DisplayVersion": "1.0" },
+          { "DisplayName": "TYPST", "DisplayVersion": "1.0" },
+          { "DisplayName": "DBEAVER", "DisplayVersion": "1.0" },
+          { "DisplayName": "IMHEX", "DisplayVersion": "1.0" },
+          { "DisplayName": "MEMOS", "DisplayVersion": "1.0" },
+          { "DisplayName": "ALACRITTY", "DisplayVersion": "1.0" },
+          { "DisplayName": "POWERSHELL", "DisplayVersion": "1.0" },
+          { "DisplayName": "STARSHIP", "DisplayVersion": "1.0" },
+          { "DisplayName": "RIPGREP", "DisplayVersion": "1.0" },
+          { "DisplayName": "BAT", "DisplayVersion": "1.0" },
+          { "DisplayName": "MKCERT", "DisplayVersion": "1.0" },
+          { "DisplayName": "LAZYDOCKER", "DisplayVersion": "1.0" },
+          { "DisplayName": "DIVE", "DisplayVersion": "1.0" },
+          { "DisplayName": "RUFF", "DisplayVersion": "1.0" },
+          { "DisplayName": "NVM FOR WINDOWS", "DisplayVersion": "1.0" },
+          { "DisplayName": "KOTLIN", "DisplayVersion": "1.0" },
+          { "DisplayName": "PROMETHEUS", "DisplayVersion": "1.0" },
+          { "DisplayName": "TRAEFIK", "DisplayVersion": "1.0" },
+          { "DisplayName": "POCKETBASE", "DisplayVersion": "1.0" },
+          { "DisplayName": "MEILISEARCH", "DisplayVersion": "1.0" },
+          { "DisplayName": "GITEA", "DisplayVersion": "1.0" },
+          { "DisplayName": "GOGS", "DisplayVersion": "1.0" },
+          { "DisplayName": "ETCD", "DisplayVersion": "1.0" },
+          { "DisplayName": "RCLONE", "DisplayVersion": "1.0" },
+          { "DisplayName": "ALIST", "DisplayVersion": "1.0" },
+          { "DisplayName": "MOTRIX", "DisplayVersion": "1.0" },
+          { "DisplayName": "LX MUSIC DESKTOP", "DisplayVersion": "1.0" },
+          { "DisplayName": "SPOTUBE", "DisplayVersion": "1.0" },
+          { "DisplayName": "FLCLASH", "DisplayVersion": "1.0" }
+        ],
+        "platform": "linux",
+        "trackedRepos": ["audacity/audacity", "handbrake/handbrake", "qbittorrent/qbittorrent"]
+      },
+      "name": "linux: entry names upper-cased",
+      "output": [
+        {
+          "displayName": "AUDACITY",
+          "name": "Audacity",
+          "repo": "audacity/audacity",
+          "tracked": true,
+          "version": "1.0"
+        },
+        {
+          "displayName": "HANDBRAKE",
+          "name": "HandBrake",
+          "repo": "HandBrake/HandBrake",
+          "tracked": true,
+          "version": "1.0"
+        },
+        {
+          "displayName": "QBITTORRENT",
+          "name": "qBittorrent",
+          "repo": "qbittorrent/qBittorrent",
+          "tracked": true,
+          "version": "1.0"
+        },
+        {
+          "displayName": "PEAZIP",
+          "name": "PeaZip",
+          "repo": "peazip/PeaZip",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "OLLAMA",
+          "name": "Ollama",
+          "repo": "ollama/ollama",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "YT-DLP",
+          "name": "yt-dlp",
+          "repo": "yt-dlp/yt-dlp",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "YOUTUBE-DL",
+          "name": "youtube-dl",
+          "repo": "ytdl-org/youtube-dl",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "OBS STUDIO",
+          "name": "OBS Studio",
+          "repo": "obsproject/obs-studio",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "RUSTDESK",
+          "name": "RustDesk",
+          "repo": "rustdesk/rustdesk",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "SYNCTHING",
+          "name": "Syncthing",
+          "repo": "syncthing/syncthing",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "LOCALSEND",
+          "name": "LocalSend",
+          "repo": "localsend/localsend",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "CADDY",
+          "name": "Caddy",
+          "repo": "caddyserver/caddy",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "NETDATA",
+          "name": "Netdata",
+          "repo": "netdata/netdata",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "SCRCPY",
+          "name": "scrcpy",
+          "repo": "Genymobile/scrcpy",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "GODOT",
+          "name": "Godot",
+          "repo": "godotengine/godot",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "NEOVIM",
+          "name": "Neovim",
+          "repo": "neovim/neovim",
+          "tracked": false,
+          "version": "1.0"
+        },
+        { "displayName": "DENO", "name": "Deno", "repo": "denoland/deno", "tracked": false, "version": "1.0" },
+        { "displayName": "HUGO", "name": "Hugo", "repo": "gohugoio/hugo", "tracked": false, "version": "1.0" },
+        { "displayName": "FZF", "name": "fzf", "repo": "junegunn/fzf", "tracked": false, "version": "1.0" },
+        {
+          "displayName": "LAZYGIT",
+          "name": "lazygit",
+          "repo": "jesseduffield/lazygit",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "JOPLIN",
+          "name": "Joplin",
+          "repo": "laurent22/joplin",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "IMHEX",
+          "name": "ImHex",
+          "repo": "WerWolv/ImHex",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "ALACRITTY",
+          "name": "Alacritty",
+          "repo": "alacritty/alacritty",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "POWERSHELL",
+          "name": "PowerShell",
+          "repo": "PowerShell/PowerShell",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "STARSHIP",
+          "name": "Starship",
+          "repo": "starship/starship",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "RIPGREP",
+          "name": "ripgrep",
+          "repo": "BurntSushi/ripgrep",
+          "tracked": false,
+          "version": "1.0"
+        },
+        { "displayName": "BAT", "name": "bat", "repo": "sharkdp/bat", "tracked": false, "version": "1.0" },
+        {
+          "displayName": "MKCERT",
+          "name": "mkcert",
+          "repo": "FiloSottile/mkcert",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "LAZYDOCKER",
+          "name": "lazydocker",
+          "repo": "jesseduffield/lazydocker",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "RUFF",
+          "name": "Ruff",
+          "repo": "astral-sh/ruff",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "PROMETHEUS",
+          "name": "Prometheus",
+          "repo": "prometheus/prometheus",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "TRAEFIK",
+          "name": "Traefik",
+          "repo": "traefik/traefik",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "GITEA",
+          "name": "Gitea",
+          "repo": "go-gitea/gitea",
+          "tracked": false,
+          "version": "1.0"
+        },
+        { "displayName": "ETCD", "name": "etcd", "repo": "etcd-io/etcd", "tracked": false, "version": "1.0" },
+        {
+          "displayName": "RCLONE",
+          "name": "rclone",
+          "repo": "rclone/rclone",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "MOTRIX",
+          "name": "Motrix",
+          "repo": "agalwood/Motrix",
+          "tracked": false,
+          "version": "1.0"
+        }
+      ]
+    }
+  ],
+  "function": "catalog.matchInstalled",
+  "notes": "One case per platform and inventory. The inventories are: every inventory in corpus/inventories.json for that platform (\"inventory:<name>\"), every catalog entry name (\"every entry name\"), every Linux identifier (\"every linux id\"), and the entry names upper-cased (\"entry names upper-cased\"). trackedRepos is the first three repos of the result set lower-cased where present, else empty.",
+  "source": "src/catalog.js",
+  "spec": {
+    "commit": "e91c02d232be844b01e99edc4f7f6cd07c21c01e",
+    "repo": "https://github.com/PlayingKarrde/git-updater"
+  }
+}

@@ -1,0 +1,22 @@
+HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\Parent
+    DisplayName    REG_SZ    Parent Product
+    DisplayVersion    REG_SZ    1.0.0
+
+HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\Parent\InstallProperties
+    DisplayName    REG_SZ    Child Properties Block
+    DisplayVersion    REG_SZ    1.0.1
+
+ERROR: Something odd printed in the middle
+    DisplayName    REG_SZ    Orphan Line After Error
+    DisplayVersion    REG_SZ    9.9.9
+
+HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\Tabs
+	DisplayName	REG_SZ	Tab Separated App
+	DisplayVersion	REG_SZ	3.3.3
+HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\Unicode
+    DisplayName    REG_SZ    Übersicht – Café ✓
+    DisplayVersion    REG_SZ    4.4.4
+HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\Duplicated
+    DisplayName    REG_SZ    First Name
+    DisplayName    REG_SZ    Second Name
+    DisplayVersion    REG_SZ    5.5.5

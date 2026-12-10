@@ -1,0 +1,59 @@
+{
+  "cases": [
+    {
+      "input": {
+        "text": "\"notepad++.exe\",\"1234\",\"Console\",\"1\",\"12,345 K\"\r\n\"ShareX.exe\",\"99\",\"Console\",\"1\",\"1 K\"\r\n"
+      },
+      "name": "test: win: parses tasklist csv",
+      "output": [
+        { "name": "notepad++.exe", "pid": "1234" },
+        { "name": "ShareX.exe", "pid": "99" }
+      ],
+      "sources": ["platform.test.js"]
+    },
+    {
+      "emptyReason": "the input holds no row the parser accepts; the case name says what the input is",
+      "input": { "corpusFile": "corpus/platform/win-tasklist/empty.txt", "text": "" },
+      "name": "corpus: empty",
+      "output": [],
+      "sources": []
+    },
+    {
+      "input": {
+        "corpusFile": "corpus/platform/win-tasklist/noise.txt",
+        "text": "INFO: No tasks are running which match the specified criteria.\n\n\"ok.exe\",\"1\",\"Console\",\"1\",\"1 K\"\n\"missing-pid.exe\"\nnot,csv,at,all\n\"\",\"5\",\"Console\",\"1\",\"1 K\"\n\"spaced name.exe\",\"  6 \",\"Console\",\"1\",\"1 K\"\n\"trailing.exe\",\"7\"\n"
+      },
+      "name": "corpus: noise",
+      "output": [
+        { "name": "ok.exe", "pid": "1" },
+        { "name": "spaced name.exe", "pid": "  6 " },
+        { "name": "trailing.exe", "pid": "7" }
+      ],
+      "sources": []
+    },
+    {
+      "input": {
+        "corpusFile": "corpus/platform/win-tasklist/typical.txt",
+        "text": "\"System Idle Process\",\"0\",\"Services\",\"0\",\"8 K\"\r\n\"System\",\"4\",\"Services\",\"0\",\"144 K\"\r\n\"notepad++.exe\",\"1234\",\"Console\",\"1\",\"12,345 K\"\r\n\"ShareX.exe\",\"99\",\"Console\",\"1\",\"1 K\"\r\n\"chrome.exe\",\"7788\",\"Console\",\"1\",\"210,004 K\"\r\n\"Code - Insiders.exe\",\"4321\",\"Console\",\"1\",\"99 K\"\r\n"
+      },
+      "name": "corpus: typical",
+      "output": [
+        { "name": "System Idle Process", "pid": "0" },
+        { "name": "System", "pid": "4" },
+        { "name": "notepad++.exe", "pid": "1234" },
+        { "name": "ShareX.exe", "pid": "99" },
+        { "name": "chrome.exe", "pid": "7788" },
+        { "name": "Code - Insiders.exe", "pid": "4321" }
+      ],
+      "sources": []
+    }
+  ],
+  "emptyOutputs": "the input holds no row the parser accepts; the case name says what the input is",
+  "function": "platform/win.parseTasklist",
+  "notes": "Parses `tasklist /fo csv /nh`. Only the first two quoted columns are read. output: [{ name, pid }] with pid a STRING.",
+  "source": "src/platform/win.js",
+  "spec": {
+    "commit": "e91c02d232be844b01e99edc4f7f6cd07c21c01e",
+    "repo": "https://github.com/PlayingKarrde/git-updater"
+  }
+}

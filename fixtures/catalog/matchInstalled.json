@@ -1,0 +1,545 @@
+{
+  "cases": [
+    {
+      "input": {
+        "installed": [
+          { "DisplayName": "7-Zip 26.02 (x64 edition)", "DisplayVersion": "1.0" },
+          { "DisplayName": "Notepad++ (64-bit x64)", "DisplayVersion": "1.0" },
+          { "DisplayName": "Git version 2.47.0", "DisplayVersion": "1.0" },
+          { "DisplayName": "Some Random App", "DisplayVersion": "1.0" }
+        ],
+        "platform": "win32",
+        "trackedRepos": []
+      },
+      "name": "matchInstalled: finds known apps by registry DisplayName",
+      "output": [
+        {
+          "displayName": "Git version 2.47.0",
+          "name": "Git",
+          "repo": "git-for-windows/git",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "Notepad++ (64-bit x64)",
+          "name": "Notepad++",
+          "repo": "notepad-plus-plus/notepad-plus-plus",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "7-Zip 26.02 (x64 edition)",
+          "name": "7-Zip",
+          "repo": "ip7z/7zip",
+          "tracked": false,
+          "version": "1.0"
+        }
+      ],
+      "sources": ["catalog.test.js"]
+    },
+    {
+      "input": {
+        "installed": [
+          { "DisplayName": "7-Zip 26.02 (x64 edition)", "DisplayVersion": "1.0" }
+        ],
+        "platform": "win32",
+        "trackedRepos": ["ip7z/7zip"]
+      },
+      "name": "matchInstalled: marks already-tracked repos",
+      "output": [
+        {
+          "displayName": "7-Zip 26.02 (x64 edition)",
+          "name": "7-Zip",
+          "repo": "ip7z/7zip",
+          "tracked": true,
+          "version": "1.0"
+        }
+      ],
+      "sources": ["catalog.test.js"]
+    },
+    {
+      "input": {
+        "installed": [
+          { "DisplayName": "7-Zip 26.02 (x64 edition)", "DisplayVersion": "1.0" }
+        ],
+        "platform": "win32",
+        "trackedRepos": []
+      },
+      "name": "catalog: Windows and macOS still use the display-name regex",
+      "output": [
+        {
+          "displayName": "7-Zip 26.02 (x64 edition)",
+          "name": "7-Zip",
+          "repo": "ip7z/7zip",
+          "tracked": false,
+          "version": "1.0"
+        }
+      ],
+      "sources": ["catalog.test.js"]
+    },
+    {
+      "input": {
+        "installed": [
+          { "DisplayName": "7zip", "DisplayVersion": "1.0" }
+        ],
+        "platform": "linux",
+        "trackedRepos": []
+      },
+      "name": "catalog: Linux matches the real package name, which the display regex misses",
+      "output": [
+        { "displayName": "7zip", "name": "7-Zip", "repo": "ip7z/7zip", "tracked": false, "version": "1.0" }
+      ],
+      "sources": ["catalog.test.js"]
+    },
+    {
+      "emptyReason": "catalog: an entry with no linux identifiers is not offered on Linux at all: the test asserts that nothing matches",
+      "input": {
+        "installed": [
+          { "DisplayName": "Brave", "DisplayVersion": "1.0" },
+          { "DisplayName": "Temurin 8", "DisplayVersion": "1.0" },
+          { "DisplayName": "Temurin 11", "DisplayVersion": "1.0" },
+          { "DisplayName": "Temurin 17", "DisplayVersion": "1.0" },
+          { "DisplayName": "Temurin 21", "DisplayVersion": "1.0" },
+          { "DisplayName": "Temurin 25", "DisplayVersion": "1.0" },
+          { "DisplayName": "OpenCode", "DisplayVersion": "1.0" },
+          { "DisplayName": "Claude Code", "DisplayVersion": "1.0" },
+          { "DisplayName": "ComfyUI", "DisplayVersion": "1.0" },
+          { "DisplayName": "CC Switch", "DisplayVersion": "1.0" },
+          { "DisplayName": "OpenAI Codex", "DisplayVersion": "1.0" },
+          { "DisplayName": "MoneyPrinterTurbo", "DisplayVersion": "1.0" },
+          { "DisplayName": "Pi", "DisplayVersion": "1.0" },
+          { "DisplayName": "Open Design", "DisplayVersion": "1.0" },
+          { "DisplayName": "OpenHands", "DisplayVersion": "1.0" },
+          { "DisplayName": "LobeHub", "DisplayVersion": "1.0" },
+          { "DisplayName": "GPT4All", "DisplayVersion": "1.0" },
+          { "DisplayName": "Unsloth", "DisplayVersion": "1.0" },
+          { "DisplayName": "GPT Academic", "DisplayVersion": "1.0" },
+          { "DisplayName": "Clash Verge Rev", "DisplayVersion": "1.0" },
+          { "DisplayName": "v2rayN", "DisplayVersion": "1.0" },
+          { "DisplayName": "frp", "DisplayVersion": "1.0" },
+          { "DisplayName": "RTK", "DisplayVersion": "1.0" },
+          { "DisplayName": "Stirling PDF", "DisplayVersion": "1.0" },
+          { "DisplayName": "Ventoy", "DisplayVersion": "1.0" },
+          { "DisplayName": "AppFlowy", "DisplayVersion": "1.0" },
+          { "DisplayName": "AFFiNE", "DisplayVersion": "1.0" },
+          { "DisplayName": "Tabby", "DisplayVersion": "1.0" },
+          { "DisplayName": "OpenBB", "DisplayVersion": "1.0" },
+          { "DisplayName": "World Monitor", "DisplayVersion": "1.0" },
+          { "DisplayName": "Zed", "DisplayVersion": "1.0" },
+          { "DisplayName": "Bun", "DisplayVersion": "1.0" },
+          { "DisplayName": "uv", "DisplayVersion": "1.0" },
+          { "DisplayName": "act", "DisplayVersion": "1.0" },
+          { "DisplayName": "Daytona", "DisplayVersion": "1.0" },
+          { "DisplayName": "Tailwind CSS CLI", "DisplayVersion": "1.0" },
+          { "DisplayName": "CodeGraph", "DisplayVersion": "1.0" },
+          { "DisplayName": "Open Interpreter", "DisplayVersion": "1.0" },
+          { "DisplayName": "Cline", "DisplayVersion": "1.0" },
+          { "DisplayName": "gpt4free", "DisplayVersion": "1.0" },
+          { "DisplayName": "AnythingLLM", "DisplayVersion": "1.0" },
+          { "DisplayName": "Daily Stock Analysis", "DisplayVersion": "1.0" },
+          { "DisplayName": "Strix", "DisplayVersion": "1.0" },
+          { "DisplayName": "Orca", "DisplayVersion": "1.0" },
+          { "DisplayName": "Faceswap", "DisplayVersion": "1.0" },
+          { "DisplayName": "ChatGPT Desktop", "DisplayVersion": "1.0" },
+          { "DisplayName": "Goose", "DisplayVersion": "1.0" },
+          { "DisplayName": "Voicebox", "DisplayVersion": "1.0" },
+          { "DisplayName": "Cherry Studio", "DisplayVersion": "1.0" },
+          { "DisplayName": "CLIProxyAPI", "DisplayVersion": "1.0" },
+          { "DisplayName": "Upscayl", "DisplayVersion": "1.0" },
+          { "DisplayName": "AIRI", "DisplayVersion": "1.0" },
+          { "DisplayName": "Multica", "DisplayVersion": "1.0" },
+          { "DisplayName": "Text Generation WebUI", "DisplayVersion": "1.0" },
+          { "DisplayName": "whisper.cpp", "DisplayVersion": "1.0" },
+          { "DisplayName": "Atom", "DisplayVersion": "1.0" },
+          { "DisplayName": "MarkText", "DisplayVersion": "1.0" },
+          { "DisplayName": "Typst", "DisplayVersion": "1.0" },
+          { "DisplayName": "Memos", "DisplayVersion": "1.0" },
+          { "DisplayName": "Dive", "DisplayVersion": "1.0" },
+          { "DisplayName": "Kotlin", "DisplayVersion": "1.0" },
+          { "DisplayName": "PocketBase", "DisplayVersion": "1.0" },
+          { "DisplayName": "Meilisearch", "DisplayVersion": "1.0" },
+          { "DisplayName": "Gogs", "DisplayVersion": "1.0" },
+          { "DisplayName": "AList", "DisplayVersion": "1.0" },
+          { "DisplayName": "LX Music Desktop", "DisplayVersion": "1.0" },
+          { "DisplayName": "Spotube", "DisplayVersion": "1.0" },
+          { "DisplayName": "FlClash", "DisplayVersion": "1.0" }
+        ],
+        "platform": "linux",
+        "trackedRepos": []
+      },
+      "name": "catalog: an entry with no linux identifiers is not offered on Linux at all",
+      "output": [],
+      "sources": ["catalog.test.js"]
+    },
+    {
+      "emptyReason": "catalog: generic names stay exact-anchored (no false positives): the test asserts that nothing matches",
+      "input": {
+        "installed": [
+          { "DisplayName": "Bunch of Tools", "DisplayVersion": "1" },
+          { "DisplayName": "uvex Driver", "DisplayVersion": "1" },
+          { "DisplayName": "action runner", "DisplayVersion": "1" },
+          { "DisplayName": "pilot", "DisplayVersion": "1" }
+        ],
+        "platform": "win32",
+        "trackedRepos": []
+      },
+      "name": "catalog: generic names stay exact-anchored (no false positives)",
+      "output": [],
+      "sources": ["catalog.test.js"]
+    },
+    {
+      "input": {
+        "installed": [
+          { "DisplayName": "Eclipse Temurin JRE with Hotspot 21.0.5+11 (x64)", "DisplayVersion": "1.0" }
+        ],
+        "platform": "win32",
+        "trackedRepos": []
+      },
+      "name": "matchInstalled: Temurin maps per major version",
+      "output": [
+        {
+          "displayName": "Eclipse Temurin JRE with Hotspot 21.0.5+11 (x64)",
+          "name": "Temurin 21",
+          "repo": "adoptium/temurin21-binaries",
+          "tracked": false,
+          "version": "1.0"
+        }
+      ],
+      "sources": ["catalog.test.js"]
+    },
+    {
+      "emptyReason": "catalog: Linux does not match a shared library for the application: the test asserts that nothing matches",
+      "input": {
+        "installed": [
+          { "DisplayName": "libtesseract5", "DisplayVersion": "1.0" },
+          { "DisplayName": "libtesseract-dev", "DisplayVersion": "1.0" }
+        ],
+        "platform": "linux",
+        "trackedRepos": []
+      },
+      "name": "catalog: Linux does not match a shared library for the application",
+      "output": [],
+      "sources": ["catalog.test.js"]
+    },
+    {
+      "input": {
+        "installed": [
+          { "DisplayName": "OBS Studio", "DisplayVersion": "1.0" }
+        ],
+        "platform": "darwin",
+        "trackedRepos": []
+      },
+      "name": "catalog: an entry with no platforms field is offered everywhere",
+      "output": [
+        {
+          "displayName": "OBS Studio",
+          "name": "OBS Studio",
+          "repo": "obsproject/obs-studio",
+          "tracked": false,
+          "version": "1.0"
+        }
+      ],
+      "sources": ["catalog.test.js"]
+    },
+    {
+      "input": {
+        "installed": [
+          { "DisplayName": "OBS Studio", "DisplayVersion": "1.0" }
+        ],
+        "platform": "linux",
+        "trackedRepos": []
+      },
+      "name": "catalog: an entry with no platforms field is offered everywhere #2",
+      "output": [
+        {
+          "displayName": "OBS Studio",
+          "name": "OBS Studio",
+          "repo": "obsproject/obs-studio",
+          "tracked": false,
+          "version": "1.0"
+        }
+      ],
+      "sources": ["catalog.test.js"]
+    },
+    {
+      "input": {
+        "installed": [
+          { "DisplayName": "OBS Studio", "DisplayVersion": "1.0" }
+        ],
+        "platform": "win32",
+        "trackedRepos": []
+      },
+      "name": "catalog: an entry with no platforms field is offered everywhere #3",
+      "output": [
+        {
+          "displayName": "OBS Studio",
+          "name": "OBS Studio",
+          "repo": "obsproject/obs-studio",
+          "tracked": false,
+          "version": "1.0"
+        }
+      ],
+      "sources": ["catalog.test.js"]
+    },
+    {
+      "input": {
+        "installed": [
+          { "DisplayName": "obs-studio", "DisplayVersion": "1.0" }
+        ],
+        "platform": "linux",
+        "trackedRepos": []
+      },
+      "name": "catalog: Linux matches flatpak and snap human names as well as package names",
+      "output": [
+        {
+          "displayName": "obs-studio",
+          "name": "OBS Studio",
+          "repo": "obsproject/obs-studio",
+          "tracked": false,
+          "version": "1.0"
+        }
+      ],
+      "sources": ["catalog.test.js"]
+    },
+    {
+      "emptyReason": "catalog: Linux does not match an unrelated package that shares a name: the test asserts that nothing matches",
+      "input": {
+        "installed": [
+          { "DisplayName": "orca", "DisplayVersion": "1.0" }
+        ],
+        "platform": "linux",
+        "trackedRepos": []
+      },
+      "name": "catalog: Linux does not match an unrelated package that shares a name",
+      "output": [],
+      "sources": ["catalog.test.js"]
+    },
+    {
+      "emptyReason": "catalog: p7zip-full is not treated as 7-Zip: the test asserts that nothing matches",
+      "input": {
+        "installed": [
+          { "DisplayName": "p7zip-full", "DisplayVersion": "1.0" }
+        ],
+        "platform": "linux",
+        "trackedRepos": []
+      },
+      "name": "catalog: p7zip-full is not treated as 7-Zip",
+      "output": [],
+      "sources": ["catalog.test.js"]
+    },
+    {
+      "emptyReason": "catalog: Windows-only entries are never offered on macOS or Linux: the test asserts that nothing matches",
+      "input": {
+        "installed": [
+          { "DisplayName": "ShareX", "DisplayVersion": "1.0" },
+          { "DisplayName": "Notepad++ (64-bit x64)", "DisplayVersion": "1.0" },
+          { "DisplayName": "PowerToys (Preview)", "DisplayVersion": "1.0" }
+        ],
+        "platform": "darwin",
+        "trackedRepos": []
+      },
+      "name": "catalog: Windows-only entries are never offered on macOS or Linux",
+      "output": [],
+      "sources": ["catalog.test.js"]
+    },
+    {
+      "emptyReason": "catalog: Windows-only entries are never offered on macOS or Linux: the test asserts that nothing matches",
+      "input": {
+        "installed": [
+          { "DisplayName": "ShareX", "DisplayVersion": "1.0" },
+          { "DisplayName": "Notepad++ (64-bit x64)", "DisplayVersion": "1.0" },
+          { "DisplayName": "PowerToys (Preview)", "DisplayVersion": "1.0" }
+        ],
+        "platform": "linux",
+        "trackedRepos": []
+      },
+      "name": "catalog: Windows-only entries are never offered on macOS or Linux #2",
+      "output": [],
+      "sources": ["catalog.test.js"]
+    },
+    {
+      "input": {
+        "installed": [
+          { "DisplayName": "ShareX", "DisplayVersion": "1.0" },
+          { "DisplayName": "Notepad++ (64-bit x64)", "DisplayVersion": "1.0" },
+          { "DisplayName": "PowerToys (Preview)", "DisplayVersion": "1.0" }
+        ],
+        "platform": "win32",
+        "trackedRepos": []
+      },
+      "name": "catalog: Windows-only entries are never offered on macOS or Linux #3",
+      "output": [
+        {
+          "displayName": "ShareX",
+          "name": "ShareX",
+          "repo": "ShareX/ShareX",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "Notepad++ (64-bit x64)",
+          "name": "Notepad++",
+          "repo": "notepad-plus-plus/notepad-plus-plus",
+          "tracked": false,
+          "version": "1.0"
+        },
+        {
+          "displayName": "PowerToys (Preview)",
+          "name": "PowerToys",
+          "repo": "microsoft/PowerToys",
+          "tracked": false,
+          "version": "1.0"
+        }
+      ],
+      "sources": ["catalog.test.js"]
+    },
+    {
+      "input": {
+        "installed": [
+          { "DisplayName": "ShareX" }
+        ],
+        "platform": "win32",
+        "trackedRepos": []
+      },
+      "name": "rows with no DisplayVersion give an empty version [win32]",
+      "output": [
+        {
+          "displayName": "ShareX",
+          "name": "ShareX",
+          "repo": "ShareX/ShareX",
+          "tracked": false,
+          "version": ""
+        }
+      ],
+      "sources": []
+    },
+    {
+      "emptyReason": "no inventory",
+      "input": { "installed": null, "platform": "win32", "trackedRepos": [] },
+      "name": "a null installed list behaves as empty [win32]",
+      "output": [],
+      "sources": []
+    },
+    {
+      "input": {
+        "installed": [
+          { "DisplayName": "ShareX", "DisplayVersion": "1" }
+        ],
+        "platform": "win32",
+        "trackedRepos": null
+      },
+      "name": "a null trackedRepos set is \"nothing tracked\" [win32]",
+      "output": [
+        {
+          "displayName": "ShareX",
+          "name": "ShareX",
+          "repo": "ShareX/ShareX",
+          "tracked": false,
+          "version": "1"
+        }
+      ],
+      "sources": []
+    },
+    {
+      "input": {
+        "installed": [
+          { "DisplayName": "ShareX", "DisplayVersion": "1" }
+        ],
+        "platform": "win32",
+        "trackedRepos": ["sharex/sharex"]
+      },
+      "name": "tracked is matched on the lower-cased repo [win32]",
+      "output": [
+        {
+          "displayName": "ShareX",
+          "name": "ShareX",
+          "repo": "ShareX/ShareX",
+          "tracked": true,
+          "version": "1"
+        }
+      ],
+      "sources": []
+    },
+    {
+      "input": {
+        "installed": [
+          { "DisplayName": "ShareX", "DisplayVersion": "1" }
+        ],
+        "platform": "win32",
+        "trackedRepos": ["ShareX/ShareX"]
+      },
+      "name": "tracked set given in the wrong case does not match [win32]",
+      "output": [
+        {
+          "displayName": "ShareX",
+          "name": "ShareX",
+          "repo": "ShareX/ShareX",
+          "tracked": false,
+          "version": "1"
+        }
+      ],
+      "sources": []
+    },
+    {
+      "input": {
+        "installed": [
+          { "DisplayName": "Open-Shell Classic Shell", "DisplayVersion": "4" }
+        ],
+        "platform": "win32",
+        "trackedRepos": []
+      },
+      "name": "one inventory row matching two entries yields two rows [win32]",
+      "output": [
+        {
+          "displayName": "Open-Shell Classic Shell",
+          "name": "Open-Shell",
+          "repo": "Open-Shell/Open-Shell-Menu",
+          "tracked": false,
+          "version": "4"
+        }
+      ],
+      "sources": []
+    },
+    {
+      "emptyReason": "\"obs-studio\" does not satisfy /OBS Studio/i (the Linux identifier list is only consulted for platform linux) and ShareX is a win32-only entry",
+      "input": {
+        "installed": [
+          { "DisplayName": "obs-studio", "DisplayVersion": "1" },
+          { "DisplayName": "ShareX", "DisplayVersion": "1" }
+        ],
+        "platform": "freebsd",
+        "trackedRepos": []
+      },
+      "name": "unknown platform (freebsd): the regex path applies, not the Linux identifier path",
+      "output": [],
+      "sources": []
+    },
+    {
+      "input": {
+        "installed": [
+          { "DisplayName": "OBS Studio", "DisplayVersion": "1" }
+        ],
+        "platform": "freebsd",
+        "trackedRepos": []
+      },
+      "name": "unknown platform (freebsd) matches by regex on a human-facing name",
+      "output": [
+        {
+          "displayName": "OBS Studio",
+          "name": "OBS Studio",
+          "repo": "obsproject/obs-studio",
+          "tracked": false,
+          "version": "1"
+        }
+      ],
+      "sources": []
+    }
+  ],
+  "function": "catalog.matchInstalled",
+  "notes": "input: { installed: [{ DisplayName, DisplayVersion }], trackedRepos: [lower-case \"owner/repo\"], platform }. output: [{ name, repo, displayName, version, tracked }] in CATALOG ORDER, one row per entry that is offered on the platform and has a match. version is \"\" when DisplayVersion is missing. Cases that expect no rows say why in emptyReason.",
+  "source": "src/catalog.js",
+  "spec": {
+    "commit": "e91c02d232be844b01e99edc4f7f6cd07c21c01e",
+    "repo": "https://github.com/PlayingKarrde/git-updater"
+  }
+}

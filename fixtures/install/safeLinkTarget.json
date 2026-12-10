@@ -1,0 +1,145 @@
+{
+  "cases": [
+    {
+      "input": {
+        "baseDir": "/tmp/stage/Contents/MacOS",
+        "destDir": "/tmp/stage",
+        "linkname": "../../../../etc/passwd"
+      },
+      "name": "/tmp/stage | /tmp/stage/Contents/MacOS | \"../../../../etc/passwd\"",
+      "output": null,
+      "sources": ["extract.test.js"]
+    },
+    {
+      "input": {
+        "baseDir": "/tmp/stage/Contents/MacOS",
+        "destDir": "/tmp/stage",
+        "linkname": "../Frameworks/libfoo.dylib"
+      },
+      "name": "/tmp/stage | /tmp/stage/Contents/MacOS | \"../Frameworks/libfoo.dylib\"",
+      "output": "/tmp/stage/Contents/Frameworks/libfoo.dylib",
+      "sources": ["extract.test.js"]
+    },
+    {
+      "input": { "baseDir": "/tmp/stage/Contents/MacOS", "destDir": "/tmp/stage", "linkname": "" },
+      "name": "/tmp/stage | /tmp/stage/Contents/MacOS | \"\"",
+      "output": null,
+      "sources": ["extract.test.js"]
+    },
+    {
+      "input": { "baseDir": "/tmp/stage/Contents/MacOS", "destDir": "/tmp/stage", "linkname": "/etc/passwd" },
+      "name": "/tmp/stage | /tmp/stage/Contents/MacOS | \"/etc/passwd\"",
+      "output": null,
+      "sources": ["extract.test.js"]
+    },
+    {
+      "input": { "baseDir": "/tmp/stage/Contents/MacOS", "destDir": "/tmp/stage", "linkname": "sibling.dylib" },
+      "name": "/tmp/stage | /tmp/stage/Contents/MacOS | \"sibling.dylib\"",
+      "output": "/tmp/stage/Contents/MacOS/sibling.dylib",
+      "sources": ["extract.test.js"]
+    },
+    {
+      "input": { "baseDir": "/stage/Contents/MacOS", "destDir": "/stage", "linkname": "../Frameworks/libfoo.dylib" },
+      "name": "/stage | /stage/Contents/MacOS | \"../Frameworks/libfoo.dylib\"",
+      "output": "/stage/Contents/Frameworks/libfoo.dylib",
+      "sources": []
+    },
+    {
+      "input": { "baseDir": "/stage/Contents/MacOS", "destDir": "/stage", "linkname": "sibling.dylib" },
+      "name": "/stage | /stage/Contents/MacOS | \"sibling.dylib\"",
+      "output": "/stage/Contents/MacOS/sibling.dylib",
+      "sources": []
+    },
+    {
+      "input": { "baseDir": "/stage/Contents/MacOS", "destDir": "/stage", "linkname": "../../../../etc/passwd" },
+      "name": "/stage | /stage/Contents/MacOS | \"../../../../etc/passwd\"",
+      "output": null,
+      "sources": []
+    },
+    {
+      "input": { "baseDir": "/stage/Contents/MacOS", "destDir": "/stage", "linkname": "../../../stage2/x" },
+      "name": "/stage | /stage/Contents/MacOS | \"../../../stage2/x\"",
+      "output": null,
+      "sources": []
+    },
+    {
+      "input": { "baseDir": "/stage/Contents/MacOS", "destDir": "/stage", "linkname": "/etc/passwd" },
+      "name": "/stage | /stage/Contents/MacOS | \"/etc/passwd\"",
+      "output": null,
+      "sources": []
+    },
+    {
+      "input": { "baseDir": "/stage/Contents/MacOS", "destDir": "/stage", "linkname": "" },
+      "name": "/stage | /stage/Contents/MacOS | \"\"",
+      "output": null,
+      "sources": []
+    },
+    {
+      "input": { "baseDir": "/stage/Contents/MacOS", "destDir": "/stage", "linkname": null },
+      "name": "/stage | /stage/Contents/MacOS | null",
+      "output": null,
+      "sources": []
+    },
+    {
+      "input": { "baseDir": "/stage/Contents/MacOS", "destDir": "/stage", "linkname": "C:/x" },
+      "name": "/stage | /stage/Contents/MacOS | \"C:/x\"",
+      "output": null,
+      "sources": []
+    },
+    {
+      "input": { "baseDir": "/stage/Contents/MacOS", "destDir": "/stage", "linkname": "..\\Frameworks\\libfoo.dylib" },
+      "name": "/stage | /stage/Contents/MacOS | \"..\\\\Frameworks\\\\libfoo.dylib\"",
+      "output": "/stage/Contents/Frameworks/libfoo.dylib",
+      "sources": []
+    },
+    {
+      "input": { "baseDir": "/stage/Contents/MacOS", "destDir": "/stage", "linkname": "../../.." },
+      "name": "/stage | /stage/Contents/MacOS | \"../../..\"",
+      "output": null,
+      "sources": []
+    },
+    {
+      "input": { "baseDir": "/stage/Contents/MacOS", "destDir": "/stage", "linkname": "../.." },
+      "name": "/stage | /stage/Contents/MacOS | \"../..\"",
+      "output": "/stage",
+      "sources": []
+    },
+    {
+      "input": { "baseDir": "/stage", "destDir": "/stage", "linkname": "lib/real.so" },
+      "name": "/stage | /stage | \"lib/real.so\"",
+      "output": "/stage/lib/real.so",
+      "sources": []
+    },
+    {
+      "input": { "baseDir": "/stage", "destDir": "/stage", "linkname": "." },
+      "name": "/stage | /stage | \".\"",
+      "output": "/stage",
+      "sources": []
+    },
+    {
+      "input": { "baseDir": "/elsewhere", "destDir": "/stage", "linkname": "x" },
+      "name": "/stage | /elsewhere | \"x\"",
+      "output": null,
+      "sources": []
+    },
+    {
+      "input": { "baseDir": "/elsewhere", "destDir": "/stage", "linkname": "../stage/x" },
+      "name": "/stage | /elsewhere | \"../stage/x\"",
+      "output": "/stage/x",
+      "sources": []
+    },
+    {
+      "input": { "baseDir": "/stage/a", "destDir": "/stage/", "linkname": "../b" },
+      "name": "/stage/ | /stage/a | \"../b\"",
+      "output": "/stage/b",
+      "sources": []
+    }
+  ],
+  "function": "tar.safeLinkTarget",
+  "notes": "Where a symlink/hardlink target may point: resolved against baseDir, validated against destDir (so \"../Frameworks/x\" inside the root is fine). output: the resolved absolute path or null.",
+  "source": "src/tar.js",
+  "spec": {
+    "commit": "e91c02d232be844b01e99edc4f7f6cd07c21c01e",
+    "repo": "https://github.com/PlayingKarrde/git-updater"
+  }
+}

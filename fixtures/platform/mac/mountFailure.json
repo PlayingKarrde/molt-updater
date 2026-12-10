@@ -1,0 +1,128 @@
+{
+  "cases": [
+    {
+      "input": {
+        "attach": { "code": 1, "err": "" },
+        "hasLicence": false
+      },
+      "name": "test: mountFailure: no stderr falls back to the exit code, and a timeout says timeout",
+      "output": "could not mount the disk image (hdiutil exit 1)",
+      "sources": ["macextract.test.js"]
+    },
+    {
+      "input": {
+        "attach": { "code": 1, "err": "hdiutil: attach failed - attach canceled" },
+        "hasLicence": true
+      },
+      "name": "test: mountFailure: a known licence agreement is stated, not guessed at",
+      "output": "this disk image requires agreeing to a licence agreement before it can be opened, and git-updater will not agree to one for you — open the image yourself, accept the licence, and install the app by hand",
+      "sources": ["macextract.test.js"]
+    },
+    {
+      "input": {
+        "attach": { "code": 1, "err": "hdiutil: attach failed - boom" },
+        "hasLicence": false
+      },
+      "name": "test: mountFailure: an unknown cause is not dressed up as a licence agreement",
+      "output": "could not mount the disk image: attach failed - boom",
+      "sources": ["macextract.test.js"]
+    },
+    {
+      "input": {
+        "attach": { "code": 1, "err": "hdiutil: attach failed - image not recognized" },
+        "hasLicence": false
+      },
+      "name": "test: mountFailure: without a licence agreement it still quotes hdiutil, and does not guess one",
+      "output": "could not mount the disk image: attach failed - image not recognized",
+      "sources": ["macextract.test.js"]
+    },
+    {
+      "input": {
+        "attach": { "code": 1, "err": "hdiutil: attach failed - not recognized\n" },
+        "hasLicence": false
+      },
+      "name": "test: mountFailure: quotes hdiutil's own reason instead of guessing a licence agreement",
+      "output": "could not mount the disk image: attach failed - not recognized",
+      "sources": ["macextract.test.js"]
+    },
+    {
+      "input": {
+        "attach": { "code": 1, "err": "hdiutil: attach failed - Resource temporarily unavailable\n" },
+        "hasLicence": false
+      },
+      "name": "test: mountFailure: a real transient failure is reported as itself",
+      "output": "could not mount the disk image: attach failed - Resource temporarily unavailable",
+      "sources": ["macextract.test.js"]
+    },
+    {
+      "input": {
+        "attach": { "code": null, "err": "", "timedOut": true },
+        "hasLicence": true
+      },
+      "name": "test: mountFailure: a timeout outranks a licence agreement",
+      "output": "mounting the disk image timed out — the file may be on slow or failing media",
+      "sources": ["macextract.test.js"]
+    },
+    {
+      "input": {
+        "attach": { "code": null, "err": "", "timedOut": true },
+        "hasLicence": false
+      },
+      "name": "test: mountFailure: no stderr falls back to the exit code, and a timeout says timeout #2",
+      "output": "mounting the disk image timed out — the file may be on slow or failing media",
+      "sources": ["macextract.test.js"]
+    },
+    {
+      "input": {
+        "attach": { "code": null, "err": "" },
+        "hasLicence": false
+      },
+      "name": "test: mountFailure: no stderr falls back to the exit code, and a timeout says timeout #3",
+      "output": "could not mount the disk image (hdiutil exit n/a)",
+      "sources": ["macextract.test.js"]
+    },
+    {
+      "input": {
+        "attach": { "code": null, "err": "", "timedOut": true },
+        "hasLicence": true
+      },
+      "name": "timeout and licence: the timeout wins",
+      "output": "mounting the disk image timed out — the file may be on slow or failing media",
+      "sources": []
+    },
+    {
+      "input": {
+        "attach": { "code": null, "err": "" },
+        "hasLicence": false
+      },
+      "name": "exit code null with no stderr",
+      "output": "could not mount the disk image (hdiutil exit n/a)",
+      "sources": []
+    },
+    {
+      "input": {
+        "attach": { "code": 1, "err": "hdiutil: attach failed - image not recognized\n" },
+        "hasLicence": false
+      },
+      "name": "stderr with the hdiutil prefix",
+      "output": "could not mount the disk image: attach failed - image not recognized",
+      "sources": []
+    },
+    {
+      "input": {
+        "attach": { "code": 1, "err": "hdiutil: attach canceled" },
+        "hasLicence": true
+      },
+      "name": "licence agreement known",
+      "output": "this disk image requires agreeing to a licence agreement before it can be opened, and git-updater will not agree to one for you — open the image yourself, accept the licence, and install the app by hand",
+      "sources": []
+    }
+  ],
+  "function": "platform/mac.mountFailure",
+  "notes": "The user-facing reason a hdiutil attach failed. input: { attach: { code, timedOut?, err? }, hasLicence }. Order of precedence: timeout, then known licence agreement, then hdiutil's own words, then the exit code.",
+  "source": "src/platform/mac.js",
+  "spec": {
+    "commit": "e91c02d232be844b01e99edc4f7f6cd07c21c01e",
+    "repo": "https://github.com/PlayingKarrde/git-updater"
+  }
+}

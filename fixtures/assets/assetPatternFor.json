@@ -1,0 +1,235 @@
+{
+  "cases": [
+    {
+      "input": {
+        "name": "app-1.0-x64.tar.gz",
+        "names": ["app-1.0-x64.tar.gz", "app-1.0-x64.tar.gz.part2", "app-1.0.1-x64.tar.gz"],
+        "tag": "1.0"
+      },
+      "name": "pattern: falls back to the exact name when * would also match a sibling",
+      "output": "app-1.0-x64.tar.gz",
+      "sources": ["assetchoice.test.js"]
+    },
+    {
+      "input": { "name": "app-linux-x64.tar.gz", "tag": "v1.0.0" },
+      "name": "pattern: a name without the version is kept exactly",
+      "output": "app-linux-x64.tar.gz",
+      "sources": ["assetchoice.test.js"]
+    },
+    {
+      "input": { "name": "app1-x64-1.tar.gz", "tag": "1" },
+      "name": "pattern: a too-short version is not wildcarded",
+      "output": "app1-x64-1.tar.gz",
+      "sources": ["assetchoice.test.js"]
+    },
+    {
+      "input": { "name": "Godot_v4.5-stable_linux.x86_64.zip", "tag": "4.5-stable" },
+      "name": "pattern: a \"v\" in both tag and name is replaced with the version",
+      "output": "Godot_v*_linux.x86_64.zip",
+      "sources": ["assetchoice.test.js"]
+    },
+    {
+      "input": { "name": "OBS-Studio-32.2.2-Ubuntu-24.04-x86_64.deb", "tag": "32.2.2" },
+      "name": "pattern: the version becomes *, so the next release matches the same file",
+      "output": "OBS-Studio-*-Ubuntu-24.04-x86_64.deb",
+      "sources": ["assetchoice.test.js"]
+    },
+    {
+      "input": { "name": "tool-v1.2.3-linux.tar.gz", "tag": "v1.2.3" },
+      "name": "pattern: a \"v\" in both tag and name is replaced with the version #2",
+      "output": "tool-*-linux.tar.gz",
+      "sources": ["assetchoice.test.js"]
+    },
+    {
+      "input": { "name": "weird*name.zip", "tag": "v1.0.0" },
+      "name": "pattern: a name that reads as a glob is pinned with an escaped regex",
+      "output": "/^weird\\*name\\.zip$/",
+      "sources": ["assetchoice.test.js"]
+    },
+    {
+      "input": { "name": "tool-1.2.3-linux.tar.gz", "tag": "v1.2.3" },
+      "name": "tool-1.2.3-linux.tar.gz @ \"v1.2.3\"",
+      "output": "tool-*-linux.tar.gz",
+      "sources": []
+    },
+    {
+      "input": { "name": "tool-v1.2.3-linux.tar.gz", "tag": "1.2.3" },
+      "name": "tool-v1.2.3-linux.tar.gz @ \"1.2.3\"",
+      "output": "tool-v*-linux.tar.gz",
+      "sources": []
+    },
+    {
+      "input": { "name": "tool-1.2.3-1.2.3.tar.gz", "tag": "1.2.3" },
+      "name": "tool-1.2.3-1.2.3.tar.gz @ \"1.2.3\"",
+      "output": "tool-*-*.tar.gz",
+      "sources": []
+    },
+    {
+      "input": { "name": "TOOL-1.2.3.tar.gz", "tag": "v1.2.3" },
+      "name": "TOOL-1.2.3.tar.gz @ \"v1.2.3\"",
+      "output": "TOOL-*.tar.gz",
+      "sources": []
+    },
+    {
+      "input": { "name": "tool-V1.2.3.tar.gz", "tag": "v1.2.3" },
+      "name": "tool-V1.2.3.tar.gz @ \"v1.2.3\"",
+      "output": "tool-*.tar.gz",
+      "sources": []
+    },
+    {
+      "input": { "name": "tool.tar.gz", "tag": "" },
+      "name": "tool.tar.gz @ \"\"",
+      "output": "tool.tar.gz",
+      "sources": []
+    },
+    {
+      "input": { "name": "tool.tar.gz", "tag": null },
+      "name": "tool.tar.gz @ null",
+      "output": "tool.tar.gz",
+      "sources": []
+    },
+    {
+      "input": { "name": "tool-12.tar.gz", "tag": "12" },
+      "name": "tool-12.tar.gz @ \"12\"",
+      "output": "tool-12.tar.gz",
+      "sources": []
+    },
+    {
+      "input": { "name": "tool-1.2.tar.gz", "tag": "1.2" },
+      "name": "tool-1.2.tar.gz @ \"1.2\"",
+      "output": "tool-*.tar.gz",
+      "sources": []
+    },
+    {
+      "input": { "name": "tool-123.tar.gz", "tag": "123" },
+      "name": "tool-123.tar.gz @ \"123\"",
+      "output": "tool-*.tar.gz",
+      "sources": []
+    },
+    {
+      "input": { "name": "tool-1.2.3+meta.tar.gz", "tag": "1.2.3+meta" },
+      "name": "tool-1.2.3+meta.tar.gz @ \"1.2.3+meta\"",
+      "output": "tool-*.tar.gz",
+      "sources": []
+    },
+    {
+      "input": { "name": "Audacity-4.0.2-win-x64.zip", "tag": "Audacity-4.0.2" },
+      "name": "Audacity-4.0.2-win-x64.zip @ \"Audacity-4.0.2\"",
+      "output": "*-win-x64.zip",
+      "sources": []
+    },
+    {
+      "input": { "name": "audacity-win-4.0.2-64bit.exe", "tag": "Audacity-4.0.2" },
+      "name": "audacity-win-4.0.2-64bit.exe @ \"Audacity-4.0.2\"",
+      "output": "audacity-win-*-64bit.exe",
+      "sources": []
+    },
+    {
+      "input": { "name": "qbittorrent_5.3.1_x64_setup.exe", "tag": "release-5.3.1" },
+      "name": "qbittorrent_5.3.1_x64_setup.exe @ \"release-5.3.1\"",
+      "output": "qbittorrent_*_x64_setup.exe",
+      "sources": []
+    },
+    {
+      "input": { "name": "bitwarden-2026.11.0-x64.nsis.7z", "tag": "desktop-v2026.11.0" },
+      "name": "bitwarden-2026.11.0-x64.nsis.7z @ \"desktop-v2026.11.0\"",
+      "output": "bitwarden-*-x64.nsis.7z",
+      "sources": []
+    },
+    {
+      "input": { "name": "Godot_v4.8-stable_linux.x86_64.zip", "tag": "4.8-stable" },
+      "name": "Godot_v4.8-stable_linux.x86_64.zip @ \"4.8-stable\"",
+      "output": "Godot_v*_linux.x86_64.zip",
+      "sources": []
+    },
+    {
+      "input": { "name": "OpenJDK21U-jdk_x64_linux_hotspot_21.0.13_2.tar.gz", "tag": "jdk-21.0.13.1+2" },
+      "name": "OpenJDK21U-jdk_x64_linux_hotspot_21.0.13_2.tar.gz @ \"jdk-21.0.13.1+2\"",
+      "output": "OpenJDK21U-jdk_x64_linux_hotspot_21.0.13_2.tar.gz",
+      "sources": []
+    },
+    {
+      "input": { "name": "app-*.zip", "tag": "1.0.0" },
+      "name": "app-*.zip @ \"1.0.0\"",
+      "output": "/^app-\\*\\.zip$/",
+      "sources": []
+    },
+    {
+      "input": { "name": "app-?.zip", "tag": "1.0.0" },
+      "name": "app-?.zip @ \"1.0.0\"",
+      "output": "/^app-\\?\\.zip$/",
+      "sources": []
+    },
+    {
+      "input": { "name": "/weird/", "tag": "1.0.0" },
+      "name": "/weird/ @ \"1.0.0\"",
+      "output": "/^\\/weird\\/$/",
+      "sources": []
+    },
+    {
+      "input": { "name": "/", "tag": "1.0.0" },
+      "name": "/ @ \"1.0.0\"",
+      "output": "/",
+      "sources": []
+    },
+    {
+      "input": { "name": "a.b[1.0.0].zip", "tag": "1.0.0" },
+      "name": "a.b[1.0.0].zip @ \"1.0.0\"",
+      "output": "a.b[*].zip",
+      "sources": []
+    },
+    {
+      "input": { "name": "tool-1.0.0.zip", "names": ["tool-1.0.0.zip"], "tag": "1.0.0" },
+      "name": "tool-1.0.0.zip @ \"1.0.0\" names=1",
+      "output": "tool-*.zip",
+      "sources": []
+    },
+    {
+      "input": { "name": "tool-1.0.0.zip", "names": ["tool-1.0.0.zip", "tool-2.0.0.zip"], "tag": "1.0.0" },
+      "name": "tool-1.0.0.zip @ \"1.0.0\" names=2",
+      "output": "tool-1.0.0.zip",
+      "sources": []
+    },
+    {
+      "input": { "name": "tool-1.0.0.zip", "names": [], "tag": "1.0.0" },
+      "name": "tool-1.0.0.zip @ \"1.0.0\" names=0",
+      "output": "tool-1.0.0.zip",
+      "sources": []
+    },
+    {
+      "input": { "name": "tool-1.0.0.zip", "names": ["other.zip"], "tag": "1.0.0" },
+      "name": "tool-1.0.0.zip @ \"1.0.0\" names=1 #2",
+      "output": "tool-1.0.0.zip",
+      "sources": []
+    },
+    {
+      "input": {
+        "name": "tool-1.0.0-win.zip",
+        "names": ["tool-1.0.0-win.zip", "tool-1.0.0-linux.zip", "tool-1.0.0-mac.zip"],
+        "tag": "1.0.0"
+      },
+      "name": "tool-1.0.0-win.zip @ \"1.0.0\" names=3",
+      "output": "tool-*-win.zip",
+      "sources": []
+    },
+    {
+      "input": { "name": "tool-1.0.0-1.0.0.zip", "names": ["tool-1.0.0-1.0.0.zip"], "tag": "1.0.0" },
+      "name": "tool-1.0.0-1.0.0.zip @ \"1.0.0\" names=1",
+      "output": "tool-*-*.zip",
+      "sources": []
+    },
+    {
+      "input": { "name": "Tool-1.0.0.zip", "names": ["tool-1.0.0.zip", "Tool-1.0.0.zip"], "tag": "1.0.0" },
+      "name": "Tool-1.0.0.zip @ \"1.0.0\" names=2",
+      "output": "Tool-1.0.0.zip",
+      "sources": []
+    }
+  ],
+  "function": "core.assetPatternFor",
+  "notes": "input: { name, tag, names? }; output: the pattern string (a glob, an exact name, or an anchored /regex/).",
+  "source": "src/core.js",
+  "spec": {
+    "commit": "e91c02d232be844b01e99edc4f7f6cd07c21c01e",
+    "repo": "https://github.com/PlayingKarrde/git-updater"
+  }
+}

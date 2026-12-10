@@ -1,0 +1,3571 @@
+{
+  "cases": [
+    {
+      "input": {
+        "arch": "x64",
+        "platform": "win32",
+        "portableRoot": "/apps",
+        "release": {
+          "assets": [
+            { "name": "widget-x86_64.AppImage" }
+          ],
+          "tag_name": "v1.2.3"
+        },
+        "repo": { "asset": "*.AppImage", "owner": "acme", "repo": "widget", "type": "installer" }
+      },
+      "name": "retype: a hand-pinned asset pattern is respected rather than overridden [win32/x64]",
+      "output": {
+        "repoAfter": { "asset": "*.AppImage", "owner": "acme", "repo": "widget", "type": "installer" },
+        "result": null
+      },
+      "sources": ["retype.test.js"]
+    },
+    {
+      "input": {
+        "arch": "arm64",
+        "platform": "win32",
+        "portableRoot": "/apps",
+        "release": {
+          "assets": [
+            { "name": "widget-x86_64.AppImage" }
+          ],
+          "tag_name": "v1.2.3"
+        },
+        "repo": { "asset": "*.AppImage", "owner": "acme", "repo": "widget", "type": "installer" }
+      },
+      "name": "retype: a hand-pinned asset pattern is respected rather than overridden [win32/arm64]",
+      "output": {
+        "repoAfter": { "asset": "*.AppImage", "owner": "acme", "repo": "widget", "type": "installer" },
+        "result": null
+      },
+      "sources": ["retype.test.js"]
+    },
+    {
+      "input": {
+        "arch": "x64",
+        "platform": "darwin",
+        "portableRoot": "/apps",
+        "release": {
+          "assets": [
+            { "name": "widget-x86_64.AppImage" }
+          ],
+          "tag_name": "v1.2.3"
+        },
+        "repo": { "asset": "*.AppImage", "owner": "acme", "repo": "widget", "type": "installer" }
+      },
+      "name": "retype: a hand-pinned asset pattern is respected rather than overridden [darwin/x64]",
+      "output": {
+        "repoAfter": { "asset": "*.AppImage", "owner": "acme", "repo": "widget", "type": "installer" },
+        "result": null
+      },
+      "sources": ["retype.test.js"]
+    },
+    {
+      "input": {
+        "arch": "arm64",
+        "platform": "darwin",
+        "portableRoot": "/apps",
+        "release": {
+          "assets": [
+            { "name": "widget-x86_64.AppImage" }
+          ],
+          "tag_name": "v1.2.3"
+        },
+        "repo": { "asset": "*.AppImage", "owner": "acme", "repo": "widget", "type": "installer" }
+      },
+      "name": "retype: a hand-pinned asset pattern is respected rather than overridden [darwin/arm64]",
+      "output": {
+        "repoAfter": { "asset": "*.AppImage", "owner": "acme", "repo": "widget", "type": "installer" },
+        "result": null
+      },
+      "sources": ["retype.test.js"]
+    },
+    {
+      "input": {
+        "arch": "x64",
+        "platform": "linux",
+        "portableRoot": "/apps",
+        "release": {
+          "assets": [
+            { "name": "widget-x86_64.AppImage" }
+          ],
+          "tag_name": "v1.2.3"
+        },
+        "repo": { "asset": "*.AppImage", "owner": "acme", "repo": "widget", "type": "installer" }
+      },
+      "name": "retype: a hand-pinned asset pattern is respected rather than overridden [linux/x64]",
+      "output": {
+        "repoAfter": { "asset": "*.AppImage", "owner": "acme", "repo": "widget", "type": "installer" },
+        "result": null
+      },
+      "sources": ["retype.test.js"]
+    },
+    {
+      "input": {
+        "arch": "arm64",
+        "platform": "linux",
+        "portableRoot": "/apps",
+        "release": {
+          "assets": [
+            { "name": "widget-x86_64.AppImage" }
+          ],
+          "tag_name": "v1.2.3"
+        },
+        "repo": { "asset": "*.AppImage", "owner": "acme", "repo": "widget", "type": "installer" }
+      },
+      "name": "retype: a hand-pinned asset pattern is respected rather than overridden [linux/arm64]",
+      "output": {
+        "repoAfter": { "asset": "*.AppImage", "owner": "acme", "repo": "widget", "type": "installer" },
+        "result": null
+      },
+      "sources": ["retype.test.js"]
+    },
+    {
+      "input": {
+        "arch": "x64",
+        "platform": "linux",
+        "portableRoot": "/apps",
+        "release": {
+          "assets": [
+            { "name": "widget-x86_64.AppImage" }
+          ],
+          "tag_name": "v1.2.3"
+        },
+        "repo": {
+          "install": { "dir": "/custom/place" },
+          "owner": "acme",
+          "repo": "widget",
+          "type": "installer"
+        }
+      },
+      "name": "retype: an explicit install.dir is preferred over the portable root [linux/x64]",
+      "output": {
+        "repoAfter": {
+          "install": { "dir": "/custom/place" },
+          "owner": "acme",
+          "repo": "widget",
+          "type": "portable"
+        },
+        "result": {
+          "dir": "/custom/place",
+          "from": "installer",
+          "note": "switched to Portable — this app publishes no installer, so the portable copy installs alongside any existing one",
+          "to": "portable"
+        }
+      },
+      "sources": ["retype.test.js"]
+    },
+    {
+      "input": {
+        "arch": "arm64",
+        "platform": "linux",
+        "portableRoot": "/apps",
+        "release": {
+          "assets": [
+            { "name": "widget-x86_64.AppImage" }
+          ],
+          "tag_name": "v1.2.3"
+        },
+        "repo": {
+          "install": { "dir": "/custom/place" },
+          "owner": "acme",
+          "repo": "widget",
+          "type": "installer"
+        }
+      },
+      "name": "retype: an explicit install.dir is preferred over the portable root [linux/arm64]",
+      "output": {
+        "repoAfter": {
+          "install": { "dir": "/custom/place" },
+          "owner": "acme",
+          "repo": "widget",
+          "type": "portable"
+        },
+        "result": {
+          "dir": "/custom/place",
+          "from": "installer",
+          "note": "switched to Portable — this app publishes no installer, so the portable copy installs alongside any existing one",
+          "to": "portable"
+        }
+      },
+      "sources": ["retype.test.js"]
+    },
+    {
+      "input": {
+        "arch": "x64",
+        "platform": "win32",
+        "portableRoot": "/apps",
+        "release": {
+          "assets": [
+            { "name": "Source code (tar.gz)" }
+          ],
+          "tag_name": "v1.2.3"
+        },
+        "repo": { "owner": "acme", "repo": "widget", "type": "installer" }
+      },
+      "name": "retype: a release with nothing usable at all stays an error, it is not retyped [win32/x64]",
+      "output": {
+        "repoAfter": { "owner": "acme", "repo": "widget", "type": "installer" },
+        "result": null
+      },
+      "sources": ["retype.test.js"]
+    },
+    {
+      "input": {
+        "arch": "arm64",
+        "platform": "win32",
+        "portableRoot": "/apps",
+        "release": {
+          "assets": [
+            { "name": "Source code (tar.gz)" }
+          ],
+          "tag_name": "v1.2.3"
+        },
+        "repo": { "owner": "acme", "repo": "widget", "type": "installer" }
+      },
+      "name": "retype: a release with nothing usable at all stays an error, it is not retyped [win32/arm64]",
+      "output": {
+        "repoAfter": { "owner": "acme", "repo": "widget", "type": "installer" },
+        "result": null
+      },
+      "sources": ["retype.test.js"]
+    },
+    {
+      "input": {
+        "arch": "x64",
+        "platform": "darwin",
+        "portableRoot": "/apps",
+        "release": {
+          "assets": [
+            { "name": "Source code (tar.gz)" }
+          ],
+          "tag_name": "v1.2.3"
+        },
+        "repo": { "owner": "acme", "repo": "widget", "type": "installer" }
+      },
+      "name": "retype: a release with nothing usable at all stays an error, it is not retyped [darwin/x64]",
+      "output": {
+        "repoAfter": { "owner": "acme", "repo": "widget", "type": "installer" },
+        "result": null
+      },
+      "sources": ["retype.test.js"]
+    },
+    {
+      "input": {
+        "arch": "arm64",
+        "platform": "darwin",
+        "portableRoot": "/apps",
+        "release": {
+          "assets": [
+            { "name": "Source code (tar.gz)" }
+          ],
+          "tag_name": "v1.2.3"
+        },
+        "repo": { "owner": "acme", "repo": "widget", "type": "installer" }
+      },
+      "name": "retype: a release with nothing usable at all stays an error, it is not retyped [darwin/arm64]",
+      "output": {
+        "repoAfter": { "owner": "acme", "repo": "widget", "type": "installer" },
+        "result": null
+      },
+      "sources": ["retype.test.js"]
+    },
+    {
+      "input": {
+        "arch": "x64",
+        "platform": "linux",
+        "portableRoot": "/apps",
+        "release": {
+          "assets": [
+            { "name": "Source code (tar.gz)" }
+          ],
+          "tag_name": "v1.2.3"
+        },
+        "repo": { "owner": "acme", "repo": "widget", "type": "installer" }
+      },
+      "name": "retype: a release with nothing usable at all stays an error, it is not retyped [linux/x64]",
+      "output": {
+        "repoAfter": { "owner": "acme", "repo": "widget", "type": "installer" },
+        "result": null
+      },
+      "sources": ["retype.test.js"]
+    },
+    {
+      "input": {
+        "arch": "arm64",
+        "platform": "linux",
+        "portableRoot": "/apps",
+        "release": {
+          "assets": [
+            { "name": "Source code (tar.gz)" }
+          ],
+          "tag_name": "v1.2.3"
+        },
+        "repo": { "owner": "acme", "repo": "widget", "type": "installer" }
+      },
+      "name": "retype: a release with nothing usable at all stays an error, it is not retyped [linux/arm64]",
+      "output": {
+        "repoAfter": { "owner": "acme", "repo": "widget", "type": "installer" },
+        "result": null
+      },
+      "sources": ["retype.test.js"]
+    },
+    {
+      "input": {
+        "arch": "x64",
+        "platform": "win32",
+        "portableRoot": "/apps",
+        "release": {
+          "assets": [
+            { "name": "widget_1.2.3_amd64.deb" }
+          ],
+          "tag_name": "v1.2.3"
+        },
+        "repo": { "owner": "acme", "repo": "widget", "type": "installer" }
+      },
+      "name": "retype: an entry whose repo does ship a package is left alone [win32/x64]",
+      "output": {
+        "repoAfter": { "owner": "acme", "repo": "widget", "type": "installer" },
+        "result": null
+      },
+      "sources": ["retype.test.js"]
+    },
+    {
+      "input": {
+        "arch": "arm64",
+        "platform": "win32",
+        "portableRoot": "/apps",
+        "release": {
+          "assets": [
+            { "name": "widget_1.2.3_amd64.deb" }
+          ],
+          "tag_name": "v1.2.3"
+        },
+        "repo": { "owner": "acme", "repo": "widget", "type": "installer" }
+      },
+      "name": "retype: an entry whose repo does ship a package is left alone [win32/arm64]",
+      "output": {
+        "repoAfter": { "owner": "acme", "repo": "widget", "type": "installer" },
+        "result": null
+      },
+      "sources": ["retype.test.js"]
+    },
+    {
+      "input": {
+        "arch": "x64",
+        "platform": "darwin",
+        "portableRoot": "/apps",
+        "release": {
+          "assets": [
+            { "name": "widget_1.2.3_amd64.deb" }
+          ],
+          "tag_name": "v1.2.3"
+        },
+        "repo": { "owner": "acme", "repo": "widget", "type": "installer" }
+      },
+      "name": "retype: an entry whose repo does ship a package is left alone [darwin/x64]",
+      "output": {
+        "repoAfter": { "owner": "acme", "repo": "widget", "type": "installer" },
+        "result": null
+      },
+      "sources": ["retype.test.js"]
+    },
+    {
+      "input": {
+        "arch": "arm64",
+        "platform": "darwin",
+        "portableRoot": "/apps",
+        "release": {
+          "assets": [
+            { "name": "widget_1.2.3_amd64.deb" }
+          ],
+          "tag_name": "v1.2.3"
+        },
+        "repo": { "owner": "acme", "repo": "widget", "type": "installer" }
+      },
+      "name": "retype: an entry whose repo does ship a package is left alone [darwin/arm64]",
+      "output": {
+        "repoAfter": { "owner": "acme", "repo": "widget", "type": "installer" },
+        "result": null
+      },
+      "sources": ["retype.test.js"]
+    },
+    {
+      "input": {
+        "arch": "x64",
+        "platform": "linux",
+        "portableRoot": "/apps",
+        "release": {
+          "assets": [
+            { "name": "widget_1.2.3_amd64.deb" }
+          ],
+          "tag_name": "v1.2.3"
+        },
+        "repo": { "owner": "acme", "repo": "widget", "type": "installer" }
+      },
+      "name": "retype: an entry whose repo does ship a package is left alone [linux/x64]",
+      "output": {
+        "repoAfter": { "owner": "acme", "repo": "widget", "type": "installer" },
+        "result": null
+      },
+      "sources": ["retype.test.js"]
+    },
+    {
+      "input": {
+        "arch": "arm64",
+        "platform": "linux",
+        "portableRoot": "/apps",
+        "release": {
+          "assets": [
+            { "name": "widget_1.2.3_amd64.deb" }
+          ],
+          "tag_name": "v1.2.3"
+        },
+        "repo": { "owner": "acme", "repo": "widget", "type": "installer" }
+      },
+      "name": "retype: an entry whose repo does ship a package is left alone [linux/arm64]",
+      "output": {
+        "repoAfter": { "owner": "acme", "repo": "widget", "type": "installer" },
+        "result": null
+      },
+      "sources": ["retype.test.js"]
+    },
+    {
+      "input": {
+        "arch": "x64",
+        "platform": "linux",
+        "portableRoot": "/apps",
+        "release": {
+          "assets": [
+            { "name": "widget-1.2.3-linux-x86_64.AppImage" }
+          ],
+          "tag_name": "v1.2.3"
+        },
+        "repo": { "owner": "acme", "repo": "widget", "type": "installer" }
+      },
+      "name": "retype: the disclosure names the consequence, not just the new type [linux/x64]",
+      "output": {
+        "repoAfter": {
+          "install": { "dir": "/apps/widget" },
+          "owner": "acme",
+          "repo": "widget",
+          "type": "portable"
+        },
+        "result": {
+          "dir": "/apps/widget",
+          "from": "installer",
+          "note": "switched to Portable — this app publishes no installer, so the portable copy installs alongside any existing one",
+          "to": "portable"
+        }
+      },
+      "sources": ["retype.test.js"]
+    },
+    {
+      "input": {
+        "arch": "arm64",
+        "platform": "linux",
+        "portableRoot": "/apps",
+        "release": {
+          "assets": [
+            { "name": "widget-1.2.3-linux-x86_64.AppImage" }
+          ],
+          "tag_name": "v1.2.3"
+        },
+        "repo": { "owner": "acme", "repo": "widget", "type": "installer" }
+      },
+      "name": "retype: the disclosure names the consequence, not just the new type [linux/arm64]",
+      "output": {
+        "repoAfter": {
+          "install": { "dir": "/apps/widget" },
+          "owner": "acme",
+          "repo": "widget",
+          "type": "portable"
+        },
+        "result": {
+          "dir": "/apps/widget",
+          "from": "installer",
+          "note": "switched to Portable — this app publishes no installer, so the portable copy installs alongside any existing one",
+          "to": "portable"
+        }
+      },
+      "sources": ["retype.test.js"]
+    },
+    {
+      "input": {
+        "arch": "x64",
+        "platform": "linux",
+        "portableRoot": "/home/example/Apps",
+        "release": {
+          "assets": [
+            { "name": "widget-1.2.3-linux-x86_64.AppImage" }
+          ],
+          "tag_name": "v1.2.3"
+        },
+        "repo": { "owner": "acme", "repo": "widget", "type": "installer" }
+      },
+      "name": "retype: an installer entry whose repo ships only portable builds becomes portable [linux/x64]",
+      "output": {
+        "repoAfter": {
+          "install": { "dir": "/home/example/Apps/widget" },
+          "owner": "acme",
+          "repo": "widget",
+          "type": "portable"
+        },
+        "result": {
+          "dir": "/home/example/Apps/widget",
+          "from": "installer",
+          "note": "switched to Portable — this app publishes no installer, so the portable copy installs alongside any existing one",
+          "to": "portable"
+        }
+      },
+      "sources": ["retype.test.js"]
+    },
+    {
+      "input": {
+        "arch": "arm64",
+        "platform": "linux",
+        "portableRoot": "/home/example/Apps",
+        "release": {
+          "assets": [
+            { "name": "widget-1.2.3-linux-x86_64.AppImage" }
+          ],
+          "tag_name": "v1.2.3"
+        },
+        "repo": { "owner": "acme", "repo": "widget", "type": "installer" }
+      },
+      "name": "retype: an installer entry whose repo ships only portable builds becomes portable [linux/arm64]",
+      "output": {
+        "repoAfter": {
+          "install": { "dir": "/home/example/Apps/widget" },
+          "owner": "acme",
+          "repo": "widget",
+          "type": "portable"
+        },
+        "result": {
+          "dir": "/home/example/Apps/widget",
+          "from": "installer",
+          "note": "switched to Portable — this app publishes no installer, so the portable copy installs alongside any existing one",
+          "to": "portable"
+        }
+      },
+      "sources": ["retype.test.js"]
+    },
+    {
+      "input": {
+        "arch": "x64",
+        "platform": "win32",
+        "portableRoot": "",
+        "release": {
+          "assets": [
+            { "name": "widget-x86_64.AppImage" }
+          ],
+          "tag_name": "v1.2.3"
+        },
+        "repo": { "owner": "acme", "repo": "widget", "type": "installer" }
+      },
+      "name": "retype: with no portable folder configured the existing clear error stands [win32/x64]",
+      "output": {
+        "repoAfter": { "owner": "acme", "repo": "widget", "type": "installer" },
+        "result": null
+      },
+      "sources": ["retype.test.js"]
+    },
+    {
+      "input": {
+        "arch": "arm64",
+        "platform": "win32",
+        "portableRoot": "",
+        "release": {
+          "assets": [
+            { "name": "widget-x86_64.AppImage" }
+          ],
+          "tag_name": "v1.2.3"
+        },
+        "repo": { "owner": "acme", "repo": "widget", "type": "installer" }
+      },
+      "name": "retype: with no portable folder configured the existing clear error stands [win32/arm64]",
+      "output": {
+        "repoAfter": { "owner": "acme", "repo": "widget", "type": "installer" },
+        "result": null
+      },
+      "sources": ["retype.test.js"]
+    },
+    {
+      "input": {
+        "arch": "x64",
+        "platform": "darwin",
+        "portableRoot": "",
+        "release": {
+          "assets": [
+            { "name": "widget-x86_64.AppImage" }
+          ],
+          "tag_name": "v1.2.3"
+        },
+        "repo": { "owner": "acme", "repo": "widget", "type": "installer" }
+      },
+      "name": "retype: with no portable folder configured the existing clear error stands [darwin/x64]",
+      "output": {
+        "repoAfter": { "owner": "acme", "repo": "widget", "type": "installer" },
+        "result": null
+      },
+      "sources": ["retype.test.js"]
+    },
+    {
+      "input": {
+        "arch": "arm64",
+        "platform": "darwin",
+        "portableRoot": "",
+        "release": {
+          "assets": [
+            { "name": "widget-x86_64.AppImage" }
+          ],
+          "tag_name": "v1.2.3"
+        },
+        "repo": { "owner": "acme", "repo": "widget", "type": "installer" }
+      },
+      "name": "retype: with no portable folder configured the existing clear error stands [darwin/arm64]",
+      "output": {
+        "repoAfter": { "owner": "acme", "repo": "widget", "type": "installer" },
+        "result": null
+      },
+      "sources": ["retype.test.js"]
+    },
+    {
+      "input": {
+        "arch": "x64",
+        "platform": "linux",
+        "portableRoot": "",
+        "release": {
+          "assets": [
+            { "name": "widget-x86_64.AppImage" }
+          ],
+          "tag_name": "v1.2.3"
+        },
+        "repo": { "owner": "acme", "repo": "widget", "type": "installer" }
+      },
+      "name": "retype: with no portable folder configured the existing clear error stands [linux/x64]",
+      "output": {
+        "repoAfter": { "owner": "acme", "repo": "widget", "type": "installer" },
+        "result": null
+      },
+      "sources": ["retype.test.js"]
+    },
+    {
+      "input": {
+        "arch": "arm64",
+        "platform": "linux",
+        "portableRoot": "",
+        "release": {
+          "assets": [
+            { "name": "widget-x86_64.AppImage" }
+          ],
+          "tag_name": "v1.2.3"
+        },
+        "repo": { "owner": "acme", "repo": "widget", "type": "installer" }
+      },
+      "name": "retype: with no portable folder configured the existing clear error stands [linux/arm64]",
+      "output": {
+        "repoAfter": { "owner": "acme", "repo": "widget", "type": "installer" },
+        "result": null
+      },
+      "sources": ["retype.test.js"]
+    },
+    {
+      "input": {
+        "arch": "x64",
+        "platform": "linux",
+        "portableRoot": "/apps",
+        "release": {
+          "assets": [
+            { "name": "OBS-Studio-32.2.2-macOS-Apple.dmg" },
+            { "name": "OBS-Studio-32.2.2-Sources.tar.gz" },
+            { "name": "OBS-Studio-32.2.2-Ubuntu-24.04-x86_64.deb" },
+            { "name": "OBS-Studio-32.2.2-Ubuntu-26.04-x86_64.deb" },
+            { "name": "OBS-Studio-32.2.2-Windows-x64.zip" }
+          ],
+          "tag_name": "v1.2.3"
+        },
+        "repo": {
+          "asset": "*.tar.gz",
+          "install": { "dir": "/apps/obs" },
+          "owner": "acme",
+          "repo": "widget",
+          "type": "portable"
+        }
+      },
+      "name": "retype: a hand-pinned asset pattern is respected in this direction too [linux/x64]",
+      "output": {
+        "repoAfter": {
+          "asset": "*.tar.gz",
+          "install": { "dir": "/apps/obs" },
+          "owner": "acme",
+          "repo": "widget",
+          "type": "portable"
+        },
+        "result": null
+      },
+      "sources": ["retype.test.js"]
+    },
+    {
+      "input": {
+        "arch": "arm64",
+        "platform": "linux",
+        "portableRoot": "/apps",
+        "release": {
+          "assets": [
+            { "name": "OBS-Studio-32.2.2-macOS-Apple.dmg" },
+            { "name": "OBS-Studio-32.2.2-Sources.tar.gz" },
+            { "name": "OBS-Studio-32.2.2-Ubuntu-24.04-x86_64.deb" },
+            { "name": "OBS-Studio-32.2.2-Ubuntu-26.04-x86_64.deb" },
+            { "name": "OBS-Studio-32.2.2-Windows-x64.zip" }
+          ],
+          "tag_name": "v1.2.3"
+        },
+        "repo": {
+          "asset": "*.tar.gz",
+          "install": { "dir": "/apps/obs" },
+          "owner": "acme",
+          "repo": "widget",
+          "type": "portable"
+        }
+      },
+      "name": "retype: a hand-pinned asset pattern is respected in this direction too [linux/arm64]",
+      "output": {
+        "repoAfter": {
+          "asset": "*.tar.gz",
+          "install": { "dir": "/apps/obs" },
+          "owner": "acme",
+          "repo": "widget",
+          "type": "portable"
+        },
+        "result": null
+      },
+      "sources": ["retype.test.js"]
+    },
+    {
+      "input": {
+        "arch": "x64",
+        "platform": "linux",
+        "portableRoot": "/apps",
+        "release": {
+          "assets": [
+            { "name": "App-1.0-Windows-x64.zip" },
+            { "name": "App-1.0-Windows-x64-Installer.exe" }
+          ],
+          "tag_name": "v1.2.3"
+        },
+        "repo": {
+          "install": { "dir": "/apps/app" },
+          "owner": "acme",
+          "repo": "widget",
+          "type": "portable"
+        }
+      },
+      "name": "retype: a release with no Linux build at all stays an error [linux/x64]",
+      "output": {
+        "repoAfter": {
+          "install": { "dir": "/apps/app" },
+          "owner": "acme",
+          "repo": "widget",
+          "type": "portable"
+        },
+        "result": null
+      },
+      "sources": ["retype.test.js"]
+    },
+    {
+      "input": {
+        "arch": "arm64",
+        "platform": "linux",
+        "portableRoot": "/apps",
+        "release": {
+          "assets": [
+            { "name": "App-1.0-Windows-x64.zip" },
+            { "name": "App-1.0-Windows-x64-Installer.exe" }
+          ],
+          "tag_name": "v1.2.3"
+        },
+        "repo": {
+          "install": { "dir": "/apps/app" },
+          "owner": "acme",
+          "repo": "widget",
+          "type": "portable"
+        }
+      },
+      "name": "retype: a release with no Linux build at all stays an error [linux/arm64]",
+      "output": {
+        "repoAfter": {
+          "install": { "dir": "/apps/app" },
+          "owner": "acme",
+          "repo": "widget",
+          "type": "portable"
+        },
+        "result": null
+      },
+      "sources": ["retype.test.js"]
+    },
+    {
+      "input": {
+        "arch": "x64",
+        "platform": "linux",
+        "portableRoot": "/apps",
+        "release": {
+          "assets": [
+            { "name": "OBS-Studio-32.2.2-macOS-Apple.dmg" },
+            { "name": "OBS-Studio-32.2.2-Sources.tar.gz" },
+            { "name": "OBS-Studio-32.2.2-Ubuntu-24.04-x86_64.deb" },
+            { "name": "OBS-Studio-32.2.2-Ubuntu-26.04-x86_64.deb" },
+            { "name": "OBS-Studio-32.2.2-Windows-x64.zip" }
+          ],
+          "tag_name": "v1.2.3"
+        },
+        "repo": {
+          "install": { "dir": "/apps/obs" },
+          "owner": "acme",
+          "repo": "widget",
+          "type": "portable"
+        }
+      },
+      "name": "retype: a portable entry whose repo ships only a package becomes an installer [linux/x64]",
+      "output": {
+        "repoAfter": {
+          "install": { "dir": "/apps/obs" },
+          "owner": "acme",
+          "repo": "widget",
+          "type": "installer"
+        },
+        "result": {
+          "dir": "/apps/obs",
+          "from": "portable",
+          "note": "switched to Installer — this app publishes no portable build for this platform, so updates install system-wide and will ask for authorization",
+          "to": "installer"
+        }
+      },
+      "sources": ["retype.test.js"]
+    },
+    {
+      "input": {
+        "arch": "arm64",
+        "platform": "linux",
+        "portableRoot": "/apps",
+        "release": {
+          "assets": [
+            { "name": "OBS-Studio-32.2.2-macOS-Apple.dmg" },
+            { "name": "OBS-Studio-32.2.2-Sources.tar.gz" },
+            { "name": "OBS-Studio-32.2.2-Ubuntu-24.04-x86_64.deb" },
+            { "name": "OBS-Studio-32.2.2-Ubuntu-26.04-x86_64.deb" },
+            { "name": "OBS-Studio-32.2.2-Windows-x64.zip" }
+          ],
+          "tag_name": "v1.2.3"
+        },
+        "repo": {
+          "install": { "dir": "/apps/obs" },
+          "owner": "acme",
+          "repo": "widget",
+          "type": "portable"
+        }
+      },
+      "name": "retype: a portable entry whose repo ships only a package becomes an installer [linux/arm64]",
+      "output": {
+        "repoAfter": {
+          "install": { "dir": "/apps/obs" },
+          "owner": "acme",
+          "repo": "widget",
+          "type": "installer"
+        },
+        "result": {
+          "dir": "/apps/obs",
+          "from": "portable",
+          "note": "switched to Installer — this app publishes no portable build for this platform, so updates install system-wide and will ask for authorization",
+          "to": "installer"
+        }
+      },
+      "sources": ["retype.test.js"]
+    },
+    {
+      "input": {
+        "arch": "x64",
+        "platform": "win32",
+        "portableRoot": "/apps",
+        "release": {
+          "assets": [
+            { "name": "widget-x86_64.AppImage" }
+          ],
+          "tag_name": "v1.2.3"
+        },
+        "repo": {
+          "install": { "dir": "/apps/widget" },
+          "owner": "acme",
+          "repo": "widget",
+          "type": "portable"
+        }
+      },
+      "name": "retype: a portable entry whose repo does ship a portable build is left alone [win32/x64]",
+      "output": {
+        "repoAfter": {
+          "install": { "dir": "/apps/widget" },
+          "owner": "acme",
+          "repo": "widget",
+          "type": "portable"
+        },
+        "result": null
+      },
+      "sources": ["retype.test.js"]
+    },
+    {
+      "input": {
+        "arch": "arm64",
+        "platform": "win32",
+        "portableRoot": "/apps",
+        "release": {
+          "assets": [
+            { "name": "widget-x86_64.AppImage" }
+          ],
+          "tag_name": "v1.2.3"
+        },
+        "repo": {
+          "install": { "dir": "/apps/widget" },
+          "owner": "acme",
+          "repo": "widget",
+          "type": "portable"
+        }
+      },
+      "name": "retype: a portable entry whose repo does ship a portable build is left alone [win32/arm64]",
+      "output": {
+        "repoAfter": {
+          "install": { "dir": "/apps/widget" },
+          "owner": "acme",
+          "repo": "widget",
+          "type": "portable"
+        },
+        "result": null
+      },
+      "sources": ["retype.test.js"]
+    },
+    {
+      "input": {
+        "arch": "x64",
+        "platform": "darwin",
+        "portableRoot": "/apps",
+        "release": {
+          "assets": [
+            { "name": "widget-x86_64.AppImage" }
+          ],
+          "tag_name": "v1.2.3"
+        },
+        "repo": {
+          "install": { "dir": "/apps/widget" },
+          "owner": "acme",
+          "repo": "widget",
+          "type": "portable"
+        }
+      },
+      "name": "retype: a portable entry whose repo does ship a portable build is left alone [darwin/x64]",
+      "output": {
+        "repoAfter": {
+          "install": { "dir": "/apps/widget" },
+          "owner": "acme",
+          "repo": "widget",
+          "type": "portable"
+        },
+        "result": null
+      },
+      "sources": ["retype.test.js"]
+    },
+    {
+      "input": {
+        "arch": "arm64",
+        "platform": "darwin",
+        "portableRoot": "/apps",
+        "release": {
+          "assets": [
+            { "name": "widget-x86_64.AppImage" }
+          ],
+          "tag_name": "v1.2.3"
+        },
+        "repo": {
+          "install": { "dir": "/apps/widget" },
+          "owner": "acme",
+          "repo": "widget",
+          "type": "portable"
+        }
+      },
+      "name": "retype: a portable entry whose repo does ship a portable build is left alone [darwin/arm64]",
+      "output": {
+        "repoAfter": {
+          "install": { "dir": "/apps/widget" },
+          "owner": "acme",
+          "repo": "widget",
+          "type": "portable"
+        },
+        "result": null
+      },
+      "sources": ["retype.test.js"]
+    },
+    {
+      "input": {
+        "arch": "x64",
+        "platform": "linux",
+        "portableRoot": "/apps",
+        "release": {
+          "assets": [
+            { "name": "widget-x86_64.AppImage" }
+          ],
+          "tag_name": "v1.2.3"
+        },
+        "repo": {
+          "install": { "dir": "/apps/widget" },
+          "owner": "acme",
+          "repo": "widget",
+          "type": "portable"
+        }
+      },
+      "name": "retype: a portable entry whose repo does ship a portable build is left alone [linux/x64]",
+      "output": {
+        "repoAfter": {
+          "install": { "dir": "/apps/widget" },
+          "owner": "acme",
+          "repo": "widget",
+          "type": "portable"
+        },
+        "result": null
+      },
+      "sources": ["retype.test.js"]
+    },
+    {
+      "input": {
+        "arch": "arm64",
+        "platform": "linux",
+        "portableRoot": "/apps",
+        "release": {
+          "assets": [
+            { "name": "widget-x86_64.AppImage" }
+          ],
+          "tag_name": "v1.2.3"
+        },
+        "repo": {
+          "install": { "dir": "/apps/widget" },
+          "owner": "acme",
+          "repo": "widget",
+          "type": "portable"
+        }
+      },
+      "name": "retype: a portable entry whose repo does ship a portable build is left alone [linux/arm64]",
+      "output": {
+        "repoAfter": {
+          "install": { "dir": "/apps/widget" },
+          "owner": "acme",
+          "repo": "widget",
+          "type": "portable"
+        },
+        "result": null
+      },
+      "sources": ["retype.test.js"]
+    },
+    {
+      "input": {
+        "arch": "x64",
+        "platform": "win32",
+        "portableRoot": "C:\\Apps",
+        "release": {
+          "assets": [
+            { "name": "OBS-Studio-32.2.2-macOS-Apple.dmg" },
+            { "name": "OBS-Studio-32.2.2-Sources.tar.gz" },
+            { "name": "OBS-Studio-32.2.2-Ubuntu-24.04-x86_64.deb" },
+            { "name": "OBS-Studio-32.2.2-Ubuntu-26.04-x86_64.deb" },
+            { "name": "OBS-Studio-32.2.2-Windows-x64.zip" }
+          ],
+          "tag_name": "v1.2.3"
+        },
+        "repo": {
+          "install": { "dir": "C:\\Apps\\obs" },
+          "owner": "acme",
+          "repo": "widget",
+          "type": "portable"
+        }
+      },
+      "name": "retype: on Windows the same entry needs no correction [win32/x64]",
+      "output": {
+        "repoAfter": {
+          "install": { "dir": "C:\\Apps\\obs" },
+          "owner": "acme",
+          "repo": "widget",
+          "type": "portable"
+        },
+        "result": null
+      },
+      "sources": ["retype.test.js"]
+    },
+    {
+      "input": {
+        "arch": "arm64",
+        "platform": "win32",
+        "portableRoot": "C:\\Apps",
+        "release": {
+          "assets": [
+            { "name": "OBS-Studio-32.2.2-macOS-Apple.dmg" },
+            { "name": "OBS-Studio-32.2.2-Sources.tar.gz" },
+            { "name": "OBS-Studio-32.2.2-Ubuntu-24.04-x86_64.deb" },
+            { "name": "OBS-Studio-32.2.2-Ubuntu-26.04-x86_64.deb" },
+            { "name": "OBS-Studio-32.2.2-Windows-x64.zip" }
+          ],
+          "tag_name": "v1.2.3"
+        },
+        "repo": {
+          "install": { "dir": "C:\\Apps\\obs" },
+          "owner": "acme",
+          "repo": "widget",
+          "type": "portable"
+        }
+      },
+      "name": "retype: on Windows the same entry needs no correction [win32/arm64]",
+      "output": {
+        "repoAfter": {
+          "install": { "dir": "C:\\Apps\\obs" },
+          "owner": "acme",
+          "repo": "widget",
+          "type": "portable"
+        },
+        "result": null
+      },
+      "sources": ["retype.test.js"]
+    },
+    {
+      "input": {
+        "arch": "x64",
+        "platform": "win32",
+        "portableRoot": "C:\\Apps",
+        "release": {
+          "assets": [
+            { "name": "tool-win-x64.zip" },
+            { "name": "tool-mac-arm64.zip" },
+            { "name": "tool-linux-x64.tar.gz" }
+          ]
+        },
+        "repo": { "owner": "o", "repo": "tool", "type": "installer" }
+      },
+      "name": "installer entry, release has only portable zips [win32/x64]",
+      "output": {
+        "repoAfter": {
+          "install": { "dir": "C:\\Apps\\tool" },
+          "owner": "o",
+          "repo": "tool",
+          "type": "portable"
+        },
+        "result": {
+          "dir": "C:\\Apps\\tool",
+          "from": "installer",
+          "note": "switched to Portable — this app publishes no installer, so the portable copy installs alongside any existing one",
+          "to": "portable"
+        }
+      },
+      "sources": []
+    },
+    {
+      "input": {
+        "arch": "x64",
+        "platform": "win32",
+        "portableRoot": null,
+        "release": {
+          "assets": [
+            { "name": "tool-win-x64.zip" },
+            { "name": "tool-mac-arm64.zip" },
+            { "name": "tool-linux-x64.tar.gz" }
+          ]
+        },
+        "repo": { "owner": "o", "repo": "tool", "type": "installer" }
+      },
+      "name": "installer entry, release has only portable zips (no portableRoot) [win32/x64]",
+      "output": {
+        "repoAfter": { "owner": "o", "repo": "tool", "type": "installer" },
+        "result": null
+      },
+      "sources": []
+    },
+    {
+      "input": {
+        "arch": "arm64",
+        "platform": "win32",
+        "portableRoot": "C:\\Apps",
+        "release": {
+          "assets": [
+            { "name": "tool-win-x64.zip" },
+            { "name": "tool-mac-arm64.zip" },
+            { "name": "tool-linux-x64.tar.gz" }
+          ]
+        },
+        "repo": { "owner": "o", "repo": "tool", "type": "installer" }
+      },
+      "name": "installer entry, release has only portable zips [win32/arm64]",
+      "output": {
+        "repoAfter": {
+          "install": { "dir": "C:\\Apps\\tool" },
+          "owner": "o",
+          "repo": "tool",
+          "type": "portable"
+        },
+        "result": {
+          "dir": "C:\\Apps\\tool",
+          "from": "installer",
+          "note": "switched to Portable — this app publishes no installer, so the portable copy installs alongside any existing one",
+          "to": "portable"
+        }
+      },
+      "sources": []
+    },
+    {
+      "input": {
+        "arch": "arm64",
+        "platform": "win32",
+        "portableRoot": null,
+        "release": {
+          "assets": [
+            { "name": "tool-win-x64.zip" },
+            { "name": "tool-mac-arm64.zip" },
+            { "name": "tool-linux-x64.tar.gz" }
+          ]
+        },
+        "repo": { "owner": "o", "repo": "tool", "type": "installer" }
+      },
+      "name": "installer entry, release has only portable zips (no portableRoot) [win32/arm64]",
+      "output": {
+        "repoAfter": { "owner": "o", "repo": "tool", "type": "installer" },
+        "result": null
+      },
+      "sources": []
+    },
+    {
+      "input": {
+        "arch": "ia32",
+        "platform": "win32",
+        "portableRoot": "C:\\Apps",
+        "release": {
+          "assets": [
+            { "name": "tool-win-x64.zip" },
+            { "name": "tool-mac-arm64.zip" },
+            { "name": "tool-linux-x64.tar.gz" }
+          ]
+        },
+        "repo": { "owner": "o", "repo": "tool", "type": "installer" }
+      },
+      "name": "installer entry, release has only portable zips [win32/ia32]",
+      "output": {
+        "repoAfter": {
+          "install": { "dir": "C:\\Apps\\tool" },
+          "owner": "o",
+          "repo": "tool",
+          "type": "portable"
+        },
+        "result": {
+          "dir": "C:\\Apps\\tool",
+          "from": "installer",
+          "note": "switched to Portable — this app publishes no installer, so the portable copy installs alongside any existing one",
+          "to": "portable"
+        }
+      },
+      "sources": []
+    },
+    {
+      "input": {
+        "arch": "ia32",
+        "platform": "win32",
+        "portableRoot": null,
+        "release": {
+          "assets": [
+            { "name": "tool-win-x64.zip" },
+            { "name": "tool-mac-arm64.zip" },
+            { "name": "tool-linux-x64.tar.gz" }
+          ]
+        },
+        "repo": { "owner": "o", "repo": "tool", "type": "installer" }
+      },
+      "name": "installer entry, release has only portable zips (no portableRoot) [win32/ia32]",
+      "output": {
+        "repoAfter": { "owner": "o", "repo": "tool", "type": "installer" },
+        "result": null
+      },
+      "sources": []
+    },
+    {
+      "input": {
+        "arch": "x64",
+        "platform": "darwin",
+        "portableRoot": "/Users/example/Applications",
+        "release": {
+          "assets": [
+            { "name": "tool-win-x64.zip" },
+            { "name": "tool-mac-arm64.zip" },
+            { "name": "tool-linux-x64.tar.gz" }
+          ]
+        },
+        "repo": { "owner": "o", "repo": "tool", "type": "installer" }
+      },
+      "name": "installer entry, release has only portable zips [darwin/x64]",
+      "output": {
+        "repoAfter": {
+          "install": { "dir": "/Users/example/Applications/tool" },
+          "owner": "o",
+          "repo": "tool",
+          "type": "portable"
+        },
+        "result": {
+          "dir": "/Users/example/Applications/tool",
+          "from": "installer",
+          "note": "switched to Portable — this app publishes no installer, so the portable copy installs alongside any existing one",
+          "to": "portable"
+        }
+      },
+      "sources": []
+    },
+    {
+      "input": {
+        "arch": "x64",
+        "platform": "darwin",
+        "portableRoot": null,
+        "release": {
+          "assets": [
+            { "name": "tool-win-x64.zip" },
+            { "name": "tool-mac-arm64.zip" },
+            { "name": "tool-linux-x64.tar.gz" }
+          ]
+        },
+        "repo": { "owner": "o", "repo": "tool", "type": "installer" }
+      },
+      "name": "installer entry, release has only portable zips (no portableRoot) [darwin/x64]",
+      "output": {
+        "repoAfter": { "owner": "o", "repo": "tool", "type": "installer" },
+        "result": null
+      },
+      "sources": []
+    },
+    {
+      "input": {
+        "arch": "arm64",
+        "platform": "darwin",
+        "portableRoot": "/Users/example/Applications",
+        "release": {
+          "assets": [
+            { "name": "tool-win-x64.zip" },
+            { "name": "tool-mac-arm64.zip" },
+            { "name": "tool-linux-x64.tar.gz" }
+          ]
+        },
+        "repo": { "owner": "o", "repo": "tool", "type": "installer" }
+      },
+      "name": "installer entry, release has only portable zips [darwin/arm64]",
+      "output": {
+        "repoAfter": {
+          "install": { "dir": "/Users/example/Applications/tool" },
+          "owner": "o",
+          "repo": "tool",
+          "type": "portable"
+        },
+        "result": {
+          "dir": "/Users/example/Applications/tool",
+          "from": "installer",
+          "note": "switched to Portable — this app publishes no installer, so the portable copy installs alongside any existing one",
+          "to": "portable"
+        }
+      },
+      "sources": []
+    },
+    {
+      "input": {
+        "arch": "arm64",
+        "platform": "darwin",
+        "portableRoot": null,
+        "release": {
+          "assets": [
+            { "name": "tool-win-x64.zip" },
+            { "name": "tool-mac-arm64.zip" },
+            { "name": "tool-linux-x64.tar.gz" }
+          ]
+        },
+        "repo": { "owner": "o", "repo": "tool", "type": "installer" }
+      },
+      "name": "installer entry, release has only portable zips (no portableRoot) [darwin/arm64]",
+      "output": {
+        "repoAfter": { "owner": "o", "repo": "tool", "type": "installer" },
+        "result": null
+      },
+      "sources": []
+    },
+    {
+      "input": {
+        "arch": "x64",
+        "platform": "linux",
+        "portableRoot": "/home/example/Apps",
+        "release": {
+          "assets": [
+            { "name": "tool-win-x64.zip" },
+            { "name": "tool-mac-arm64.zip" },
+            { "name": "tool-linux-x64.tar.gz" }
+          ]
+        },
+        "repo": { "owner": "o", "repo": "tool", "type": "installer" }
+      },
+      "name": "installer entry, release has only portable zips [linux/x64]",
+      "output": {
+        "repoAfter": {
+          "install": { "dir": "/home/example/Apps/tool" },
+          "owner": "o",
+          "repo": "tool",
+          "type": "portable"
+        },
+        "result": {
+          "dir": "/home/example/Apps/tool",
+          "from": "installer",
+          "note": "switched to Portable — this app publishes no installer, so the portable copy installs alongside any existing one",
+          "to": "portable"
+        }
+      },
+      "sources": []
+    },
+    {
+      "input": {
+        "arch": "x64",
+        "platform": "linux",
+        "portableRoot": null,
+        "release": {
+          "assets": [
+            { "name": "tool-win-x64.zip" },
+            { "name": "tool-mac-arm64.zip" },
+            { "name": "tool-linux-x64.tar.gz" }
+          ]
+        },
+        "repo": { "owner": "o", "repo": "tool", "type": "installer" }
+      },
+      "name": "installer entry, release has only portable zips (no portableRoot) [linux/x64]",
+      "output": {
+        "repoAfter": { "owner": "o", "repo": "tool", "type": "installer" },
+        "result": null
+      },
+      "sources": []
+    },
+    {
+      "input": {
+        "arch": "arm64",
+        "platform": "linux",
+        "portableRoot": "/home/example/Apps",
+        "release": {
+          "assets": [
+            { "name": "tool-win-x64.zip" },
+            { "name": "tool-mac-arm64.zip" },
+            { "name": "tool-linux-x64.tar.gz" }
+          ]
+        },
+        "repo": { "owner": "o", "repo": "tool", "type": "installer" }
+      },
+      "name": "installer entry, release has only portable zips [linux/arm64]",
+      "output": {
+        "repoAfter": {
+          "install": { "dir": "/home/example/Apps/tool" },
+          "owner": "o",
+          "repo": "tool",
+          "type": "portable"
+        },
+        "result": {
+          "dir": "/home/example/Apps/tool",
+          "from": "installer",
+          "note": "switched to Portable — this app publishes no installer, so the portable copy installs alongside any existing one",
+          "to": "portable"
+        }
+      },
+      "sources": []
+    },
+    {
+      "input": {
+        "arch": "arm64",
+        "platform": "linux",
+        "portableRoot": null,
+        "release": {
+          "assets": [
+            { "name": "tool-win-x64.zip" },
+            { "name": "tool-mac-arm64.zip" },
+            { "name": "tool-linux-x64.tar.gz" }
+          ]
+        },
+        "repo": { "owner": "o", "repo": "tool", "type": "installer" }
+      },
+      "name": "installer entry, release has only portable zips (no portableRoot) [linux/arm64]",
+      "output": {
+        "repoAfter": { "owner": "o", "repo": "tool", "type": "installer" },
+        "result": null
+      },
+      "sources": []
+    },
+    {
+      "input": {
+        "arch": "ia32",
+        "platform": "linux",
+        "portableRoot": "/home/example/Apps",
+        "release": {
+          "assets": [
+            { "name": "tool-win-x64.zip" },
+            { "name": "tool-mac-arm64.zip" },
+            { "name": "tool-linux-x64.tar.gz" }
+          ]
+        },
+        "repo": { "owner": "o", "repo": "tool", "type": "installer" }
+      },
+      "name": "installer entry, release has only portable zips [linux/ia32]",
+      "output": {
+        "repoAfter": {
+          "install": { "dir": "/home/example/Apps/tool" },
+          "owner": "o",
+          "repo": "tool",
+          "type": "portable"
+        },
+        "result": {
+          "dir": "/home/example/Apps/tool",
+          "from": "installer",
+          "note": "switched to Portable — this app publishes no installer, so the portable copy installs alongside any existing one",
+          "to": "portable"
+        }
+      },
+      "sources": []
+    },
+    {
+      "input": {
+        "arch": "ia32",
+        "platform": "linux",
+        "portableRoot": null,
+        "release": {
+          "assets": [
+            { "name": "tool-win-x64.zip" },
+            { "name": "tool-mac-arm64.zip" },
+            { "name": "tool-linux-x64.tar.gz" }
+          ]
+        },
+        "repo": { "owner": "o", "repo": "tool", "type": "installer" }
+      },
+      "name": "installer entry, release has only portable zips (no portableRoot) [linux/ia32]",
+      "output": {
+        "repoAfter": { "owner": "o", "repo": "tool", "type": "installer" },
+        "result": null
+      },
+      "sources": []
+    },
+    {
+      "input": {
+        "arch": "x64",
+        "platform": "win32",
+        "portableRoot": "C:\\Apps",
+        "release": {
+          "assets": [
+            { "name": "tool-setup-x64.exe" },
+            { "name": "tool-x64.msi" },
+            { "name": "tool-1.0.pkg" },
+            { "name": "tool_1.0_amd64.deb" }
+          ]
+        },
+        "repo": { "owner": "o", "repo": "tool", "type": "portable" }
+      },
+      "name": "portable entry, release has only installers [win32/x64]",
+      "output": {
+        "repoAfter": { "owner": "o", "repo": "tool", "type": "portable" },
+        "result": null
+      },
+      "sources": []
+    },
+    {
+      "input": {
+        "arch": "x64",
+        "platform": "win32",
+        "portableRoot": null,
+        "release": {
+          "assets": [
+            { "name": "tool-setup-x64.exe" },
+            { "name": "tool-x64.msi" },
+            { "name": "tool-1.0.pkg" },
+            { "name": "tool_1.0_amd64.deb" }
+          ]
+        },
+        "repo": { "owner": "o", "repo": "tool", "type": "portable" }
+      },
+      "name": "portable entry, release has only installers (no portableRoot) [win32/x64]",
+      "output": {
+        "repoAfter": { "owner": "o", "repo": "tool", "type": "portable" },
+        "result": null
+      },
+      "sources": []
+    },
+    {
+      "input": {
+        "arch": "arm64",
+        "platform": "win32",
+        "portableRoot": "C:\\Apps",
+        "release": {
+          "assets": [
+            { "name": "tool-setup-x64.exe" },
+            { "name": "tool-x64.msi" },
+            { "name": "tool-1.0.pkg" },
+            { "name": "tool_1.0_amd64.deb" }
+          ]
+        },
+        "repo": { "owner": "o", "repo": "tool", "type": "portable" }
+      },
+      "name": "portable entry, release has only installers [win32/arm64]",
+      "output": {
+        "repoAfter": { "owner": "o", "repo": "tool", "type": "portable" },
+        "result": null
+      },
+      "sources": []
+    },
+    {
+      "input": {
+        "arch": "arm64",
+        "platform": "win32",
+        "portableRoot": null,
+        "release": {
+          "assets": [
+            { "name": "tool-setup-x64.exe" },
+            { "name": "tool-x64.msi" },
+            { "name": "tool-1.0.pkg" },
+            { "name": "tool_1.0_amd64.deb" }
+          ]
+        },
+        "repo": { "owner": "o", "repo": "tool", "type": "portable" }
+      },
+      "name": "portable entry, release has only installers (no portableRoot) [win32/arm64]",
+      "output": {
+        "repoAfter": { "owner": "o", "repo": "tool", "type": "portable" },
+        "result": null
+      },
+      "sources": []
+    },
+    {
+      "input": {
+        "arch": "ia32",
+        "platform": "win32",
+        "portableRoot": "C:\\Apps",
+        "release": {
+          "assets": [
+            { "name": "tool-setup-x64.exe" },
+            { "name": "tool-x64.msi" },
+            { "name": "tool-1.0.pkg" },
+            { "name": "tool_1.0_amd64.deb" }
+          ]
+        },
+        "repo": { "owner": "o", "repo": "tool", "type": "portable" }
+      },
+      "name": "portable entry, release has only installers [win32/ia32]",
+      "output": {
+        "repoAfter": { "owner": "o", "repo": "tool", "type": "portable" },
+        "result": null
+      },
+      "sources": []
+    },
+    {
+      "input": {
+        "arch": "ia32",
+        "platform": "win32",
+        "portableRoot": null,
+        "release": {
+          "assets": [
+            { "name": "tool-setup-x64.exe" },
+            { "name": "tool-x64.msi" },
+            { "name": "tool-1.0.pkg" },
+            { "name": "tool_1.0_amd64.deb" }
+          ]
+        },
+        "repo": { "owner": "o", "repo": "tool", "type": "portable" }
+      },
+      "name": "portable entry, release has only installers (no portableRoot) [win32/ia32]",
+      "output": {
+        "repoAfter": { "owner": "o", "repo": "tool", "type": "portable" },
+        "result": null
+      },
+      "sources": []
+    },
+    {
+      "input": {
+        "arch": "x64",
+        "platform": "darwin",
+        "portableRoot": "/Users/example/Applications",
+        "release": {
+          "assets": [
+            { "name": "tool-setup-x64.exe" },
+            { "name": "tool-x64.msi" },
+            { "name": "tool-1.0.pkg" },
+            { "name": "tool_1.0_amd64.deb" }
+          ]
+        },
+        "repo": { "owner": "o", "repo": "tool", "type": "portable" }
+      },
+      "name": "portable entry, release has only installers [darwin/x64]",
+      "output": {
+        "repoAfter": { "owner": "o", "repo": "tool", "type": "installer" },
+        "result": {
+          "dir": null,
+          "from": "portable",
+          "note": "switched to Installer — this app publishes no portable build for this platform, so updates install system-wide and will ask for authorization",
+          "to": "installer"
+        }
+      },
+      "sources": []
+    },
+    {
+      "input": {
+        "arch": "x64",
+        "platform": "darwin",
+        "portableRoot": null,
+        "release": {
+          "assets": [
+            { "name": "tool-setup-x64.exe" },
+            { "name": "tool-x64.msi" },
+            { "name": "tool-1.0.pkg" },
+            { "name": "tool_1.0_amd64.deb" }
+          ]
+        },
+        "repo": { "owner": "o", "repo": "tool", "type": "portable" }
+      },
+      "name": "portable entry, release has only installers (no portableRoot) [darwin/x64]",
+      "output": {
+        "repoAfter": { "owner": "o", "repo": "tool", "type": "installer" },
+        "result": {
+          "dir": null,
+          "from": "portable",
+          "note": "switched to Installer — this app publishes no portable build for this platform, so updates install system-wide and will ask for authorization",
+          "to": "installer"
+        }
+      },
+      "sources": []
+    },
+    {
+      "input": {
+        "arch": "arm64",
+        "platform": "darwin",
+        "portableRoot": "/Users/example/Applications",
+        "release": {
+          "assets": [
+            { "name": "tool-setup-x64.exe" },
+            { "name": "tool-x64.msi" },
+            { "name": "tool-1.0.pkg" },
+            { "name": "tool_1.0_amd64.deb" }
+          ]
+        },
+        "repo": { "owner": "o", "repo": "tool", "type": "portable" }
+      },
+      "name": "portable entry, release has only installers [darwin/arm64]",
+      "output": {
+        "repoAfter": { "owner": "o", "repo": "tool", "type": "installer" },
+        "result": {
+          "dir": null,
+          "from": "portable",
+          "note": "switched to Installer — this app publishes no portable build for this platform, so updates install system-wide and will ask for authorization",
+          "to": "installer"
+        }
+      },
+      "sources": []
+    },
+    {
+      "input": {
+        "arch": "arm64",
+        "platform": "darwin",
+        "portableRoot": null,
+        "release": {
+          "assets": [
+            { "name": "tool-setup-x64.exe" },
+            { "name": "tool-x64.msi" },
+            { "name": "tool-1.0.pkg" },
+            { "name": "tool_1.0_amd64.deb" }
+          ]
+        },
+        "repo": { "owner": "o", "repo": "tool", "type": "portable" }
+      },
+      "name": "portable entry, release has only installers (no portableRoot) [darwin/arm64]",
+      "output": {
+        "repoAfter": { "owner": "o", "repo": "tool", "type": "installer" },
+        "result": {
+          "dir": null,
+          "from": "portable",
+          "note": "switched to Installer — this app publishes no portable build for this platform, so updates install system-wide and will ask for authorization",
+          "to": "installer"
+        }
+      },
+      "sources": []
+    },
+    {
+      "input": {
+        "arch": "x64",
+        "platform": "linux",
+        "portableRoot": "/home/example/Apps",
+        "release": {
+          "assets": [
+            { "name": "tool-setup-x64.exe" },
+            { "name": "tool-x64.msi" },
+            { "name": "tool-1.0.pkg" },
+            { "name": "tool_1.0_amd64.deb" }
+          ]
+        },
+        "repo": { "owner": "o", "repo": "tool", "type": "portable" }
+      },
+      "name": "portable entry, release has only installers [linux/x64]",
+      "output": {
+        "repoAfter": { "owner": "o", "repo": "tool", "type": "installer" },
+        "result": {
+          "dir": null,
+          "from": "portable",
+          "note": "switched to Installer — this app publishes no portable build for this platform, so updates install system-wide and will ask for authorization",
+          "to": "installer"
+        }
+      },
+      "sources": []
+    },
+    {
+      "input": {
+        "arch": "x64",
+        "platform": "linux",
+        "portableRoot": null,
+        "release": {
+          "assets": [
+            { "name": "tool-setup-x64.exe" },
+            { "name": "tool-x64.msi" },
+            { "name": "tool-1.0.pkg" },
+            { "name": "tool_1.0_amd64.deb" }
+          ]
+        },
+        "repo": { "owner": "o", "repo": "tool", "type": "portable" }
+      },
+      "name": "portable entry, release has only installers (no portableRoot) [linux/x64]",
+      "output": {
+        "repoAfter": { "owner": "o", "repo": "tool", "type": "installer" },
+        "result": {
+          "dir": null,
+          "from": "portable",
+          "note": "switched to Installer — this app publishes no portable build for this platform, so updates install system-wide and will ask for authorization",
+          "to": "installer"
+        }
+      },
+      "sources": []
+    },
+    {
+      "input": {
+        "arch": "arm64",
+        "platform": "linux",
+        "portableRoot": "/home/example/Apps",
+        "release": {
+          "assets": [
+            { "name": "tool-setup-x64.exe" },
+            { "name": "tool-x64.msi" },
+            { "name": "tool-1.0.pkg" },
+            { "name": "tool_1.0_amd64.deb" }
+          ]
+        },
+        "repo": { "owner": "o", "repo": "tool", "type": "portable" }
+      },
+      "name": "portable entry, release has only installers [linux/arm64]",
+      "output": {
+        "repoAfter": { "owner": "o", "repo": "tool", "type": "installer" },
+        "result": {
+          "dir": null,
+          "from": "portable",
+          "note": "switched to Installer — this app publishes no portable build for this platform, so updates install system-wide and will ask for authorization",
+          "to": "installer"
+        }
+      },
+      "sources": []
+    },
+    {
+      "input": {
+        "arch": "arm64",
+        "platform": "linux",
+        "portableRoot": null,
+        "release": {
+          "assets": [
+            { "name": "tool-setup-x64.exe" },
+            { "name": "tool-x64.msi" },
+            { "name": "tool-1.0.pkg" },
+            { "name": "tool_1.0_amd64.deb" }
+          ]
+        },
+        "repo": { "owner": "o", "repo": "tool", "type": "portable" }
+      },
+      "name": "portable entry, release has only installers (no portableRoot) [linux/arm64]",
+      "output": {
+        "repoAfter": { "owner": "o", "repo": "tool", "type": "installer" },
+        "result": {
+          "dir": null,
+          "from": "portable",
+          "note": "switched to Installer — this app publishes no portable build for this platform, so updates install system-wide and will ask for authorization",
+          "to": "installer"
+        }
+      },
+      "sources": []
+    },
+    {
+      "input": {
+        "arch": "ia32",
+        "platform": "linux",
+        "portableRoot": "/home/example/Apps",
+        "release": {
+          "assets": [
+            { "name": "tool-setup-x64.exe" },
+            { "name": "tool-x64.msi" },
+            { "name": "tool-1.0.pkg" },
+            { "name": "tool_1.0_amd64.deb" }
+          ]
+        },
+        "repo": { "owner": "o", "repo": "tool", "type": "portable" }
+      },
+      "name": "portable entry, release has only installers [linux/ia32]",
+      "output": {
+        "repoAfter": { "owner": "o", "repo": "tool", "type": "installer" },
+        "result": {
+          "dir": null,
+          "from": "portable",
+          "note": "switched to Installer — this app publishes no portable build for this platform, so updates install system-wide and will ask for authorization",
+          "to": "installer"
+        }
+      },
+      "sources": []
+    },
+    {
+      "input": {
+        "arch": "ia32",
+        "platform": "linux",
+        "portableRoot": null,
+        "release": {
+          "assets": [
+            { "name": "tool-setup-x64.exe" },
+            { "name": "tool-x64.msi" },
+            { "name": "tool-1.0.pkg" },
+            { "name": "tool_1.0_amd64.deb" }
+          ]
+        },
+        "repo": { "owner": "o", "repo": "tool", "type": "portable" }
+      },
+      "name": "portable entry, release has only installers (no portableRoot) [linux/ia32]",
+      "output": {
+        "repoAfter": { "owner": "o", "repo": "tool", "type": "installer" },
+        "result": {
+          "dir": null,
+          "from": "portable",
+          "note": "switched to Installer — this app publishes no portable build for this platform, so updates install system-wide and will ask for authorization",
+          "to": "installer"
+        }
+      },
+      "sources": []
+    },
+    {
+      "input": {
+        "arch": "x64",
+        "platform": "win32",
+        "portableRoot": "C:\\Apps",
+        "release": {
+          "assets": [
+            { "name": "tool-setup.exe" }
+          ]
+        },
+        "repo": {
+          "install": { "dir": "D:\\Mine" },
+          "owner": "o",
+          "repo": "tool",
+          "type": "portable"
+        }
+      },
+      "name": "portable entry with an explicit install.dir keeps it [win32/x64]",
+      "output": {
+        "repoAfter": {
+          "install": { "dir": "D:\\Mine" },
+          "owner": "o",
+          "repo": "tool",
+          "type": "portable"
+        },
+        "result": null
+      },
+      "sources": []
+    },
+    {
+      "input": {
+        "arch": "arm64",
+        "platform": "win32",
+        "portableRoot": "C:\\Apps",
+        "release": {
+          "assets": [
+            { "name": "tool-setup.exe" }
+          ]
+        },
+        "repo": {
+          "install": { "dir": "D:\\Mine" },
+          "owner": "o",
+          "repo": "tool",
+          "type": "portable"
+        }
+      },
+      "name": "portable entry with an explicit install.dir keeps it [win32/arm64]",
+      "output": {
+        "repoAfter": {
+          "install": { "dir": "D:\\Mine" },
+          "owner": "o",
+          "repo": "tool",
+          "type": "portable"
+        },
+        "result": null
+      },
+      "sources": []
+    },
+    {
+      "input": {
+        "arch": "ia32",
+        "platform": "win32",
+        "portableRoot": "C:\\Apps",
+        "release": {
+          "assets": [
+            { "name": "tool-setup.exe" }
+          ]
+        },
+        "repo": {
+          "install": { "dir": "D:\\Mine" },
+          "owner": "o",
+          "repo": "tool",
+          "type": "portable"
+        }
+      },
+      "name": "portable entry with an explicit install.dir keeps it [win32/ia32]",
+      "output": {
+        "repoAfter": {
+          "install": { "dir": "D:\\Mine" },
+          "owner": "o",
+          "repo": "tool",
+          "type": "portable"
+        },
+        "result": null
+      },
+      "sources": []
+    },
+    {
+      "input": {
+        "arch": "x64",
+        "platform": "darwin",
+        "portableRoot": "/Users/example/Applications",
+        "release": {
+          "assets": [
+            { "name": "tool-setup.exe" }
+          ]
+        },
+        "repo": {
+          "install": { "dir": "D:\\Mine" },
+          "owner": "o",
+          "repo": "tool",
+          "type": "portable"
+        }
+      },
+      "name": "portable entry with an explicit install.dir keeps it [darwin/x64]",
+      "output": {
+        "repoAfter": {
+          "install": { "dir": "D:\\Mine" },
+          "owner": "o",
+          "repo": "tool",
+          "type": "portable"
+        },
+        "result": null
+      },
+      "sources": []
+    },
+    {
+      "input": {
+        "arch": "arm64",
+        "platform": "darwin",
+        "portableRoot": "/Users/example/Applications",
+        "release": {
+          "assets": [
+            { "name": "tool-setup.exe" }
+          ]
+        },
+        "repo": {
+          "install": { "dir": "D:\\Mine" },
+          "owner": "o",
+          "repo": "tool",
+          "type": "portable"
+        }
+      },
+      "name": "portable entry with an explicit install.dir keeps it [darwin/arm64]",
+      "output": {
+        "repoAfter": {
+          "install": { "dir": "D:\\Mine" },
+          "owner": "o",
+          "repo": "tool",
+          "type": "portable"
+        },
+        "result": null
+      },
+      "sources": []
+    },
+    {
+      "input": {
+        "arch": "x64",
+        "platform": "linux",
+        "portableRoot": "/home/example/Apps",
+        "release": {
+          "assets": [
+            { "name": "tool-setup.exe" }
+          ]
+        },
+        "repo": {
+          "install": { "dir": "D:\\Mine" },
+          "owner": "o",
+          "repo": "tool",
+          "type": "portable"
+        }
+      },
+      "name": "portable entry with an explicit install.dir keeps it [linux/x64]",
+      "output": {
+        "repoAfter": {
+          "install": { "dir": "D:\\Mine" },
+          "owner": "o",
+          "repo": "tool",
+          "type": "portable"
+        },
+        "result": null
+      },
+      "sources": []
+    },
+    {
+      "input": {
+        "arch": "arm64",
+        "platform": "linux",
+        "portableRoot": "/home/example/Apps",
+        "release": {
+          "assets": [
+            { "name": "tool-setup.exe" }
+          ]
+        },
+        "repo": {
+          "install": { "dir": "D:\\Mine" },
+          "owner": "o",
+          "repo": "tool",
+          "type": "portable"
+        }
+      },
+      "name": "portable entry with an explicit install.dir keeps it [linux/arm64]",
+      "output": {
+        "repoAfter": {
+          "install": { "dir": "D:\\Mine" },
+          "owner": "o",
+          "repo": "tool",
+          "type": "portable"
+        },
+        "result": null
+      },
+      "sources": []
+    },
+    {
+      "input": {
+        "arch": "ia32",
+        "platform": "linux",
+        "portableRoot": "/home/example/Apps",
+        "release": {
+          "assets": [
+            { "name": "tool-setup.exe" }
+          ]
+        },
+        "repo": {
+          "install": { "dir": "D:\\Mine" },
+          "owner": "o",
+          "repo": "tool",
+          "type": "portable"
+        }
+      },
+      "name": "portable entry with an explicit install.dir keeps it [linux/ia32]",
+      "output": {
+        "repoAfter": {
+          "install": { "dir": "D:\\Mine" },
+          "owner": "o",
+          "repo": "tool",
+          "type": "portable"
+        },
+        "result": null
+      },
+      "sources": []
+    },
+    {
+      "input": {
+        "arch": "x64",
+        "platform": "win32",
+        "portableRoot": "C:\\Apps",
+        "release": {
+          "assets": [
+            { "name": "tool-win-x64.zip" },
+            { "name": "tool-linux-x64.tar.gz" },
+            { "name": "tool-mac-arm64.zip" }
+          ]
+        },
+        "repo": {
+          "install": { "dir": "/mine" },
+          "owner": "o",
+          "repo": "tool",
+          "type": "installer"
+        }
+      },
+      "name": "installer entry with an install.dir that becomes portable keeps that dir [win32/x64]",
+      "output": {
+        "repoAfter": {
+          "install": { "dir": "/mine" },
+          "owner": "o",
+          "repo": "tool",
+          "type": "portable"
+        },
+        "result": {
+          "dir": "/mine",
+          "from": "installer",
+          "note": "switched to Portable — this app publishes no installer, so the portable copy installs alongside any existing one",
+          "to": "portable"
+        }
+      },
+      "sources": []
+    },
+    {
+      "input": {
+        "arch": "arm64",
+        "platform": "win32",
+        "portableRoot": "C:\\Apps",
+        "release": {
+          "assets": [
+            { "name": "tool-win-x64.zip" },
+            { "name": "tool-linux-x64.tar.gz" },
+            { "name": "tool-mac-arm64.zip" }
+          ]
+        },
+        "repo": {
+          "install": { "dir": "/mine" },
+          "owner": "o",
+          "repo": "tool",
+          "type": "installer"
+        }
+      },
+      "name": "installer entry with an install.dir that becomes portable keeps that dir [win32/arm64]",
+      "output": {
+        "repoAfter": {
+          "install": { "dir": "/mine" },
+          "owner": "o",
+          "repo": "tool",
+          "type": "portable"
+        },
+        "result": {
+          "dir": "/mine",
+          "from": "installer",
+          "note": "switched to Portable — this app publishes no installer, so the portable copy installs alongside any existing one",
+          "to": "portable"
+        }
+      },
+      "sources": []
+    },
+    {
+      "input": {
+        "arch": "ia32",
+        "platform": "win32",
+        "portableRoot": "C:\\Apps",
+        "release": {
+          "assets": [
+            { "name": "tool-win-x64.zip" },
+            { "name": "tool-linux-x64.tar.gz" },
+            { "name": "tool-mac-arm64.zip" }
+          ]
+        },
+        "repo": {
+          "install": { "dir": "/mine" },
+          "owner": "o",
+          "repo": "tool",
+          "type": "installer"
+        }
+      },
+      "name": "installer entry with an install.dir that becomes portable keeps that dir [win32/ia32]",
+      "output": {
+        "repoAfter": {
+          "install": { "dir": "/mine" },
+          "owner": "o",
+          "repo": "tool",
+          "type": "portable"
+        },
+        "result": {
+          "dir": "/mine",
+          "from": "installer",
+          "note": "switched to Portable — this app publishes no installer, so the portable copy installs alongside any existing one",
+          "to": "portable"
+        }
+      },
+      "sources": []
+    },
+    {
+      "input": {
+        "arch": "x64",
+        "platform": "darwin",
+        "portableRoot": "/Users/example/Applications",
+        "release": {
+          "assets": [
+            { "name": "tool-win-x64.zip" },
+            { "name": "tool-linux-x64.tar.gz" },
+            { "name": "tool-mac-arm64.zip" }
+          ]
+        },
+        "repo": {
+          "install": { "dir": "/mine" },
+          "owner": "o",
+          "repo": "tool",
+          "type": "installer"
+        }
+      },
+      "name": "installer entry with an install.dir that becomes portable keeps that dir [darwin/x64]",
+      "output": {
+        "repoAfter": {
+          "install": { "dir": "/mine" },
+          "owner": "o",
+          "repo": "tool",
+          "type": "portable"
+        },
+        "result": {
+          "dir": "/mine",
+          "from": "installer",
+          "note": "switched to Portable — this app publishes no installer, so the portable copy installs alongside any existing one",
+          "to": "portable"
+        }
+      },
+      "sources": []
+    },
+    {
+      "input": {
+        "arch": "arm64",
+        "platform": "darwin",
+        "portableRoot": "/Users/example/Applications",
+        "release": {
+          "assets": [
+            { "name": "tool-win-x64.zip" },
+            { "name": "tool-linux-x64.tar.gz" },
+            { "name": "tool-mac-arm64.zip" }
+          ]
+        },
+        "repo": {
+          "install": { "dir": "/mine" },
+          "owner": "o",
+          "repo": "tool",
+          "type": "installer"
+        }
+      },
+      "name": "installer entry with an install.dir that becomes portable keeps that dir [darwin/arm64]",
+      "output": {
+        "repoAfter": {
+          "install": { "dir": "/mine" },
+          "owner": "o",
+          "repo": "tool",
+          "type": "portable"
+        },
+        "result": {
+          "dir": "/mine",
+          "from": "installer",
+          "note": "switched to Portable — this app publishes no installer, so the portable copy installs alongside any existing one",
+          "to": "portable"
+        }
+      },
+      "sources": []
+    },
+    {
+      "input": {
+        "arch": "x64",
+        "platform": "linux",
+        "portableRoot": "/home/example/Apps",
+        "release": {
+          "assets": [
+            { "name": "tool-win-x64.zip" },
+            { "name": "tool-linux-x64.tar.gz" },
+            { "name": "tool-mac-arm64.zip" }
+          ]
+        },
+        "repo": {
+          "install": { "dir": "/mine" },
+          "owner": "o",
+          "repo": "tool",
+          "type": "installer"
+        }
+      },
+      "name": "installer entry with an install.dir that becomes portable keeps that dir [linux/x64]",
+      "output": {
+        "repoAfter": {
+          "install": { "dir": "/mine" },
+          "owner": "o",
+          "repo": "tool",
+          "type": "portable"
+        },
+        "result": {
+          "dir": "/mine",
+          "from": "installer",
+          "note": "switched to Portable — this app publishes no installer, so the portable copy installs alongside any existing one",
+          "to": "portable"
+        }
+      },
+      "sources": []
+    },
+    {
+      "input": {
+        "arch": "arm64",
+        "platform": "linux",
+        "portableRoot": "/home/example/Apps",
+        "release": {
+          "assets": [
+            { "name": "tool-win-x64.zip" },
+            { "name": "tool-linux-x64.tar.gz" },
+            { "name": "tool-mac-arm64.zip" }
+          ]
+        },
+        "repo": {
+          "install": { "dir": "/mine" },
+          "owner": "o",
+          "repo": "tool",
+          "type": "installer"
+        }
+      },
+      "name": "installer entry with an install.dir that becomes portable keeps that dir [linux/arm64]",
+      "output": {
+        "repoAfter": {
+          "install": { "dir": "/mine" },
+          "owner": "o",
+          "repo": "tool",
+          "type": "portable"
+        },
+        "result": {
+          "dir": "/mine",
+          "from": "installer",
+          "note": "switched to Portable — this app publishes no installer, so the portable copy installs alongside any existing one",
+          "to": "portable"
+        }
+      },
+      "sources": []
+    },
+    {
+      "input": {
+        "arch": "ia32",
+        "platform": "linux",
+        "portableRoot": "/home/example/Apps",
+        "release": {
+          "assets": [
+            { "name": "tool-win-x64.zip" },
+            { "name": "tool-linux-x64.tar.gz" },
+            { "name": "tool-mac-arm64.zip" }
+          ]
+        },
+        "repo": {
+          "install": { "dir": "/mine" },
+          "owner": "o",
+          "repo": "tool",
+          "type": "installer"
+        }
+      },
+      "name": "installer entry with an install.dir that becomes portable keeps that dir [linux/ia32]",
+      "output": {
+        "repoAfter": {
+          "install": { "dir": "/mine" },
+          "owner": "o",
+          "repo": "tool",
+          "type": "portable"
+        },
+        "result": {
+          "dir": "/mine",
+          "from": "installer",
+          "note": "switched to Portable — this app publishes no installer, so the portable copy installs alongside any existing one",
+          "to": "portable"
+        }
+      },
+      "sources": []
+    },
+    {
+      "input": {
+        "arch": "x64",
+        "platform": "win32",
+        "portableRoot": "C:\\Apps",
+        "release": {
+          "assets": [
+            { "name": "tool-setup-x64.exe" },
+            { "name": "tool-win-x64.zip" },
+            { "name": "tool_1.0_amd64.deb" },
+            { "name": "tool-linux-x64.tar.gz" },
+            { "name": "tool-mac-arm64.dmg" },
+            { "name": "tool-mac-arm64.zip" }
+          ]
+        },
+        "repo": { "owner": "o", "repo": "tool", "type": "installer" }
+      },
+      "name": "both types published: left alone [win32/x64]",
+      "output": {
+        "repoAfter": { "owner": "o", "repo": "tool", "type": "installer" },
+        "result": null
+      },
+      "sources": []
+    },
+    {
+      "input": {
+        "arch": "arm64",
+        "platform": "win32",
+        "portableRoot": "C:\\Apps",
+        "release": {
+          "assets": [
+            { "name": "tool-setup-x64.exe" },
+            { "name": "tool-win-x64.zip" },
+            { "name": "tool_1.0_amd64.deb" },
+            { "name": "tool-linux-x64.tar.gz" },
+            { "name": "tool-mac-arm64.dmg" },
+            { "name": "tool-mac-arm64.zip" }
+          ]
+        },
+        "repo": { "owner": "o", "repo": "tool", "type": "installer" }
+      },
+      "name": "both types published: left alone [win32/arm64]",
+      "output": {
+        "repoAfter": { "owner": "o", "repo": "tool", "type": "installer" },
+        "result": null
+      },
+      "sources": []
+    },
+    {
+      "input": {
+        "arch": "ia32",
+        "platform": "win32",
+        "portableRoot": "C:\\Apps",
+        "release": {
+          "assets": [
+            { "name": "tool-setup-x64.exe" },
+            { "name": "tool-win-x64.zip" },
+            { "name": "tool_1.0_amd64.deb" },
+            { "name": "tool-linux-x64.tar.gz" },
+            { "name": "tool-mac-arm64.dmg" },
+            { "name": "tool-mac-arm64.zip" }
+          ]
+        },
+        "repo": { "owner": "o", "repo": "tool", "type": "installer" }
+      },
+      "name": "both types published: left alone [win32/ia32]",
+      "output": {
+        "repoAfter": { "owner": "o", "repo": "tool", "type": "installer" },
+        "result": null
+      },
+      "sources": []
+    },
+    {
+      "input": {
+        "arch": "x64",
+        "platform": "darwin",
+        "portableRoot": "/Users/example/Applications",
+        "release": {
+          "assets": [
+            { "name": "tool-setup-x64.exe" },
+            { "name": "tool-win-x64.zip" },
+            { "name": "tool_1.0_amd64.deb" },
+            { "name": "tool-linux-x64.tar.gz" },
+            { "name": "tool-mac-arm64.dmg" },
+            { "name": "tool-mac-arm64.zip" }
+          ]
+        },
+        "repo": { "owner": "o", "repo": "tool", "type": "installer" }
+      },
+      "name": "both types published: left alone [darwin/x64]",
+      "output": {
+        "repoAfter": {
+          "install": { "dir": "/Users/example/Applications/tool" },
+          "owner": "o",
+          "repo": "tool",
+          "type": "portable"
+        },
+        "result": {
+          "dir": "/Users/example/Applications/tool",
+          "from": "installer",
+          "note": "switched to Portable — this app publishes no installer, so the portable copy installs alongside any existing one",
+          "to": "portable"
+        }
+      },
+      "sources": []
+    },
+    {
+      "input": {
+        "arch": "arm64",
+        "platform": "darwin",
+        "portableRoot": "/Users/example/Applications",
+        "release": {
+          "assets": [
+            { "name": "tool-setup-x64.exe" },
+            { "name": "tool-win-x64.zip" },
+            { "name": "tool_1.0_amd64.deb" },
+            { "name": "tool-linux-x64.tar.gz" },
+            { "name": "tool-mac-arm64.dmg" },
+            { "name": "tool-mac-arm64.zip" }
+          ]
+        },
+        "repo": { "owner": "o", "repo": "tool", "type": "installer" }
+      },
+      "name": "both types published: left alone [darwin/arm64]",
+      "output": {
+        "repoAfter": {
+          "install": { "dir": "/Users/example/Applications/tool" },
+          "owner": "o",
+          "repo": "tool",
+          "type": "portable"
+        },
+        "result": {
+          "dir": "/Users/example/Applications/tool",
+          "from": "installer",
+          "note": "switched to Portable — this app publishes no installer, so the portable copy installs alongside any existing one",
+          "to": "portable"
+        }
+      },
+      "sources": []
+    },
+    {
+      "input": {
+        "arch": "x64",
+        "platform": "linux",
+        "portableRoot": "/home/example/Apps",
+        "release": {
+          "assets": [
+            { "name": "tool-setup-x64.exe" },
+            { "name": "tool-win-x64.zip" },
+            { "name": "tool_1.0_amd64.deb" },
+            { "name": "tool-linux-x64.tar.gz" },
+            { "name": "tool-mac-arm64.dmg" },
+            { "name": "tool-mac-arm64.zip" }
+          ]
+        },
+        "repo": { "owner": "o", "repo": "tool", "type": "installer" }
+      },
+      "name": "both types published: left alone [linux/x64]",
+      "output": {
+        "repoAfter": { "owner": "o", "repo": "tool", "type": "installer" },
+        "result": null
+      },
+      "sources": []
+    },
+    {
+      "input": {
+        "arch": "arm64",
+        "platform": "linux",
+        "portableRoot": "/home/example/Apps",
+        "release": {
+          "assets": [
+            { "name": "tool-setup-x64.exe" },
+            { "name": "tool-win-x64.zip" },
+            { "name": "tool_1.0_amd64.deb" },
+            { "name": "tool-linux-x64.tar.gz" },
+            { "name": "tool-mac-arm64.dmg" },
+            { "name": "tool-mac-arm64.zip" }
+          ]
+        },
+        "repo": { "owner": "o", "repo": "tool", "type": "installer" }
+      },
+      "name": "both types published: left alone [linux/arm64]",
+      "output": {
+        "repoAfter": { "owner": "o", "repo": "tool", "type": "installer" },
+        "result": null
+      },
+      "sources": []
+    },
+    {
+      "input": {
+        "arch": "ia32",
+        "platform": "linux",
+        "portableRoot": "/home/example/Apps",
+        "release": {
+          "assets": [
+            { "name": "tool-setup-x64.exe" },
+            { "name": "tool-win-x64.zip" },
+            { "name": "tool_1.0_amd64.deb" },
+            { "name": "tool-linux-x64.tar.gz" },
+            { "name": "tool-mac-arm64.dmg" },
+            { "name": "tool-mac-arm64.zip" }
+          ]
+        },
+        "repo": { "owner": "o", "repo": "tool", "type": "installer" }
+      },
+      "name": "both types published: left alone [linux/ia32]",
+      "output": {
+        "repoAfter": { "owner": "o", "repo": "tool", "type": "installer" },
+        "result": null
+      },
+      "sources": []
+    },
+    {
+      "input": {
+        "arch": "x64",
+        "platform": "win32",
+        "portableRoot": "C:\\Apps",
+        "release": {
+          "assets": [
+            { "name": "source.tar.gz" }
+          ]
+        },
+        "repo": { "owner": "o", "repo": "tool", "type": "installer" }
+      },
+      "name": "no asset at all for the platform: stays an error for the user to see [win32/x64]",
+      "output": {
+        "repoAfter": { "owner": "o", "repo": "tool", "type": "installer" },
+        "result": null
+      },
+      "sources": []
+    },
+    {
+      "input": {
+        "arch": "arm64",
+        "platform": "win32",
+        "portableRoot": "C:\\Apps",
+        "release": {
+          "assets": [
+            { "name": "source.tar.gz" }
+          ]
+        },
+        "repo": { "owner": "o", "repo": "tool", "type": "installer" }
+      },
+      "name": "no asset at all for the platform: stays an error for the user to see [win32/arm64]",
+      "output": {
+        "repoAfter": { "owner": "o", "repo": "tool", "type": "installer" },
+        "result": null
+      },
+      "sources": []
+    },
+    {
+      "input": {
+        "arch": "ia32",
+        "platform": "win32",
+        "portableRoot": "C:\\Apps",
+        "release": {
+          "assets": [
+            { "name": "source.tar.gz" }
+          ]
+        },
+        "repo": { "owner": "o", "repo": "tool", "type": "installer" }
+      },
+      "name": "no asset at all for the platform: stays an error for the user to see [win32/ia32]",
+      "output": {
+        "repoAfter": { "owner": "o", "repo": "tool", "type": "installer" },
+        "result": null
+      },
+      "sources": []
+    },
+    {
+      "input": {
+        "arch": "x64",
+        "platform": "darwin",
+        "portableRoot": "/Users/example/Applications",
+        "release": {
+          "assets": [
+            { "name": "source.tar.gz" }
+          ]
+        },
+        "repo": { "owner": "o", "repo": "tool", "type": "installer" }
+      },
+      "name": "no asset at all for the platform: stays an error for the user to see [darwin/x64]",
+      "output": {
+        "repoAfter": { "owner": "o", "repo": "tool", "type": "installer" },
+        "result": null
+      },
+      "sources": []
+    },
+    {
+      "input": {
+        "arch": "arm64",
+        "platform": "darwin",
+        "portableRoot": "/Users/example/Applications",
+        "release": {
+          "assets": [
+            { "name": "source.tar.gz" }
+          ]
+        },
+        "repo": { "owner": "o", "repo": "tool", "type": "installer" }
+      },
+      "name": "no asset at all for the platform: stays an error for the user to see [darwin/arm64]",
+      "output": {
+        "repoAfter": { "owner": "o", "repo": "tool", "type": "installer" },
+        "result": null
+      },
+      "sources": []
+    },
+    {
+      "input": {
+        "arch": "x64",
+        "platform": "linux",
+        "portableRoot": "/home/example/Apps",
+        "release": {
+          "assets": [
+            { "name": "source.tar.gz" }
+          ]
+        },
+        "repo": { "owner": "o", "repo": "tool", "type": "installer" }
+      },
+      "name": "no asset at all for the platform: stays an error for the user to see [linux/x64]",
+      "output": {
+        "repoAfter": { "owner": "o", "repo": "tool", "type": "installer" },
+        "result": null
+      },
+      "sources": []
+    },
+    {
+      "input": {
+        "arch": "arm64",
+        "platform": "linux",
+        "portableRoot": "/home/example/Apps",
+        "release": {
+          "assets": [
+            { "name": "source.tar.gz" }
+          ]
+        },
+        "repo": { "owner": "o", "repo": "tool", "type": "installer" }
+      },
+      "name": "no asset at all for the platform: stays an error for the user to see [linux/arm64]",
+      "output": {
+        "repoAfter": { "owner": "o", "repo": "tool", "type": "installer" },
+        "result": null
+      },
+      "sources": []
+    },
+    {
+      "input": {
+        "arch": "ia32",
+        "platform": "linux",
+        "portableRoot": "/home/example/Apps",
+        "release": {
+          "assets": [
+            { "name": "source.tar.gz" }
+          ]
+        },
+        "repo": { "owner": "o", "repo": "tool", "type": "installer" }
+      },
+      "name": "no asset at all for the platform: stays an error for the user to see [linux/ia32]",
+      "output": {
+        "repoAfter": { "owner": "o", "repo": "tool", "type": "installer" },
+        "result": null
+      },
+      "sources": []
+    },
+    {
+      "input": {
+        "arch": "x64",
+        "platform": "win32",
+        "portableRoot": "C:\\Apps",
+        "release": { "assets": [] },
+        "repo": { "owner": "o", "repo": "tool", "type": "portable" }
+      },
+      "name": "empty release [win32/x64]",
+      "output": {
+        "repoAfter": { "owner": "o", "repo": "tool", "type": "portable" },
+        "result": null
+      },
+      "sources": []
+    },
+    {
+      "input": {
+        "arch": "arm64",
+        "platform": "win32",
+        "portableRoot": "C:\\Apps",
+        "release": { "assets": [] },
+        "repo": { "owner": "o", "repo": "tool", "type": "portable" }
+      },
+      "name": "empty release [win32/arm64]",
+      "output": {
+        "repoAfter": { "owner": "o", "repo": "tool", "type": "portable" },
+        "result": null
+      },
+      "sources": []
+    },
+    {
+      "input": {
+        "arch": "ia32",
+        "platform": "win32",
+        "portableRoot": "C:\\Apps",
+        "release": { "assets": [] },
+        "repo": { "owner": "o", "repo": "tool", "type": "portable" }
+      },
+      "name": "empty release [win32/ia32]",
+      "output": {
+        "repoAfter": { "owner": "o", "repo": "tool", "type": "portable" },
+        "result": null
+      },
+      "sources": []
+    },
+    {
+      "input": {
+        "arch": "x64",
+        "platform": "darwin",
+        "portableRoot": "/Users/example/Applications",
+        "release": { "assets": [] },
+        "repo": { "owner": "o", "repo": "tool", "type": "portable" }
+      },
+      "name": "empty release [darwin/x64]",
+      "output": {
+        "repoAfter": { "owner": "o", "repo": "tool", "type": "portable" },
+        "result": null
+      },
+      "sources": []
+    },
+    {
+      "input": {
+        "arch": "arm64",
+        "platform": "darwin",
+        "portableRoot": "/Users/example/Applications",
+        "release": { "assets": [] },
+        "repo": { "owner": "o", "repo": "tool", "type": "portable" }
+      },
+      "name": "empty release [darwin/arm64]",
+      "output": {
+        "repoAfter": { "owner": "o", "repo": "tool", "type": "portable" },
+        "result": null
+      },
+      "sources": []
+    },
+    {
+      "input": {
+        "arch": "x64",
+        "platform": "linux",
+        "portableRoot": "/home/example/Apps",
+        "release": { "assets": [] },
+        "repo": { "owner": "o", "repo": "tool", "type": "portable" }
+      },
+      "name": "empty release [linux/x64]",
+      "output": {
+        "repoAfter": { "owner": "o", "repo": "tool", "type": "portable" },
+        "result": null
+      },
+      "sources": []
+    },
+    {
+      "input": {
+        "arch": "arm64",
+        "platform": "linux",
+        "portableRoot": "/home/example/Apps",
+        "release": { "assets": [] },
+        "repo": { "owner": "o", "repo": "tool", "type": "portable" }
+      },
+      "name": "empty release [linux/arm64]",
+      "output": {
+        "repoAfter": { "owner": "o", "repo": "tool", "type": "portable" },
+        "result": null
+      },
+      "sources": []
+    },
+    {
+      "input": {
+        "arch": "ia32",
+        "platform": "linux",
+        "portableRoot": "/home/example/Apps",
+        "release": { "assets": [] },
+        "repo": { "owner": "o", "repo": "tool", "type": "portable" }
+      },
+      "name": "empty release [linux/ia32]",
+      "output": {
+        "repoAfter": { "owner": "o", "repo": "tool", "type": "portable" },
+        "result": null
+      },
+      "sources": []
+    },
+    {
+      "input": {
+        "arch": "x64",
+        "platform": "win32",
+        "portableRoot": "C:\\Apps",
+        "release": {
+          "assets": [
+            { "name": "tool-win-x64.zip" }
+          ]
+        },
+        "repo": { "owner": "o", "repo": "tool" }
+      },
+      "name": "type missing [win32/x64]",
+      "output": {
+        "repoAfter": { "owner": "o", "repo": "tool" },
+        "result": null
+      },
+      "sources": []
+    },
+    {
+      "input": {
+        "arch": "arm64",
+        "platform": "win32",
+        "portableRoot": "C:\\Apps",
+        "release": {
+          "assets": [
+            { "name": "tool-win-x64.zip" }
+          ]
+        },
+        "repo": { "owner": "o", "repo": "tool" }
+      },
+      "name": "type missing [win32/arm64]",
+      "output": {
+        "repoAfter": { "owner": "o", "repo": "tool" },
+        "result": null
+      },
+      "sources": []
+    },
+    {
+      "input": {
+        "arch": "ia32",
+        "platform": "win32",
+        "portableRoot": "C:\\Apps",
+        "release": {
+          "assets": [
+            { "name": "tool-win-x64.zip" }
+          ]
+        },
+        "repo": { "owner": "o", "repo": "tool" }
+      },
+      "name": "type missing [win32/ia32]",
+      "output": {
+        "repoAfter": { "owner": "o", "repo": "tool" },
+        "result": null
+      },
+      "sources": []
+    },
+    {
+      "input": {
+        "arch": "x64",
+        "platform": "darwin",
+        "portableRoot": "/Users/example/Applications",
+        "release": {
+          "assets": [
+            { "name": "tool-win-x64.zip" }
+          ]
+        },
+        "repo": { "owner": "o", "repo": "tool" }
+      },
+      "name": "type missing [darwin/x64]",
+      "output": {
+        "repoAfter": { "owner": "o", "repo": "tool" },
+        "result": null
+      },
+      "sources": []
+    },
+    {
+      "input": {
+        "arch": "arm64",
+        "platform": "darwin",
+        "portableRoot": "/Users/example/Applications",
+        "release": {
+          "assets": [
+            { "name": "tool-win-x64.zip" }
+          ]
+        },
+        "repo": { "owner": "o", "repo": "tool" }
+      },
+      "name": "type missing [darwin/arm64]",
+      "output": {
+        "repoAfter": { "owner": "o", "repo": "tool" },
+        "result": null
+      },
+      "sources": []
+    },
+    {
+      "input": {
+        "arch": "x64",
+        "platform": "linux",
+        "portableRoot": "/home/example/Apps",
+        "release": {
+          "assets": [
+            { "name": "tool-win-x64.zip" }
+          ]
+        },
+        "repo": { "owner": "o", "repo": "tool" }
+      },
+      "name": "type missing [linux/x64]",
+      "output": {
+        "repoAfter": { "owner": "o", "repo": "tool" },
+        "result": null
+      },
+      "sources": []
+    },
+    {
+      "input": {
+        "arch": "arm64",
+        "platform": "linux",
+        "portableRoot": "/home/example/Apps",
+        "release": {
+          "assets": [
+            { "name": "tool-win-x64.zip" }
+          ]
+        },
+        "repo": { "owner": "o", "repo": "tool" }
+      },
+      "name": "type missing [linux/arm64]",
+      "output": {
+        "repoAfter": { "owner": "o", "repo": "tool" },
+        "result": null
+      },
+      "sources": []
+    },
+    {
+      "input": {
+        "arch": "ia32",
+        "platform": "linux",
+        "portableRoot": "/home/example/Apps",
+        "release": {
+          "assets": [
+            { "name": "tool-win-x64.zip" }
+          ]
+        },
+        "repo": { "owner": "o", "repo": "tool" }
+      },
+      "name": "type missing [linux/ia32]",
+      "output": {
+        "repoAfter": { "owner": "o", "repo": "tool" },
+        "result": null
+      },
+      "sources": []
+    },
+    {
+      "input": {
+        "arch": "x64",
+        "platform": "win32",
+        "portableRoot": "C:\\Apps",
+        "release": {
+          "assets": [
+            { "name": "tool-win-x64.zip" }
+          ]
+        },
+        "repo": { "owner": "o", "repo": "tool", "type": "auto" }
+      },
+      "name": "type auto-like value is ignored [win32/x64]",
+      "output": {
+        "repoAfter": { "owner": "o", "repo": "tool", "type": "auto" },
+        "result": null
+      },
+      "sources": []
+    },
+    {
+      "input": {
+        "arch": "arm64",
+        "platform": "win32",
+        "portableRoot": "C:\\Apps",
+        "release": {
+          "assets": [
+            { "name": "tool-win-x64.zip" }
+          ]
+        },
+        "repo": { "owner": "o", "repo": "tool", "type": "auto" }
+      },
+      "name": "type auto-like value is ignored [win32/arm64]",
+      "output": {
+        "repoAfter": { "owner": "o", "repo": "tool", "type": "auto" },
+        "result": null
+      },
+      "sources": []
+    },
+    {
+      "input": {
+        "arch": "ia32",
+        "platform": "win32",
+        "portableRoot": "C:\\Apps",
+        "release": {
+          "assets": [
+            { "name": "tool-win-x64.zip" }
+          ]
+        },
+        "repo": { "owner": "o", "repo": "tool", "type": "auto" }
+      },
+      "name": "type auto-like value is ignored [win32/ia32]",
+      "output": {
+        "repoAfter": { "owner": "o", "repo": "tool", "type": "auto" },
+        "result": null
+      },
+      "sources": []
+    },
+    {
+      "input": {
+        "arch": "x64",
+        "platform": "darwin",
+        "portableRoot": "/Users/example/Applications",
+        "release": {
+          "assets": [
+            { "name": "tool-win-x64.zip" }
+          ]
+        },
+        "repo": { "owner": "o", "repo": "tool", "type": "auto" }
+      },
+      "name": "type auto-like value is ignored [darwin/x64]",
+      "output": {
+        "repoAfter": { "owner": "o", "repo": "tool", "type": "auto" },
+        "result": null
+      },
+      "sources": []
+    },
+    {
+      "input": {
+        "arch": "arm64",
+        "platform": "darwin",
+        "portableRoot": "/Users/example/Applications",
+        "release": {
+          "assets": [
+            { "name": "tool-win-x64.zip" }
+          ]
+        },
+        "repo": { "owner": "o", "repo": "tool", "type": "auto" }
+      },
+      "name": "type auto-like value is ignored [darwin/arm64]",
+      "output": {
+        "repoAfter": { "owner": "o", "repo": "tool", "type": "auto" },
+        "result": null
+      },
+      "sources": []
+    },
+    {
+      "input": {
+        "arch": "x64",
+        "platform": "linux",
+        "portableRoot": "/home/example/Apps",
+        "release": {
+          "assets": [
+            { "name": "tool-win-x64.zip" }
+          ]
+        },
+        "repo": { "owner": "o", "repo": "tool", "type": "auto" }
+      },
+      "name": "type auto-like value is ignored [linux/x64]",
+      "output": {
+        "repoAfter": { "owner": "o", "repo": "tool", "type": "auto" },
+        "result": null
+      },
+      "sources": []
+    },
+    {
+      "input": {
+        "arch": "arm64",
+        "platform": "linux",
+        "portableRoot": "/home/example/Apps",
+        "release": {
+          "assets": [
+            { "name": "tool-win-x64.zip" }
+          ]
+        },
+        "repo": { "owner": "o", "repo": "tool", "type": "auto" }
+      },
+      "name": "type auto-like value is ignored [linux/arm64]",
+      "output": {
+        "repoAfter": { "owner": "o", "repo": "tool", "type": "auto" },
+        "result": null
+      },
+      "sources": []
+    },
+    {
+      "input": {
+        "arch": "ia32",
+        "platform": "linux",
+        "portableRoot": "/home/example/Apps",
+        "release": {
+          "assets": [
+            { "name": "tool-win-x64.zip" }
+          ]
+        },
+        "repo": { "owner": "o", "repo": "tool", "type": "auto" }
+      },
+      "name": "type auto-like value is ignored [linux/ia32]",
+      "output": {
+        "repoAfter": { "owner": "o", "repo": "tool", "type": "auto" },
+        "result": null
+      },
+      "sources": []
+    },
+    {
+      "input": {
+        "arch": "x64",
+        "platform": "win32",
+        "portableRoot": "C:\\Apps",
+        "release": {
+          "assets": [
+            { "name": "tool-setup.exe" }
+          ]
+        },
+        "repo": { "asset": "*.exe", "owner": "o", "repo": "tool", "type": "portable" }
+      },
+      "name": "pinned asset pattern: never retyped [win32/x64]",
+      "output": {
+        "repoAfter": { "asset": "*.exe", "owner": "o", "repo": "tool", "type": "portable" },
+        "result": null
+      },
+      "sources": []
+    },
+    {
+      "input": {
+        "arch": "arm64",
+        "platform": "win32",
+        "portableRoot": "C:\\Apps",
+        "release": {
+          "assets": [
+            { "name": "tool-setup.exe" }
+          ]
+        },
+        "repo": { "asset": "*.exe", "owner": "o", "repo": "tool", "type": "portable" }
+      },
+      "name": "pinned asset pattern: never retyped [win32/arm64]",
+      "output": {
+        "repoAfter": { "asset": "*.exe", "owner": "o", "repo": "tool", "type": "portable" },
+        "result": null
+      },
+      "sources": []
+    },
+    {
+      "input": {
+        "arch": "ia32",
+        "platform": "win32",
+        "portableRoot": "C:\\Apps",
+        "release": {
+          "assets": [
+            { "name": "tool-setup.exe" }
+          ]
+        },
+        "repo": { "asset": "*.exe", "owner": "o", "repo": "tool", "type": "portable" }
+      },
+      "name": "pinned asset pattern: never retyped [win32/ia32]",
+      "output": {
+        "repoAfter": { "asset": "*.exe", "owner": "o", "repo": "tool", "type": "portable" },
+        "result": null
+      },
+      "sources": []
+    },
+    {
+      "input": {
+        "arch": "x64",
+        "platform": "darwin",
+        "portableRoot": "/Users/example/Applications",
+        "release": {
+          "assets": [
+            { "name": "tool-setup.exe" }
+          ]
+        },
+        "repo": { "asset": "*.exe", "owner": "o", "repo": "tool", "type": "portable" }
+      },
+      "name": "pinned asset pattern: never retyped [darwin/x64]",
+      "output": {
+        "repoAfter": { "asset": "*.exe", "owner": "o", "repo": "tool", "type": "portable" },
+        "result": null
+      },
+      "sources": []
+    },
+    {
+      "input": {
+        "arch": "arm64",
+        "platform": "darwin",
+        "portableRoot": "/Users/example/Applications",
+        "release": {
+          "assets": [
+            { "name": "tool-setup.exe" }
+          ]
+        },
+        "repo": { "asset": "*.exe", "owner": "o", "repo": "tool", "type": "portable" }
+      },
+      "name": "pinned asset pattern: never retyped [darwin/arm64]",
+      "output": {
+        "repoAfter": { "asset": "*.exe", "owner": "o", "repo": "tool", "type": "portable" },
+        "result": null
+      },
+      "sources": []
+    },
+    {
+      "input": {
+        "arch": "x64",
+        "platform": "linux",
+        "portableRoot": "/home/example/Apps",
+        "release": {
+          "assets": [
+            { "name": "tool-setup.exe" }
+          ]
+        },
+        "repo": { "asset": "*.exe", "owner": "o", "repo": "tool", "type": "portable" }
+      },
+      "name": "pinned asset pattern: never retyped [linux/x64]",
+      "output": {
+        "repoAfter": { "asset": "*.exe", "owner": "o", "repo": "tool", "type": "portable" },
+        "result": null
+      },
+      "sources": []
+    },
+    {
+      "input": {
+        "arch": "arm64",
+        "platform": "linux",
+        "portableRoot": "/home/example/Apps",
+        "release": {
+          "assets": [
+            { "name": "tool-setup.exe" }
+          ]
+        },
+        "repo": { "asset": "*.exe", "owner": "o", "repo": "tool", "type": "portable" }
+      },
+      "name": "pinned asset pattern: never retyped [linux/arm64]",
+      "output": {
+        "repoAfter": { "asset": "*.exe", "owner": "o", "repo": "tool", "type": "portable" },
+        "result": null
+      },
+      "sources": []
+    },
+    {
+      "input": {
+        "arch": "ia32",
+        "platform": "linux",
+        "portableRoot": "/home/example/Apps",
+        "release": {
+          "assets": [
+            { "name": "tool-setup.exe" }
+          ]
+        },
+        "repo": { "asset": "*.exe", "owner": "o", "repo": "tool", "type": "portable" }
+      },
+      "name": "pinned asset pattern: never retyped [linux/ia32]",
+      "output": {
+        "repoAfter": { "asset": "*.exe", "owner": "o", "repo": "tool", "type": "portable" },
+        "result": null
+      },
+      "sources": []
+    },
+    {
+      "input": {
+        "arch": "x64",
+        "platform": "win32",
+        "portableRoot": "C:\\Apps",
+        "release": {
+          "assets": [
+            { "name": "tool-setup-x64.exe" }
+          ]
+        },
+        "repo": { "asset": "", "owner": "o", "repo": "tool", "type": "portable" }
+      },
+      "name": "an empty asset string is falsy so retyping still happens [win32/x64]",
+      "output": {
+        "repoAfter": { "asset": "", "owner": "o", "repo": "tool", "type": "portable" },
+        "result": null
+      },
+      "sources": []
+    },
+    {
+      "input": {
+        "arch": "arm64",
+        "platform": "win32",
+        "portableRoot": "C:\\Apps",
+        "release": {
+          "assets": [
+            { "name": "tool-setup-x64.exe" }
+          ]
+        },
+        "repo": { "asset": "", "owner": "o", "repo": "tool", "type": "portable" }
+      },
+      "name": "an empty asset string is falsy so retyping still happens [win32/arm64]",
+      "output": {
+        "repoAfter": { "asset": "", "owner": "o", "repo": "tool", "type": "portable" },
+        "result": null
+      },
+      "sources": []
+    },
+    {
+      "input": {
+        "arch": "ia32",
+        "platform": "win32",
+        "portableRoot": "C:\\Apps",
+        "release": {
+          "assets": [
+            { "name": "tool-setup-x64.exe" }
+          ]
+        },
+        "repo": { "asset": "", "owner": "o", "repo": "tool", "type": "portable" }
+      },
+      "name": "an empty asset string is falsy so retyping still happens [win32/ia32]",
+      "output": {
+        "repoAfter": { "asset": "", "owner": "o", "repo": "tool", "type": "portable" },
+        "result": null
+      },
+      "sources": []
+    },
+    {
+      "input": {
+        "arch": "x64",
+        "platform": "darwin",
+        "portableRoot": "/Users/example/Applications",
+        "release": {
+          "assets": [
+            { "name": "tool-setup-x64.exe" }
+          ]
+        },
+        "repo": { "asset": "", "owner": "o", "repo": "tool", "type": "portable" }
+      },
+      "name": "an empty asset string is falsy so retyping still happens [darwin/x64]",
+      "output": {
+        "repoAfter": { "asset": "", "owner": "o", "repo": "tool", "type": "portable" },
+        "result": null
+      },
+      "sources": []
+    },
+    {
+      "input": {
+        "arch": "arm64",
+        "platform": "darwin",
+        "portableRoot": "/Users/example/Applications",
+        "release": {
+          "assets": [
+            { "name": "tool-setup-x64.exe" }
+          ]
+        },
+        "repo": { "asset": "", "owner": "o", "repo": "tool", "type": "portable" }
+      },
+      "name": "an empty asset string is falsy so retyping still happens [darwin/arm64]",
+      "output": {
+        "repoAfter": { "asset": "", "owner": "o", "repo": "tool", "type": "portable" },
+        "result": null
+      },
+      "sources": []
+    },
+    {
+      "input": {
+        "arch": "x64",
+        "platform": "linux",
+        "portableRoot": "/home/example/Apps",
+        "release": {
+          "assets": [
+            { "name": "tool-setup-x64.exe" }
+          ]
+        },
+        "repo": { "asset": "", "owner": "o", "repo": "tool", "type": "portable" }
+      },
+      "name": "an empty asset string is falsy so retyping still happens [linux/x64]",
+      "output": {
+        "repoAfter": { "asset": "", "owner": "o", "repo": "tool", "type": "portable" },
+        "result": null
+      },
+      "sources": []
+    },
+    {
+      "input": {
+        "arch": "arm64",
+        "platform": "linux",
+        "portableRoot": "/home/example/Apps",
+        "release": {
+          "assets": [
+            { "name": "tool-setup-x64.exe" }
+          ]
+        },
+        "repo": { "asset": "", "owner": "o", "repo": "tool", "type": "portable" }
+      },
+      "name": "an empty asset string is falsy so retyping still happens [linux/arm64]",
+      "output": {
+        "repoAfter": { "asset": "", "owner": "o", "repo": "tool", "type": "portable" },
+        "result": null
+      },
+      "sources": []
+    },
+    {
+      "input": {
+        "arch": "ia32",
+        "platform": "linux",
+        "portableRoot": "/home/example/Apps",
+        "release": {
+          "assets": [
+            { "name": "tool-setup-x64.exe" }
+          ]
+        },
+        "repo": { "asset": "", "owner": "o", "repo": "tool", "type": "portable" }
+      },
+      "name": "an empty asset string is falsy so retyping still happens [linux/ia32]",
+      "output": {
+        "repoAfter": { "asset": "", "owner": "o", "repo": "tool", "type": "portable" },
+        "result": null
+      },
+      "sources": []
+    }
+  ],
+  "function": "runner.retypeIfUnavailable (alias retypeIfNoInstaller)",
+  "notes": "Switches an entry to the other install type when a release only ships that one. input: { repo, release: { assets: [{name}] }, portableRoot, platform, arch }. REPO IS MUTATED: output is { result, repoAfter } where result is { from, to, dir, note } or null. HIDDEN HOST INPUT: the function calls pickAsset(..., null arch, ..., platform), which reads process.arch; the exporter pins it and records it as input.arch. Calls that left platform unset in the JS tests are expanded to all three platforms. portableRoot is the string given (the real caller passes a per-platform default).",
+  "source": "src/runner.js",
+  "spec": {
+    "commit": "e91c02d232be844b01e99edc4f7f6cd07c21c01e",
+    "repo": "https://github.com/PlayingKarrde/git-updater"
+  }
+}

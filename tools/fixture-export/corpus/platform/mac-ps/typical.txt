@@ -1,0 +1,6 @@
+  123 /Applications/ShareX.app/Contents/MacOS/ShareX
+    7 /usr/sbin/cfprefsd
+  501 /Applications/Visual Studio Code.app/Contents/MacOS/Electron
+  502 /Applications/Utilities/Terminal.app/Contents/MacOS/Terminal
+    1 /sbin/launchd
+ 9999 -zsh

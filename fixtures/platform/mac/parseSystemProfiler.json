@@ -1,0 +1,187 @@
+{
+  "cases": [
+    {
+      "emptyReason": "the input holds no row the parser accepts; the case name says what the input is",
+      "input": { "dirs": ["/Applications", "/Users/example/Applications"], "text": "" },
+      "name": "test: mac: malformed system_profiler output yields nothing rather than throwing",
+      "output": [],
+      "sources": ["platform.test.js"]
+    },
+    {
+      "input": {
+        "dirs": ["/Applications", "/Users/example/Applications"],
+        "text": "{\"SPApplicationsDataType\":[{\"_name\":\"Bitwarden\",\"version\":\"2026.8.0\",\"path\":\"/Applications/Bitwarden.app\",\"obtained_from\":\"mac_app_store\"},{\"_name\":\"Safari\",\"version\":\"26.0\",\"path\":\"/Applications/Safari.app\",\"obtained_from\":\"apple\"},{\"_name\":\"Legacy\",\"version\":\"1.0\",\"path\":\"/Applications/Legacy.app\",\"obtained_from\":\"apple_sw\"},{\"_name\":\"Docker\",\"version\":\"4.90.0\",\"path\":\"/Applications/Docker.app\",\"obtained_from\":\"identified_developer\"},{\"_name\":\"Deskflow\",\"version\":\"1.26.0.0\",\"path\":\"/Applications/Deskflow.app\",\"obtained_from\":\"unknown\"}]}"
+      },
+      "name": "test: parseSystemProfiler: App Store apps are excluded, like Apple's own",
+      "output": [
+        { "flavor": "app", "name": "Docker", "path": "/Applications/Docker.app", "version": "4.90.0" },
+        { "flavor": "app", "name": "Deskflow", "path": "/Applications/Deskflow.app", "version": "1.26.0.0" }
+      ],
+      "sources": ["platform.test.js"]
+    },
+    {
+      "input": {
+        "dirs": ["/Applications", "/Users/example/Applications"],
+        "text": "{\"SPApplicationsDataType\":[{\"_name\":\"ShareX\",\"version\":\"21.0.0\",\"path\":\"/Applications/ShareX.app\",\"obtained_from\":\"identified_developer\"},{\"_name\":\"Safari\",\"version\":\"19.0\",\"path\":\"/Applications/Safari.app\",\"obtained_from\":\"apple\"},{\"_name\":\"Console\",\"version\":\"1.0\",\"path\":\"/Applications/Utilities/Console.app\",\"obtained_from\":\"apple_sw\"},{\"_name\":\"No Version\",\"path\":\"/Applications/NoVersion.app\",\"obtained_from\":\"unknown\"},{\"_name\":\"Electron\",\"version\":\"44.3.0\",\"path\":\"/Users/example/p/node_modules/electron/dist/Electron.app\",\"obtained_from\":\"unknown\"},{\"_name\":\"Bedrock Panel\",\"version\":\"9.9.9\",\"path\":\"/Users/example/p/dist/mac-arm64/Bedrock Panel.app\",\"obtained_from\":\"unknown\"}]}"
+      },
+      "name": "test: mac: parses system_profiler json, skipping Apple apps and non-installed bundles",
+      "output": [
+        { "flavor": "app", "name": "ShareX", "path": "/Applications/ShareX.app", "version": "21.0.0" }
+      ],
+      "sources": ["platform.test.js"]
+    },
+    {
+      "emptyReason": "the input holds no row the parser accepts; the case name says what the input is",
+      "input": { "dirs": ["/Applications", "/Users/example/Applications"], "text": "not json at all" },
+      "name": "test: mac: malformed system_profiler output yields nothing rather than throwing #2",
+      "output": [],
+      "sources": ["platform.test.js"]
+    },
+    {
+      "emptyReason": "the input holds no row the parser accepts; the case name says what the input is",
+      "input": {
+        "corpusFile": "corpus/platform/mac-system-profiler/empty-list.json",
+        "dirs": ["/Applications", "/Users/example/Applications"],
+        "text": "{\"SPApplicationsDataType\": []}"
+      },
+      "name": "corpus: empty-list",
+      "output": [],
+      "sources": []
+    },
+    {
+      "emptyReason": "the input holds no row the parser accepts; the case name says what the input is",
+      "input": {
+        "corpusFile": "corpus/platform/mac-system-profiler/json-null.json",
+        "dirs": ["/Applications", "/Users/example/Applications"],
+        "text": "null"
+      },
+      "name": "corpus: json-null",
+      "output": [],
+      "sources": []
+    },
+    {
+      "emptyReason": "the input holds no row the parser accepts; the case name says what the input is",
+      "input": {
+        "corpusFile": "corpus/platform/mac-system-profiler/missing-key.json",
+        "dirs": ["/Applications", "/Users/example/Applications"],
+        "text": "{\"SomethingElse\": 1}"
+      },
+      "name": "corpus: missing-key",
+      "output": [],
+      "sources": []
+    },
+    {
+      "error": { "message": "rows is not iterable", "messageIsEngineSpecific": true, "type": "TypeError" },
+      "input": {
+        "corpusFile": "corpus/platform/mac-system-profiler/not-an-array.json",
+        "dirs": ["/Applications", "/Users/example/Applications"],
+        "text": "{\"SPApplicationsDataType\": {\"not\": \"an array\"}}"
+      },
+      "name": "corpus: not-an-array",
+      "sources": []
+    },
+    {
+      "input": {
+        "corpusFile": "corpus/platform/mac-system-profiler/typical.json",
+        "dirs": ["/Applications", "/Users/example/Applications"],
+        "text": "{\n  \"SPApplicationsDataType\": [\n    { \"_name\": \"ShareX\", \"version\": \"21.0.0\", \"path\": \"/Applications/ShareX.app\", \"obtained_from\": \"identified_developer\", \"arch_kind\": \"arch_arm_i64\" },\n    { \"_name\": \"Safari\", \"version\": \"19.0\", \"path\": \"/Applications/Safari.app\", \"obtained_from\": \"apple\" },\n    { \"_name\": \"Console\", \"version\": \"1.0\", \"path\": \"/Applications/Utilities/Console.app\", \"obtained_from\": \"apple_sw\" },\n    { \"_name\": \"Terminal\", \"version\": \"2.14\", \"path\": \"/System/Applications/Utilities/Terminal.app\", \"obtained_from\": \"apple\" },\n    { \"_name\": \"Bitwarden\", \"version\": \"2026.8.0\", \"path\": \"/Applications/Bitwarden.app\", \"obtained_from\": \"mac_app_store\" },\n    { \"_name\": \"Docker\", \"version\": \"4.90.0\", \"path\": \"/Applications/Docker.app\", \"obtained_from\": \"identified_developer\" },\n    { \"_name\": \"Deskflow\", \"version\": \"1.26.0.0\", \"path\": \"/Applications/Deskflow.app\", \"obtained_from\": \"unknown\" },\n    { \"_name\": \"zoom.us\", \"version\": \"7.1.5 (84650)\", \"path\": \"/Applications/zoom.us.app\", \"obtained_from\": \"identified_developer\" },\n    { \"_name\": \"CleanShot X\", \"version\": \"4.7\", \"path\": \"/Applications/Setapp/CleanShot X.app\", \"obtained_from\": \"identified_developer\" },\n    { \"_name\": \"Per User App\", \"version\": \"3.0\", \"path\": \"/Users/example/Applications/Per User App.app\", \"obtained_from\": \"unknown\" },\n    { \"_name\": \"Electron\", \"version\": \"44.3.0\", \"path\": \"/Users/example/p/node_modules/electron/dist/Electron.app\", \"obtained_from\": \"unknown\" },\n    { \"_name\": \"Bedrock Panel\", \"version\": \"9.9.9\", \"path\": \"/Users/example/p/dist/mac-arm64/Bedrock Panel.app\", \"obtained_from\": \"unknown\" },\n    { \"_name\": \"Helper\", \"version\": \"1.0\", \"path\": \"/Applications/Foo.app/Contents/Library/LoginItems/FooHelper.app\", \"obtained_from\": \"unknown\" },\n    { \"_name\": \"Template\", \"version\": \"1.0\", \"path\": \"/Applications/TestGUI.app.in\", \"obtained_from\": \"unknown\" },\n    { \"_name\": \"No Version\", \"path\": \"/Applications/NoVersion.app\", \"obtained_from\": \"unknown\" },\n    { \"_name\": \"Empty Version\", \"version\": \"\", \"path\": \"/Applications/EmptyVersion.app\", \"obtained_from\": \"unknown\" },\n    { \"_name\": \"No Path\", \"version\": \"1.0\", \"obtained_from\": \"unknown\" },\n    { \"_name\": \"No Provenance\", \"version\": \"2.0\", \"path\": \"/Applications/NoProvenance.app\" },\n    { \"version\": \"1.0\", \"path\": \"/Applications/NoName.app\", \"obtained_from\": \"unknown\" },\n    null\n  ]\n}\n"
+      },
+      "name": "corpus: typical",
+      "output": [
+        { "flavor": "app", "name": "ShareX", "path": "/Applications/ShareX.app", "version": "21.0.0" },
+        { "flavor": "app", "name": "Docker", "path": "/Applications/Docker.app", "version": "4.90.0" },
+        { "flavor": "app", "name": "Deskflow", "path": "/Applications/Deskflow.app", "version": "1.26.0.0" },
+        {
+          "flavor": "app",
+          "name": "zoom.us",
+          "path": "/Applications/zoom.us.app",
+          "version": "7.1.5 (84650)"
+        },
+        {
+          "flavor": "app",
+          "name": "CleanShot X",
+          "path": "/Applications/Setapp/CleanShot X.app",
+          "version": "4.7"
+        },
+        {
+          "flavor": "app",
+          "name": "Per User App",
+          "path": "/Users/example/Applications/Per User App.app",
+          "version": "3.0"
+        },
+        {
+          "flavor": "app",
+          "name": "No Provenance",
+          "path": "/Applications/NoProvenance.app",
+          "version": "2.0"
+        }
+      ],
+      "sources": []
+    },
+    {
+      "input": {
+        "dirs": ["/Applications"],
+        "text": "{\n  \"SPApplicationsDataType\": [\n    { \"_name\": \"ShareX\", \"version\": \"21.0.0\", \"path\": \"/Applications/ShareX.app\", \"obtained_from\": \"identified_developer\", \"arch_kind\": \"arch_arm_i64\" },\n    { \"_name\": \"Safari\", \"version\": \"19.0\", \"path\": \"/Applications/Safari.app\", \"obtained_from\": \"apple\" },\n    { \"_name\": \"Console\", \"version\": \"1.0\", \"path\": \"/Applications/Utilities/Console.app\", \"obtained_from\": \"apple_sw\" },\n    { \"_name\": \"Terminal\", \"version\": \"2.14\", \"path\": \"/System/Applications/Utilities/Terminal.app\", \"obtained_from\": \"apple\" },\n    { \"_name\": \"Bitwarden\", \"version\": \"2026.8.0\", \"path\": \"/Applications/Bitwarden.app\", \"obtained_from\": \"mac_app_store\" },\n    { \"_name\": \"Docker\", \"version\": \"4.90.0\", \"path\": \"/Applications/Docker.app\", \"obtained_from\": \"identified_developer\" },\n    { \"_name\": \"Deskflow\", \"version\": \"1.26.0.0\", \"path\": \"/Applications/Deskflow.app\", \"obtained_from\": \"unknown\" },\n    { \"_name\": \"zoom.us\", \"version\": \"7.1.5 (84650)\", \"path\": \"/Applications/zoom.us.app\", \"obtained_from\": \"identified_developer\" },\n    { \"_name\": \"CleanShot X\", \"version\": \"4.7\", \"path\": \"/Applications/Setapp/CleanShot X.app\", \"obtained_from\": \"identified_developer\" },\n    { \"_name\": \"Per User App\", \"version\": \"3.0\", \"path\": \"/Users/example/Applications/Per User App.app\", \"obtained_from\": \"unknown\" },\n    { \"_name\": \"Electron\", \"version\": \"44.3.0\", \"path\": \"/Users/example/p/node_modules/electron/dist/Electron.app\", \"obtained_from\": \"unknown\" },\n    { \"_name\": \"Bedrock Panel\", \"version\": \"9.9.9\", \"path\": \"/Users/example/p/dist/mac-arm64/Bedrock Panel.app\", \"obtained_from\": \"unknown\" },\n    { \"_name\": \"Helper\", \"version\": \"1.0\", \"path\": \"/Applications/Foo.app/Contents/Library/LoginItems/FooHelper.app\", \"obtained_from\": \"unknown\" },\n    { \"_name\": \"Template\", \"version\": \"1.0\", \"path\": \"/Applications/TestGUI.app.in\", \"obtained_from\": \"unknown\" },\n    { \"_name\": \"No Version\", \"path\": \"/Applications/NoVersion.app\", \"obtained_from\": \"unknown\" },\n    { \"_name\": \"Empty Version\", \"version\": \"\", \"path\": \"/Applications/EmptyVersion.app\", \"obtained_from\": \"unknown\" },\n    { \"_name\": \"No Path\", \"version\": \"1.0\", \"obtained_from\": \"unknown\" },\n    { \"_name\": \"No Provenance\", \"version\": \"2.0\", \"path\": \"/Applications/NoProvenance.app\" },\n    { \"version\": \"1.0\", \"path\": \"/Applications/NoName.app\", \"obtained_from\": \"unknown\" },\n    null\n  ]\n}\n"
+      },
+      "name": "corpus: typical with only /Applications as an app dir",
+      "output": [
+        { "flavor": "app", "name": "ShareX", "path": "/Applications/ShareX.app", "version": "21.0.0" },
+        { "flavor": "app", "name": "Docker", "path": "/Applications/Docker.app", "version": "4.90.0" },
+        { "flavor": "app", "name": "Deskflow", "path": "/Applications/Deskflow.app", "version": "1.26.0.0" },
+        {
+          "flavor": "app",
+          "name": "zoom.us",
+          "path": "/Applications/zoom.us.app",
+          "version": "7.1.5 (84650)"
+        },
+        {
+          "flavor": "app",
+          "name": "CleanShot X",
+          "path": "/Applications/Setapp/CleanShot X.app",
+          "version": "4.7"
+        },
+        {
+          "flavor": "app",
+          "name": "No Provenance",
+          "path": "/Applications/NoProvenance.app",
+          "version": "2.0"
+        }
+      ],
+      "sources": []
+    },
+    {
+      "emptyReason": "the input holds no row the parser accepts; the case name says what the input is",
+      "input": {
+        "dirs": [],
+        "text": "{\n  \"SPApplicationsDataType\": [\n    { \"_name\": \"ShareX\", \"version\": \"21.0.0\", \"path\": \"/Applications/ShareX.app\", \"obtained_from\": \"identified_developer\", \"arch_kind\": \"arch_arm_i64\" },\n    { \"_name\": \"Safari\", \"version\": \"19.0\", \"path\": \"/Applications/Safari.app\", \"obtained_from\": \"apple\" },\n    { \"_name\": \"Console\", \"version\": \"1.0\", \"path\": \"/Applications/Utilities/Console.app\", \"obtained_from\": \"apple_sw\" },\n    { \"_name\": \"Terminal\", \"version\": \"2.14\", \"path\": \"/System/Applications/Utilities/Terminal.app\", \"obtained_from\": \"apple\" },\n    { \"_name\": \"Bitwarden\", \"version\": \"2026.8.0\", \"path\": \"/Applications/Bitwarden.app\", \"obtained_from\": \"mac_app_store\" },\n    { \"_name\": \"Docker\", \"version\": \"4.90.0\", \"path\": \"/Applications/Docker.app\", \"obtained_from\": \"identified_developer\" },\n    { \"_name\": \"Deskflow\", \"version\": \"1.26.0.0\", \"path\": \"/Applications/Deskflow.app\", \"obtained_from\": \"unknown\" },\n    { \"_name\": \"zoom.us\", \"version\": \"7.1.5 (84650)\", \"path\": \"/Applications/zoom.us.app\", \"obtained_from\": \"identified_developer\" },\n    { \"_name\": \"CleanShot X\", \"version\": \"4.7\", \"path\": \"/Applications/Setapp/CleanShot X.app\", \"obtained_from\": \"identified_developer\" },\n    { \"_name\": \"Per User App\", \"version\": \"3.0\", \"path\": \"/Users/example/Applications/Per User App.app\", \"obtained_from\": \"unknown\" },\n    { \"_name\": \"Electron\", \"version\": \"44.3.0\", \"path\": \"/Users/example/p/node_modules/electron/dist/Electron.app\", \"obtained_from\": \"unknown\" },\n    { \"_name\": \"Bedrock Panel\", \"version\": \"9.9.9\", \"path\": \"/Users/example/p/dist/mac-arm64/Bedrock Panel.app\", \"obtained_from\": \"unknown\" },\n    { \"_name\": \"Helper\", \"version\": \"1.0\", \"path\": \"/Applications/Foo.app/Contents/Library/LoginItems/FooHelper.app\", \"obtained_from\": \"unknown\" },\n    { \"_name\": \"Template\", \"version\": \"1.0\", \"path\": \"/Applications/TestGUI.app.in\", \"obtained_from\": \"unknown\" },\n    { \"_name\": \"No Version\", \"path\": \"/Applications/NoVersion.app\", \"obtained_from\": \"unknown\" },\n    { \"_name\": \"Empty Version\", \"version\": \"\", \"path\": \"/Applications/EmptyVersion.app\", \"obtained_from\": \"unknown\" },\n    { \"_name\": \"No Path\", \"version\": \"1.0\", \"obtained_from\": \"unknown\" },\n    { \"_name\": \"No Provenance\", \"version\": \"2.0\", \"path\": \"/Applications/NoProvenance.app\" },\n    { \"version\": \"1.0\", \"path\": \"/Applications/NoName.app\", \"obtained_from\": \"unknown\" },\n    null\n  ]\n}\n"
+      },
+      "name": "corpus: typical with no app dirs at all",
+      "output": [],
+      "sources": []
+    },
+    {
+      "input": {
+        "dirs": ["/Applications/", "/Users/example/Applications/"],
+        "text": "{\n  \"SPApplicationsDataType\": [\n    { \"_name\": \"ShareX\", \"version\": \"21.0.0\", \"path\": \"/Applications/ShareX.app\", \"obtained_from\": \"identified_developer\", \"arch_kind\": \"arch_arm_i64\" },\n    { \"_name\": \"Safari\", \"version\": \"19.0\", \"path\": \"/Applications/Safari.app\", \"obtained_from\": \"apple\" },\n    { \"_name\": \"Console\", \"version\": \"1.0\", \"path\": \"/Applications/Utilities/Console.app\", \"obtained_from\": \"apple_sw\" },\n    { \"_name\": \"Terminal\", \"version\": \"2.14\", \"path\": \"/System/Applications/Utilities/Terminal.app\", \"obtained_from\": \"apple\" },\n    { \"_name\": \"Bitwarden\", \"version\": \"2026.8.0\", \"path\": \"/Applications/Bitwarden.app\", \"obtained_from\": \"mac_app_store\" },\n    { \"_name\": \"Docker\", \"version\": \"4.90.0\", \"path\": \"/Applications/Docker.app\", \"obtained_from\": \"identified_developer\" },\n    { \"_name\": \"Deskflow\", \"version\": \"1.26.0.0\", \"path\": \"/Applications/Deskflow.app\", \"obtained_from\": \"unknown\" },\n    { \"_name\": \"zoom.us\", \"version\": \"7.1.5 (84650)\", \"path\": \"/Applications/zoom.us.app\", \"obtained_from\": \"identified_developer\" },\n    { \"_name\": \"CleanShot X\", \"version\": \"4.7\", \"path\": \"/Applications/Setapp/CleanShot X.app\", \"obtained_from\": \"identified_developer\" },\n    { \"_name\": \"Per User App\", \"version\": \"3.0\", \"path\": \"/Users/example/Applications/Per User App.app\", \"obtained_from\": \"unknown\" },\n    { \"_name\": \"Electron\", \"version\": \"44.3.0\", \"path\": \"/Users/example/p/node_modules/electron/dist/Electron.app\", \"obtained_from\": \"unknown\" },\n    { \"_name\": \"Bedrock Panel\", \"version\": \"9.9.9\", \"path\": \"/Users/example/p/dist/mac-arm64/Bedrock Panel.app\", \"obtained_from\": \"unknown\" },\n    { \"_name\": \"Helper\", \"version\": \"1.0\", \"path\": \"/Applications/Foo.app/Contents/Library/LoginItems/FooHelper.app\", \"obtained_from\": \"unknown\" },\n    { \"_name\": \"Template\", \"version\": \"1.0\", \"path\": \"/Applications/TestGUI.app.in\", \"obtained_from\": \"unknown\" },\n    { \"_name\": \"No Version\", \"path\": \"/Applications/NoVersion.app\", \"obtained_from\": \"unknown\" },\n    { \"_name\": \"Empty Version\", \"version\": \"\", \"path\": \"/Applications/EmptyVersion.app\", \"obtained_from\": \"unknown\" },\n    { \"_name\": \"No Path\", \"version\": \"1.0\", \"obtained_from\": \"unknown\" },\n    { \"_name\": \"No Provenance\", \"version\": \"2.0\", \"path\": \"/Applications/NoProvenance.app\" },\n    { \"version\": \"1.0\", \"path\": \"/Applications/NoName.app\", \"obtained_from\": \"unknown\" },\n    null\n  ]\n}\n"
+      },
+      "name": "corpus: typical with a trailing slash on a dir",
+      "output": [
+        {
+          "flavor": "app",
+          "name": "CleanShot X",
+          "path": "/Applications/Setapp/CleanShot X.app",
+          "version": "4.7"
+        }
+      ],
+      "sources": []
+    }
+  ],
+  "emptyOutputs": "the input holds no row the parser accepts; the case name says what the input is",
+  "function": "platform/mac.parseSystemProfiler",
+  "notes": "input: { text, dirs }. dirs is ALWAYS passed explicitly (the default is read from the host home directory). output: [{ name, version, flavor: \"app\", path }]. Rows are dropped when: the provenance is apple / apple_sw / mac_app_store, there is no version, or the path is not an installed application path (see appfilter). Malformed JSON gives [].",
+  "source": "src/platform/mac.js",
+  "spec": {
+    "commit": "e91c02d232be844b01e99edc4f7f6cd07c21c01e",
+    "repo": "https://github.com/PlayingKarrde/git-updater"
+  }
+}

@@ -1,0 +1,132 @@
+{
+  "cases": [
+    {
+      "input": {
+        "config": {
+          "portableRoot": "/tmp/gu-runner-XXXXXX",
+          "repos": [
+            {
+              "asset": "payload.zip",
+              "install": { "dir": "/tmp/gu-runner-XXXXXX/widget" },
+              "owner": "acme",
+              "repo": "widget",
+              "type": "portable"
+            }
+          ]
+        },
+        "repo": {
+          "asset": "payload.zip",
+          "install": { "dir": "/tmp/gu-runner-XXXXXX/widget" },
+          "owner": "acme",
+          "repo": "widget",
+          "type": "portable"
+        }
+      },
+      "name": "runner: a hand-installed portable (OS inventory) at latest reads as current, not a reinstall",
+      "output": "/tmp/gu-runner-XXXXXX",
+      "sources": ["runner.test.js"]
+    },
+    {
+      "input": {
+        "config": {
+          "repos": [
+            { "owner": "o", "repo": "r", "type": "installer" }
+          ]
+        },
+        "repo": { "owner": "o", "repo": "r", "type": "installer" }
+      },
+      "name": "check: an update with no usable download comes back flagged chooseAsset",
+      "output": null,
+      "sources": ["assetchoice.test.js"]
+    },
+    {
+      "input": {
+        "config": {
+          "categories": [
+            { "dir": "C:/Games", "name": "Games" }
+          ],
+          "portableRoot": "C:/Apps"
+        },
+        "repo": { "category": "Games", "repo": "r" }
+      },
+      "name": "a category folder beats portableRoot",
+      "output": "C:/Games",
+      "sources": []
+    },
+    {
+      "input": {
+        "config": {
+          "categories": [
+            { "dir": "C:/Games", "name": "Games" }
+          ],
+          "portableRoot": "C:/Apps"
+        },
+        "repo": { "repo": "r" }
+      },
+      "name": "no category falls back to portableRoot",
+      "output": "C:/Apps",
+      "sources": []
+    },
+    {
+      "input": {
+        "config": {
+          "categories": [
+            { "dir": "C:/Games", "name": "Games" }
+          ],
+          "portableRoot": "C:/Apps"
+        },
+        "repo": { "category": "Nope", "repo": "r" }
+      },
+      "name": "an unknown category falls back to portableRoot",
+      "output": "C:/Apps",
+      "sources": []
+    },
+    {
+      "input": {
+        "config": {},
+        "repo": { "repo": "r" }
+      },
+      "name": "neither is null",
+      "output": null,
+      "sources": []
+    },
+    {
+      "input": {
+        "config": { "portableRoot": "" },
+        "repo": { "repo": "r" }
+      },
+      "name": "empty portableRoot is null",
+      "output": null,
+      "sources": []
+    },
+    {
+      "input": {
+        "config": {
+          "categories": [
+            { "dir": "D:\\Games\\", "name": "G" }
+          ]
+        },
+        "repo": { "category": "g", "repo": "r" }
+      },
+      "name": "the category dir is returned verbatim, trailing slash and all",
+      "output": "D:\\Games\\",
+      "sources": []
+    },
+    {
+      "input": {
+        "config": null,
+        "repo": { "repo": "r" }
+      },
+      "name": "null config",
+      "output": null,
+      "sources": []
+    }
+  ],
+  "function": "core.portableRootFor",
+  "notes": "input: { config, repo }; output: the folder a portable app of that category lives in (string) or null.",
+  "source": "src/core.js",
+  "spec": {
+    "commit": "e91c02d232be844b01e99edc4f7f6cd07c21c01e",
+    "repo": "https://github.com/PlayingKarrde/git-updater"
+  }
+}

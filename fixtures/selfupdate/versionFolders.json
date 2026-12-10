@@ -1,0 +1,151 @@
+{
+  "cases": [
+    {
+      "input": {
+        "handoffProbes": [
+          { "current": "0.1.4", "execPath": "git-updater" },
+          { "current": "0.1.6", "execPath": "app-0.1.6/git-updater" },
+          { "current": "0.1.4", "execPath": "app-0.1.10/git-updater" }
+        ],
+        "newestFor": ["0.1.5", "0.1.10", "0.2.0"],
+        "tree": ["app-0.1.6/git-updater", "app-0.1.10/git-updater", "app-9.9.9/", "resources/"]
+      },
+      "name": "two versions, newest first",
+      "output": {
+        "handoff": {
+          "app-0.1.10/git-updater @ 0.1.4": null,
+          "app-0.1.6/git-updater @ 0.1.6": { "dir": "app-0.1.10", "version": "0.1.10" },
+          "git-updater @ 0.1.4": { "dir": "app-0.1.10", "version": "0.1.10" }
+        },
+        "newest": {
+          "0.1.10": null,
+          "0.1.5": { "dir": "app-0.1.10", "version": "0.1.10" },
+          "0.2.0": null
+        },
+        "versions": [
+          { "dir": "app-0.1.10", "version": "0.1.10" },
+          { "dir": "app-0.1.6", "version": "0.1.6" }
+        ]
+      },
+      "sources": ["selfupdate.test.js"]
+    },
+    {
+      "input": {
+        "handoffProbes": [
+          { "current": "1.0.0", "execPath": "git-updater" }
+        ],
+        "newestFor": ["1.0.0"],
+        "tree": []
+      },
+      "name": "an empty root",
+      "output": {
+        "handoff": { "git-updater @ 1.0.0": null },
+        "newest": { "1.0.0": null },
+        "versions": []
+      },
+      "sources": []
+    },
+    {
+      "input": {
+        "handoffProbes": [
+          { "current": "1.0.0-rc1", "execPath": "git-updater" }
+        ],
+        "newestFor": ["0.9.5", "1.0.0-rc1", "1.0.0"],
+        "tree": ["app-1.0.0/git-updater", "app-1.0.0-rc1/git-updater", "app-0.9.0/git-updater"]
+      },
+      "name": "prerelease folders sort below their release",
+      "output": {
+        "handoff": {
+          "git-updater @ 1.0.0-rc1": { "dir": "app-1.0.0", "version": "1.0.0" }
+        },
+        "newest": {
+          "0.9.5": { "dir": "app-1.0.0", "version": "1.0.0" },
+          "1.0.0": null,
+          "1.0.0-rc1": { "dir": "app-1.0.0", "version": "1.0.0" }
+        },
+        "versions": [
+          { "dir": "app-1.0.0", "version": "1.0.0" },
+          { "dir": "app-1.0.0-rc1", "version": "1.0.0-rc1" },
+          { "dir": "app-0.9.0", "version": "0.9.0" }
+        ]
+      },
+      "sources": []
+    },
+    {
+      "input": {
+        "handoffProbes": [
+          { "current": "0.0.1", "execPath": "git-updater" }
+        ],
+        "newestFor": ["0.0.1"],
+        "tree": ["app-1.0.0/readme.txt", "app-2.0.0/"]
+      },
+      "name": "folders without the launcher are ignored",
+      "output": {
+        "handoff": { "git-updater @ 0.0.1": null },
+        "newest": { "0.0.1": null },
+        "versions": []
+      },
+      "sources": []
+    },
+    {
+      "input": { "handoffProbes": [], "newestFor": ["0.0.1"], "tree": ["app-3.0.0"] },
+      "name": "files named like version folders are ignored",
+      "output": {
+        "handoff": {},
+        "newest": { "0.0.1": null },
+        "versions": []
+      },
+      "sources": []
+    },
+    {
+      "input": {
+        "handoffProbes": [
+          { "current": "0.1.4", "execPath": "app-9.9.9/git-updater" },
+          { "current": "0.1.4", "execPath": "git-updater" }
+        ],
+        "newestFor": ["0.1.4"],
+        "tree": ["app-9.9.9/git-updater"]
+      },
+      "name": "a version folder that overstates itself never hands off to its own folder",
+      "output": {
+        "handoff": {
+          "app-9.9.9/git-updater @ 0.1.4": null,
+          "git-updater @ 0.1.4": { "dir": "app-9.9.9", "version": "9.9.9" }
+        },
+        "newest": {
+          "0.1.4": { "dir": "app-9.9.9", "version": "9.9.9" }
+        },
+        "versions": [
+          { "dir": "app-9.9.9", "version": "9.9.9" }
+        ]
+      },
+      "sources": ["selfupdate.test.js"]
+    },
+    {
+      "input": {
+        "handoffProbes": [],
+        "newestFor": ["0.0.1"],
+        "tree": ["app-latest/git-updater", "app-1/git-updater", "app-1.2/git-updater"]
+      },
+      "name": "non-version names after app- are ignored",
+      "output": {
+        "handoff": {},
+        "newest": {
+          "0.0.1": { "dir": "app-1.2", "version": "1.2" }
+        },
+        "versions": [
+          { "dir": "app-1.2", "version": "1.2" },
+          { "dir": "app-1", "version": "1" }
+        ]
+      },
+      "sources": []
+    }
+  ],
+  "function": "selfupdate.{listVersions, newestNewerThan, handoffTarget}",
+  "notes": "Scratch-directory fixtures. input.tree lists entries under a root (trailing \"/\" = directory; the launcher file is named git-updater, which is the Linux/macOS name — Windows uses git-updater.exe). output.versions = listVersions(root) as [{ version, dir }] with dir relative to the root; output.newest[v] = newestNewerThan(root, v); output.handoff[execPath] = handoffTarget(root + \"/\" + execPath, current) for each { execPath, current } probe. Folders named app-<version> only count when they contain the launcher. Sorted newest first by core.cmpVersion.",
+  "source": "src/selfupdate.js",
+  "spec": {
+    "commit": "e91c02d232be844b01e99edc4f7f6cd07c21c01e",
+    "repo": "https://github.com/PlayingKarrde/git-updater"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "cases": [
+    {
+      "input": { "text": "  123 /Applications/ShareX.app/Contents/MacOS/ShareX\n    7 /usr/sbin/cfprefsd\n" },
+      "name": "test: mac: ps output reduces the executable path to its basename",
+      "output": [
+        { "name": "ShareX", "pid": "123" },
+        { "name": "cfprefsd", "pid": "7" }
+      ],
+      "sources": ["platform.test.js"]
+    },
+    {
+      "input": {
+        "corpusFile": "corpus/platform/mac-ps/typical.txt",
+        "text": "  123 /Applications/ShareX.app/Contents/MacOS/ShareX\n    7 /usr/sbin/cfprefsd\n  501 /Applications/Visual Studio Code.app/Contents/MacOS/Electron\n  502 /Applications/Utilities/Terminal.app/Contents/MacOS/Terminal\n    1 /sbin/launchd\n 9999 -zsh\n"
+      },
+      "name": "corpus: typical",
+      "output": [
+        { "name": "ShareX", "pid": "123" },
+        { "name": "cfprefsd", "pid": "7" },
+        { "name": "Electron", "pid": "501" },
+        { "name": "Terminal", "pid": "502" },
+        { "name": "launchd", "pid": "1" },
+        { "name": "-zsh", "pid": "9999" }
+      ],
+      "sources": []
+    },
+    {
+      "emptyReason": "the input holds no row the parser accepts; the case name says what the input is",
+      "input": { "text": "" },
+      "name": "empty string",
+      "output": [],
+      "sources": []
+    },
+    {
+      "emptyReason": "the input holds no row the parser accepts; the case name says what the input is",
+      "input": { "text": "\n  \n" },
+      "name": "blank lines only",
+      "output": [],
+      "sources": []
+    }
+  ],
+  "emptyOutputs": "the input holds no row the parser accepts; the case name says what the input is",
+  "function": "platform/mac.parsePs",
+  "notes": "Parses `ps -Ao pid=,comm=`: name is the BASENAME of the (possibly spaced) path, pid a string.",
+  "source": "src/platform/mac.js",
+  "spec": {
+    "commit": "e91c02d232be844b01e99edc4f7f6cd07c21c01e",
+    "repo": "https://github.com/PlayingKarrde/git-updater"
+  }
+}

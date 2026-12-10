@@ -1,0 +1,109 @@
+{
+  "cases": [
+    {
+      "input": {
+        "env": {
+          "APPDIR": "/tmp/.mount_abc",
+          "APPIMAGE": "/home/u/git-updater.AppImage",
+          "ARGV0": "git-updater",
+          "HOME": "/home/u",
+          "LD_LIBRARY_PATH": "/tmp/.mount_abc/usr/lib:/opt/lib",
+          "OWD": "/home/u",
+          "PATH": "/tmp/.mount_abc:/usr/bin",
+          "XDG_DATA_DIRS": "/tmp/.mount_abc/usr/share"
+        }
+      },
+      "name": "relaunchEnv: drops the AppImage runtime vars and paths into the old mount",
+      "output": { "HOME": "/home/u", "LD_LIBRARY_PATH": "/opt/lib", "PATH": "/usr/bin" },
+      "sources": ["selfupdate-appimage.test.js"]
+    },
+    {
+      "input": {
+        "env": {
+          "APPIMAGE": "/opt/x.AppImage",
+          "ARGV0": "x",
+          "HOME": "/home/example",
+          "OWD": "/w",
+          "PATH": "/usr/bin:/mnt/app/usr/bin"
+        }
+      },
+      "name": "no APPDIR: only the four runtime vars are dropped, PATH untouched",
+      "output": { "HOME": "/home/example", "PATH": "/usr/bin:/mnt/app/usr/bin" },
+      "sources": []
+    },
+    {
+      "input": {
+        "env": {
+          "APPDIR": "/tmp/.mount_x",
+          "GSETTINGS_SCHEMA_DIR": "/tmp/.mount_x/s",
+          "LD_LIBRARY_PATH": "/tmp/.mount_x/usr/lib:/usr/lib",
+          "PATH": "/tmp/.mount_x/usr/bin:/usr/bin",
+          "PERLLIB": "/q",
+          "PYTHONPATH": "/tmp/.mount_x/p:/q",
+          "QT_PLUGIN_PATH": "/tmp/.mount_x/q",
+          "XDG_DATA_DIRS": "/tmp/.mount_x/usr/share"
+        }
+      },
+      "name": "APPDIR: entries under it are removed from every listed variable",
+      "output": { "LD_LIBRARY_PATH": "/usr/lib", "PATH": "/usr/bin", "PERLLIB": "/q", "PYTHONPATH": "/q" },
+      "sources": []
+    },
+    {
+      "input": {
+        "env": { "APPDIR": "/tmp/.mount_x", "PATH": "/tmp/.mount_xyz/bin:/usr/bin" }
+      },
+      "name": "APPDIR as a prefix of a sibling path is also removed (string prefix, not path prefix)",
+      "output": { "PATH": "/usr/bin" },
+      "sources": []
+    },
+    {
+      "input": {
+        "env": { "APPDIR": "/a", "PATH": "::/usr/bin::" }
+      },
+      "name": "empty segments are dropped",
+      "output": { "PATH": "/usr/bin" },
+      "sources": []
+    },
+    {
+      "emptyReason": "APPDIR is dropped and PATH filters down to nothing, so no variable is left",
+      "input": {
+        "env": { "APPDIR": "/a", "PATH": "/a/bin" }
+      },
+      "name": "a variable that is only empty after filtering is deleted",
+      "output": {},
+      "sources": []
+    },
+    {
+      "input": {
+        "env": { "APPDIR": "", "PATH": "/a/bin" }
+      },
+      "name": "an empty APPDIR is falsy and filters nothing",
+      "output": { "PATH": "/a/bin" },
+      "sources": []
+    },
+    {
+      "input": {
+        "env": { "FOO": "bar", "LANG": "C" }
+      },
+      "name": "unrelated variables survive",
+      "output": { "FOO": "bar", "LANG": "C" },
+      "sources": []
+    },
+    {
+      "emptyReason": "there is nothing to carry over",
+      "input": {
+        "env": {}
+      },
+      "name": "empty env",
+      "output": {},
+      "sources": []
+    }
+  ],
+  "function": "selfupdate.relaunchEnv",
+  "notes": "Environment for a relaunched AppImage: drops APPDIR, APPIMAGE, ARGV0, OWD, and removes colon-separated entries under APPDIR from LD_LIBRARY_PATH, PATH, XDG_DATA_DIRS, GSETTINGS_SCHEMA_DIR, PYTHONPATH, PERLLIB, QT_PLUGIN_PATH (the variable is deleted when nothing is left).",
+  "source": "src/selfupdate.js",
+  "spec": {
+    "commit": "e91c02d232be844b01e99edc4f7f6cd07c21c01e",
+    "repo": "https://github.com/PlayingKarrde/git-updater"
+  }
+}

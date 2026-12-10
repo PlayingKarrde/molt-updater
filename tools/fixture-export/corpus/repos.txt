@@ -1,0 +1,57 @@
+# owner/repo [tagPrefix=<prefix>] [mode=prerelease]   # category
+# Apps from git-updater's config.example.json
+ShareX/ShareX
+deskflow/deskflow
+TeeJS/open-quake
+TeeJS/plezy
+notepad-plus-plus/notepad-plus-plus
+TeeJS/tts-stt-windows
+# git-updater's own release, plus the self-update beta channel shape
+PlayingKarrde/git-updater
+# Multi-product repo needing a tagPrefix
+bitwarden/clients tagPrefix=desktop-v
+# Browsers and Chromium-based
+brave/brave-browser
+# Electron apps (installer, portable, blockmaps, yml feeds)
+laurent22/joplin
+jgraph/drawio-desktop
+Eugeny/tabby
+upscayl/upscayl
+CherryHQ/cherry-studio
+marktext/marktext
+agalwood/Motrix
+localsend/localsend
+rustdesk/rustdesk
+# Games and engines (zip per platform, x11/osx spellings)
+godotengine/godot
+# Projects with source tarballs, debug symbols, AppImages, deb+rpm
+obsproject/obs-studio
+qbittorrent/qBittorrent
+audacity/audacity
+HandBrake/HandBrake
+WerWolv/ImHex
+# msi + exe, 7z, installers
+ip7z/7zip
+git-for-windows/git
+WinMerge/winmerge
+microsoft/PowerToys
+peazip/PeaZip
+PowerShell/PowerShell
+adoptium/temurin21-binaries
+tesseract-ocr/tesseract
+# CLIs: tar.gz/zip per target triple, checksums and sigs
+BurntSushi/ripgrep
+sharkdp/bat
+astral-sh/uv
+neovim/neovim
+syncthing/syncthing
+yt-dlp/yt-dlp
+ollama/ollama
+rclone/rclone
+jesseduffield/lazygit
+caddyserver/caddy
+Genymobile/scrcpy
+ventoy/Ventoy
+# dmg + zip, universal mac builds
+nomic-ai/gpt4all
+zed-industries/zed

@@ -1,0 +1,115 @@
+{
+  "cases": [
+    {
+      "input": { "argv": ["x", "--wait-pid", "4242"] },
+      "name": "[\"x\",\"--wait-pid\",\"4242\"]",
+      "output": 4242,
+      "sources": ["selfupdate.test.js"]
+    },
+    {
+      "input": { "argv": ["x", "--wait-pid", "nope"] },
+      "name": "[\"x\",\"--wait-pid\",\"nope\"]",
+      "output": null,
+      "sources": ["selfupdate.test.js"]
+    },
+    {
+      "input": { "argv": ["x"] },
+      "name": "[\"x\"]",
+      "output": null,
+      "sources": ["selfupdate.test.js"]
+    },
+    {
+      "input": { "argv": [] },
+      "name": "[]",
+      "output": null,
+      "sources": []
+    },
+    {
+      "input": { "argv": ["--wait-pid"] },
+      "name": "[\"--wait-pid\"]",
+      "output": null,
+      "sources": []
+    },
+    {
+      "input": { "argv": ["--wait-pid", "0"] },
+      "name": "[\"--wait-pid\",\"0\"]",
+      "output": null,
+      "sources": []
+    },
+    {
+      "input": { "argv": ["--wait-pid", "-5"] },
+      "name": "[\"--wait-pid\",\"-5\"]",
+      "output": null,
+      "sources": []
+    },
+    {
+      "input": { "argv": ["--wait-pid", "abc"] },
+      "name": "[\"--wait-pid\",\"abc\"]",
+      "output": null,
+      "sources": []
+    },
+    {
+      "input": { "argv": ["--wait-pid", "1234"] },
+      "name": "[\"--wait-pid\",\"1234\"]",
+      "output": 1234,
+      "sources": []
+    },
+    {
+      "input": { "argv": ["--wait-pid", "12.5"] },
+      "name": "[\"--wait-pid\",\"12.5\"]",
+      "output": 12.5,
+      "sources": []
+    },
+    {
+      "input": { "argv": ["--wait-pid", "1e3"] },
+      "name": "[\"--wait-pid\",\"1e3\"]",
+      "output": 1000,
+      "sources": []
+    },
+    {
+      "input": { "argv": ["--wait-pid", " 77 "] },
+      "name": "[\"--wait-pid\",\" 77 \"]",
+      "output": 77,
+      "sources": []
+    },
+    {
+      "input": { "argv": ["--wait-pid", ""] },
+      "name": "[\"--wait-pid\",\"\"]",
+      "output": null,
+      "sources": []
+    },
+    {
+      "input": {
+        "argv": ["x", "--wait-pid", "9", "--wait-pid", "10"]
+      },
+      "name": "[\"x\",\"--wait-pid\",\"9\",\"--wait-pid\",\"10\"]",
+      "output": 9,
+      "sources": []
+    },
+    {
+      "input": { "argv": ["--wait-pid=5"] },
+      "name": "[\"--wait-pid=5\"]",
+      "output": null,
+      "sources": []
+    },
+    {
+      "input": { "argv": ["--wait-pid", "Infinity"] },
+      "name": "[\"--wait-pid\",\"Infinity\"]",
+      "output": null,
+      "sources": []
+    },
+    {
+      "input": { "argv": ["--wait-pid", "0x10"] },
+      "name": "[\"--wait-pid\",\"0x10\"]",
+      "output": 16,
+      "sources": []
+    }
+  ],
+  "function": "selfupdate.waitPidArg",
+  "notes": "Parses `--wait-pid <pid>` from argv: a positive finite number, else null.",
+  "source": "src/selfupdate.js",
+  "spec": {
+    "commit": "e91c02d232be844b01e99edc4f7f6cd07c21c01e",
+    "repo": "https://github.com/PlayingKarrde/git-updater"
+  }
+}

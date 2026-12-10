@@ -1,0 +1,136 @@
+{
+  "cases": [
+    {
+      "input": { "line": "" },
+      "name": "\"\"",
+      "output": null,
+      "sources": ["linuxlaunch.test.js"]
+    },
+    {
+      "input": { "line": "\"/opt/my app/run\" --safe %f" },
+      "name": "\"\\\"/opt/my app/run\\\" --safe %f\"",
+      "output": ["/opt/my app/run", "--safe"],
+      "sources": ["linuxlaunch.test.js"]
+    },
+    {
+      "input": { "line": "%U" },
+      "name": "\"%U\"",
+      "output": null,
+      "sources": ["linuxlaunch.test.js"]
+    },
+    {
+      "input": { "line": "gimp-2.10 %F" },
+      "name": "\"gimp-2.10 %F\"",
+      "output": ["gimp-2.10"],
+      "sources": ["linuxlaunch.test.js"]
+    },
+    {
+      "input": { "line": "obs --startstreaming %U" },
+      "name": "\"obs --startstreaming %U\"",
+      "output": ["obs", "--startstreaming"],
+      "sources": ["linuxlaunch.test.js"]
+    },
+    {
+      "input": { "line": "obs" },
+      "name": "\"obs\"",
+      "output": ["obs"],
+      "sources": ["linuxlaunch.test.js"]
+    },
+    {
+      "input": {},
+      "output": null,
+      "sources": ["linuxlaunch.test.js"]
+    },
+    {
+      "input": {
+        "corpusFile": "corpus/platform/linux-desktop-exec/lines.txt",
+        "line": "\"/opt/with \\\"quotes\\\"/run\" %u"
+      },
+      "name": "\"\\\"/opt/with \\\\\\\"quotes\\\\\\\"/run\\\" %u\"",
+      "output": ["/opt/with \"quotes\"/run"],
+      "sources": []
+    },
+    {
+      "input": {
+        "corpusFile": "corpus/platform/linux-desktop-exec/lines.txt",
+        "line": "env FOO=bar /usr/bin/app --flag"
+      },
+      "name": "\"env FOO=bar /usr/bin/app --flag\"",
+      "output": ["env", "FOO=bar", "/usr/bin/app", "--flag"],
+      "sources": []
+    },
+    {
+      "input": { "corpusFile": "corpus/platform/linux-desktop-exec/lines.txt", "line": "code --unity-launch %F" },
+      "name": "\"code --unity-launch %F\"",
+      "output": ["code", "--unity-launch"],
+      "sources": []
+    },
+    {
+      "input": { "corpusFile": "corpus/platform/linux-desktop-exec/lines.txt", "line": "firefox %u --new-window" },
+      "name": "\"firefox %u --new-window\"",
+      "output": ["firefox", "--new-window"],
+      "sources": []
+    },
+    {
+      "input": { "corpusFile": "corpus/platform/linux-desktop-exec/lines.txt", "line": "app --icon=%i --caption=%c" },
+      "name": "\"app --icon=%i --caption=%c\"",
+      "output": ["app", "--icon=", "--caption="],
+      "sources": []
+    },
+    {
+      "input": { "corpusFile": "corpus/platform/linux-desktop-exec/lines.txt", "line": "app 100%% literal" },
+      "name": "\"app 100%% literal\"",
+      "output": ["app", "100%%", "literal"],
+      "sources": []
+    },
+    {
+      "input": { "corpusFile": "corpus/platform/linux-desktop-exec/lines.txt", "line": "app %% %U" },
+      "name": "\"app %% %U\"",
+      "output": ["app", "%%"],
+      "sources": []
+    },
+    {
+      "input": { "corpusFile": "corpus/platform/linux-desktop-exec/lines.txt", "line": "  spaced   args   here  " },
+      "name": "\"  spaced   args   here  \"",
+      "output": ["spaced", "args", "here"],
+      "sources": []
+    },
+    {
+      "input": { "corpusFile": "corpus/platform/linux-desktop-exec/lines.txt", "line": "%f %F" },
+      "name": "\"%f %F\"",
+      "output": null,
+      "sources": []
+    },
+    {
+      "input": { "corpusFile": "corpus/platform/linux-desktop-exec/lines.txt", "line": "\"\"" },
+      "name": "\"\\\"\\\"\"",
+      "output": [""],
+      "sources": []
+    },
+    {
+      "input": { "corpusFile": "corpus/platform/linux-desktop-exec/lines.txt", "line": "\"unterminated /opt/x" },
+      "name": "\"\\\"unterminated /opt/x\"",
+      "output": ["unterminate", "/opt/x"],
+      "sources": []
+    },
+    {
+      "input": { "corpusFile": "corpus/platform/linux-desktop-exec/lines.txt", "line": "'single quoted' arg" },
+      "name": "\"'single quoted' arg\"",
+      "output": ["'single", "quoted'", "arg"],
+      "sources": []
+    },
+    {
+      "input": { "line": null },
+      "name": "null",
+      "output": null,
+      "sources": []
+    }
+  ],
+  "function": "platform/linux.parseExec",
+  "notes": "Exec= line of a desktop entry to argv. Field codes (%f %F %u %U %d %D %n %N %i %c %k %v %m) are removed; double-quoted arguments keep their spaces and drop backslash escapes. output: [argv...] or null.",
+  "source": "src/platform/linux.js",
+  "spec": {
+    "commit": "e91c02d232be844b01e99edc4f7f6cd07c21c01e",
+    "repo": "https://github.com/PlayingKarrde/git-updater"
+  }
+}

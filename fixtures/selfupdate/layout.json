@@ -1,0 +1,53 @@
+{
+  "cases": [
+    {
+      "input": { "execPath": "/opt/git-updater/app-0.1.6/git-updater" },
+      "name": "layout: launcher at root vs a versioned copy",
+      "output": { "root": "/opt/git-updater", "versionDir": "/opt/git-updater/app-0.1.6" },
+      "sources": ["selfupdate.test.js"]
+    },
+    {
+      "input": { "execPath": "/opt/git-updater/git-updater" },
+      "name": "layout: launcher at root vs a versioned copy #2",
+      "output": { "root": "/opt/git-updater", "versionDir": null },
+      "sources": ["selfupdate.test.js"]
+    },
+    {
+      "input": { "execPath": "/opt/git-updater/app-1.0.0-beta.1/git-updater" },
+      "name": "prerelease version folder",
+      "output": { "root": "/opt/git-updater", "versionDir": "/opt/git-updater/app-1.0.0-beta.1" },
+      "sources": []
+    },
+    {
+      "input": { "execPath": "/opt/app-store/git-updater" },
+      "name": "folder that only starts with app-",
+      "output": { "root": "/opt/app-store", "versionDir": null },
+      "sources": []
+    },
+    {
+      "input": { "execPath": "/opt/git-updater/app-latest/git-updater" },
+      "name": "folder app- with a non-version suffix",
+      "output": { "root": "/opt/git-updater/app-latest", "versionDir": null },
+      "sources": []
+    },
+    {
+      "input": { "execPath": "/opt/app-1.0.0/sub/git-updater" },
+      "name": "nested: the nearest folder decides",
+      "output": { "root": "/opt/app-1.0.0/sub", "versionDir": null },
+      "sources": []
+    },
+    {
+      "input": { "execPath": "git-updater" },
+      "name": "a path with no directory",
+      "output": { "root": ".", "versionDir": null },
+      "sources": []
+    }
+  ],
+  "function": "selfupdate.layout",
+  "notes": "Install root and version folder from the running executable path: a parent folder named app-<version> means a versioned copy. POSIX paths only (the function uses the host `path` module).",
+  "source": "src/selfupdate.js",
+  "spec": {
+    "commit": "e91c02d232be844b01e99edc4f7f6cd07c21c01e",
+    "repo": "https://github.com/PlayingKarrde/git-updater"
+  }
+}

@@ -1,0 +1,475 @@
+{
+  "fixtures": [
+    {
+      "cases": 8,
+      "function": "core.assetChoices",
+      "path": "assets/assetChoices.json",
+      "testFiles": ["assetchoice.test.js"]
+    },
+    {
+      "cases": 95,
+      "function": "core.assetChoices",
+      "path": "assets/assetChoices.matrix.json",
+      "testFiles": [
+        "assetchoice.test.js",
+        "core.test.js",
+        "hardening.test.js",
+        "macextract.test.js",
+        "pickplatform.test.js",
+        "pickwindows.test.js",
+        "retype.test.js",
+        "runner.test.js",
+        "selfupdate-appimage.test.js",
+        "selfupdate.test.js"
+      ]
+    },
+    {
+      "cases": 36,
+      "function": "core.assetPatternFor",
+      "path": "assets/assetPatternFor.json",
+      "testFiles": ["assetchoice.test.js"]
+    },
+    {
+      "cases": 46,
+      "function": "core.assetPatternFor",
+      "path": "assets/assetPatternFor.matrix.json",
+      "testFiles": []
+    },
+    {
+      "cases": 4,
+      "function": "platform/assets.assetTable(platform).*",
+      "path": "assets/assetTable.json",
+      "testFiles": []
+    },
+    { "cases": 49, "function": "core.compilePattern", "path": "assets/compilePattern.json", "testFiles": [] },
+    {
+      "cases": 29,
+      "function": "platform/assets.linuxReleaseScore",
+      "path": "assets/linuxReleaseScore.json",
+      "testFiles": ["pickplatform.test.js"]
+    },
+    {
+      "cases": 52,
+      "function": "platform/assets.macCompanionZips",
+      "path": "assets/macCompanionZips.json",
+      "testFiles": ["pickplatform.test.js"]
+    },
+    {
+      "cases": 8,
+      "function": "core.matchAsset",
+      "path": "assets/matchAsset.json",
+      "testFiles": ["assetchoice.test.js", "core.test.js"]
+    },
+    { "cases": 46, "function": "core.matchAsset", "path": "assets/matchAsset.matrix.json", "testFiles": [] },
+    {
+      "cases": 135,
+      "function": "core.pickAsset",
+      "path": "assets/pickAsset.json",
+      "testFiles": [
+        "assetchoice.test.js",
+        "hardening.test.js",
+        "macextract.test.js",
+        "pickplatform.test.js",
+        "pickwindows.test.js",
+        "selfupdate-appimage.test.js",
+        "selfupdate.test.js"
+      ]
+    },
+    {
+      "cases": 112,
+      "function": "core.pickAsset",
+      "path": "assets/pickAsset.matrix.json",
+      "testFiles": [
+        "assetchoice.test.js",
+        "core.test.js",
+        "hardening.test.js",
+        "macextract.test.js",
+        "pickplatform.test.js",
+        "pickwindows.test.js",
+        "retype.test.js",
+        "runner.test.js",
+        "selfupdate-appimage.test.js",
+        "selfupdate.test.js"
+      ]
+    },
+    {
+      "cases": 24,
+      "function": "core.resolveAsset",
+      "path": "assets/resolveAsset.json",
+      "testFiles": ["assetchoice.test.js", "runner.test.js"]
+    },
+    {
+      "cases": 112,
+      "function": "core.resolveAsset",
+      "path": "assets/resolveAsset.matrix.json",
+      "testFiles": [
+        "assetchoice.test.js",
+        "core.test.js",
+        "hardening.test.js",
+        "macextract.test.js",
+        "pickplatform.test.js",
+        "pickwindows.test.js",
+        "retype.test.js",
+        "runner.test.js",
+        "selfupdate-appimage.test.js",
+        "selfupdate.test.js"
+      ]
+    },
+    { "cases": 1, "function": "catalog.CATALOG", "path": "catalog/CATALOG.json", "testFiles": [] },
+    {
+      "cases": 23,
+      "function": "catalog.findInstalled",
+      "path": "catalog/findInstalled.json",
+      "testFiles": []
+    },
+    {
+      "cases": 25,
+      "function": "catalog.matchInstalled",
+      "path": "catalog/matchInstalled.json",
+      "testFiles": ["catalog.test.js"]
+    },
+    {
+      "cases": 14,
+      "function": "catalog.matchInstalled",
+      "path": "catalog/matchInstalled.matrix.json",
+      "testFiles": []
+    },
+    { "cases": 9, "function": "catalog.onPlatform", "path": "catalog/onPlatform.json", "testFiles": [] },
+    {
+      "cases": 19,
+      "function": "core.buildSummary",
+      "path": "config/buildSummary.json",
+      "testFiles": ["assetchoice.test.js", "core.test.js", "runner.test.js"]
+    },
+    {
+      "cases": 9,
+      "function": "core.defaultPortableDir",
+      "path": "config/defaultPortableDir.json",
+      "testFiles": ["assetchoice.test.js", "runner.test.js"]
+    },
+    { "cases": 11, "function": "core.findCategory", "path": "config/findCategory.json", "testFiles": [] },
+    {
+      "cases": 81,
+      "function": "core.planRelocations",
+      "path": "config/planRelocations.json",
+      "testFiles": ["categories.test.js"]
+    },
+    {
+      "cases": 9,
+      "function": "core.portableRootFor",
+      "path": "config/portableRootFor.json",
+      "testFiles": ["assetchoice.test.js", "runner.test.js"]
+    },
+    {
+      "cases": 19,
+      "function": "core.resolvePortableDir",
+      "path": "config/resolvePortableDir.json",
+      "testFiles": ["categories.test.js", "portableroot.test.js"]
+    },
+    {
+      "cases": 22,
+      "function": "core.validateCategories",
+      "path": "config/validateCategories.json",
+      "testFiles": ["categories.test.js"]
+    },
+    {
+      "cases": 85,
+      "function": "core.validateConfig",
+      "path": "config/validateConfig.json",
+      "testFiles": ["assetchoice.test.js", "categories.test.js", "core.test.js", "portableroot.test.js"]
+    },
+    {
+      "cases": 5,
+      "function": "detect.installedFlavor",
+      "path": "detect/installedFlavor.json",
+      "testFiles": []
+    },
+    {
+      "cases": 5,
+      "function": "detect.installedVersion",
+      "path": "detect/installedVersion.json",
+      "testFiles": []
+    },
+    { "cases": 3, "function": "detect.isRunning", "path": "detect/isRunning.json", "testFiles": [] },
+    { "cases": 5, "function": "detect.launchTarget", "path": "detect/launchTarget.json", "testFiles": [] },
+    {
+      "cases": 360,
+      "function": "detect.nameMatches",
+      "path": "detect/nameMatches.json",
+      "testFiles": ["detect.test.js"]
+    },
+    {
+      "cases": 3,
+      "function": "detect.nameMatches",
+      "path": "detect/nameMatches.matrix.json",
+      "testFiles": []
+    },
+    {
+      "cases": 3,
+      "function": "detect.procMatches (internal)",
+      "path": "detect/procMatches.json",
+      "testFiles": []
+    },
+    {
+      "cases": 350,
+      "function": "detect.tokenRuns (internal)",
+      "path": "detect/tokenRuns.json",
+      "testFiles": []
+    },
+    {
+      "cases": 13,
+      "function": "install.renameWithRetry",
+      "path": "install/renameWithRetry.json",
+      "testFiles": ["rename.test.js"]
+    },
+    { "cases": 136, "function": "tar.safeJoin", "path": "install/safeJoin.json", "testFiles": [] },
+    {
+      "cases": 21,
+      "function": "tar.safeLinkTarget",
+      "path": "install/safeLinkTarget.json",
+      "testFiles": ["extract.test.js"]
+    },
+    {
+      "cases": 23,
+      "function": "install.stripDirs",
+      "path": "install/stripDirs.json",
+      "testFiles": ["extract.test.js"]
+    },
+    {
+      "cases": 23,
+      "function": "install.detectInstallerKind",
+      "path": "installer/detectInstallerKind.json",
+      "testFiles": ["extract.test.js", "hardening.test.js"]
+    },
+    {
+      "cases": 22,
+      "function": "core.guessKind",
+      "path": "installer/guessKind.json",
+      "testFiles": ["pickplatform.test.js", "pickwindows.test.js"]
+    },
+    {
+      "cases": 390,
+      "function": "core.installerCmd",
+      "path": "installer/installerCmd.json",
+      "testFiles": ["core.test.js", "pickplatform.test.js"]
+    },
+    {
+      "cases": 91,
+      "function": "core.pickLaunchFile",
+      "path": "launch/pickLaunchFile.json",
+      "testFiles": ["openapp.test.js"]
+    },
+    {
+      "cases": 23,
+      "function": "platform/linux.cleanDebVersion",
+      "path": "platform/linux/cleanDebVersion.json",
+      "testFiles": ["platform.test.js"]
+    },
+    { "cases": 19, "function": "detect.osRelease", "path": "platform/linux/osRelease.json", "testFiles": [] },
+    {
+      "cases": 6,
+      "function": "platform/linux.parseDpkg",
+      "path": "platform/linux/parseDpkg.json",
+      "testFiles": ["platform.test.js"]
+    },
+    {
+      "cases": 20,
+      "function": "platform/linux.parseExec",
+      "path": "platform/linux/parseExec.json",
+      "testFiles": ["linuxlaunch.test.js"]
+    },
+    {
+      "cases": 6,
+      "function": "platform/linux.parseFlatpak",
+      "path": "platform/linux/parseFlatpak.json",
+      "testFiles": ["platform.test.js"]
+    },
+    {
+      "cases": 4,
+      "function": "platform/linux.parsePs",
+      "path": "platform/linux/parsePs.json",
+      "testFiles": []
+    },
+    {
+      "cases": 6,
+      "function": "platform/linux.parseRpm",
+      "path": "platform/linux/parseRpm.json",
+      "testFiles": ["platform.test.js"]
+    },
+    {
+      "cases": 8,
+      "function": "platform/linux.parseSnap",
+      "path": "platform/linux/parseSnap.json",
+      "testFiles": ["platform.test.js"]
+    },
+    {
+      "cases": 15,
+      "function": "platform/linux.pickLaunchPath",
+      "path": "platform/linux/pickLaunchPath.json",
+      "testFiles": ["linuxlaunch.test.js"]
+    },
+    {
+      "cases": 1,
+      "function": "platform/mac.{PKG_IN_DMG, LICENCE_AGREEMENT, STORE_MANAGED}",
+      "path": "platform/mac/constants.json",
+      "testFiles": []
+    },
+    {
+      "cases": 49,
+      "function": "platform/appfilter.isInstalledAppPath",
+      "path": "platform/mac/isInstalledAppPath.json",
+      "testFiles": ["appfilter.test.js"]
+    },
+    {
+      "cases": 13,
+      "function": "platform/mac.mountFailure",
+      "path": "platform/mac/mountFailure.json",
+      "testFiles": ["macextract.test.js"]
+    },
+    {
+      "cases": 12,
+      "function": "platform/mac.parseInfoPlistXml",
+      "path": "platform/mac/parseInfoPlistXml.json",
+      "testFiles": ["platform.test.js"]
+    },
+    {
+      "cases": 4,
+      "function": "platform/mac.parsePs",
+      "path": "platform/mac/parsePs.json",
+      "testFiles": ["platform.test.js"]
+    },
+    {
+      "cases": 12,
+      "function": "platform/mac.parseSystemProfiler",
+      "path": "platform/mac/parseSystemProfiler.json",
+      "testFiles": ["platform.test.js"]
+    },
+    {
+      "cases": 12,
+      "function": "platform/mac.stderrReason",
+      "path": "platform/mac/stderrReason.json",
+      "testFiles": []
+    },
+    {
+      "cases": 24,
+      "function": "platform/win.cleanIconPath",
+      "path": "platform/win/cleanIconPath.json",
+      "testFiles": ["openapp.test.js"]
+    },
+    {
+      "cases": 9,
+      "function": "platform/win.parseHive",
+      "path": "platform/win/parseHive.json",
+      "testFiles": ["openapp.test.js", "platform.test.js"]
+    },
+    {
+      "cases": 4,
+      "function": "platform/win.parseTasklist",
+      "path": "platform/win/parseTasklist.json",
+      "testFiles": ["platform.test.js"]
+    },
+    {
+      "cases": 148,
+      "function": "runner.retypeIfUnavailable (alias retypeIfNoInstaller)",
+      "path": "runner/retypeIfUnavailable.json",
+      "testFiles": ["retype.test.js"]
+    },
+    {
+      "cases": 224,
+      "function": "runner.retypeIfUnavailable",
+      "path": "runner/retypeIfUnavailable.matrix.json",
+      "testFiles": [
+        "assetchoice.test.js",
+        "core.test.js",
+        "hardening.test.js",
+        "macextract.test.js",
+        "pickplatform.test.js",
+        "pickwindows.test.js",
+        "retype.test.js",
+        "runner.test.js",
+        "selfupdate-appimage.test.js",
+        "selfupdate.test.js"
+      ]
+    },
+    {
+      "cases": 65,
+      "function": "selfupdate.appImageAsset",
+      "path": "selfupdate/appImageAsset.json",
+      "testFiles": ["selfupdate-appimage.test.js"]
+    },
+    {
+      "cases": 7,
+      "function": "selfupdate.layout",
+      "path": "selfupdate/layout.json",
+      "testFiles": ["selfupdate.test.js"]
+    },
+    {
+      "cases": 9,
+      "function": "selfupdate.relaunchEnv",
+      "path": "selfupdate/relaunchEnv.json",
+      "testFiles": ["selfupdate-appimage.test.js"]
+    },
+    {
+      "cases": 53,
+      "function": "selfupdate.selfUpdateAssets",
+      "path": "selfupdate/selfUpdateAssets.json",
+      "testFiles": ["selfupdate.test.js"]
+    },
+    {
+      "cases": 7,
+      "function": "selfupdate.{listVersions, newestNewerThan, handoffTarget}",
+      "path": "selfupdate/versionFolders.json",
+      "testFiles": ["selfupdate.test.js"]
+    },
+    {
+      "cases": 17,
+      "function": "selfupdate.waitPidArg",
+      "path": "selfupdate/waitPidArg.json",
+      "testFiles": ["selfupdate.test.js"]
+    },
+    {
+      "cases": 20,
+      "function": "core.alignInstalledVersion",
+      "path": "version/alignInstalledVersion.json",
+      "testFiles": ["core.test.js", "pickwindows.test.js"]
+    },
+    {
+      "cases": 1,
+      "function": "core.alignInstalledVersion",
+      "path": "version/alignInstalledVersion.matrix.json",
+      "testFiles": []
+    },
+    {
+      "cases": 79,
+      "function": "core.cmpVersion",
+      "path": "version/cmpVersion.json",
+      "testFiles": [
+        "assetchoice.test.js",
+        "core.test.js",
+        "hardening.test.js",
+        "pickwindows.test.js",
+        "runner.test.js",
+        "selfupdate-appimage.test.js",
+        "selfupdate.test.js"
+      ]
+    },
+    { "cases": 1, "function": "core.cmpVersion", "path": "version/cmpVersion.matrix.json", "testFiles": [] },
+    {
+      "cases": 176,
+      "function": "core.normTag",
+      "path": "version/normTag.json",
+      "testFiles": [
+        "assetchoice.test.js",
+        "pickwindows.test.js",
+        "runner.test.js",
+        "selfupdate-appimage.test.js",
+        "selfupdate.test.js"
+      ]
+    },
+    { "cases": 173, "function": "core.splitVer (internal)", "path": "version/splitVer.json", "testFiles": [] }
+  ],
+  "spec": {
+    "commit": "e91c02d232be844b01e99edc4f7f6cd07c21c01e",
+    "repo": "https://github.com/PlayingKarrde/git-updater"
+  }
+}

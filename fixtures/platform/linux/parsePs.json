@@ -1,0 +1,56 @@
+{
+  "cases": [
+    {
+      "input": {
+        "corpusFile": "corpus/platform/linux-ps/noise.txt",
+        "text": "   \nnotapid name\n 12\n  13   \n 14 spaces in name \n"
+      },
+      "name": "corpus: noise",
+      "output": [
+        { "name": " ", "pid": "13" },
+        { "name": "spaces in name", "pid": "14" }
+      ],
+      "sources": []
+    },
+    {
+      "input": {
+        "corpusFile": "corpus/platform/linux-ps/typical.txt",
+        "text": "    1 systemd\n    2 kthreadd\n  234 Isolated Web Co\n 4242 obs\n12345 firefox\n 7777 (sd-pam)\n  881 bedrock-panel-w\n 9001 /usr/bin/odd-with-path\n"
+      },
+      "name": "corpus: typical",
+      "output": [
+        { "name": "systemd", "pid": "1" },
+        { "name": "kthreadd", "pid": "2" },
+        { "name": "Isolated Web Co", "pid": "234" },
+        { "name": "obs", "pid": "4242" },
+        { "name": "firefox", "pid": "12345" },
+        { "name": "(sd-pam)", "pid": "7777" },
+        { "name": "bedrock-panel-w", "pid": "881" },
+        { "name": "odd-with-path", "pid": "9001" }
+      ],
+      "sources": []
+    },
+    {
+      "emptyReason": "the input holds no row the parser accepts; the case name says what the input is",
+      "input": { "text": "" },
+      "name": "empty string (the package manager is absent)",
+      "output": [],
+      "sources": []
+    },
+    {
+      "emptyReason": "the input holds no row the parser accepts; the case name says what the input is",
+      "input": { "text": "\n\n  \n" },
+      "name": "blank lines only",
+      "output": [],
+      "sources": []
+    }
+  ],
+  "emptyOutputs": "the input holds no row the parser accepts; the case name says what the input is",
+  "function": "platform/linux.parsePs",
+  "notes": "Parses ps -eo pid=,comm=. name is the basename of comm, pid a string. output is [{ name, version, flavor }] (parsePs: [{ name, pid }]).",
+  "source": "src/platform/linux.js",
+  "spec": {
+    "commit": "e91c02d232be844b01e99edc4f7f6cd07c21c01e",
+    "repo": "https://github.com/PlayingKarrde/git-updater"
+  }
+}

@@ -1,0 +1,1872 @@
+{
+  "cases": [
+    {
+      "input": {
+        "config": {
+          "categories": [
+            { "dir": "D:/Games/", "name": "Games" }
+          ],
+          "repos": [
+            { "category": "Games", "owner": "TeeJS", "repo": "open-quake", "type": "portable" }
+          ]
+        }
+      },
+      "name": "a category folder works without a portableRoot",
+      "output": {
+        "categories": [
+          { "dir": "D:/Games/", "name": "Games" }
+        ],
+        "repos": [
+          {
+            "category": "Games",
+            "install": { "dir": "D:/Games/open-quake" },
+            "owner": "TeeJS",
+            "repo": "open-quake",
+            "type": "portable"
+          }
+        ]
+      },
+      "sources": ["categories.test.js"]
+    },
+    {
+      "input": {
+        "config": {
+          "categories": [
+            { "dir": "C:/Games", "name": "Games" }
+          ],
+          "portableRoot": "C:/Apps",
+          "repos": [
+            {
+              "category": "Games",
+              "install": { "dir": "E:/Quake" },
+              "owner": "TeeJS",
+              "repo": "open-quake",
+              "type": "portable"
+            }
+          ]
+        }
+      },
+      "name": "explicit install.dir still wins over a category",
+      "output": {
+        "categories": [
+          { "dir": "C:/Games", "name": "Games" }
+        ],
+        "portableRoot": "C:/Apps",
+        "repos": [
+          {
+            "category": "Games",
+            "install": { "dir": "E:/Quake" },
+            "owner": "TeeJS",
+            "repo": "open-quake",
+            "type": "portable"
+          }
+        ]
+      },
+      "sources": ["categories.test.js"]
+    },
+    {
+      "input": {
+        "config": {
+          "categories": [
+            { "dir": "C:/Games", "name": "Games" }
+          ],
+          "portableRoot": "C:/Apps",
+          "repos": [
+            { "category": "Games", "owner": "TeeJS", "repo": "open-quake", "type": "portable" },
+            { "owner": "ShareX", "repo": "ShareX", "type": "portable" }
+          ]
+        }
+      },
+      "name": "a portable app in a category installs under that category folder",
+      "output": {
+        "categories": [
+          { "dir": "C:/Games", "name": "Games" }
+        ],
+        "portableRoot": "C:/Apps",
+        "repos": [
+          {
+            "category": "Games",
+            "install": { "dir": "C:/Games/open-quake" },
+            "owner": "TeeJS",
+            "repo": "open-quake",
+            "type": "portable"
+          },
+          {
+            "install": { "dir": "C:/Apps/ShareX" },
+            "owner": "ShareX",
+            "repo": "ShareX",
+            "type": "portable"
+          }
+        ]
+      },
+      "sources": ["categories.test.js"]
+    },
+    {
+      "input": {
+        "config": {
+          "categories": [
+            { "dir": "C:/Games", "name": "Games" }
+          ],
+          "portableRoot": "C:/Apps",
+          "repos": [
+            { "category": "games", "owner": "TeeJS", "repo": "open-quake", "type": "portable" }
+          ]
+        }
+      },
+      "name": "category names match case-insensitively",
+      "output": {
+        "categories": [
+          { "dir": "C:/Games", "name": "Games" }
+        ],
+        "portableRoot": "C:/Apps",
+        "repos": [
+          {
+            "category": "games",
+            "install": { "dir": "C:/Games/open-quake" },
+            "owner": "TeeJS",
+            "repo": "open-quake",
+            "type": "portable"
+          }
+        ]
+      },
+      "sources": ["categories.test.js"]
+    },
+    {
+      "error": { "message": "repos[0]: category \"Tools\" is not defined in \"categories\"" },
+      "input": {
+        "config": {
+          "categories": [
+            { "dir": "C:/Games", "name": "Games" }
+          ],
+          "portableRoot": "C:/Apps",
+          "repos": [
+            { "category": "Tools", "owner": "TeeJS", "repo": "open-quake", "type": "portable" }
+          ]
+        }
+      },
+      "inputAfter": {
+        "categories": [
+          { "dir": "C:/Games", "name": "Games" }
+        ],
+        "portableRoot": "C:/Apps",
+        "repos": [
+          { "category": "Tools", "owner": "TeeJS", "repo": "open-quake", "type": "portable" }
+        ]
+      },
+      "name": "an undefined category is rejected",
+      "sources": ["categories.test.js"]
+    },
+    {
+      "input": {
+        "config": {
+          "portableRoot": "C:/PortableApps",
+          "repos": [
+            {
+              "asset": "*.zip",
+              "install": { "dir": "D:/Custom" },
+              "owner": "o",
+              "repo": "r",
+              "type": "portable"
+            }
+          ]
+        }
+      },
+      "name": "explicit install.dir is preserved over portableRoot",
+      "output": {
+        "portableRoot": "C:/PortableApps",
+        "repos": [
+          {
+            "asset": "*.zip",
+            "install": { "dir": "D:/Custom" },
+            "owner": "o",
+            "repo": "r",
+            "type": "portable"
+          }
+        ]
+      },
+      "sources": ["portableroot.test.js"]
+    },
+    {
+      "input": {
+        "config": {
+          "portableRoot": "C:/PortableApps",
+          "repos": [
+            { "asset": "*.zip", "owner": "ShareX", "repo": "ShareX", "type": "portable" }
+          ]
+        }
+      },
+      "name": "portable entry with no install.dir defaults to portableRoot/<repo>",
+      "output": {
+        "portableRoot": "C:/PortableApps",
+        "repos": [
+          {
+            "asset": "*.zip",
+            "install": { "dir": "C:/PortableApps/ShareX" },
+            "owner": "ShareX",
+            "repo": "ShareX",
+            "type": "portable"
+          }
+        ]
+      },
+      "sources": ["portableroot.test.js"]
+    },
+    {
+      "input": {
+        "config": {
+          "repos": [
+            {
+              "asset": "*.exe",
+              "owner": "bitwarden",
+              "repo": "clients",
+              "tagPrefix": "desktop-v",
+              "type": "installer"
+            }
+          ]
+        }
+      },
+      "name": "validateConfig: accepts a tagPrefix override",
+      "output": {
+        "repos": [
+          {
+            "asset": "*.exe",
+            "owner": "bitwarden",
+            "repo": "clients",
+            "tagPrefix": "desktop-v",
+            "type": "installer"
+          }
+        ]
+      },
+      "sources": ["core.test.js"]
+    },
+    {
+      "error": { "message": "repos[0]: install.kind must be one of msi, nsis, inno, pkg, deb, rpm" },
+      "input": {
+        "config": {
+          "repos": [
+            {
+              "asset": "*",
+              "install": { "kind": "wix" },
+              "owner": "o",
+              "repo": "r",
+              "type": "installer"
+            }
+          ]
+        }
+      },
+      "inputAfter": {
+        "repos": [
+          {
+            "asset": "*",
+            "install": { "kind": "wix" },
+            "owner": "o",
+            "repo": "r",
+            "type": "installer"
+          }
+        ]
+      },
+      "name": "validateConfig: rejects bad type / missing fields / bad kind",
+      "sources": ["core.test.js"]
+    },
+    {
+      "error": { "message": "repos[0]: \"tagPrefix\" must be a non-empty string" },
+      "input": {
+        "config": {
+          "repos": [
+            { "asset": "*", "owner": "o", "repo": "r", "tagPrefix": "", "type": "installer" }
+          ]
+        }
+      },
+      "inputAfter": {
+        "repos": [
+          { "asset": "*", "owner": "o", "repo": "r", "tagPrefix": "", "type": "installer" }
+        ]
+      },
+      "name": "validateConfig: rejects bad type / missing fields / bad kind #2",
+      "sources": ["core.test.js"]
+    },
+    {
+      "error": {
+        "message": "repos[0]: \"asset\" is not a valid pattern (Invalid regular expression: /(/: Unterminated group)",
+        "messageIsEngineSpecific": true
+      },
+      "input": {
+        "config": {
+          "repos": [
+            { "asset": "/(/", "owner": "o", "repo": "r", "type": "installer" }
+          ]
+        }
+      },
+      "inputAfter": {
+        "repos": [
+          { "asset": "/(/", "owner": "o", "repo": "r", "type": "installer" }
+        ]
+      },
+      "name": "validateConfig: rejects an invalid asset pattern",
+      "sources": ["assetchoice.test.js"]
+    },
+    {
+      "input": {
+        "config": {
+          "repos": [
+            {
+              "asset": "*.zip",
+              "install": { "dir": "C:/x" },
+              "owner": "o",
+              "repo": "r",
+              "type": "portable"
+            },
+            {
+              "asset": "*.exe",
+              "install": { "kind": "nsis" },
+              "owner": "o",
+              "repo": "s",
+              "type": "installer"
+            }
+          ]
+        }
+      },
+      "name": "validateConfig: accepts a good config",
+      "output": {
+        "repos": [
+          {
+            "asset": "*.zip",
+            "install": { "dir": "C:/x" },
+            "owner": "o",
+            "repo": "r",
+            "type": "portable"
+          },
+          {
+            "asset": "*.exe",
+            "install": { "kind": "nsis" },
+            "owner": "o",
+            "repo": "s",
+            "type": "installer"
+          }
+        ]
+      },
+      "sources": ["core.test.js"]
+    },
+    {
+      "error": { "message": "repos[0]: portable requires install.dir, a category, or a top-level portableRoot" },
+      "input": {
+        "config": {
+          "repos": [
+            { "asset": "*.zip", "owner": "o", "repo": "r", "type": "portable" }
+          ]
+        }
+      },
+      "inputAfter": {
+        "repos": [
+          {
+            "asset": "*.zip",
+            "install": {},
+            "owner": "o",
+            "repo": "r",
+            "type": "portable"
+          }
+        ]
+      },
+      "name": "portable with neither install.dir nor portableRoot throws",
+      "sources": ["portableroot.test.js"]
+    },
+    {
+      "error": { "message": "repos[0]: portable requires install.dir, a category, or a top-level portableRoot" },
+      "input": {
+        "config": {
+          "repos": [
+            {
+              "asset": "*",
+              "install": {},
+              "owner": "o",
+              "repo": "r",
+              "type": "portable"
+            }
+          ]
+        }
+      },
+      "inputAfter": {
+        "repos": [
+          {
+            "asset": "*",
+            "install": {},
+            "owner": "o",
+            "repo": "r",
+            "type": "portable"
+          }
+        ]
+      },
+      "name": "validateConfig: rejects bad type / missing fields / bad kind #3",
+      "sources": ["core.test.js"]
+    },
+    {
+      "error": { "message": "repos[0]: \"type\" must be \"portable\" or \"installer\"" },
+      "input": {
+        "config": {
+          "repos": [
+            {
+              "asset": "*",
+              "install": {},
+              "owner": "o",
+              "repo": "r",
+              "type": "weird"
+            }
+          ]
+        }
+      },
+      "inputAfter": {
+        "repos": [
+          {
+            "asset": "*",
+            "install": {},
+            "owner": "o",
+            "repo": "r",
+            "type": "weird"
+          }
+        ]
+      },
+      "name": "validateConfig: rejects bad type / missing fields / bad kind #4",
+      "sources": ["core.test.js"]
+    },
+    {
+      "error": { "message": "config: \"repos\" array is required" },
+      "input": {
+        "config": {}
+      },
+      "inputAfter": {},
+      "name": "validateConfig: rejects bad type / missing fields / bad kind #5",
+      "sources": ["core.test.js"]
+    },
+    {
+      "input": {
+        "config": {
+          "repos": [
+            { "owner": "o", "repo": "r", "type": "installer" }
+          ]
+        }
+      },
+      "name": "minimal installer",
+      "output": {
+        "repos": [
+          { "owner": "o", "repo": "r", "type": "installer" }
+        ]
+      },
+      "sources": []
+    },
+    {
+      "input": {
+        "config": { "repos": [] }
+      },
+      "name": "empty repos array is valid",
+      "output": { "repos": [] },
+      "sources": []
+    },
+    {
+      "input": {
+        "config": {
+          "portableRoot": "C:/PortableApps",
+          "repos": [
+            { "owner": "ShareX", "repo": "ShareX", "type": "portable" }
+          ]
+        }
+      },
+      "name": "portable with a top-level portableRoot",
+      "output": {
+        "portableRoot": "C:/PortableApps",
+        "repos": [
+          {
+            "install": { "dir": "C:/PortableApps/ShareX" },
+            "owner": "ShareX",
+            "repo": "ShareX",
+            "type": "portable"
+          }
+        ]
+      },
+      "sources": []
+    },
+    {
+      "input": {
+        "config": {
+          "portableRoot": "/home/example/Apps",
+          "repos": [
+            { "install": null, "owner": "o", "repo": "r", "type": "portable" }
+          ]
+        }
+      },
+      "name": "portable install.dir null is replaced by the default",
+      "output": {
+        "portableRoot": "/home/example/Apps",
+        "repos": [
+          {
+            "install": { "dir": "/home/example/Apps/r" },
+            "owner": "o",
+            "repo": "r",
+            "type": "portable"
+          }
+        ]
+      },
+      "sources": []
+    },
+    {
+      "input": {
+        "config": {
+          "portableRoot": "/home/example/Apps",
+          "repos": [
+            {
+              "install": { "dir": "" },
+              "owner": "o",
+              "repo": "r",
+              "type": "portable"
+            }
+          ]
+        }
+      },
+      "name": "portable install.dir empty string is replaced by the default",
+      "output": {
+        "portableRoot": "/home/example/Apps",
+        "repos": [
+          {
+            "install": { "dir": "/home/example/Apps/r" },
+            "owner": "o",
+            "repo": "r",
+            "type": "portable"
+          }
+        ]
+      },
+      "sources": []
+    },
+    {
+      "input": {
+        "config": {
+          "portableRoot": "/home/example/Apps",
+          "repos": [
+            {
+              "install": { "args": ["x"] },
+              "owner": "o",
+              "repo": "r",
+              "type": "portable"
+            }
+          ]
+        }
+      },
+      "name": "portable install without dir keeps its other keys",
+      "output": {
+        "portableRoot": "/home/example/Apps",
+        "repos": [
+          {
+            "install": { "args": ["x"], "dir": "/home/example/Apps/r" },
+            "owner": "o",
+            "repo": "r",
+            "type": "portable"
+          }
+        ]
+      },
+      "sources": []
+    },
+    {
+      "input": {
+        "config": {
+          "portableRoot": "E:\\Games\\",
+          "repos": [
+            { "owner": "o", "repo": "r", "type": "portable" }
+          ]
+        }
+      },
+      "name": "portableRoot with a backslash uses backslashes",
+      "output": {
+        "portableRoot": "E:\\Games\\",
+        "repos": [
+          {
+            "install": { "dir": "E:\\Games\\r" },
+            "owner": "o",
+            "repo": "r",
+            "type": "portable"
+          }
+        ]
+      },
+      "sources": []
+    },
+    {
+      "input": {
+        "config": {
+          "portableRoot": "/opt/apps///",
+          "repos": [
+            { "owner": "o", "repo": "r", "type": "portable" }
+          ]
+        }
+      },
+      "name": "portableRoot with several trailing slashes",
+      "output": {
+        "portableRoot": "/opt/apps///",
+        "repos": [
+          {
+            "install": { "dir": "/opt/apps/r" },
+            "owner": "o",
+            "repo": "r",
+            "type": "portable"
+          }
+        ]
+      },
+      "sources": []
+    },
+    {
+      "error": { "message": "repos[0]: portable requires install.dir, a category, or a top-level portableRoot" },
+      "input": {
+        "config": {
+          "portableRoot": "",
+          "repos": [
+            { "owner": "o", "repo": "r", "type": "portable" }
+          ]
+        }
+      },
+      "inputAfter": {
+        "portableRoot": "",
+        "repos": [
+          {
+            "install": {},
+            "owner": "o",
+            "repo": "r",
+            "type": "portable"
+          }
+        ]
+      },
+      "name": "empty portableRoot counts as unset",
+      "sources": []
+    },
+    {
+      "error": { "message": "repos[0]: portable requires install.dir, a category, or a top-level portableRoot" },
+      "input": {
+        "config": {
+          "repos": [
+            { "owner": "o", "repo": "r", "type": "portable" }
+          ]
+        }
+      },
+      "inputAfter": {
+        "repos": [
+          {
+            "install": {},
+            "owner": "o",
+            "repo": "r",
+            "type": "portable"
+          }
+        ]
+      },
+      "name": "portable with no dir, root or category",
+      "sources": []
+    },
+    {
+      "error": { "message": "config: \"repos\" array is required" },
+      "input": { "config": null },
+      "inputAfter": null,
+      "name": "the config object is null",
+      "sources": []
+    },
+    {
+      "error": { "message": "config: \"repos\" array is required" },
+      "input": {
+        "config": { "portableRoot": "C:/Apps" }
+      },
+      "inputAfter": { "portableRoot": "C:/Apps" },
+      "name": "repos missing",
+      "sources": []
+    },
+    {
+      "error": { "message": "config: \"repos\" array is required" },
+      "input": {
+        "config": {
+          "repos": {}
+        }
+      },
+      "inputAfter": {
+        "repos": {}
+      },
+      "name": "repos is not an array",
+      "sources": []
+    },
+    {
+      "error": { "message": "config: \"repos\" array is required" },
+      "input": {
+        "config": { "repos": "nope" }
+      },
+      "inputAfter": { "repos": "nope" },
+      "name": "repos is a string",
+      "sources": []
+    },
+    {
+      "error": { "message": "repos[0]: \"owner\" and \"repo\" are required" },
+      "input": {
+        "config": {
+          "repos": [
+            { "repo": "r", "type": "installer" }
+          ]
+        }
+      },
+      "inputAfter": {
+        "repos": [
+          { "repo": "r", "type": "installer" }
+        ]
+      },
+      "name": "owner missing",
+      "sources": []
+    },
+    {
+      "error": { "message": "repos[0]: \"owner\" and \"repo\" are required" },
+      "input": {
+        "config": {
+          "repos": [
+            { "owner": "o", "type": "installer" }
+          ]
+        }
+      },
+      "inputAfter": {
+        "repos": [
+          { "owner": "o", "type": "installer" }
+        ]
+      },
+      "name": "repo missing",
+      "sources": []
+    },
+    {
+      "error": { "message": "repos[0]: \"owner\" and \"repo\" are required" },
+      "input": {
+        "config": {
+          "repos": [
+            { "owner": "", "repo": "r", "type": "installer" }
+          ]
+        }
+      },
+      "inputAfter": {
+        "repos": [
+          { "owner": "", "repo": "r", "type": "installer" }
+        ]
+      },
+      "name": "owner empty string",
+      "sources": []
+    },
+    {
+      "input": {
+        "config": {
+          "repos": [
+            { "owner": 1, "repo": 2, "type": "installer" }
+          ]
+        }
+      },
+      "name": "owner and repo that are numbers are accepted",
+      "output": {
+        "repos": [
+          { "owner": 1, "repo": 2, "type": "installer" }
+        ]
+      },
+      "sources": []
+    },
+    {
+      "error": { "message": "repos[1]: \"type\" must be \"portable\" or \"installer\"" },
+      "input": {
+        "config": {
+          "repos": [
+            { "owner": "o", "repo": "a", "type": "installer" },
+            { "owner": "o", "repo": "b", "type": "wrong" }
+          ]
+        }
+      },
+      "inputAfter": {
+        "repos": [
+          { "owner": "o", "repo": "a", "type": "installer" },
+          { "owner": "o", "repo": "b", "type": "wrong" }
+        ]
+      },
+      "name": "the error names the index of the bad entry",
+      "sources": []
+    },
+    {
+      "error": { "message": "repos[0]: \"type\" must be \"portable\" or \"installer\"" },
+      "input": {
+        "config": {
+          "repos": [
+            {
+              "install": { "dir": "C:/x" },
+              "owner": "o",
+              "repo": "r",
+              "type": "Portable"
+            }
+          ]
+        }
+      },
+      "inputAfter": {
+        "repos": [
+          {
+            "install": { "dir": "C:/x" },
+            "owner": "o",
+            "repo": "r",
+            "type": "Portable"
+          }
+        ]
+      },
+      "name": "type is case sensitive",
+      "sources": []
+    },
+    {
+      "error": { "message": "repos[0]: \"type\" must be \"portable\" or \"installer\"" },
+      "input": {
+        "config": {
+          "repos": [
+            { "owner": "o", "repo": "r" }
+          ]
+        }
+      },
+      "inputAfter": {
+        "repos": [
+          { "owner": "o", "repo": "r" }
+        ]
+      },
+      "name": "type missing",
+      "sources": []
+    },
+    {
+      "error": {
+        "message": "Cannot read properties of null (reading 'owner')",
+        "messageIsEngineSpecific": true,
+        "type": "TypeError"
+      },
+      "input": {
+        "config": { "repos": [null] }
+      },
+      "inputAfter": { "repos": [null] },
+      "name": "a null repo entry throws a raw TypeError",
+      "sources": []
+    },
+    {
+      "input": {
+        "config": {
+          "repos": [
+            { "owner": "o", "repo": "r", "type": "installer" },
+            { "owner": "o", "repo": "r", "type": "installer" }
+          ]
+        }
+      },
+      "name": "duplicate apps are not detected",
+      "output": {
+        "repos": [
+          { "owner": "o", "repo": "r", "type": "installer" },
+          { "owner": "o", "repo": "r", "type": "installer" }
+        ]
+      },
+      "sources": []
+    },
+    {
+      "input": {
+        "config": {
+          "portableRoot": "C:/Apps",
+          "repos": [
+            { "owner": "o", "repo": "r", "type": "installer" },
+            { "owner": "o", "repo": "r", "type": "portable" }
+          ]
+        }
+      },
+      "name": "the same repo as both portable and installer",
+      "output": {
+        "portableRoot": "C:/Apps",
+        "repos": [
+          { "owner": "o", "repo": "r", "type": "installer" },
+          {
+            "install": { "dir": "C:/Apps/r" },
+            "owner": "o",
+            "repo": "r",
+            "type": "portable"
+          }
+        ]
+      },
+      "sources": []
+    },
+    {
+      "input": {
+        "config": {
+          "repos": [
+            { "owner": "bitwarden", "repo": "clients", "tagPrefix": "desktop-v", "type": "installer" }
+          ]
+        }
+      },
+      "name": "tagPrefix: a normal prefix",
+      "output": {
+        "repos": [
+          { "owner": "bitwarden", "repo": "clients", "tagPrefix": "desktop-v", "type": "installer" }
+        ]
+      },
+      "sources": []
+    },
+    {
+      "error": { "message": "repos[0]: \"tagPrefix\" must be a non-empty string" },
+      "input": {
+        "config": {
+          "repos": [
+            { "owner": "o", "repo": "r", "tagPrefix": "", "type": "installer" }
+          ]
+        }
+      },
+      "inputAfter": {
+        "repos": [
+          { "owner": "o", "repo": "r", "tagPrefix": "", "type": "installer" }
+        ]
+      },
+      "name": "tagPrefix: empty string is rejected",
+      "sources": []
+    },
+    {
+      "input": {
+        "config": {
+          "repos": [
+            { "owner": "o", "repo": "r", "tagPrefix": null, "type": "installer" }
+          ]
+        }
+      },
+      "name": "tagPrefix: null is accepted as unset",
+      "output": {
+        "repos": [
+          { "owner": "o", "repo": "r", "tagPrefix": null, "type": "installer" }
+        ]
+      },
+      "sources": []
+    },
+    {
+      "error": { "message": "repos[0]: \"tagPrefix\" must be a non-empty string" },
+      "input": {
+        "config": {
+          "repos": [
+            { "owner": "o", "repo": "r", "tagPrefix": 5, "type": "installer" }
+          ]
+        }
+      },
+      "inputAfter": {
+        "repos": [
+          { "owner": "o", "repo": "r", "tagPrefix": 5, "type": "installer" }
+        ]
+      },
+      "name": "tagPrefix: a number is rejected",
+      "sources": []
+    },
+    {
+      "input": {
+        "config": {
+          "repos": [
+            { "owner": "o", "repo": "r", "tagPrefix": " ", "type": "installer" }
+          ]
+        }
+      },
+      "name": "tagPrefix: whitespace only is accepted",
+      "output": {
+        "repos": [
+          { "owner": "o", "repo": "r", "tagPrefix": " ", "type": "installer" }
+        ]
+      },
+      "sources": []
+    },
+    {
+      "input": {
+        "config": {
+          "repos": [
+            { "asset": "*-setup.exe", "owner": "o", "repo": "r", "type": "installer" }
+          ]
+        }
+      },
+      "name": "asset: a glob",
+      "output": {
+        "repos": [
+          { "asset": "*-setup.exe", "owner": "o", "repo": "r", "type": "installer" }
+        ]
+      },
+      "sources": []
+    },
+    {
+      "input": {
+        "config": {
+          "repos": [
+            { "asset": "/setup\\.exe$/", "owner": "o", "repo": "r", "type": "installer" }
+          ]
+        }
+      },
+      "name": "asset: a valid regex",
+      "output": {
+        "repos": [
+          { "asset": "/setup\\.exe$/", "owner": "o", "repo": "r", "type": "installer" }
+        ]
+      },
+      "sources": []
+    },
+    {
+      "input": {
+        "config": {
+          "repos": [
+            { "asset": "/", "owner": "o", "repo": "r", "type": "installer" }
+          ]
+        }
+      },
+      "name": "asset: a lone slash is a glob",
+      "output": {
+        "repos": [
+          { "asset": "/", "owner": "o", "repo": "r", "type": "installer" }
+        ]
+      },
+      "sources": []
+    },
+    {
+      "error": { "message": "repos[0]: \"asset\" is not a valid pattern (asset pattern is required)" },
+      "input": {
+        "config": {
+          "repos": [
+            { "asset": "", "owner": "o", "repo": "r", "type": "installer" }
+          ]
+        }
+      },
+      "inputAfter": {
+        "repos": [
+          { "asset": "", "owner": "o", "repo": "r", "type": "installer" }
+        ]
+      },
+      "name": "asset: an empty string is compiled and rejected",
+      "sources": []
+    },
+    {
+      "input": {
+        "config": {
+          "repos": [
+            { "asset": null, "owner": "o", "repo": "r", "type": "installer" }
+          ]
+        }
+      },
+      "name": "asset: null is unset",
+      "output": {
+        "repos": [
+          { "asset": null, "owner": "o", "repo": "r", "type": "installer" }
+        ]
+      },
+      "sources": []
+    },
+    {
+      "error": { "message": "repos[0]: \"asset\" is not a valid pattern (asset pattern is required)" },
+      "input": {
+        "config": {
+          "repos": [
+            { "asset": 5, "owner": "o", "repo": "r", "type": "installer" }
+          ]
+        }
+      },
+      "inputAfter": {
+        "repos": [
+          { "asset": 5, "owner": "o", "repo": "r", "type": "installer" }
+        ]
+      },
+      "name": "asset: a number is rejected",
+      "sources": []
+    },
+    {
+      "input": {
+        "config": {
+          "repos": [
+            {
+              "install": { "kind": "msi" },
+              "owner": "o",
+              "repo": "r",
+              "type": "installer"
+            }
+          ]
+        }
+      },
+      "name": "install.kind: every known kind is accepted (msi)",
+      "output": {
+        "repos": [
+          {
+            "install": { "kind": "msi" },
+            "owner": "o",
+            "repo": "r",
+            "type": "installer"
+          }
+        ]
+      },
+      "sources": []
+    },
+    {
+      "input": {
+        "config": {
+          "repos": [
+            {
+              "install": { "kind": "nsis" },
+              "owner": "o",
+              "repo": "r",
+              "type": "installer"
+            }
+          ]
+        }
+      },
+      "name": "install.kind: nsis",
+      "output": {
+        "repos": [
+          {
+            "install": { "kind": "nsis" },
+            "owner": "o",
+            "repo": "r",
+            "type": "installer"
+          }
+        ]
+      },
+      "sources": []
+    },
+    {
+      "input": {
+        "config": {
+          "repos": [
+            {
+              "install": { "kind": "inno" },
+              "owner": "o",
+              "repo": "r",
+              "type": "installer"
+            }
+          ]
+        }
+      },
+      "name": "install.kind: inno",
+      "output": {
+        "repos": [
+          {
+            "install": { "kind": "inno" },
+            "owner": "o",
+            "repo": "r",
+            "type": "installer"
+          }
+        ]
+      },
+      "sources": []
+    },
+    {
+      "input": {
+        "config": {
+          "repos": [
+            {
+              "install": { "kind": "pkg" },
+              "owner": "o",
+              "repo": "r",
+              "type": "installer"
+            }
+          ]
+        }
+      },
+      "name": "install.kind: pkg",
+      "output": {
+        "repos": [
+          {
+            "install": { "kind": "pkg" },
+            "owner": "o",
+            "repo": "r",
+            "type": "installer"
+          }
+        ]
+      },
+      "sources": []
+    },
+    {
+      "input": {
+        "config": {
+          "repos": [
+            {
+              "install": { "kind": "deb" },
+              "owner": "o",
+              "repo": "r",
+              "type": "installer"
+            }
+          ]
+        }
+      },
+      "name": "install.kind: deb",
+      "output": {
+        "repos": [
+          {
+            "install": { "kind": "deb" },
+            "owner": "o",
+            "repo": "r",
+            "type": "installer"
+          }
+        ]
+      },
+      "sources": []
+    },
+    {
+      "input": {
+        "config": {
+          "repos": [
+            {
+              "install": { "kind": "rpm" },
+              "owner": "o",
+              "repo": "r",
+              "type": "installer"
+            }
+          ]
+        }
+      },
+      "name": "install.kind: rpm",
+      "output": {
+        "repos": [
+          {
+            "install": { "kind": "rpm" },
+            "owner": "o",
+            "repo": "r",
+            "type": "installer"
+          }
+        ]
+      },
+      "sources": []
+    },
+    {
+      "error": { "message": "repos[0]: install.kind must be one of msi, nsis, inno, pkg, deb, rpm" },
+      "input": {
+        "config": {
+          "repos": [
+            {
+              "install": { "kind": "wix" },
+              "owner": "o",
+              "repo": "r",
+              "type": "installer"
+            }
+          ]
+        }
+      },
+      "inputAfter": {
+        "repos": [
+          {
+            "install": { "kind": "wix" },
+            "owner": "o",
+            "repo": "r",
+            "type": "installer"
+          }
+        ]
+      },
+      "name": "install.kind: unknown",
+      "sources": []
+    },
+    {
+      "input": {
+        "config": {
+          "repos": [
+            {
+              "install": { "kind": "" },
+              "owner": "o",
+              "repo": "r",
+              "type": "installer"
+            }
+          ]
+        }
+      },
+      "name": "install.kind: empty string is ignored",
+      "output": {
+        "repos": [
+          {
+            "install": { "kind": "" },
+            "owner": "o",
+            "repo": "r",
+            "type": "installer"
+          }
+        ]
+      },
+      "sources": []
+    },
+    {
+      "input": {
+        "config": {
+          "repos": [
+            {
+              "install": { "dir": "C:/x", "kind": "wix" },
+              "owner": "o",
+              "repo": "r",
+              "type": "portable"
+            }
+          ]
+        }
+      },
+      "name": "install.kind is not checked for a portable entry",
+      "output": {
+        "repos": [
+          {
+            "install": { "dir": "C:/x", "kind": "wix" },
+            "owner": "o",
+            "repo": "r",
+            "type": "portable"
+          }
+        ]
+      },
+      "sources": []
+    },
+    {
+      "input": {
+        "config": {
+          "repos": [
+            {
+              "install": { "args": "not-an-array", "kind": "nsis" },
+              "owner": "o",
+              "repo": "r",
+              "type": "installer"
+            }
+          ]
+        }
+      },
+      "name": "install.args is not validated",
+      "output": {
+        "repos": [
+          {
+            "install": { "args": "not-an-array", "kind": "nsis" },
+            "owner": "o",
+            "repo": "r",
+            "type": "installer"
+          }
+        ]
+      },
+      "sources": []
+    },
+    {
+      "input": {
+        "config": {
+          "repos": [
+            {
+              "detect": "Some App",
+              "owner": "o",
+              "prerelease": true,
+              "process": "someapp.exe",
+              "repo": "r",
+              "type": "installer",
+              "x-extra": [1, 2]
+            }
+          ],
+          "x-top": { "keep": true }
+        }
+      },
+      "name": "unknown fields survive untouched",
+      "output": {
+        "repos": [
+          {
+            "detect": "Some App",
+            "owner": "o",
+            "prerelease": true,
+            "process": "someapp.exe",
+            "repo": "r",
+            "type": "installer",
+            "x-extra": [1, 2]
+          }
+        ],
+        "x-top": { "keep": true }
+      },
+      "sources": []
+    },
+    {
+      "input": {
+        "config": {
+          "categories": [
+            { "dir": "C:/Games", "name": "Games" }
+          ],
+          "portableRoot": "C:/Apps",
+          "repos": [
+            { "category": "Games", "owner": "o", "repo": "r", "type": "portable" }
+          ]
+        }
+      },
+      "name": "categories: a valid one with a portable app",
+      "output": {
+        "categories": [
+          { "dir": "C:/Games", "name": "Games" }
+        ],
+        "portableRoot": "C:/Apps",
+        "repos": [
+          {
+            "category": "Games",
+            "install": { "dir": "C:/Games/r" },
+            "owner": "o",
+            "repo": "r",
+            "type": "portable"
+          }
+        ]
+      },
+      "sources": []
+    },
+    {
+      "input": {
+        "config": {
+          "categories": [
+            { "dir": "C:/Games", "name": " Games " }
+          ],
+          "portableRoot": "C:/Apps",
+          "repos": [
+            { "category": "gAMES", "owner": "o", "repo": "r", "type": "portable" }
+          ]
+        }
+      },
+      "name": "categories: lookup trims and folds case",
+      "output": {
+        "categories": [
+          { "dir": "C:/Games", "name": " Games " }
+        ],
+        "portableRoot": "C:/Apps",
+        "repos": [
+          {
+            "category": "gAMES",
+            "install": { "dir": "C:/Games/r" },
+            "owner": "o",
+            "repo": "r",
+            "type": "portable"
+          }
+        ]
+      },
+      "sources": []
+    },
+    {
+      "input": {
+        "config": {
+          "categories": [
+            { "dir": "C:/Games", "name": "Games" }
+          ],
+          "portableRoot": "C:/Apps",
+          "repos": [
+            { "category": " games ", "owner": "o", "repo": "r", "type": "portable" }
+          ]
+        }
+      },
+      "name": "categories: app category with surrounding spaces",
+      "output": {
+        "categories": [
+          { "dir": "C:/Games", "name": "Games" }
+        ],
+        "portableRoot": "C:/Apps",
+        "repos": [
+          {
+            "category": " games ",
+            "install": { "dir": "C:/Games/r" },
+            "owner": "o",
+            "repo": "r",
+            "type": "portable"
+          }
+        ]
+      },
+      "sources": []
+    },
+    {
+      "input": {
+        "config": {
+          "categories": [
+            { "dir": "C:/Tools", "name": "Tools" }
+          ],
+          "repos": [
+            { "category": "Tools", "owner": "o", "repo": "r", "type": "installer" }
+          ]
+        }
+      },
+      "name": "categories: an installer app may name a category",
+      "output": {
+        "categories": [
+          { "dir": "C:/Tools", "name": "Tools" }
+        ],
+        "repos": [
+          { "category": "Tools", "owner": "o", "repo": "r", "type": "installer" }
+        ]
+      },
+      "sources": []
+    },
+    {
+      "error": { "message": "repos[0]: category \"Tools\" is not defined in \"categories\"" },
+      "input": {
+        "config": {
+          "categories": [
+            { "dir": "C:/Games", "name": "Games" }
+          ],
+          "repos": [
+            { "category": "Tools", "owner": "o", "repo": "r", "type": "installer" }
+          ]
+        }
+      },
+      "inputAfter": {
+        "categories": [
+          { "dir": "C:/Games", "name": "Games" }
+        ],
+        "repos": [
+          { "category": "Tools", "owner": "o", "repo": "r", "type": "installer" }
+        ]
+      },
+      "name": "categories: undefined category on an app",
+      "sources": []
+    },
+    {
+      "error": { "message": "repos[0]: category \"\" is not defined in \"categories\"" },
+      "input": {
+        "config": {
+          "categories": [
+            { "dir": "C:/Games", "name": "Games" }
+          ],
+          "repos": [
+            { "category": "", "owner": "o", "repo": "r", "type": "installer" }
+          ]
+        }
+      },
+      "inputAfter": {
+        "categories": [
+          { "dir": "C:/Games", "name": "Games" }
+        ],
+        "repos": [
+          { "category": "", "owner": "o", "repo": "r", "type": "installer" }
+        ]
+      },
+      "name": "categories: an empty-string category is an error",
+      "sources": []
+    },
+    {
+      "input": {
+        "config": {
+          "categories": [
+            { "dir": "C:/Games", "name": "Games" }
+          ],
+          "repos": [
+            { "category": null, "owner": "o", "repo": "r", "type": "installer" }
+          ]
+        }
+      },
+      "name": "categories: a null category is ignored",
+      "output": {
+        "categories": [
+          { "dir": "C:/Games", "name": "Games" }
+        ],
+        "repos": [
+          { "category": null, "owner": "o", "repo": "r", "type": "installer" }
+        ]
+      },
+      "sources": []
+    },
+    {
+      "error": { "message": "repos[0]: category \"5\" is not defined in \"categories\"" },
+      "input": {
+        "config": {
+          "categories": [
+            { "dir": "C:/Games", "name": "Games" }
+          ],
+          "repos": [
+            { "category": 5, "owner": "o", "repo": "r", "type": "installer" }
+          ]
+        }
+      },
+      "inputAfter": {
+        "categories": [
+          { "dir": "C:/Games", "name": "Games" }
+        ],
+        "repos": [
+          { "category": 5, "owner": "o", "repo": "r", "type": "installer" }
+        ]
+      },
+      "name": "categories: a numeric category is an error",
+      "sources": []
+    },
+    {
+      "error": { "message": "config: \"categories\" must be an array" },
+      "input": {
+        "config": {
+          "categories": {},
+          "repos": []
+        }
+      },
+      "inputAfter": {
+        "categories": {},
+        "repos": []
+      },
+      "name": "categories: not an array",
+      "sources": []
+    },
+    {
+      "input": {
+        "config": { "categories": null, "repos": [] }
+      },
+      "name": "categories: null is accepted",
+      "output": { "categories": null, "repos": [] },
+      "sources": []
+    },
+    {
+      "error": { "message": "categories[0]: \"name\" is required" },
+      "input": {
+        "config": {
+          "categories": [
+            { "dir": "C:/x" }
+          ],
+          "repos": []
+        }
+      },
+      "inputAfter": {
+        "categories": [
+          { "dir": "C:/x" }
+        ],
+        "repos": []
+      },
+      "name": "categories: entry without a name",
+      "sources": []
+    },
+    {
+      "error": { "message": "categories[0]: \"name\" is required" },
+      "input": {
+        "config": {
+          "categories": [
+            { "dir": "C:/x", "name": "   " }
+          ],
+          "repos": []
+        }
+      },
+      "inputAfter": {
+        "categories": [
+          { "dir": "C:/x", "name": "   " }
+        ],
+        "repos": []
+      },
+      "name": "categories: blank name",
+      "sources": []
+    },
+    {
+      "error": { "message": "categories[0]: \"name\" is required" },
+      "input": {
+        "config": {
+          "categories": [
+            { "dir": "C:/x", "name": 5 }
+          ],
+          "repos": []
+        }
+      },
+      "inputAfter": {
+        "categories": [
+          { "dir": "C:/x", "name": 5 }
+        ],
+        "repos": []
+      },
+      "name": "categories: numeric name",
+      "sources": []
+    },
+    {
+      "error": { "message": "category \"Games\" needs a folder (\"dir\")" },
+      "input": {
+        "config": {
+          "categories": [
+            { "name": "Games" }
+          ],
+          "repos": []
+        }
+      },
+      "inputAfter": {
+        "categories": [
+          { "name": "Games" }
+        ],
+        "repos": []
+      },
+      "name": "categories: entry without a dir",
+      "sources": []
+    },
+    {
+      "error": { "message": "category \"Games\" needs a folder (\"dir\")" },
+      "input": {
+        "config": {
+          "categories": [
+            { "dir": " ", "name": "Games" }
+          ],
+          "repos": []
+        }
+      },
+      "inputAfter": {
+        "categories": [
+          { "dir": " ", "name": "Games" }
+        ],
+        "repos": []
+      },
+      "name": "categories: blank dir",
+      "sources": []
+    },
+    {
+      "error": { "message": "categories[0]: \"name\" is required" },
+      "input": {
+        "config": { "categories": [null], "repos": [] }
+      },
+      "inputAfter": { "categories": [null], "repos": [] },
+      "name": "categories: null entry",
+      "sources": []
+    },
+    {
+      "error": { "message": "category \"GAMES\" is defined twice" },
+      "input": {
+        "config": {
+          "categories": [
+            { "dir": "C:/a", "name": "Games" },
+            { "dir": "C:/b", "name": "GAMES" }
+          ],
+          "repos": []
+        }
+      },
+      "inputAfter": {
+        "categories": [
+          { "dir": "C:/a", "name": "Games" },
+          { "dir": "C:/b", "name": "GAMES" }
+        ],
+        "repos": []
+      },
+      "name": "categories: duplicate names differing in case",
+      "sources": []
+    },
+    {
+      "error": { "message": "category \" games \" is defined twice" },
+      "input": {
+        "config": {
+          "categories": [
+            { "dir": "C:/a", "name": "Games" },
+            { "dir": "C:/b", "name": " games " }
+          ],
+          "repos": []
+        }
+      },
+      "inputAfter": {
+        "categories": [
+          { "dir": "C:/a", "name": "Games" },
+          { "dir": "C:/b", "name": " games " }
+        ],
+        "repos": []
+      },
+      "name": "categories: duplicate names differing in spaces",
+      "sources": []
+    },
+    {
+      "input": {
+        "config": {
+          "categories": [
+            { "dir": "D:/Games/", "name": "Games" }
+          ],
+          "repos": [
+            { "category": "Games", "owner": "o", "repo": "r", "type": "portable" }
+          ]
+        }
+      },
+      "name": "categories: a category folder works without portableRoot",
+      "output": {
+        "categories": [
+          { "dir": "D:/Games/", "name": "Games" }
+        ],
+        "repos": [
+          {
+            "category": "Games",
+            "install": { "dir": "D:/Games/r" },
+            "owner": "o",
+            "repo": "r",
+            "type": "portable"
+          }
+        ]
+      },
+      "sources": []
+    },
+    {
+      "input": {
+        "config": {
+          "categories": [
+            { "dir": "C:/Games", "name": "Games" }
+          ],
+          "repos": [
+            {
+              "category": "Games",
+              "install": { "dir": "E:/Quake" },
+              "owner": "o",
+              "repo": "r",
+              "type": "portable"
+            }
+          ]
+        }
+      },
+      "name": "categories: explicit install.dir beats the category",
+      "output": {
+        "categories": [
+          { "dir": "C:/Games", "name": "Games" }
+        ],
+        "repos": [
+          {
+            "category": "Games",
+            "install": { "dir": "E:/Quake" },
+            "owner": "o",
+            "repo": "r",
+            "type": "portable"
+          }
+        ]
+      },
+      "sources": []
+    },
+    {
+      "error": { "message": "category \"Games\" needs a folder (\"dir\")" },
+      "input": {
+        "config": {
+          "categories": [
+            { "name": "Games" }
+          ],
+          "repos": [
+            { "owner": "", "repo": "r", "type": "wrong" }
+          ]
+        }
+      },
+      "inputAfter": {
+        "categories": [
+          { "name": "Games" }
+        ],
+        "repos": [
+          { "owner": "", "repo": "r", "type": "wrong" }
+        ]
+      },
+      "name": "categories: validated before the repos, so a category error wins over a repo error",
+      "sources": []
+    },
+    {
+      "error": { "message": "repos[0]: category \"Nope\" is not defined in \"categories\"" },
+      "input": {
+        "config": {
+          "categories": [
+            { "dir": "C:/Games", "name": "Games" }
+          ],
+          "repos": [
+            { "category": "Nope", "owner": "o", "repo": "a", "type": "installer" },
+            { "owner": "o", "repo": "b", "type": "wrong" }
+          ]
+        }
+      },
+      "inputAfter": {
+        "categories": [
+          { "dir": "C:/Games", "name": "Games" }
+        ],
+        "repos": [
+          { "category": "Nope", "owner": "o", "repo": "a", "type": "installer" },
+          { "owner": "o", "repo": "b", "type": "wrong" }
+        ]
+      },
+      "name": "categories: a category error on a repo is reported before type errors in later repos",
+      "sources": []
+    },
+    {
+      "error": { "message": "repos[1]: \"type\" must be \"portable\" or \"installer\"" },
+      "input": {
+        "config": {
+          "portableRoot": "C:/Apps",
+          "repos": [
+            { "owner": "o", "repo": "a", "type": "portable" },
+            { "owner": "o", "repo": "b", "type": "wrong" }
+          ]
+        }
+      },
+      "inputAfter": {
+        "portableRoot": "C:/Apps",
+        "repos": [
+          {
+            "install": { "dir": "C:/Apps/a" },
+            "owner": "o",
+            "repo": "a",
+            "type": "portable"
+          },
+          { "owner": "o", "repo": "b", "type": "wrong" }
+        ]
+      },
+      "name": "a failing later entry still leaves earlier portable dirs filled in",
+      "sources": []
+    }
+  ],
+  "function": "core.validateConfig",
+  "notes": "validateConfig MUTATES its argument (fills install.dir for portable apps) and returns it. For a success, output is the mutated config. For an error, inputAfter shows how far the mutation got before the throw (earlier portable entries are already filled in). error.messageIsEngineSpecific marks messages that embed a V8 error string (invalid regex, raw TypeError).",
+  "source": "src/core.js",
+  "spec": {
+    "commit": "e91c02d232be844b01e99edc4f7f6cd07c21c01e",
+    "repo": "https://github.com/PlayingKarrde/git-updater"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "owner": "nomic-ai",
+  "repo": "gpt4all",
+  "tag": "v3.10.0",
+  "prerelease": false,
+  "assets": [
+    "gpt4all-installer-linux-v3.10.0.run",
+    "gpt4all-installer-macos-v3.10.0.dmg",
+    "gpt4all-installer-win64-arm-v3.10.0.exe",
+    "gpt4all-installer-win64-v3.10.0.exe"
+  ]
+}

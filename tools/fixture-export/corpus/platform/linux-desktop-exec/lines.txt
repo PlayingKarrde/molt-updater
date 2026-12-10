@@ -1,0 +1,17 @@
+obs
+obs --startstreaming %U
+gimp-2.10 %F
+"/opt/my app/run" --safe %f
+"/opt/with \"quotes\"/run" %u
+env FOO=bar /usr/bin/app --flag
+code --unity-launch %F
+firefox %u --new-window
+app --icon=%i --caption=%c
+app 100%% literal
+app %% %U
+  spaced   args   here  
+%U
+%f %F
+""
+"unterminated /opt/x
+'single quoted' arg

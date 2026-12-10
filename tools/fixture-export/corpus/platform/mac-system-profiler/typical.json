@@ -1,0 +1,24 @@
+{
+  "SPApplicationsDataType": [
+    { "_name": "ShareX", "version": "21.0.0", "path": "/Applications/ShareX.app", "obtained_from": "identified_developer", "arch_kind": "arch_arm_i64" },
+    { "_name": "Safari", "version": "19.0", "path": "/Applications/Safari.app", "obtained_from": "apple" },
+    { "_name": "Console", "version": "1.0", "path": "/Applications/Utilities/Console.app", "obtained_from": "apple_sw" },
+    { "_name": "Terminal", "version": "2.14", "path": "/System/Applications/Utilities/Terminal.app", "obtained_from": "apple" },
+    { "_name": "Bitwarden", "version": "2026.8.0", "path": "/Applications/Bitwarden.app", "obtained_from": "mac_app_store" },
+    { "_name": "Docker", "version": "4.90.0", "path": "/Applications/Docker.app", "obtained_from": "identified_developer" },
+    { "_name": "Deskflow", "version": "1.26.0.0", "path": "/Applications/Deskflow.app", "obtained_from": "unknown" },
+    { "_name": "zoom.us", "version": "7.1.5 (84650)", "path": "/Applications/zoom.us.app", "obtained_from": "identified_developer" },
+    { "_name": "CleanShot X", "version": "4.7", "path": "/Applications/Setapp/CleanShot X.app", "obtained_from": "identified_developer" },
+    { "_name": "Per User App", "version": "3.0", "path": "/Users/example/Applications/Per User App.app", "obtained_from": "unknown" },
+    { "_name": "Electron", "version": "44.3.0", "path": "/Users/example/p/node_modules/electron/dist/Electron.app", "obtained_from": "unknown" },
+    { "_name": "Bedrock Panel", "version": "9.9.9", "path": "/Users/example/p/dist/mac-arm64/Bedrock Panel.app", "obtained_from": "unknown" },
+    { "_name": "Helper", "version": "1.0", "path": "/Applications/Foo.app/Contents/Library/LoginItems/FooHelper.app", "obtained_from": "unknown" },
+    { "_name": "Template", "version": "1.0", "path": "/Applications/TestGUI.app.in", "obtained_from": "unknown" },
+    { "_name": "No Version", "path": "/Applications/NoVersion.app", "obtained_from": "unknown" },
+    { "_name": "Empty Version", "version": "", "path": "/Applications/EmptyVersion.app", "obtained_from": "unknown" },
+    { "_name": "No Path", "version": "1.0", "obtained_from": "unknown" },
+    { "_name": "No Provenance", "version": "2.0", "path": "/Applications/NoProvenance.app" },
+    { "version": "1.0", "path": "/Applications/NoName.app", "obtained_from": "unknown" },
+    null
+  ]
+}

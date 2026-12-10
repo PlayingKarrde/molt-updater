@@ -1,0 +1,146 @@
+{
+  "cases": [
+    {
+      "input": { "installed": "1.94.117", "latest": "1.94.118" },
+      "name": "installed \"1.94.117\" latest \"1.94.118\"",
+      "output": null,
+      "sources": ["pickwindows.test.js"]
+    },
+    {
+      "input": { "installed": "152.1.94.117", "latest": "1.94.117" },
+      "name": "installed \"152.1.94.117\" latest \"1.94.117\"",
+      "output": "1.94.117",
+      "sources": ["core.test.js", "pickwindows.test.js"]
+    },
+    {
+      "input": { "installed": "152.1.94.117", "latest": "1.95.20" },
+      "name": "installed \"152.1.94.117\" latest \"1.95.20\"",
+      "output": "1.94.117",
+      "sources": ["pickwindows.test.js"]
+    },
+    {
+      "input": { "installed": "5.5.3.20260724", "latest": "5.5.3" },
+      "name": "installed \"5.5.3.20260724\" latest \"5.5.3\"",
+      "output": "5.5.3",
+      "sources": ["core.test.js", "pickwindows.test.js"]
+    },
+    {
+      "input": { "installed": "5.5.3.20260724", "latest": "5.5.4" },
+      "name": "installed \"5.5.3.20260724\" latest \"5.5.4\"",
+      "output": "5.5.3",
+      "sources": ["pickwindows.test.js"]
+    },
+    {
+      "input": { "installed": "152.1.94.117", "latest": "v1.94.117" },
+      "name": "installed \"152.1.94.117\" latest \"v1.94.117\"",
+      "note": "Brave with a v tag",
+      "output": "1.94.117",
+      "sources": []
+    },
+    {
+      "input": { "installed": "153.1.101.63", "latest": "v1.101.63" },
+      "name": "installed \"153.1.101.63\" latest \"v1.101.63\"",
+      "note": "real latest Brave tag",
+      "output": "1.101.63",
+      "sources": []
+    },
+    {
+      "input": { "installed": "152.1.101.63", "latest": "1.101.63" },
+      "name": "installed \"152.1.101.63\" latest \"1.101.63\"",
+      "note": "prefix differs but tail matches",
+      "output": "1.101.63",
+      "sources": []
+    },
+    {
+      "input": { "installed": "1.2.3.4", "latest": "1.2" },
+      "name": "installed \"1.2.3.4\" latest \"1.2\"",
+      "note": "latest with two parts, installed four",
+      "output": "1.2",
+      "sources": []
+    },
+    {
+      "input": { "installed": "1.2.3.4", "latest": "1" },
+      "name": "installed \"1.2.3.4\" latest \"1\"",
+      "note": "latest with one part never aligns",
+      "output": null,
+      "sources": []
+    },
+    {
+      "input": { "installed": "1.2.3.4", "latest": "9.9" },
+      "name": "installed \"1.2.3.4\" latest \"9.9\"",
+      "note": "no shared prefix on either side: tie goes to trailing",
+      "output": "3.4",
+      "sources": []
+    },
+    {
+      "input": { "installed": "1.2.3.4", "latest": "1.2.3" },
+      "name": "installed \"1.2.3.4\" latest \"1.2.3\"",
+      "note": "leading slice wins when it shares more",
+      "output": "1.2.3",
+      "sources": []
+    },
+    {
+      "input": { "installed": "1.2.3.4", "latest": "2.3.4" },
+      "name": "installed \"1.2.3.4\" latest \"2.3.4\"",
+      "note": "trailing slice wins when it shares more",
+      "output": "2.3.4",
+      "sources": []
+    },
+    {
+      "input": { "installed": "2.3.2.3", "latest": "2.3" },
+      "name": "installed \"2.3.2.3\" latest \"2.3\"",
+      "note": "tie: shared counts equal, trailing chosen",
+      "output": "2.3",
+      "sources": []
+    },
+    {
+      "input": { "installed": "7.1.5 (84650)", "latest": "7.1.5" },
+      "name": "installed \"7.1.5 (84650)\" latest \"7.1.5\"",
+      "note": "build paren stripped before alignment",
+      "output": null,
+      "sources": []
+    },
+    {
+      "input": { "installed": "1.2.3-rc1.4", "latest": "1.2" },
+      "name": "installed \"1.2.3-rc1.4\" latest \"1.2\"",
+      "note": "prerelease in installed is split off first",
+      "output": "1.2",
+      "sources": []
+    },
+    {
+      "input": { "installed": "nightly", "latest": "1.2.3" },
+      "name": "installed \"nightly\" latest \"1.2.3\"",
+      "note": "numberless installed",
+      "output": null,
+      "sources": []
+    },
+    {
+      "input": { "installed": "1.2.3.4", "latest": "nightly" },
+      "name": "installed \"1.2.3.4\" latest \"nightly\"",
+      "note": "numberless latest",
+      "output": null,
+      "sources": []
+    },
+    {
+      "input": { "installed": "", "latest": "" },
+      "name": "installed \"\" latest \"\"",
+      "note": "empties",
+      "output": null,
+      "sources": []
+    },
+    {
+      "input": { "installed": "1.2.3.4.5.6", "latest": "3.4" },
+      "name": "installed \"1.2.3.4.5.6\" latest \"3.4\"",
+      "note": "installed far longer than latest",
+      "output": "5.6",
+      "sources": []
+    }
+  ],
+  "function": "core.alignInstalledVersion",
+  "notes": "output is a version string, or null when no alignment applies.",
+  "source": "src/core.js",
+  "spec": {
+    "commit": "e91c02d232be844b01e99edc4f7f6cd07c21c01e",
+    "repo": "https://github.com/PlayingKarrde/git-updater"
+  }
+}

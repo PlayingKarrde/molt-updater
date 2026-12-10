@@ -1,0 +1,144 @@
+{
+  "cases": [
+    {
+      "input": { "files": ["/usr/lib/x86_64-linux-gnu/libobs.so.0", "/usr/share/doc/libobs/NEWS"], "name": "libobs" },
+      "name": "test: launch path: a package owning nothing launchable resolves to nothing",
+      "output": null,
+      "sources": ["linuxlaunch.test.js"]
+    },
+    {
+      "input": {
+        "files": [
+          "/usr/local/bin/obs",
+          "/usr/local/bin/obs-ffmpeg-mux",
+          "/usr/local/bin/obs-nvenc-test",
+          "/usr/local/lib/obs-plugins/obs-x264.so",
+          "/usr/local/share/obs/obs-studio/themes/Yami.ovt"
+        ],
+        "name": "obs-studio"
+      },
+      "name": "test: launch path: helper binaries never win over the app",
+      "output": "/usr/local/bin/obs",
+      "sources": ["linuxlaunch.test.js"]
+    },
+    {
+      "input": {
+        "files": [
+          "/usr/local/bin/obs",
+          "/usr/local/bin/obs-ffmpeg-mux",
+          "/usr/local/bin/obs-nvenc-test",
+          "/usr/local/share/applications/com.obsproject.Studio.desktop",
+          "/usr/local/lib/obs-plugins/obs-x264.so",
+          "/usr/local/share/obs/obs-studio/themes/Yami.ovt"
+        ],
+        "name": "obs-studio"
+      },
+      "name": "test: launch path: a reverse-DNS desktop id still matches its package",
+      "output": "/usr/local/share/applications/com.obsproject.Studio.desktop",
+      "sources": ["linuxlaunch.test.js"]
+    },
+    {
+      "input": { "files": [], "name": "anything" },
+      "name": "test: launch path: a package owning nothing launchable resolves to nothing #2",
+      "output": null,
+      "sources": ["linuxlaunch.test.js"]
+    },
+    {
+      "input": {
+        "files": ["/usr/share/applications/zzz.desktop", "/usr/share/applications/obs.desktop"],
+        "name": "obs"
+      },
+      "name": "two desktop entries: the name match wins",
+      "output": "/usr/share/applications/obs.desktop",
+      "sources": []
+    },
+    {
+      "input": {
+        "files": ["/usr/share/applications/longer-name.desktop", "/usr/share/applications/short.desktop"],
+        "name": "other"
+      },
+      "name": "two desktop entries, no name match: shortest wins",
+      "output": "/usr/share/applications/short.desktop",
+      "sources": []
+    },
+    {
+      "input": { "files": ["/usr/sbin/daemon", "/etc/daemon.conf"], "name": "daemon" },
+      "name": "sbin counts as a bin dir",
+      "output": "/usr/sbin/daemon",
+      "sources": []
+    },
+    {
+      "input": { "files": ["/opt/app/bin/tool", "/opt/app/bin/sub/tool", "/usr/lib/bin/x"], "name": "tool" },
+      "name": "a bin dir must be s?bin directly under a prefix",
+      "output": "/opt/app/bin/tool",
+      "sources": []
+    },
+    {
+      "input": { "files": ["/opt/app/app.desktop"], "name": "app" },
+      "name": "desktop file outside share/applications is ignored",
+      "output": null,
+      "sources": []
+    },
+    {
+      "input": { "files": ["/usr/bin/obs-studio", "/usr/share/applications/x.desktop"], "name": "obs-studio" },
+      "name": "desktop beats bin even when the bin matches the name exactly",
+      "output": "/usr/share/applications/x.desktop",
+      "sources": []
+    },
+    {
+      "input": { "files": ["", null, "/usr/bin/tool"], "name": "tool" },
+      "name": "files include empty strings and nulls",
+      "output": "/usr/bin/tool",
+      "sources": []
+    },
+    {
+      "input": { "files": null, "name": "tool" },
+      "name": "null file list",
+      "output": null,
+      "sources": []
+    },
+    {
+      "input": {
+        "files": [
+          "/usr/bin/obs",
+          "/usr/bin/obs-ffmpeg-mux",
+          "/usr/bin/obs-nvenc-test",
+          "/usr/share/applications/com.obsproject.Studio.desktop",
+          "/usr/lib/obs-plugins/obs-x264.so"
+        ],
+        "name": null
+      },
+      "name": "null package name",
+      "output": "/usr/share/applications/com.obsproject.Studio.desktop",
+      "sources": []
+    },
+    {
+      "input": {
+        "files": [
+          "/usr/bin/obs",
+          "/usr/bin/obs-ffmpeg-mux",
+          "/usr/bin/obs-nvenc-test",
+          "/usr/share/applications/com.obsproject.Studio.desktop",
+          "/usr/lib/obs-plugins/obs-x264.so"
+        ],
+        "name": "OBS-Studio"
+      },
+      "name": "uppercase package name",
+      "output": "/usr/share/applications/com.obsproject.Studio.desktop",
+      "sources": []
+    },
+    {
+      "input": { "files": ["/var/lib/flatpak/exports/share/applications/org.gimp.GIMP.desktop"], "name": "GIMP" },
+      "name": "flatpak-style export dir",
+      "output": "/var/lib/flatpak/exports/share/applications/org.gimp.GIMP.desktop",
+      "sources": []
+    }
+  ],
+  "function": "platform/linux.pickLaunchPath",
+  "notes": "Which of a package's files to launch: a .desktop entry beats a binary; within a kind the name match wins, then the shortest name. output: a path or null.",
+  "source": "src/platform/linux.js",
+  "spec": {
+    "commit": "e91c02d232be844b01e99edc4f7f6cd07c21c01e",
+    "repo": "https://github.com/PlayingKarrde/git-updater"
+  }
+}

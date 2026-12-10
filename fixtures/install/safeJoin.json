@@ -1,0 +1,691 @@
+{
+  "cases": [
+    {
+      "input": { "destDir": "/stage", "name": "file.txt" },
+      "name": "\"/stage\" + \"file.txt\"",
+      "output": "/stage/file.txt"
+    },
+    {
+      "input": { "destDir": "/stage", "name": "dir/file.txt" },
+      "name": "\"/stage\" + \"dir/file.txt\"",
+      "output": "/stage/dir/file.txt"
+    },
+    {
+      "input": { "destDir": "/stage", "name": "dir/" },
+      "name": "\"/stage\" + \"dir/\"",
+      "output": "/stage/dir"
+    },
+    {
+      "input": { "destDir": "/stage", "name": "a/b/c/d.txt" },
+      "name": "\"/stage\" + \"a/b/c/d.txt\"",
+      "output": "/stage/a/b/c/d.txt"
+    },
+    {
+      "input": { "destDir": "/stage", "name": "./x" },
+      "name": "\"/stage\" + \"./x\"",
+      "output": "/stage/x"
+    },
+    {
+      "input": { "destDir": "/stage", "name": "a/./b" },
+      "name": "\"/stage\" + \"a/./b\"",
+      "output": "/stage/a/b"
+    },
+    {
+      "input": { "destDir": "/stage", "name": "a//b" },
+      "name": "\"/stage\" + \"a//b\"",
+      "output": "/stage/a/b"
+    },
+    {
+      "input": { "destDir": "/stage", "name": "a/../b" },
+      "name": "\"/stage\" + \"a/../b\"",
+      "output": "/stage/b"
+    },
+    {
+      "input": { "destDir": "/stage", "name": "a/../../x" },
+      "name": "\"/stage\" + \"a/../../x\"",
+      "output": null
+    },
+    {
+      "input": { "destDir": "/stage", "name": ".." },
+      "name": "\"/stage\" + \"..\"",
+      "output": null
+    },
+    {
+      "input": { "destDir": "/stage", "name": "../x" },
+      "name": "\"/stage\" + \"../x\"",
+      "output": null
+    },
+    {
+      "input": { "destDir": "/stage", "name": "../stage2/x" },
+      "name": "\"/stage\" + \"../stage2/x\"",
+      "output": null
+    },
+    {
+      "input": { "destDir": "/stage", "name": "../../etc/passwd" },
+      "name": "\"/stage\" + \"../../etc/passwd\"",
+      "output": null
+    },
+    {
+      "input": { "destDir": "/stage", "name": "a/b/../../.." },
+      "name": "\"/stage\" + \"a/b/../../..\"",
+      "output": null
+    },
+    {
+      "input": { "destDir": "/stage", "name": "a/b/../.." },
+      "name": "\"/stage\" + \"a/b/../..\"",
+      "output": "/stage"
+    },
+    {
+      "input": { "destDir": "/stage", "name": "." },
+      "name": "\"/stage\" + \".\"",
+      "output": "/stage"
+    },
+    {
+      "input": { "destDir": "/stage", "name": "/abs" },
+      "name": "\"/stage\" + \"/abs\"",
+      "output": null
+    },
+    {
+      "input": { "destDir": "/stage", "name": "/" },
+      "name": "\"/stage\" + \"/\"",
+      "output": null
+    },
+    {
+      "input": { "destDir": "/stage", "name": "C:/x" },
+      "name": "\"/stage\" + \"C:/x\"",
+      "output": null
+    },
+    {
+      "input": { "destDir": "/stage", "name": "C:\\x" },
+      "name": "\"/stage\" + \"C:\\\\x\"",
+      "output": null
+    },
+    {
+      "input": { "destDir": "/stage", "name": "c:x" },
+      "name": "\"/stage\" + \"c:x\"",
+      "output": null
+    },
+    {
+      "input": { "destDir": "/stage", "name": "a\\b" },
+      "name": "\"/stage\" + \"a\\\\b\"",
+      "output": "/stage/a/b"
+    },
+    {
+      "input": { "destDir": "/stage", "name": "a\\..\\..\\x" },
+      "name": "\"/stage\" + \"a\\\\..\\\\..\\\\x\"",
+      "output": null
+    },
+    {
+      "input": { "destDir": "/stage", "name": "..\\x" },
+      "name": "\"/stage\" + \"..\\\\x\"",
+      "output": null
+    },
+    {
+      "input": { "destDir": "/stage", "name": "\\\\server\\share" },
+      "name": "\"/stage\" + \"\\\\\\\\server\\\\share\"",
+      "output": null
+    },
+    {
+      "input": { "destDir": "/stage", "name": "" },
+      "name": "\"/stage\" + \"\"",
+      "output": null
+    },
+    {
+      "input": { "destDir": "/stage", "name": null },
+      "name": "\"/stage\" + null",
+      "output": null
+    },
+    {
+      "input": { "destDir": "/stage", "name": "x\u0000y" },
+      "name": "\"/stage\" + \"x\\u0000y\"",
+      "output": "/stage/x\u0000y"
+    },
+    {
+      "input": { "destDir": "/stage", "name": "spaced name/with space.txt" },
+      "name": "\"/stage\" + \"spaced name/with space.txt\"",
+      "output": "/stage/spaced name/with space.txt"
+    },
+    {
+      "input": { "destDir": "/stage", "name": "ÄÖ/ü.txt" },
+      "name": "\"/stage\" + \"ÄÖ/ü.txt\"",
+      "output": "/stage/ÄÖ/ü.txt"
+    },
+    {
+      "input": { "destDir": "/stage", "name": "a/b/" },
+      "name": "\"/stage\" + \"a/b/\"",
+      "output": "/stage/a/b"
+    },
+    {
+      "input": { "destDir": "/stage", "name": " " },
+      "name": "\"/stage\" + \" \"",
+      "output": "/stage/ "
+    },
+    {
+      "input": { "destDir": "/stage", "name": "..." },
+      "name": "\"/stage\" + \"...\"",
+      "output": "/stage/..."
+    },
+    {
+      "input": { "destDir": "/stage", "name": "a/.../b" },
+      "name": "\"/stage\" + \"a/.../b\"",
+      "output": "/stage/a/.../b"
+    },
+    {
+      "input": { "destDir": "/stage/", "name": "file.txt" },
+      "name": "\"/stage/\" + \"file.txt\"",
+      "output": "/stage/file.txt"
+    },
+    {
+      "input": { "destDir": "/stage/", "name": "dir/file.txt" },
+      "name": "\"/stage/\" + \"dir/file.txt\"",
+      "output": "/stage/dir/file.txt"
+    },
+    {
+      "input": { "destDir": "/stage/", "name": "dir/" },
+      "name": "\"/stage/\" + \"dir/\"",
+      "output": "/stage/dir"
+    },
+    {
+      "input": { "destDir": "/stage/", "name": "a/b/c/d.txt" },
+      "name": "\"/stage/\" + \"a/b/c/d.txt\"",
+      "output": "/stage/a/b/c/d.txt"
+    },
+    {
+      "input": { "destDir": "/stage/", "name": "./x" },
+      "name": "\"/stage/\" + \"./x\"",
+      "output": "/stage/x"
+    },
+    {
+      "input": { "destDir": "/stage/", "name": "a/./b" },
+      "name": "\"/stage/\" + \"a/./b\"",
+      "output": "/stage/a/b"
+    },
+    {
+      "input": { "destDir": "/stage/", "name": "a//b" },
+      "name": "\"/stage/\" + \"a//b\"",
+      "output": "/stage/a/b"
+    },
+    {
+      "input": { "destDir": "/stage/", "name": "a/../b" },
+      "name": "\"/stage/\" + \"a/../b\"",
+      "output": "/stage/b"
+    },
+    {
+      "input": { "destDir": "/stage/", "name": "a/../../x" },
+      "name": "\"/stage/\" + \"a/../../x\"",
+      "output": null
+    },
+    {
+      "input": { "destDir": "/stage/", "name": ".." },
+      "name": "\"/stage/\" + \"..\"",
+      "output": null
+    },
+    {
+      "input": { "destDir": "/stage/", "name": "../x" },
+      "name": "\"/stage/\" + \"../x\"",
+      "output": null
+    },
+    {
+      "input": { "destDir": "/stage/", "name": "../stage2/x" },
+      "name": "\"/stage/\" + \"../stage2/x\"",
+      "output": null
+    },
+    {
+      "input": { "destDir": "/stage/", "name": "../../etc/passwd" },
+      "name": "\"/stage/\" + \"../../etc/passwd\"",
+      "output": null
+    },
+    {
+      "input": { "destDir": "/stage/", "name": "a/b/../../.." },
+      "name": "\"/stage/\" + \"a/b/../../..\"",
+      "output": null
+    },
+    {
+      "input": { "destDir": "/stage/", "name": "a/b/../.." },
+      "name": "\"/stage/\" + \"a/b/../..\"",
+      "output": "/stage"
+    },
+    {
+      "input": { "destDir": "/stage/", "name": "." },
+      "name": "\"/stage/\" + \".\"",
+      "output": "/stage"
+    },
+    {
+      "input": { "destDir": "/stage/", "name": "/abs" },
+      "name": "\"/stage/\" + \"/abs\"",
+      "output": null
+    },
+    {
+      "input": { "destDir": "/stage/", "name": "/" },
+      "name": "\"/stage/\" + \"/\"",
+      "output": null
+    },
+    {
+      "input": { "destDir": "/stage/", "name": "C:/x" },
+      "name": "\"/stage/\" + \"C:/x\"",
+      "output": null
+    },
+    {
+      "input": { "destDir": "/stage/", "name": "C:\\x" },
+      "name": "\"/stage/\" + \"C:\\\\x\"",
+      "output": null
+    },
+    {
+      "input": { "destDir": "/stage/", "name": "c:x" },
+      "name": "\"/stage/\" + \"c:x\"",
+      "output": null
+    },
+    {
+      "input": { "destDir": "/stage/", "name": "a\\b" },
+      "name": "\"/stage/\" + \"a\\\\b\"",
+      "output": "/stage/a/b"
+    },
+    {
+      "input": { "destDir": "/stage/", "name": "a\\..\\..\\x" },
+      "name": "\"/stage/\" + \"a\\\\..\\\\..\\\\x\"",
+      "output": null
+    },
+    {
+      "input": { "destDir": "/stage/", "name": "..\\x" },
+      "name": "\"/stage/\" + \"..\\\\x\"",
+      "output": null
+    },
+    {
+      "input": { "destDir": "/stage/", "name": "\\\\server\\share" },
+      "name": "\"/stage/\" + \"\\\\\\\\server\\\\share\"",
+      "output": null
+    },
+    {
+      "input": { "destDir": "/stage/", "name": "" },
+      "name": "\"/stage/\" + \"\"",
+      "output": null
+    },
+    {
+      "input": { "destDir": "/stage/", "name": null },
+      "name": "\"/stage/\" + null",
+      "output": null
+    },
+    {
+      "input": { "destDir": "/stage/", "name": "x\u0000y" },
+      "name": "\"/stage/\" + \"x\\u0000y\"",
+      "output": "/stage/x\u0000y"
+    },
+    {
+      "input": { "destDir": "/stage/", "name": "spaced name/with space.txt" },
+      "name": "\"/stage/\" + \"spaced name/with space.txt\"",
+      "output": "/stage/spaced name/with space.txt"
+    },
+    {
+      "input": { "destDir": "/stage/", "name": "ÄÖ/ü.txt" },
+      "name": "\"/stage/\" + \"ÄÖ/ü.txt\"",
+      "output": "/stage/ÄÖ/ü.txt"
+    },
+    {
+      "input": { "destDir": "/stage/", "name": "a/b/" },
+      "name": "\"/stage/\" + \"a/b/\"",
+      "output": "/stage/a/b"
+    },
+    {
+      "input": { "destDir": "/stage/", "name": " " },
+      "name": "\"/stage/\" + \" \"",
+      "output": "/stage/ "
+    },
+    {
+      "input": { "destDir": "/stage/", "name": "..." },
+      "name": "\"/stage/\" + \"...\"",
+      "output": "/stage/..."
+    },
+    {
+      "input": { "destDir": "/stage/", "name": "a/.../b" },
+      "name": "\"/stage/\" + \"a/.../b\"",
+      "output": "/stage/a/.../b"
+    },
+    {
+      "input": { "destDir": "/stage/sub/dir", "name": "file.txt" },
+      "name": "\"/stage/sub/dir\" + \"file.txt\"",
+      "output": "/stage/sub/dir/file.txt"
+    },
+    {
+      "input": { "destDir": "/stage/sub/dir", "name": "dir/file.txt" },
+      "name": "\"/stage/sub/dir\" + \"dir/file.txt\"",
+      "output": "/stage/sub/dir/dir/file.txt"
+    },
+    {
+      "input": { "destDir": "/stage/sub/dir", "name": "dir/" },
+      "name": "\"/stage/sub/dir\" + \"dir/\"",
+      "output": "/stage/sub/dir/dir"
+    },
+    {
+      "input": { "destDir": "/stage/sub/dir", "name": "a/b/c/d.txt" },
+      "name": "\"/stage/sub/dir\" + \"a/b/c/d.txt\"",
+      "output": "/stage/sub/dir/a/b/c/d.txt"
+    },
+    {
+      "input": { "destDir": "/stage/sub/dir", "name": "./x" },
+      "name": "\"/stage/sub/dir\" + \"./x\"",
+      "output": "/stage/sub/dir/x"
+    },
+    {
+      "input": { "destDir": "/stage/sub/dir", "name": "a/./b" },
+      "name": "\"/stage/sub/dir\" + \"a/./b\"",
+      "output": "/stage/sub/dir/a/b"
+    },
+    {
+      "input": { "destDir": "/stage/sub/dir", "name": "a//b" },
+      "name": "\"/stage/sub/dir\" + \"a//b\"",
+      "output": "/stage/sub/dir/a/b"
+    },
+    {
+      "input": { "destDir": "/stage/sub/dir", "name": "a/../b" },
+      "name": "\"/stage/sub/dir\" + \"a/../b\"",
+      "output": "/stage/sub/dir/b"
+    },
+    {
+      "input": { "destDir": "/stage/sub/dir", "name": "a/../../x" },
+      "name": "\"/stage/sub/dir\" + \"a/../../x\"",
+      "output": null
+    },
+    {
+      "input": { "destDir": "/stage/sub/dir", "name": ".." },
+      "name": "\"/stage/sub/dir\" + \"..\"",
+      "output": null
+    },
+    {
+      "input": { "destDir": "/stage/sub/dir", "name": "../x" },
+      "name": "\"/stage/sub/dir\" + \"../x\"",
+      "output": null
+    },
+    {
+      "input": { "destDir": "/stage/sub/dir", "name": "../stage2/x" },
+      "name": "\"/stage/sub/dir\" + \"../stage2/x\"",
+      "output": null
+    },
+    {
+      "input": { "destDir": "/stage/sub/dir", "name": "../../etc/passwd" },
+      "name": "\"/stage/sub/dir\" + \"../../etc/passwd\"",
+      "output": null
+    },
+    {
+      "input": { "destDir": "/stage/sub/dir", "name": "a/b/../../.." },
+      "name": "\"/stage/sub/dir\" + \"a/b/../../..\"",
+      "output": null
+    },
+    {
+      "input": { "destDir": "/stage/sub/dir", "name": "a/b/../.." },
+      "name": "\"/stage/sub/dir\" + \"a/b/../..\"",
+      "output": "/stage/sub/dir"
+    },
+    {
+      "input": { "destDir": "/stage/sub/dir", "name": "." },
+      "name": "\"/stage/sub/dir\" + \".\"",
+      "output": "/stage/sub/dir"
+    },
+    {
+      "input": { "destDir": "/stage/sub/dir", "name": "/abs" },
+      "name": "\"/stage/sub/dir\" + \"/abs\"",
+      "output": null
+    },
+    {
+      "input": { "destDir": "/stage/sub/dir", "name": "/" },
+      "name": "\"/stage/sub/dir\" + \"/\"",
+      "output": null
+    },
+    {
+      "input": { "destDir": "/stage/sub/dir", "name": "C:/x" },
+      "name": "\"/stage/sub/dir\" + \"C:/x\"",
+      "output": null
+    },
+    {
+      "input": { "destDir": "/stage/sub/dir", "name": "C:\\x" },
+      "name": "\"/stage/sub/dir\" + \"C:\\\\x\"",
+      "output": null
+    },
+    {
+      "input": { "destDir": "/stage/sub/dir", "name": "c:x" },
+      "name": "\"/stage/sub/dir\" + \"c:x\"",
+      "output": null
+    },
+    {
+      "input": { "destDir": "/stage/sub/dir", "name": "a\\b" },
+      "name": "\"/stage/sub/dir\" + \"a\\\\b\"",
+      "output": "/stage/sub/dir/a/b"
+    },
+    {
+      "input": { "destDir": "/stage/sub/dir", "name": "a\\..\\..\\x" },
+      "name": "\"/stage/sub/dir\" + \"a\\\\..\\\\..\\\\x\"",
+      "output": null
+    },
+    {
+      "input": { "destDir": "/stage/sub/dir", "name": "..\\x" },
+      "name": "\"/stage/sub/dir\" + \"..\\\\x\"",
+      "output": null
+    },
+    {
+      "input": { "destDir": "/stage/sub/dir", "name": "\\\\server\\share" },
+      "name": "\"/stage/sub/dir\" + \"\\\\\\\\server\\\\share\"",
+      "output": null
+    },
+    {
+      "input": { "destDir": "/stage/sub/dir", "name": "" },
+      "name": "\"/stage/sub/dir\" + \"\"",
+      "output": null
+    },
+    {
+      "input": { "destDir": "/stage/sub/dir", "name": null },
+      "name": "\"/stage/sub/dir\" + null",
+      "output": null
+    },
+    {
+      "input": { "destDir": "/stage/sub/dir", "name": "x\u0000y" },
+      "name": "\"/stage/sub/dir\" + \"x\\u0000y\"",
+      "output": "/stage/sub/dir/x\u0000y"
+    },
+    {
+      "input": { "destDir": "/stage/sub/dir", "name": "spaced name/with space.txt" },
+      "name": "\"/stage/sub/dir\" + \"spaced name/with space.txt\"",
+      "output": "/stage/sub/dir/spaced name/with space.txt"
+    },
+    {
+      "input": { "destDir": "/stage/sub/dir", "name": "ÄÖ/ü.txt" },
+      "name": "\"/stage/sub/dir\" + \"ÄÖ/ü.txt\"",
+      "output": "/stage/sub/dir/ÄÖ/ü.txt"
+    },
+    {
+      "input": { "destDir": "/stage/sub/dir", "name": "a/b/" },
+      "name": "\"/stage/sub/dir\" + \"a/b/\"",
+      "output": "/stage/sub/dir/a/b"
+    },
+    {
+      "input": { "destDir": "/stage/sub/dir", "name": " " },
+      "name": "\"/stage/sub/dir\" + \" \"",
+      "output": "/stage/sub/dir/ "
+    },
+    {
+      "input": { "destDir": "/stage/sub/dir", "name": "..." },
+      "name": "\"/stage/sub/dir\" + \"...\"",
+      "output": "/stage/sub/dir/..."
+    },
+    {
+      "input": { "destDir": "/stage/sub/dir", "name": "a/.../b" },
+      "name": "\"/stage/sub/dir\" + \"a/.../b\"",
+      "output": "/stage/sub/dir/a/.../b"
+    },
+    {
+      "input": { "destDir": "/", "name": "file.txt" },
+      "name": "\"/\" + \"file.txt\"",
+      "output": null
+    },
+    {
+      "input": { "destDir": "/", "name": "dir/file.txt" },
+      "name": "\"/\" + \"dir/file.txt\"",
+      "output": null
+    },
+    {
+      "input": { "destDir": "/", "name": "dir/" },
+      "name": "\"/\" + \"dir/\"",
+      "output": null
+    },
+    {
+      "input": { "destDir": "/", "name": "a/b/c/d.txt" },
+      "name": "\"/\" + \"a/b/c/d.txt\"",
+      "output": null
+    },
+    {
+      "input": { "destDir": "/", "name": "./x" },
+      "name": "\"/\" + \"./x\"",
+      "output": null
+    },
+    {
+      "input": { "destDir": "/", "name": "a/./b" },
+      "name": "\"/\" + \"a/./b\"",
+      "output": null
+    },
+    {
+      "input": { "destDir": "/", "name": "a//b" },
+      "name": "\"/\" + \"a//b\"",
+      "output": null
+    },
+    {
+      "input": { "destDir": "/", "name": "a/../b" },
+      "name": "\"/\" + \"a/../b\"",
+      "output": null
+    },
+    {
+      "input": { "destDir": "/", "name": "a/../../x" },
+      "name": "\"/\" + \"a/../../x\"",
+      "output": null
+    },
+    {
+      "input": { "destDir": "/", "name": ".." },
+      "name": "\"/\" + \"..\"",
+      "output": "/"
+    },
+    {
+      "input": { "destDir": "/", "name": "../x" },
+      "name": "\"/\" + \"../x\"",
+      "output": null
+    },
+    {
+      "input": { "destDir": "/", "name": "../stage2/x" },
+      "name": "\"/\" + \"../stage2/x\"",
+      "output": null
+    },
+    {
+      "input": { "destDir": "/", "name": "../../etc/passwd" },
+      "name": "\"/\" + \"../../etc/passwd\"",
+      "output": null
+    },
+    {
+      "input": { "destDir": "/", "name": "a/b/../../.." },
+      "name": "\"/\" + \"a/b/../../..\"",
+      "output": "/"
+    },
+    {
+      "input": { "destDir": "/", "name": "a/b/../.." },
+      "name": "\"/\" + \"a/b/../..\"",
+      "output": "/"
+    },
+    {
+      "input": { "destDir": "/", "name": "." },
+      "name": "\"/\" + \".\"",
+      "output": "/"
+    },
+    {
+      "input": { "destDir": "/", "name": "/abs" },
+      "name": "\"/\" + \"/abs\"",
+      "output": null
+    },
+    {
+      "input": { "destDir": "/", "name": "/" },
+      "name": "\"/\" + \"/\"",
+      "output": null
+    },
+    {
+      "input": { "destDir": "/", "name": "C:/x" },
+      "name": "\"/\" + \"C:/x\"",
+      "output": null
+    },
+    {
+      "input": { "destDir": "/", "name": "C:\\x" },
+      "name": "\"/\" + \"C:\\\\x\"",
+      "output": null
+    },
+    {
+      "input": { "destDir": "/", "name": "c:x" },
+      "name": "\"/\" + \"c:x\"",
+      "output": null
+    },
+    {
+      "input": { "destDir": "/", "name": "a\\b" },
+      "name": "\"/\" + \"a\\\\b\"",
+      "output": null
+    },
+    {
+      "input": { "destDir": "/", "name": "a\\..\\..\\x" },
+      "name": "\"/\" + \"a\\\\..\\\\..\\\\x\"",
+      "output": null
+    },
+    {
+      "input": { "destDir": "/", "name": "..\\x" },
+      "name": "\"/\" + \"..\\\\x\"",
+      "output": null
+    },
+    {
+      "input": { "destDir": "/", "name": "\\\\server\\share" },
+      "name": "\"/\" + \"\\\\\\\\server\\\\share\"",
+      "output": null
+    },
+    {
+      "input": { "destDir": "/", "name": "" },
+      "name": "\"/\" + \"\"",
+      "output": null
+    },
+    {
+      "input": { "destDir": "/", "name": null },
+      "name": "\"/\" + null",
+      "output": null
+    },
+    {
+      "input": { "destDir": "/", "name": "x\u0000y" },
+      "name": "\"/\" + \"x\\u0000y\"",
+      "output": null
+    },
+    {
+      "input": { "destDir": "/", "name": "spaced name/with space.txt" },
+      "name": "\"/\" + \"spaced name/with space.txt\"",
+      "output": null
+    },
+    {
+      "input": { "destDir": "/", "name": "ÄÖ/ü.txt" },
+      "name": "\"/\" + \"ÄÖ/ü.txt\"",
+      "output": null
+    },
+    {
+      "input": { "destDir": "/", "name": "a/b/" },
+      "name": "\"/\" + \"a/b/\"",
+      "output": null
+    },
+    {
+      "input": { "destDir": "/", "name": " " },
+      "name": "\"/\" + \" \"",
+      "output": null
+    },
+    {
+      "input": { "destDir": "/", "name": "..." },
+      "name": "\"/\" + \"...\"",
+      "output": null
+    },
+    {
+      "input": { "destDir": "/", "name": "a/.../b" },
+      "name": "\"/\" + \"a/.../b\"",
+      "output": null
+    }
+  ],
+  "function": "tar.safeJoin",
+  "notes": "Lexical containment of an archive entry name inside a destination. Backslashes become \"/\"; absolute names, drive letters (\"C:...\") and anything that resolves outside destDir give null. output: the resolved absolute path (POSIX, built from the pinned destDir) or null. Uses the host `path` module, so the exporter requires a POSIX host. The symlink-aware realpath checks (realContained / containmentChecker) need a real filesystem and are not fixtured.",
+  "source": "src/tar.js",
+  "spec": {
+    "commit": "e91c02d232be844b01e99edc4f7f6cd07c21c01e",
+    "repo": "https://github.com/PlayingKarrde/git-updater"
+  }
+}

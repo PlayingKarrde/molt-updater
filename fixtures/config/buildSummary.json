@@ -1,0 +1,305 @@
+{
+  "cases": [
+    {
+      "input": {
+        "results": [
+          {
+            "id": "acme/widget#portable",
+            "reason": "disk image opened — accept the licence, then install the app by hand from it",
+            "repo": "acme/widget",
+            "status": "failed",
+            "to": "2.0.0"
+          }
+        ]
+      },
+      "name": "runner: a licence-agreement dmg is opened for the user to accept, not dead-ended",
+      "output": {
+        "counts": { "current": 0, "failed": 1, "updated": 0 },
+        "text": "updated 0, current 0, failed 1\n  ✗ acme/widget  disk image opened — accept the licence, then install the app by hand from it"
+      },
+      "sources": ["runner.test.js"]
+    },
+    {
+      "input": {
+        "results": [
+          {
+            "id": "acme/widget#portable",
+            "reason": "widget is running — close it, then Retry",
+            "repo": "acme/widget",
+            "status": "failed",
+            "to": "2.0.0"
+          }
+        ]
+      },
+      "name": "runner: an app already running is refused before anything is downloaded",
+      "output": {
+        "counts": { "current": 0, "failed": 1, "updated": 0 },
+        "text": "updated 0, current 0, failed 1\n  ✗ acme/widget  widget is running — close it, then Retry"
+      },
+      "sources": ["runner.test.js"]
+    },
+    {
+      "input": {
+        "results": [
+          {
+            "id": "acme/widget#portable",
+            "note": "no digest in test",
+            "repo": "acme/widget",
+            "status": "updated",
+            "to": "2.0.0"
+          }
+        ]
+      },
+      "name": "runner: an app that stays closed throughout is updated normally",
+      "output": {
+        "counts": { "current": 0, "failed": 0, "updated": 1 },
+        "text": "updated 1, current 0, failed 0\n  ✓ acme/widget  — → 2.0.0  (no digest in test)"
+      },
+      "sources": ["runner.test.js"]
+    },
+    {
+      "input": {
+        "results": [
+          {
+            "from": "2.0.0",
+            "id": "acme/widget#portable",
+            "repo": "acme/widget",
+            "status": "current",
+            "to": "2.0.0"
+          }
+        ]
+      },
+      "name": "runner: a hand-installed portable (OS inventory) at latest reads as current, not a reinstall",
+      "output": {
+        "counts": { "current": 1, "failed": 0, "updated": 0 },
+        "text": "updated 0, current 1, failed 0\n  · acme/widget  2.0.0 (already current)"
+      },
+      "sources": ["runner.test.js"]
+    },
+    {
+      "input": {
+        "results": [
+          {
+            "id": "acme/widget#portable",
+            "reason": "this disk image requires agreeing to a licence agreement before it can be opened",
+            "repo": "acme/widget",
+            "status": "failed",
+            "stopRun": false
+          }
+        ]
+      },
+      "name": "runner: a licence-agreement dmg still dead-ends cleanly when there is no way to open it",
+      "output": {
+        "counts": { "current": 0, "failed": 1, "updated": 0 },
+        "text": "updated 0, current 0, failed 1\n  ✗ acme/widget  this disk image requires agreeing to a licence agreement before it can be opened"
+      },
+      "sources": ["runner.test.js"]
+    },
+    {
+      "input": {
+        "results": [
+          { "repo": "acme/widget", "status": "current", "to": "1.2.3" }
+        ]
+      },
+      "name": "summary: a current row with nothing to disclose stays clean",
+      "output": {
+        "counts": { "current": 1, "failed": 0, "updated": 0 },
+        "text": "updated 0, current 1, failed 0\n  · acme/widget  1.2.3 (already current)"
+      },
+      "sources": ["core.test.js"]
+    },
+    {
+      "input": {
+        "results": [
+          { "from": "1.0.0", "repo": "o/a", "status": "updated", "to": "1.1.0" },
+          { "repo": "o/b", "status": "current", "to": "2.0.0" },
+          { "reason": "boom", "repo": "o/c", "status": "failed" }
+        ]
+      },
+      "name": "buildSummary: counts and lines",
+      "output": {
+        "counts": { "current": 1, "failed": 1, "updated": 1 },
+        "text": "updated 1, current 1, failed 1\n  ✓ o/a  1.0.0 → 1.1.0\n  · o/b  2.0.0 (already current)\n  ✗ o/c  boom"
+      },
+      "sources": ["core.test.js"]
+    },
+    {
+      "input": {
+        "results": [
+          {
+            "chooseAsset": true,
+            "id": "o/r#installer",
+            "reason": "no Linux installer asset in release. Assets: thing.bin",
+            "repo": "o/r",
+            "status": "failed",
+            "stopRun": false,
+            "to": "2.0.0"
+          }
+        ]
+      },
+      "name": "check: an update with no usable download comes back flagged chooseAsset",
+      "output": {
+        "counts": { "current": 0, "failed": 1, "updated": 0 },
+        "text": "updated 0, current 0, failed 1\n  ✗ o/r  no Linux installer asset in release. Assets: thing.bin"
+      },
+      "sources": ["assetchoice.test.js"]
+    },
+    {
+      "input": {
+        "results": [
+          {
+            "note": "switched to Installer — ...",
+            "repo": "obsproject/obs-studio",
+            "status": "current",
+            "to": "32.2.2"
+          }
+        ]
+      },
+      "name": "summary: a type correction is reported on a current row, not swallowed",
+      "output": {
+        "counts": { "current": 1, "failed": 0, "updated": 0 },
+        "text": "updated 0, current 1, failed 0\n  · obsproject/obs-studio  32.2.2 (already current)  (switched to Installer — ...)"
+      },
+      "sources": ["core.test.js"]
+    },
+    {
+      "input": { "results": [] },
+      "name": "empty",
+      "output": {
+        "counts": { "current": 0, "failed": 0, "updated": 0 },
+        "text": "updated 0, current 0, failed 0"
+      },
+      "sources": []
+    },
+    {
+      "input": {
+        "results": [
+          { "repo": "o/a", "status": "updated", "to": "1.1.0" }
+        ]
+      },
+      "name": "updated with no previous version prints an em dash",
+      "output": {
+        "counts": { "current": 0, "failed": 0, "updated": 1 },
+        "text": "updated 1, current 0, failed 0\n  ✓ o/a  — → 1.1.0"
+      },
+      "sources": []
+    },
+    {
+      "input": {
+        "results": [
+          { "from": "1", "note": "switched to Portable", "repo": "o/a", "status": "updated", "to": "2" }
+        ]
+      },
+      "name": "updated with a note",
+      "output": {
+        "counts": { "current": 0, "failed": 0, "updated": 1 },
+        "text": "updated 1, current 0, failed 0\n  ✓ o/a  1 → 2  (switched to Portable)"
+      },
+      "sources": []
+    },
+    {
+      "input": {
+        "results": [
+          { "note": "switched to Installer", "repo": "o/a", "status": "current", "to": "2" }
+        ]
+      },
+      "name": "current with a note",
+      "output": {
+        "counts": { "current": 1, "failed": 0, "updated": 0 },
+        "text": "updated 0, current 1, failed 0\n  · o/a  2 (already current)  (switched to Installer)"
+      },
+      "sources": []
+    },
+    {
+      "input": {
+        "results": [
+          { "chooseAsset": true, "note": "ignored", "reason": "no asset", "repo": "o/a", "status": "failed" }
+        ]
+      },
+      "name": "failed ignores note and chooseAsset",
+      "output": {
+        "counts": { "current": 0, "failed": 1, "updated": 0 },
+        "text": "updated 0, current 0, failed 1\n  ✗ o/a  no asset"
+      },
+      "sources": []
+    },
+    {
+      "input": {
+        "results": [
+          { "repo": "o/a", "status": "failed" }
+        ]
+      },
+      "name": "failed with no reason prints undefined",
+      "output": {
+        "counts": { "current": 0, "failed": 1, "updated": 0 },
+        "text": "updated 0, current 0, failed 1\n  ✗ o/a  undefined"
+      },
+      "sources": []
+    },
+    {
+      "input": {
+        "results": [
+          { "from": "1", "repo": "o/a", "status": "updated" }
+        ]
+      },
+      "name": "updated with no to prints undefined",
+      "output": {
+        "counts": { "current": 0, "failed": 0, "updated": 1 },
+        "text": "updated 1, current 0, failed 0\n  ✓ o/a  1 → undefined"
+      },
+      "sources": []
+    },
+    {
+      "input": {
+        "results": [
+          { "reason": "no", "repo": "o/a", "status": "skipped" },
+          { "repo": "o/b", "status": "current", "to": "1" }
+        ]
+      },
+      "name": "an unknown status is counted under its own key and printed like a failure",
+      "output": {
+        "counts": { "current": 1, "failed": 0, "skipped": 1, "updated": 0 },
+        "text": "updated 0, current 1, failed 0\n  ✗ o/a  no\n  · o/b  1 (already current)"
+      },
+      "sources": []
+    },
+    {
+      "input": {
+        "results": [
+          { "repo": "o/a", "status": "updated", "to": "1" },
+          { "repo": "o/b", "status": "updated", "to": "2" },
+          { "repo": "o/c", "status": "current", "to": "3" },
+          { "reason": "x", "repo": "o/d", "status": "failed" },
+          { "reason": "y", "repo": "o/e", "status": "failed" },
+          { "reason": "z", "repo": "o/f", "status": "failed" }
+        ]
+      },
+      "name": "counts accumulate",
+      "output": {
+        "counts": { "current": 1, "failed": 3, "updated": 2 },
+        "text": "updated 2, current 1, failed 3\n  ✓ o/a  — → 1\n  ✓ o/b  — → 2\n  · o/c  3 (already current)\n  ✗ o/d  x\n  ✗ o/e  y\n  ✗ o/f  z"
+      },
+      "sources": []
+    },
+    {
+      "input": {
+        "results": [
+          { "from": "1", "repo": "o/Übersicht", "status": "updated", "to": "2" }
+        ]
+      },
+      "name": "unicode in names",
+      "output": {
+        "counts": { "current": 0, "failed": 0, "updated": 1 },
+        "text": "updated 1, current 0, failed 0\n  ✓ o/Übersicht  1 → 2"
+      },
+      "sources": []
+    }
+  ],
+  "function": "core.buildSummary",
+  "notes": "output: { text, counts }. text lines are joined with \\n; the glyphs are U+2713, U+00B7, U+2717, U+2192 and U+2014.",
+  "source": "src/core.js",
+  "spec": {
+    "commit": "e91c02d232be844b01e99edc4f7f6cd07c21c01e",
+    "repo": "https://github.com/PlayingKarrde/git-updater"
+  }
+}

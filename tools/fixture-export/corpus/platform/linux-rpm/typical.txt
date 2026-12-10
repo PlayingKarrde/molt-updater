@@ -1,0 +1,13 @@
+bash	5.2.37
+obs-studio	32.2.2
+gpg-pubkey	(none)
+gpg-pubkey	c7e5ed3c
+tesseract	5.5.1
+tesseract-libs	5.5.1
+git	2.47.1
+p7zip	16.02
+7zip	24.09
+firefox	140.0
+kernel-core	6.12.8
+glibc	2.40
+epoch-ignored	1.2.3

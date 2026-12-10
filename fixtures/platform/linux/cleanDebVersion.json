@@ -1,0 +1,149 @@
+{
+  "cases": [
+    {
+      "input": { "version": "1.2.3-1" },
+      "name": "\"1.2.3-1\"",
+      "output": "1.2.3",
+      "sources": ["platform.test.js"]
+    },
+    {
+      "input": { "version": "1.2.3" },
+      "name": "\"1.2.3\"",
+      "output": "1.2.3",
+      "sources": ["platform.test.js"]
+    },
+    {
+      "input": { "version": "1.2.3~rc1-1" },
+      "name": "\"1.2.3~rc1-1\"",
+      "output": "1.2.3-rc1",
+      "sources": ["platform.test.js"]
+    },
+    {
+      "input": { "version": "2:1.2.3-1ubuntu2" },
+      "name": "\"2:1.2.3-1ubuntu2\"",
+      "output": "1.2.3",
+      "sources": ["platform.test.js"]
+    },
+    {
+      "input": { "version": "1.2.3~rc1" },
+      "name": "\"1.2.3~rc1\"",
+      "output": "1.2.3-rc1",
+      "sources": []
+    },
+    {
+      "input": { "version": "1:2:3-4" },
+      "name": "\"1:2:3-4\"",
+      "output": "2:3",
+      "sources": []
+    },
+    {
+      "input": { "version": "0:1.0-1" },
+      "name": "\"0:1.0-1\"",
+      "output": "1.0",
+      "sources": []
+    },
+    {
+      "input": { "version": "1.0-1-2" },
+      "name": "\"1.0-1-2\"",
+      "output": "1.0-1",
+      "sources": []
+    },
+    {
+      "input": { "version": "1.0-" },
+      "name": "\"1.0-\"",
+      "output": "1.0",
+      "sources": []
+    },
+    {
+      "input": { "version": "-1" },
+      "name": "\"-1\"",
+      "output": "",
+      "sources": []
+    },
+    {
+      "input": { "version": "1.0+dfsg-2" },
+      "name": "\"1.0+dfsg-2\"",
+      "output": "1.0+dfsg",
+      "sources": []
+    },
+    {
+      "input": { "version": "24.05+dfsg-2" },
+      "name": "\"24.05+dfsg-2\"",
+      "output": "24.05+dfsg",
+      "sources": []
+    },
+    {
+      "input": { "version": "2:140.0+build1-0ubuntu0.24.04.1" },
+      "name": "\"2:140.0+build1-0ubuntu0.24.04.1\"",
+      "output": "140.0+build1",
+      "sources": []
+    },
+    {
+      "input": { "version": "1.2.3~~rc1~beta-1" },
+      "name": "\"1.2.3~~rc1~beta-1\"",
+      "output": "1.2.3--rc1-beta",
+      "sources": []
+    },
+    {
+      "input": { "version": "1.0~" },
+      "name": "\"1.0~\"",
+      "output": "1.0-",
+      "sources": []
+    },
+    {
+      "input": { "version": "" },
+      "name": "\"\"",
+      "output": "",
+      "sources": []
+    },
+    {
+      "input": { "version": "  1.2.3-1  " },
+      "name": "\"  1.2.3-1  \"",
+      "output": "1.2.3",
+      "sources": []
+    },
+    {
+      "input": { "version": "abc:1.0-1" },
+      "name": "\"abc:1.0-1\"",
+      "output": "abc:1.0",
+      "sources": []
+    },
+    {
+      "input": { "version": "10:1.0" },
+      "name": "\"10:1.0\"",
+      "output": "1.0",
+      "sources": []
+    },
+    {
+      "input": { "version": "1.0-1.1" },
+      "name": "\"1.0-1.1\"",
+      "output": "1.0",
+      "sources": []
+    },
+    {
+      "input": { "version": "1.0.1-1~bpo12+1" },
+      "name": "\"1.0.1-1~bpo12+1\"",
+      "output": "1.0.1",
+      "sources": []
+    },
+    {
+      "input": { "version": "4.5+really4.4-1" },
+      "name": "\"4.5+really4.4-1\"",
+      "output": "4.5+really4.4",
+      "sources": []
+    },
+    {
+      "input": { "version": null },
+      "name": "null",
+      "output": "",
+      "sources": []
+    }
+  ],
+  "function": "platform/linux.cleanDebVersion",
+  "notes": "Debian version to an upstream-style version: epoch and revision dropped, \"~\" becomes \"-\".",
+  "source": "src/platform/linux.js",
+  "spec": {
+    "commit": "e91c02d232be844b01e99edc4f7f6cd07c21c01e",
+    "repo": "https://github.com/PlayingKarrde/git-updater"
+  }
+}

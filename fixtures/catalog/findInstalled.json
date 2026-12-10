@@ -1,0 +1,377 @@
+{
+  "cases": [
+    {
+      "input": {
+        "entry": {
+          "match": { "flags": "i", "source": "^foo" },
+          "name": "X",
+          "repo": "o/x"
+        },
+        "installed": [
+          { "DisplayName": "Bar", "DisplayVersion": "1" },
+          { "DisplayName": "FOO 1.0", "DisplayVersion": "2" },
+          { "DisplayName": "foo 2.0", "DisplayVersion": "3" }
+        ],
+        "platform": "win32"
+      },
+      "name": "regex matches the first row that fits [win32]",
+      "output": { "DisplayName": "FOO 1.0", "DisplayVersion": "2" }
+    },
+    {
+      "input": {
+        "entry": {
+          "match": { "flags": "i", "source": "^foo" },
+          "name": "X",
+          "repo": "o/x"
+        },
+        "installed": [
+          { "DisplayName": "Bar", "DisplayVersion": "1" },
+          { "DisplayName": "FOO 1.0", "DisplayVersion": "2" },
+          { "DisplayName": "foo 2.0", "DisplayVersion": "3" }
+        ],
+        "platform": "darwin"
+      },
+      "name": "regex matches the first row that fits [darwin]",
+      "output": { "DisplayName": "FOO 1.0", "DisplayVersion": "2" }
+    },
+    {
+      "input": {
+        "entry": {
+          "match": { "flags": "i", "source": "^foo" },
+          "name": "X",
+          "repo": "o/x"
+        },
+        "installed": [
+          { "DisplayName": "Bar", "DisplayVersion": "1" },
+          { "DisplayName": "FOO 1.0", "DisplayVersion": "2" },
+          { "DisplayName": "foo 2.0", "DisplayVersion": "3" }
+        ],
+        "platform": "linux"
+      },
+      "name": "regex matches the first row that fits [linux]",
+      "output": null
+    },
+    {
+      "input": {
+        "entry": {
+          "match": { "flags": "i", "source": "foo" },
+          "name": "X",
+          "repo": "o/x"
+        },
+        "installed": [
+          { "DisplayName": "libfoo-dev", "DisplayVersion": "1" }
+        ],
+        "platform": "win32"
+      },
+      "name": "regex is not anchored unless the entry says so [win32]",
+      "output": { "DisplayName": "libfoo-dev", "DisplayVersion": "1" }
+    },
+    {
+      "input": {
+        "entry": {
+          "match": { "flags": "i", "source": "foo" },
+          "name": "X",
+          "repo": "o/x"
+        },
+        "installed": [
+          { "DisplayName": "libfoo-dev", "DisplayVersion": "1" }
+        ],
+        "platform": "darwin"
+      },
+      "name": "regex is not anchored unless the entry says so [darwin]",
+      "output": { "DisplayName": "libfoo-dev", "DisplayVersion": "1" }
+    },
+    {
+      "input": {
+        "entry": {
+          "match": { "flags": "i", "source": "foo" },
+          "name": "X",
+          "repo": "o/x"
+        },
+        "installed": [
+          { "DisplayName": "libfoo-dev", "DisplayVersion": "1" }
+        ],
+        "platform": "linux"
+      },
+      "name": "regex is not anchored unless the entry says so [linux]",
+      "output": null
+    },
+    {
+      "input": {
+        "entry": {
+          "linux": ["x"],
+          "match": { "flags": "", "source": ".*" },
+          "name": "X",
+          "repo": "o/x"
+        },
+        "installed": [
+          { "DisplayName": "anything", "DisplayVersion": "1" },
+          { "DisplayName": "X", "DisplayVersion": "2" }
+        ],
+        "platform": "win32"
+      },
+      "name": "linux ignores the regex entirely [win32]",
+      "output": { "DisplayName": "anything", "DisplayVersion": "1" }
+    },
+    {
+      "input": {
+        "entry": {
+          "linux": ["x"],
+          "match": { "flags": "", "source": ".*" },
+          "name": "X",
+          "repo": "o/x"
+        },
+        "installed": [
+          { "DisplayName": "anything", "DisplayVersion": "1" },
+          { "DisplayName": "X", "DisplayVersion": "2" }
+        ],
+        "platform": "darwin"
+      },
+      "name": "linux ignores the regex entirely [darwin]",
+      "output": { "DisplayName": "anything", "DisplayVersion": "1" }
+    },
+    {
+      "input": {
+        "entry": {
+          "linux": ["x"],
+          "match": { "flags": "", "source": ".*" },
+          "name": "X",
+          "repo": "o/x"
+        },
+        "installed": [
+          { "DisplayName": "anything", "DisplayVersion": "1" },
+          { "DisplayName": "X", "DisplayVersion": "2" }
+        ],
+        "platform": "linux"
+      },
+      "name": "linux ignores the regex entirely [linux]",
+      "output": { "DisplayName": "X", "DisplayVersion": "2" }
+    },
+    {
+      "input": {
+        "entry": {
+          "match": { "flags": "", "source": ".*" },
+          "name": "X",
+          "repo": "o/x"
+        },
+        "installed": [
+          { "DisplayName": "x", "DisplayVersion": "1" },
+          { "DisplayName": "X", "DisplayVersion": "2" }
+        ],
+        "platform": "win32"
+      },
+      "name": "linux without identifiers never matches [win32]",
+      "output": { "DisplayName": "x", "DisplayVersion": "1" }
+    },
+    {
+      "input": {
+        "entry": {
+          "match": { "flags": "", "source": ".*" },
+          "name": "X",
+          "repo": "o/x"
+        },
+        "installed": [
+          { "DisplayName": "x", "DisplayVersion": "1" },
+          { "DisplayName": "X", "DisplayVersion": "2" }
+        ],
+        "platform": "darwin"
+      },
+      "name": "linux without identifiers never matches [darwin]",
+      "output": { "DisplayName": "x", "DisplayVersion": "1" }
+    },
+    {
+      "input": {
+        "entry": {
+          "match": { "flags": "", "source": ".*" },
+          "name": "X",
+          "repo": "o/x"
+        },
+        "installed": [
+          { "DisplayName": "x", "DisplayVersion": "1" },
+          { "DisplayName": "X", "DisplayVersion": "2" }
+        ],
+        "platform": "linux"
+      },
+      "name": "linux without identifiers never matches [linux]",
+      "output": null
+    },
+    {
+      "input": {
+        "entry": {
+          "linux": ["MyApp"],
+          "match": { "flags": "", "source": "zzz" },
+          "name": "X",
+          "repo": "o/x"
+        },
+        "installed": [
+          { "DisplayName": "myapp", "DisplayVersion": "1" }
+        ],
+        "platform": "win32"
+      },
+      "name": "linux identifiers compare case-insensitively [win32]",
+      "output": null
+    },
+    {
+      "input": {
+        "entry": {
+          "linux": ["MyApp"],
+          "match": { "flags": "", "source": "zzz" },
+          "name": "X",
+          "repo": "o/x"
+        },
+        "installed": [
+          { "DisplayName": "myapp", "DisplayVersion": "1" }
+        ],
+        "platform": "darwin"
+      },
+      "name": "linux identifiers compare case-insensitively [darwin]",
+      "output": null
+    },
+    {
+      "input": {
+        "entry": {
+          "linux": ["MyApp"],
+          "match": { "flags": "", "source": "zzz" },
+          "name": "X",
+          "repo": "o/x"
+        },
+        "installed": [
+          { "DisplayName": "myapp", "DisplayVersion": "1" }
+        ],
+        "platform": "linux"
+      },
+      "name": "linux identifiers compare case-insensitively [linux]",
+      "output": { "DisplayName": "myapp", "DisplayVersion": "1" }
+    },
+    {
+      "input": {
+        "entry": {
+          "linux": ["obs"],
+          "match": { "flags": "", "source": "zzz" },
+          "name": "X",
+          "repo": "o/x"
+        },
+        "installed": [
+          { "DisplayName": "obs-studio", "DisplayVersion": "1" },
+          { "DisplayName": "libobs", "DisplayVersion": "2" }
+        ],
+        "platform": "win32"
+      },
+      "name": "linux identifier must be the whole name [win32]",
+      "output": null
+    },
+    {
+      "input": {
+        "entry": {
+          "linux": ["obs"],
+          "match": { "flags": "", "source": "zzz" },
+          "name": "X",
+          "repo": "o/x"
+        },
+        "installed": [
+          { "DisplayName": "obs-studio", "DisplayVersion": "1" },
+          { "DisplayName": "libobs", "DisplayVersion": "2" }
+        ],
+        "platform": "darwin"
+      },
+      "name": "linux identifier must be the whole name [darwin]",
+      "output": null
+    },
+    {
+      "input": {
+        "entry": {
+          "linux": ["obs"],
+          "match": { "flags": "", "source": "zzz" },
+          "name": "X",
+          "repo": "o/x"
+        },
+        "installed": [
+          { "DisplayName": "obs-studio", "DisplayVersion": "1" },
+          { "DisplayName": "libobs", "DisplayVersion": "2" }
+        ],
+        "platform": "linux"
+      },
+      "name": "linux identifier must be the whole name [linux]",
+      "output": null
+    },
+    {
+      "input": {
+        "entry": {
+          "linux": [""],
+          "match": { "flags": "", "source": "zzz" },
+          "name": "X",
+          "repo": "o/x"
+        },
+        "installed": [
+          { "DisplayName": null, "DisplayVersion": "1" },
+          { "DisplayName": "", "DisplayVersion": "2" }
+        ],
+        "platform": "linux"
+      },
+      "name": "rows without a DisplayName do not match on linux [linux]",
+      "output": { "DisplayName": null, "DisplayVersion": "1" }
+    },
+    {
+      "input": {
+        "entry": {
+          "linux": ["foo"],
+          "match": { "flags": "i", "source": "foo" },
+          "name": "X",
+          "repo": "o/x"
+        },
+        "installed": [],
+        "platform": "win32"
+      },
+      "name": "empty inventory [win32]",
+      "output": null
+    },
+    {
+      "input": {
+        "entry": {
+          "linux": ["foo"],
+          "match": { "flags": "i", "source": "foo" },
+          "name": "X",
+          "repo": "o/x"
+        },
+        "installed": [],
+        "platform": "darwin"
+      },
+      "name": "empty inventory [darwin]",
+      "output": null
+    },
+    {
+      "input": {
+        "entry": {
+          "linux": ["foo"],
+          "match": { "flags": "i", "source": "foo" },
+          "name": "X",
+          "repo": "o/x"
+        },
+        "installed": [],
+        "platform": "linux"
+      },
+      "name": "empty inventory [linux]",
+      "output": null
+    },
+    {
+      "input": {
+        "entry": {
+          "match": { "flags": "i", "source": "foo" },
+          "name": "X",
+          "repo": "o/x"
+        },
+        "installed": null,
+        "platform": "win32"
+      },
+      "name": "a null installed list behaves as empty [win32]",
+      "output": null
+    }
+  ],
+  "function": "catalog.findInstalled",
+  "notes": "input: { entry: { name, match: {source, flags}, linux? }, installed: [{ DisplayName, DisplayVersion }], platform }. output: the first matching row (the object as given) or null. Windows/macOS: entry.match.test(DisplayName). Linux: exact, case-insensitive equality with an identifier in entry.linux, and nothing else.",
+  "source": "src/catalog.js",
+  "spec": {
+    "commit": "e91c02d232be844b01e99edc4f7f6cd07c21c01e",
+    "repo": "https://github.com/PlayingKarrde/git-updater"
+  }
+}

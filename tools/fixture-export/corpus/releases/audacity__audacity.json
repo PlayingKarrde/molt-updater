@@ -1,0 +1,19 @@
+{
+  "owner": "audacity",
+  "repo": "audacity",
+  "tag": "Audacity-4.0.2",
+  "prerelease": false,
+  "assets": [
+    "CHECKSUMS.txt",
+    "audacity-linux-4.0.2-aarch64.AppImage",
+    "audacity-linux-4.0.2-x86_64.AppImage",
+    "audacity-macOS-4.0.2-arm64.dmg",
+    "audacity-macOS-4.0.2-universal.dmg",
+    "audacity-macOS-4.0.2-x86_64.dmg",
+    "audacity-sources-4.0.2.tar.xz",
+    "audacity-win-4.0.2-arm64.7z",
+    "audacity-win-4.0.2-arm64.msi",
+    "audacity-win-4.0.2-x86_64.7z",
+    "audacity-win-4.0.2-x86_64.msi"
+  ]
+}

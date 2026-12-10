@@ -1,0 +1,7 @@
+NAME="Ubuntu"
+VERSION="26.04 LTS"
+ID=ubuntu
+ID_LIKE=debian
+PRETTY_NAME="Kubuntu 26.04 LTS"
+VERSION_ID="26.04"
+VARIANT_ID=kubuntu

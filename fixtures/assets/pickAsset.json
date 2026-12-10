@@ -1,0 +1,1973 @@
+{
+  "cases": [
+    {
+      "input": {
+        "arch": "x64",
+        "assets": ["app_1.2.3_amd64.deb", "app-1.2.3-1.x86_64.rpm"],
+        "flavor": "deb",
+        "host": null,
+        "platform": "linux",
+        "type": "installer"
+      },
+      "name": "linux installer: never crosses package formats [linux/x64/installer/deb]",
+      "output": "app_1.2.3_amd64.deb",
+      "sources": ["pickplatform.test.js"]
+    },
+    {
+      "input": {
+        "arch": "x64",
+        "assets": ["app_1.2.3_amd64.deb", "app-1.2.3-1.x86_64.rpm"],
+        "flavor": "rpm",
+        "host": null,
+        "platform": "linux",
+        "type": "installer"
+      },
+      "name": "linux installer: never crosses package formats [linux/x64/installer/rpm]",
+      "output": "app-1.2.3-1.x86_64.rpm",
+      "sources": ["pickplatform.test.js"]
+    },
+    {
+      "input": {
+        "arch": "x64",
+        "assets": ["app_1.2.3_amd64.deb", "app-1.2.3-1.x86_64.rpm"],
+        "flavor": null,
+        "host": null,
+        "platform": "linux",
+        "type": "installer"
+      },
+      "name": "linux installer: never crosses package formats [linux/x64/installer]",
+      "output": "app_1.2.3_amd64.deb",
+      "sources": ["pickplatform.test.js"]
+    },
+    {
+      "input": {
+        "arch": "x64",
+        "assets": ["App-1.0-amd64.deb", "App-1.0-x86_64.rpm"],
+        "flavor": null,
+        "host": { "id": "ubuntu", "versionId": "26.04" },
+        "platform": "linux",
+        "type": "installer"
+      },
+      "name": "linux installer: an unknown host changes nothing [linux/x64/installer/ubuntu-26.04]",
+      "output": "App-1.0-amd64.deb",
+      "sources": ["pickplatform.test.js"]
+    },
+    {
+      "input": {
+        "arch": "x64",
+        "assets": ["App-1.0-amd64.deb", "App-1.0-x86_64.rpm"],
+        "flavor": null,
+        "host": null,
+        "platform": "linux",
+        "type": "installer"
+      },
+      "name": "linux installer: an unknown host changes nothing [linux/x64/installer]",
+      "output": "App-1.0-amd64.deb",
+      "sources": ["pickplatform.test.js"]
+    },
+    {
+      "error": { "message": "no Linux portable asset in release. Assets: App-1.0-source.tar.gz" },
+      "input": {
+        "arch": "x64",
+        "assets": ["App-1.0-source.tar.gz"],
+        "flavor": null,
+        "host": null,
+        "platform": "linux",
+        "type": "portable"
+      },
+      "name": "linux portable: a source tarball is never a portable build [linux/x64/portable]",
+      "sources": ["pickplatform.test.js"]
+    },
+    {
+      "error": { "message": "no Linux portable asset in release. Assets: App-1.0-sources.tar.gz" },
+      "input": {
+        "arch": "x64",
+        "assets": ["App-1.0-sources.tar.gz"],
+        "flavor": null,
+        "host": null,
+        "platform": "linux",
+        "type": "portable"
+      },
+      "name": "linux portable: a source tarball is never a portable build [linux/x64/portable] #2",
+      "sources": ["pickplatform.test.js"]
+    },
+    {
+      "error": { "message": "no Linux installer asset in release. Assets: App-1.0-Ubuntu-24.04-x86_64-dbsym.ddeb" },
+      "input": {
+        "arch": "x64",
+        "assets": ["App-1.0-Ubuntu-24.04-x86_64-dbsym.ddeb"],
+        "flavor": null,
+        "host": null,
+        "platform": "linux",
+        "type": "installer"
+      },
+      "name": "linux installer: debug-symbol companions are never the build [linux/x64/installer]",
+      "sources": ["pickplatform.test.js"]
+    },
+    {
+      "input": {
+        "arch": "x64",
+        "assets": ["app-1.0-x86_64.tar.gz"],
+        "flavor": null,
+        "host": null,
+        "platform": "linux",
+        "type": "portable"
+      },
+      "name": "linux portable: tarballs never needed a platform word and still do not [linux/x64/portable]",
+      "output": "app-1.0-x86_64.tar.gz",
+      "sources": ["pickplatform.test.js"]
+    },
+    {
+      "input": {
+        "arch": "x64",
+        "assets": ["app-1.0.0-linux-x64.zip"],
+        "flavor": null,
+        "host": null,
+        "platform": "linux",
+        "type": "portable"
+      },
+      "name": "selfupdate: the AppImage filter still decides when the picker alone would not [linux/x64/portable]",
+      "output": "app-1.0.0-linux-x64.zip",
+      "sources": ["selfupdate.test.js"]
+    },
+    {
+      "input": {
+        "arch": "x64",
+        "assets": ["app-1.0.0-x86_64.AppImage", "app-1.0.0-linux-x64.zip"],
+        "flavor": null,
+        "host": null,
+        "platform": "linux",
+        "type": "portable"
+      },
+      "name": "selfupdate: the AppImage filter still decides when the picker alone would not [linux/x64/portable] #2",
+      "output": "app-1.0.0-x86_64.AppImage",
+      "sources": ["selfupdate.test.js"]
+    },
+    {
+      "input": {
+        "arch": "x64",
+        "assets": ["app-1.0.AppImage"],
+        "flavor": null,
+        "host": null,
+        "platform": "linux",
+        "type": "portable"
+      },
+      "name": "linux portable: tarballs never needed a platform word and still do not [linux/x64/portable] #2",
+      "output": "app-1.0.AppImage",
+      "sources": ["pickplatform.test.js"]
+    },
+    {
+      "error": { "message": "this app only ships portable builds — Edit the app and change its type to Portable" },
+      "input": {
+        "arch": "x64",
+        "assets": ["App-1.0.dmg", "App-1.0-mac.zip"],
+        "flavor": null,
+        "host": null,
+        "platform": "darwin",
+        "type": "installer"
+      },
+      "name": "the .pkg-in-a-disk-image message does not point at a setting that cannot work [darwin/x64/installer]",
+      "sources": ["macextract.test.js"]
+    },
+    {
+      "error": { "message": "this app only ships portable builds — Edit the app and change its type to Portable" },
+      "input": {
+        "arch": "arm64",
+        "assets": ["App-1.0.dmg", "App-1.0-mac.zip"],
+        "flavor": null,
+        "host": null,
+        "platform": "darwin",
+        "type": "installer"
+      },
+      "name": "the .pkg-in-a-disk-image message does not point at a setting that cannot work [darwin/arm64/installer]",
+      "sources": ["macextract.test.js"]
+    },
+    {
+      "input": {
+        "arch": "arm64",
+        "assets": [
+          "App-1.2.3-arm64.dmg",
+          "App-1.2.3-arm64-mac.zip",
+          "App-Setup-1.2.3-win-x64.exe",
+          "App-1.2.3-linux-x86_64.AppImage"
+        ],
+        "flavor": null,
+        "host": null,
+        "platform": "darwin",
+        "type": "portable"
+      },
+      "name": "mac portable: prefers the dmg over the auto-update zip, ignores win/linux [darwin/arm64/portable]",
+      "output": "App-1.2.3-arm64.dmg",
+      "sources": ["pickplatform.test.js"]
+    },
+    {
+      "input": {
+        "arch": "arm64",
+        "assets": ["App-1.2.3-arm64.dmg", "App-1.2.3-x64.dmg"],
+        "flavor": null,
+        "host": null,
+        "platform": "darwin",
+        "type": "portable"
+      },
+      "name": "mac portable: picks the matching arch when there is no universal build [darwin/arm64/portable]",
+      "output": "App-1.2.3-arm64.dmg",
+      "sources": ["pickplatform.test.js"]
+    },
+    {
+      "input": {
+        "arch": "x64",
+        "assets": ["App-1.2.3-arm64.dmg", "App-1.2.3-x64.dmg"],
+        "flavor": null,
+        "host": null,
+        "platform": "darwin",
+        "type": "portable"
+      },
+      "name": "mac portable: picks the matching arch when there is no universal build [darwin/x64/portable]",
+      "output": "App-1.2.3-x64.dmg",
+      "sources": ["pickplatform.test.js"]
+    },
+    {
+      "input": {
+        "arch": "x64",
+        "assets": ["app-1.2.3-linux-x86_64.tar.xz", "app_1.2.3_amd64.deb"],
+        "flavor": null,
+        "host": null,
+        "platform": "linux",
+        "type": "portable"
+      },
+      "name": "linux portable: falls back to a tarball when there is no AppImage [linux/x64/portable]",
+      "output": "app-1.2.3-linux-x86_64.tar.xz",
+      "sources": ["pickplatform.test.js"]
+    },
+    {
+      "input": {
+        "arch": "arm64",
+        "assets": ["app-1.2.3-linux-x86_64.tar.xz", "app_1.2.3_amd64.deb"],
+        "flavor": null,
+        "host": null,
+        "platform": "linux",
+        "type": "portable"
+      },
+      "name": "linux portable: falls back to a tarball when there is no AppImage [linux/arm64/portable]",
+      "output": "app-1.2.3-linux-x86_64.tar.xz",
+      "sources": ["pickplatform.test.js"]
+    },
+    {
+      "input": {
+        "arch": "ia32",
+        "assets": ["app-1.2.3-linux-x86_64.tar.xz", "app_1.2.3_amd64.deb"],
+        "flavor": null,
+        "host": null,
+        "platform": "linux",
+        "type": "portable"
+      },
+      "name": "linux portable: falls back to a tarball when there is no AppImage [linux/ia32/portable]",
+      "output": "app-1.2.3-linux-x86_64.tar.xz",
+      "sources": ["pickplatform.test.js"]
+    },
+    {
+      "input": {
+        "arch": "arm64",
+        "assets": ["App-1.2.3-universal.dmg", "App-1.2.3-arm64.dmg", "App-1.2.3-x64.dmg"],
+        "flavor": null,
+        "host": null,
+        "platform": "darwin",
+        "type": "portable"
+      },
+      "name": "mac portable: a dedicated arch build beats universal, which beats nothing [darwin/arm64/portable]",
+      "output": "App-1.2.3-arm64.dmg",
+      "sources": ["pickplatform.test.js"]
+    },
+    {
+      "input": {
+        "arch": "x64",
+        "assets": ["App-1.2.3-universal.dmg", "App-1.2.3-arm64.dmg", "App-1.2.3-x64.dmg"],
+        "flavor": null,
+        "host": null,
+        "platform": "darwin",
+        "type": "portable"
+      },
+      "name": "mac portable: a dedicated arch build beats universal, which beats nothing [darwin/x64/portable]",
+      "output": "App-1.2.3-x64.dmg",
+      "sources": ["pickplatform.test.js"]
+    },
+    {
+      "input": {
+        "arch": "arm64",
+        "assets": ["App-1.2.3-universal.dmg", "App-1.2.3-x64.dmg"],
+        "flavor": null,
+        "host": null,
+        "platform": "darwin",
+        "type": "portable"
+      },
+      "name": "mac portable: a dedicated arch build beats universal, which beats nothing [darwin/arm64/portable] #2",
+      "output": "App-1.2.3-universal.dmg",
+      "sources": ["pickplatform.test.js"]
+    },
+    {
+      "error": { "message": "this app only ships portable builds — Edit the app and change its type to Portable" },
+      "input": {
+        "arch": "x64",
+        "assets": ["App-1.2.3-universal.dmg"],
+        "flavor": null,
+        "host": null,
+        "platform": "darwin",
+        "type": "installer"
+      },
+      "name": "mac: a dmg-only release tells an installer entry to switch to Portable [darwin/x64/installer]",
+      "sources": ["pickplatform.test.js"]
+    },
+    {
+      "error": { "message": "this app only ships portable builds — Edit the app and change its type to Portable" },
+      "input": {
+        "arch": "arm64",
+        "assets": ["App-1.2.3-universal.dmg"],
+        "flavor": null,
+        "host": null,
+        "platform": "darwin",
+        "type": "installer"
+      },
+      "name": "mac: a dmg-only release tells an installer entry to switch to Portable [darwin/arm64/installer]",
+      "sources": ["pickplatform.test.js"]
+    },
+    {
+      "input": {
+        "arch": "arm64",
+        "assets": ["App-1.2.3-universal.dmg"],
+        "flavor": null,
+        "host": null,
+        "platform": "darwin",
+        "type": "portable"
+      },
+      "name": "mac portable: a dedicated arch build beats universal, which beats nothing [darwin/arm64/portable] #3",
+      "output": "App-1.2.3-universal.dmg",
+      "sources": ["pickplatform.test.js"]
+    },
+    {
+      "input": {
+        "arch": "x64",
+        "assets": ["App-1.2.3-universal.dmg"],
+        "flavor": null,
+        "host": null,
+        "platform": "darwin",
+        "type": "portable"
+      },
+      "name": "mac portable: a dedicated arch build beats universal, which beats nothing [darwin/x64/portable] #2",
+      "output": "App-1.2.3-universal.dmg",
+      "sources": ["pickplatform.test.js"]
+    },
+    {
+      "input": {
+        "arch": "arm64",
+        "assets": ["app-1.2.3-x86_64.AppImage", "app-1.2.3-aarch64.AppImage"],
+        "flavor": null,
+        "host": null,
+        "platform": "linux",
+        "type": "portable"
+      },
+      "name": "linux portable: matches the machine architecture [linux/arm64/portable]",
+      "output": "app-1.2.3-aarch64.AppImage",
+      "sources": ["pickplatform.test.js"]
+    },
+    {
+      "input": {
+        "arch": "x64",
+        "assets": ["app-1.2.3-x86_64.AppImage", "app-1.2.3-aarch64.AppImage"],
+        "flavor": null,
+        "host": null,
+        "platform": "linux",
+        "type": "portable"
+      },
+      "name": "linux portable: matches the machine architecture [linux/x64/portable]",
+      "output": "app-1.2.3-x86_64.AppImage",
+      "sources": ["pickplatform.test.js"]
+    },
+    {
+      "input": {
+        "arch": "x64",
+        "assets": [
+          "app-1.2.3-x86_64.AppImage",
+          "app-1.2.3-linux-x64.tar.gz",
+          "App-1.2.3-universal.dmg",
+          "App-Setup-1.2.3-win-x64.exe"
+        ],
+        "flavor": null,
+        "host": null,
+        "platform": "linux",
+        "type": "portable"
+      },
+      "name": "linux portable: the tarball beats the AppImage, ignores win/mac [linux/x64/portable]",
+      "output": "app-1.2.3-linux-x64.tar.gz",
+      "sources": ["pickplatform.test.js"]
+    },
+    {
+      "input": {
+        "arch": "arm64",
+        "assets": [
+          "app-1.2.3-x86_64.AppImage",
+          "app-1.2.3-linux-x64.tar.gz",
+          "App-1.2.3-universal.dmg",
+          "App-Setup-1.2.3-win-x64.exe"
+        ],
+        "flavor": null,
+        "host": null,
+        "platform": "linux",
+        "type": "portable"
+      },
+      "name": "linux portable: the tarball beats the AppImage, ignores win/mac [linux/arm64/portable]",
+      "output": "app-1.2.3-linux-x64.tar.gz",
+      "sources": ["pickplatform.test.js"]
+    },
+    {
+      "input": {
+        "arch": "ia32",
+        "assets": [
+          "app-1.2.3-x86_64.AppImage",
+          "app-1.2.3-linux-x64.tar.gz",
+          "App-1.2.3-universal.dmg",
+          "App-Setup-1.2.3-win-x64.exe"
+        ],
+        "flavor": null,
+        "host": null,
+        "platform": "linux",
+        "type": "portable"
+      },
+      "name": "linux portable: the tarball beats the AppImage, ignores win/mac [linux/ia32/portable]",
+      "output": "app-1.2.3-linux-x64.tar.gz",
+      "sources": ["pickplatform.test.js"]
+    },
+    {
+      "input": {
+        "arch": "x64",
+        "assets": ["app-1.2.3-x86_64.AppImage", "App-Setup-1.2.3-win-x64.exe"],
+        "flavor": null,
+        "host": null,
+        "platform": "linux",
+        "type": "portable"
+      },
+      "name": "linux portable: an AppImage is still chosen when it is the only option [linux/x64/portable]",
+      "output": "app-1.2.3-x86_64.AppImage",
+      "sources": ["pickplatform.test.js"]
+    },
+    {
+      "input": {
+        "arch": "arm64",
+        "assets": ["app-1.2.3-x86_64.AppImage", "App-Setup-1.2.3-win-x64.exe"],
+        "flavor": null,
+        "host": null,
+        "platform": "linux",
+        "type": "portable"
+      },
+      "name": "linux portable: an AppImage is still chosen when it is the only option [linux/arm64/portable]",
+      "output": "app-1.2.3-x86_64.AppImage",
+      "sources": ["pickplatform.test.js"]
+    },
+    {
+      "input": {
+        "arch": "ia32",
+        "assets": ["app-1.2.3-x86_64.AppImage", "App-Setup-1.2.3-win-x64.exe"],
+        "flavor": null,
+        "host": null,
+        "platform": "linux",
+        "type": "portable"
+      },
+      "name": "linux portable: an AppImage is still chosen when it is the only option [linux/ia32/portable]",
+      "output": "app-1.2.3-x86_64.AppImage",
+      "sources": ["pickplatform.test.js"]
+    },
+    {
+      "error": { "message": "this app only ships portable builds — Edit the app and change its type to Portable" },
+      "input": {
+        "arch": "x64",
+        "assets": ["app-1.2.3-x86_64.AppImage"],
+        "flavor": null,
+        "host": null,
+        "platform": "linux",
+        "type": "installer"
+      },
+      "name": "linux: an AppImage-only release tells an installer entry to switch to Portable [linux/x64/installer]",
+      "sources": ["pickplatform.test.js"]
+    },
+    {
+      "error": { "message": "this app only ships portable builds — Edit the app and change its type to Portable" },
+      "input": {
+        "arch": "arm64",
+        "assets": ["app-1.2.3-x86_64.AppImage"],
+        "flavor": null,
+        "host": null,
+        "platform": "linux",
+        "type": "installer"
+      },
+      "name": "linux: an AppImage-only release tells an installer entry to switch to Portable [linux/arm64/installer]",
+      "sources": ["pickplatform.test.js"]
+    },
+    {
+      "error": { "message": "this app only ships portable builds — Edit the app and change its type to Portable" },
+      "input": {
+        "arch": "ia32",
+        "assets": ["app-1.2.3-x86_64.AppImage"],
+        "flavor": null,
+        "host": null,
+        "platform": "linux",
+        "type": "installer"
+      },
+      "name": "linux: an AppImage-only release tells an installer entry to switch to Portable [linux/ia32/installer]",
+      "sources": ["pickplatform.test.js"]
+    },
+    {
+      "input": {
+        "arch": "x64",
+        "assets": ["App-1.2.3.pkg", "App-1.2.3.dmg"],
+        "flavor": null,
+        "host": null,
+        "platform": "darwin",
+        "type": "installer"
+      },
+      "name": "mac installer: picks the pkg [darwin/x64/installer]",
+      "output": "App-1.2.3.pkg",
+      "sources": ["pickplatform.test.js"]
+    },
+    {
+      "input": {
+        "arch": "arm64",
+        "assets": ["App-1.2.3.pkg", "App-1.2.3.dmg"],
+        "flavor": null,
+        "host": null,
+        "platform": "darwin",
+        "type": "installer"
+      },
+      "name": "mac installer: picks the pkg [darwin/arm64/installer]",
+      "output": "App-1.2.3.pkg",
+      "sources": ["pickplatform.test.js"]
+    },
+    {
+      "error": { "message": "no macOS portable asset in release. Assets: App-Setup-1.2.3.exe, App-1.2.3-win-x64.zip" },
+      "input": {
+        "arch": "x64",
+        "assets": ["App-Setup-1.2.3.exe", "App-1.2.3-win-x64.zip"],
+        "flavor": null,
+        "host": null,
+        "platform": "darwin",
+        "type": "portable"
+      },
+      "name": "mac: a Windows-only release throws with the macOS label [darwin/x64/portable]",
+      "sources": ["pickplatform.test.js"]
+    },
+    {
+      "error": { "message": "no macOS portable asset in release. Assets: App-Setup-1.2.3.exe, App-1.2.3-win-x64.zip" },
+      "input": {
+        "arch": "arm64",
+        "assets": ["App-Setup-1.2.3.exe", "App-1.2.3-win-x64.zip"],
+        "flavor": null,
+        "host": null,
+        "platform": "darwin",
+        "type": "portable"
+      },
+      "name": "mac: a Windows-only release throws with the macOS label [darwin/arm64/portable]",
+      "sources": ["pickplatform.test.js"]
+    },
+    {
+      "error": { "message": "no Linux portable asset in release. Assets: App-Setup-1.2.3.exe, App-1.2.3-win-x64.zip" },
+      "input": {
+        "arch": "x64",
+        "assets": ["App-Setup-1.2.3.exe", "App-1.2.3-win-x64.zip"],
+        "flavor": null,
+        "host": null,
+        "platform": "linux",
+        "type": "portable"
+      },
+      "name": "linux: a Windows-only release throws with the Linux label [linux/x64/portable]",
+      "sources": ["pickplatform.test.js"]
+    },
+    {
+      "error": { "message": "no Linux portable asset in release. Assets: App-Setup-1.2.3.exe, App-1.2.3-win-x64.zip" },
+      "input": {
+        "arch": "arm64",
+        "assets": ["App-Setup-1.2.3.exe", "App-1.2.3-win-x64.zip"],
+        "flavor": null,
+        "host": null,
+        "platform": "linux",
+        "type": "portable"
+      },
+      "name": "linux: a Windows-only release throws with the Linux label [linux/arm64/portable]",
+      "sources": ["pickplatform.test.js"]
+    },
+    {
+      "error": { "message": "no Linux portable asset in release. Assets: App-Setup-1.2.3.exe, App-1.2.3-win-x64.zip" },
+      "input": {
+        "arch": "ia32",
+        "assets": ["App-Setup-1.2.3.exe", "App-1.2.3-win-x64.zip"],
+        "flavor": null,
+        "host": null,
+        "platform": "linux",
+        "type": "portable"
+      },
+      "name": "linux: a Windows-only release throws with the Linux label [linux/ia32/portable]",
+      "sources": ["pickplatform.test.js"]
+    },
+    {
+      "error": { "message": "this app only ships portable builds — Edit the app and change its type to Portable" },
+      "input": {
+        "arch": "arm64",
+        "assets": [
+          "bedrock-panel-arm64.dmg",
+          "bedrock-panel-arm64.zip",
+          "bedrock-panel-portable.exe",
+          "bedrock-panel-setup.exe",
+          "bedrock-panel-x86_64.AppImage",
+          "bedrock-panel_amd64.deb"
+        ],
+        "flavor": null,
+        "host": null,
+        "platform": "darwin",
+        "type": "installer"
+      },
+      "name": "the installer lane is unaffected on every platform [darwin/arm64/installer]",
+      "sources": ["pickplatform.test.js"]
+    },
+    {
+      "input": {
+        "arch": "x64",
+        "assets": [
+          "bedrock-panel-arm64.dmg",
+          "bedrock-panel-arm64.zip",
+          "bedrock-panel-portable.exe",
+          "bedrock-panel-setup.exe",
+          "bedrock-panel-x86_64.AppImage",
+          "bedrock-panel_amd64.deb"
+        ],
+        "flavor": "deb",
+        "host": null,
+        "platform": "linux",
+        "type": "installer"
+      },
+      "name": "the installer lane is unaffected on every platform [linux/x64/installer/deb]",
+      "output": "bedrock-panel_amd64.deb",
+      "sources": ["pickplatform.test.js"]
+    },
+    {
+      "input": {
+        "arch": "x64",
+        "assets": [
+          "bedrock-panel-arm64.dmg",
+          "bedrock-panel-arm64.zip",
+          "bedrock-panel-portable.exe",
+          "bedrock-panel-setup.exe",
+          "bedrock-panel-x86_64.AppImage",
+          "bedrock-panel_amd64.deb"
+        ],
+        "flavor": null,
+        "host": null,
+        "platform": "win32",
+        "type": "installer"
+      },
+      "name": "the installer lane is unaffected on every platform [win32/x64/installer]",
+      "output": "bedrock-panel-setup.exe",
+      "sources": ["pickplatform.test.js"]
+    },
+    {
+      "input": {
+        "arch": "arm64",
+        "assets": [
+          "bedrock-panel-arm64.dmg",
+          "bedrock-panel-arm64.zip",
+          "bedrock-panel-portable.exe",
+          "bedrock-panel-setup.exe",
+          "bedrock-panel-x86_64.AppImage",
+          "bedrock-panel_amd64.deb"
+        ],
+        "flavor": null,
+        "host": null,
+        "platform": "darwin",
+        "type": "portable"
+      },
+      "name": "...and on macOS that same pair still resolves to the disk image [darwin/arm64/portable]",
+      "output": "bedrock-panel-arm64.dmg",
+      "sources": ["pickplatform.test.js"]
+    },
+    {
+      "input": {
+        "arch": "arm64",
+        "assets": [
+          "bedrock-panel-arm64.dmg",
+          "bedrock-panel-arm64.zip",
+          "bedrock-panel-portable.exe",
+          "bedrock-panel-setup.exe",
+          "bedrock-panel-x86_64.AppImage",
+          "bedrock-panel_amd64.deb"
+        ],
+        "flavor": null,
+        "host": null,
+        "platform": "linux",
+        "type": "portable"
+      },
+      "name": "a .zip paired with a .dmg is never chosen off macOS, even on arm64 [linux/arm64/portable]",
+      "output": "bedrock-panel-x86_64.AppImage",
+      "sources": ["pickplatform.test.js"]
+    },
+    {
+      "input": {
+        "arch": "arm64",
+        "assets": [
+          "bedrock-panel-arm64.dmg",
+          "bedrock-panel-arm64.zip",
+          "bedrock-panel-portable.exe",
+          "bedrock-panel-setup.exe",
+          "bedrock-panel-x86_64.AppImage",
+          "bedrock-panel_amd64.deb"
+        ],
+        "flavor": null,
+        "host": null,
+        "platform": "win32",
+        "type": "portable"
+      },
+      "name": "a .zip paired with a .dmg is never chosen off macOS, even on arm64 [win32/arm64/portable]",
+      "output": "bedrock-panel-portable.exe",
+      "sources": ["pickplatform.test.js"]
+    },
+    {
+      "input": {
+        "arch": "x64",
+        "assets": [
+          "bedrock-panel-arm64.dmg",
+          "bedrock-panel-arm64.zip",
+          "bedrock-panel-portable.exe",
+          "bedrock-panel-setup.exe",
+          "bedrock-panel-x86_64.AppImage",
+          "bedrock-panel_amd64.deb"
+        ],
+        "flavor": null,
+        "host": null,
+        "platform": "win32",
+        "type": "portable"
+      },
+      "name": "a .zip paired with a .dmg is never chosen off macOS, even on arm64 [win32/x64/portable]",
+      "output": "bedrock-panel-portable.exe",
+      "sources": ["pickplatform.test.js"]
+    },
+    {
+      "input": {
+        "arch": "x64",
+        "assets": ["git-updater-0.1.7-linux-x64.tar.gz", "git-updater-0.1.7-linux-arm64.tar.gz"],
+        "flavor": null,
+        "host": null,
+        "platform": "linux",
+        "type": "portable"
+      },
+      "name": "selfupdate: its own Linux release picks the tarball, never the AppImage [linux/x64/portable]",
+      "output": "git-updater-0.1.7-linux-x64.tar.gz",
+      "sources": ["selfupdate.test.js"]
+    },
+    {
+      "input": {
+        "arch": "x64",
+        "assets": ["git-updater-0.1.7-x64.zip", "git-updater-0.1.7-arm64.zip"],
+        "flavor": null,
+        "host": null,
+        "platform": "win32",
+        "type": "portable"
+      },
+      "name": "selfupdate: Windows and macOS asset choice is unaffected [win32/x64/portable]",
+      "output": "git-updater-0.1.7-x64.zip",
+      "sources": ["selfupdate.test.js"]
+    },
+    {
+      "input": {
+        "arch": "arm64",
+        "assets": [
+          "git-updater-0.2.0-x64.zip",
+          "git-updater-0.2.0-arm64.zip",
+          "git-updater-0.2.0-mac-arm64.dmg",
+          "git-updater-0.2.0-mac-arm64.zip",
+          "git-updater-0.2.0-linux-x64.tar.gz",
+          "git-updater-0.2.0-linux-arm64.tar.gz"
+        ],
+        "flavor": null,
+        "host": null,
+        "platform": "darwin",
+        "type": "portable"
+      },
+      "name": "git-updater's OWN Windows zip has the identical shape and must survive [darwin/arm64/portable]",
+      "output": "git-updater-0.2.0-mac-arm64.dmg",
+      "sources": ["pickplatform.test.js"]
+    },
+    {
+      "input": {
+        "arch": "arm64",
+        "assets": [
+          "git-updater-0.2.0-x64.zip",
+          "git-updater-0.2.0-arm64.zip",
+          "git-updater-0.2.0-mac-arm64.dmg",
+          "git-updater-0.2.0-mac-arm64.zip",
+          "git-updater-0.2.0-linux-x64.tar.gz",
+          "git-updater-0.2.0-linux-arm64.tar.gz"
+        ],
+        "flavor": null,
+        "host": null,
+        "platform": "linux",
+        "type": "portable"
+      },
+      "name": "git-updater's OWN Windows zip has the identical shape and must survive [linux/arm64/portable]",
+      "output": "git-updater-0.2.0-linux-arm64.tar.gz",
+      "sources": ["pickplatform.test.js"]
+    },
+    {
+      "input": {
+        "arch": "arm64",
+        "assets": [
+          "git-updater-0.2.0-x64.zip",
+          "git-updater-0.2.0-arm64.zip",
+          "git-updater-0.2.0-mac-arm64.dmg",
+          "git-updater-0.2.0-mac-arm64.zip",
+          "git-updater-0.2.0-linux-x64.tar.gz",
+          "git-updater-0.2.0-linux-arm64.tar.gz"
+        ],
+        "flavor": null,
+        "host": null,
+        "platform": "win32",
+        "type": "portable"
+      },
+      "name": "git-updater's OWN Windows zip has the identical shape and must survive [win32/arm64/portable]",
+      "output": "git-updater-0.2.0-arm64.zip",
+      "sources": ["pickplatform.test.js"]
+    },
+    {
+      "input": {
+        "arch": "x64",
+        "assets": [
+          "git-updater-0.2.0-x64.zip",
+          "git-updater-0.2.0-arm64.zip",
+          "git-updater-0.2.0-mac-arm64.dmg",
+          "git-updater-0.2.0-mac-arm64.zip",
+          "git-updater-0.2.0-linux-x64.tar.gz",
+          "git-updater-0.2.0-linux-arm64.tar.gz"
+        ],
+        "flavor": null,
+        "host": null,
+        "platform": "win32",
+        "type": "portable"
+      },
+      "name": "git-updater's OWN Windows zip has the identical shape and must survive [win32/x64/portable]",
+      "output": "git-updater-0.2.0-x64.zip",
+      "sources": ["pickplatform.test.js"]
+    },
+    {
+      "input": {
+        "arch": "x64",
+        "assets": ["git-updater-9.9.9-linux-x86_64.AppImage"],
+        "flavor": null,
+        "host": null,
+        "platform": "linux",
+        "type": "portable"
+      },
+      "name": "prepareUpdate: from an AppImage, replaces the image file and never writes beside the mount [linux/x64/portable]",
+      "output": "git-updater-9.9.9-linux-x86_64.AppImage",
+      "sources": ["selfupdate-appimage.test.js"]
+    },
+    {
+      "input": {
+        "arch": "arm64",
+        "assets": ["git-updater-9.9.9-linux-x86_64.AppImage"],
+        "flavor": null,
+        "host": null,
+        "platform": "linux",
+        "type": "portable"
+      },
+      "name": "prepareUpdate: from an AppImage, replaces the image file and never writes beside the mount [linux/arm64/portable]",
+      "output": "git-updater-9.9.9-linux-x86_64.AppImage",
+      "sources": ["selfupdate-appimage.test.js"]
+    },
+    {
+      "input": {
+        "arch": "ia32",
+        "assets": ["git-updater-9.9.9-linux-x86_64.AppImage"],
+        "flavor": null,
+        "host": null,
+        "platform": "linux",
+        "type": "portable"
+      },
+      "name": "prepareUpdate: from an AppImage, replaces the image file and never writes beside the mount [linux/ia32/portable]",
+      "output": "git-updater-9.9.9-linux-x86_64.AppImage",
+      "sources": ["selfupdate-appimage.test.js"]
+    },
+    {
+      "input": {
+        "arch": "x64",
+        "assets": ["Godot_v3.5_x11.64.zip"],
+        "flavor": null,
+        "host": null,
+        "platform": "linux",
+        "type": "portable"
+      },
+      "name": "linux portable: a .zip that does say Linux still counts [linux/x64/portable]",
+      "output": "Godot_v3.5_x11.64.zip",
+      "sources": ["pickplatform.test.js"]
+    },
+    {
+      "input": {
+        "arch": "x64",
+        "assets": ["Godot_v4.5-stable_linux.x86_64.zip", "Godot_v4.5-stable_win64.exe.zip"],
+        "flavor": null,
+        "host": null,
+        "platform": "linux",
+        "type": "portable"
+      },
+      "name": "linux portable: a .zip that does say Linux still counts [linux/x64/portable] #2",
+      "output": "Godot_v4.5-stable_linux.x86_64.zip",
+      "sources": ["pickplatform.test.js"]
+    },
+    {
+      "input": {
+        "arch": "x64",
+        "assets": [
+          "Godot_v4.7.2-stable_win64.exe.zip",
+          "Godot_v4.7.2-stable_x11.64.zip",
+          "Godot_v4.7.2-stable_osx.universal.zip"
+        ],
+        "flavor": null,
+        "host": null,
+        "platform": "darwin",
+        "type": "portable"
+      },
+      "name": "mac portable: godot-style osx universal zip [darwin/x64/portable]",
+      "output": "Godot_v4.7.2-stable_osx.universal.zip",
+      "sources": ["pickplatform.test.js"]
+    },
+    {
+      "input": {
+        "arch": "arm64",
+        "assets": [
+          "Godot_v4.7.2-stable_win64.exe.zip",
+          "Godot_v4.7.2-stable_x11.64.zip",
+          "Godot_v4.7.2-stable_osx.universal.zip"
+        ],
+        "flavor": null,
+        "host": null,
+        "platform": "darwin",
+        "type": "portable"
+      },
+      "name": "mac portable: godot-style osx universal zip [darwin/arm64/portable]",
+      "output": "Godot_v4.7.2-stable_osx.universal.zip",
+      "sources": ["pickplatform.test.js"]
+    },
+    {
+      "error": {
+        "message": "no Linux portable asset in release. Assets: npp.8.9.8.Installer.x64.exe, npp.8.9.8.Installer.x64.msi, npp.8.9.8.portable.7z, npp.8.9.8.portable.x64.zip"
+      },
+      "input": {
+        "arch": "x64",
+        "assets": [
+          "npp.8.9.8.Installer.x64.exe",
+          "npp.8.9.8.Installer.x64.msi",
+          "npp.8.9.8.portable.7z",
+          "npp.8.9.8.portable.x64.zip"
+        ],
+        "flavor": null,
+        "host": null,
+        "platform": "linux",
+        "type": "portable"
+      },
+      "name": "linux portable: a .zip must say Linux somewhere to count [linux/x64/portable]",
+      "sources": ["pickplatform.test.js"]
+    },
+    {
+      "input": {
+        "arch": "x64",
+        "assets": [
+          "npp.8.9.8.Installer.x64.exe",
+          "npp.8.9.8.Installer.x64.msi",
+          "npp.8.9.8.portable.7z",
+          "npp.8.9.8.portable.x64.zip"
+        ],
+        "flavor": null,
+        "host": null,
+        "platform": "win32",
+        "type": "portable"
+      },
+      "name": "linux portable: a .zip must say Linux somewhere to count [win32/x64/portable]",
+      "output": "npp.8.9.8.portable.x64.zip",
+      "sources": ["pickplatform.test.js"]
+    },
+    {
+      "input": {
+        "arch": "x64",
+        "assets": [
+          "OBS-Studio-32.2.2-macOS-Apple-dSYMs.tar.xz",
+          "OBS-Studio-32.2.2-macOS-Apple.dmg",
+          "OBS-Studio-32.2.2-macOS-Intel-dSYMs.tar.xz",
+          "OBS-Studio-32.2.2-macOS-Intel.dmg",
+          "OBS-Studio-32.2.2-Sources.tar.gz",
+          "OBS-Studio-32.2.2-Ubuntu-24.04-x86_64-dbsym.ddeb",
+          "OBS-Studio-32.2.2-Ubuntu-24.04-x86_64.deb",
+          "OBS-Studio-32.2.2-Ubuntu-26.04-x86_64-dbsym.ddeb",
+          "OBS-Studio-32.2.2-Ubuntu-26.04-x86_64.deb",
+          "OBS-Studio-32.2.2-Windows-arm64-PDBs.zip",
+          "OBS-Studio-32.2.2-Windows-arm64.zip",
+          "OBS-Studio-32.2.2-Windows-x64-Installer.exe",
+          "OBS-Studio-32.2.2-Windows-x64-PDBs.zip",
+          "OBS-Studio-32.2.2-Windows-x64.zip"
+        ],
+        "flavor": null,
+        "host": { "id": "ubuntu", "versionId": "22.04" },
+        "platform": "linux",
+        "type": "installer"
+      },
+      "name": "linux installer: picks the package built for THIS Ubuntu release [linux/x64/installer/ubuntu-22.04]",
+      "output": "OBS-Studio-32.2.2-Ubuntu-24.04-x86_64.deb",
+      "sources": ["pickplatform.test.js"]
+    },
+    {
+      "input": {
+        "arch": "x64",
+        "assets": [
+          "OBS-Studio-32.2.2-macOS-Apple-dSYMs.tar.xz",
+          "OBS-Studio-32.2.2-macOS-Apple.dmg",
+          "OBS-Studio-32.2.2-macOS-Intel-dSYMs.tar.xz",
+          "OBS-Studio-32.2.2-macOS-Intel.dmg",
+          "OBS-Studio-32.2.2-Sources.tar.gz",
+          "OBS-Studio-32.2.2-Ubuntu-24.04-x86_64-dbsym.ddeb",
+          "OBS-Studio-32.2.2-Ubuntu-24.04-x86_64.deb",
+          "OBS-Studio-32.2.2-Ubuntu-26.04-x86_64-dbsym.ddeb",
+          "OBS-Studio-32.2.2-Ubuntu-26.04-x86_64.deb",
+          "OBS-Studio-32.2.2-Windows-arm64-PDBs.zip",
+          "OBS-Studio-32.2.2-Windows-arm64.zip",
+          "OBS-Studio-32.2.2-Windows-x64-Installer.exe",
+          "OBS-Studio-32.2.2-Windows-x64-PDBs.zip",
+          "OBS-Studio-32.2.2-Windows-x64.zip"
+        ],
+        "flavor": null,
+        "host": { "id": "ubuntu", "versionId": "24.04" },
+        "platform": "linux",
+        "type": "installer"
+      },
+      "name": "linux installer: picks the package built for THIS Ubuntu release [linux/x64/installer/ubuntu-24.04]",
+      "output": "OBS-Studio-32.2.2-Ubuntu-24.04-x86_64.deb",
+      "sources": ["pickplatform.test.js"]
+    },
+    {
+      "input": {
+        "arch": "x64",
+        "assets": [
+          "OBS-Studio-32.2.2-macOS-Apple-dSYMs.tar.xz",
+          "OBS-Studio-32.2.2-macOS-Apple.dmg",
+          "OBS-Studio-32.2.2-macOS-Intel-dSYMs.tar.xz",
+          "OBS-Studio-32.2.2-macOS-Intel.dmg",
+          "OBS-Studio-32.2.2-Sources.tar.gz",
+          "OBS-Studio-32.2.2-Ubuntu-24.04-x86_64-dbsym.ddeb",
+          "OBS-Studio-32.2.2-Ubuntu-24.04-x86_64.deb",
+          "OBS-Studio-32.2.2-Ubuntu-26.04-x86_64-dbsym.ddeb",
+          "OBS-Studio-32.2.2-Ubuntu-26.04-x86_64.deb",
+          "OBS-Studio-32.2.2-Windows-arm64-PDBs.zip",
+          "OBS-Studio-32.2.2-Windows-arm64.zip",
+          "OBS-Studio-32.2.2-Windows-x64-Installer.exe",
+          "OBS-Studio-32.2.2-Windows-x64-PDBs.zip",
+          "OBS-Studio-32.2.2-Windows-x64.zip"
+        ],
+        "flavor": null,
+        "host": { "id": "ubuntu", "versionId": "26.04" },
+        "platform": "linux",
+        "type": "installer"
+      },
+      "name": "linux installer: picks the package built for THIS Ubuntu release [linux/x64/installer/ubuntu-26.04]",
+      "output": "OBS-Studio-32.2.2-Ubuntu-26.04-x86_64.deb",
+      "sources": ["pickplatform.test.js"]
+    },
+    {
+      "input": {
+        "arch": "x64",
+        "assets": [
+          "OBS-Studio-32.2.2-macOS-Apple-dSYMs.tar.xz",
+          "OBS-Studio-32.2.2-macOS-Apple.dmg",
+          "OBS-Studio-32.2.2-macOS-Intel-dSYMs.tar.xz",
+          "OBS-Studio-32.2.2-macOS-Intel.dmg",
+          "OBS-Studio-32.2.2-Sources.tar.gz",
+          "OBS-Studio-32.2.2-Ubuntu-24.04-x86_64-dbsym.ddeb",
+          "OBS-Studio-32.2.2-Ubuntu-24.04-x86_64.deb",
+          "OBS-Studio-32.2.2-Ubuntu-26.04-x86_64-dbsym.ddeb",
+          "OBS-Studio-32.2.2-Ubuntu-26.04-x86_64.deb",
+          "OBS-Studio-32.2.2-Windows-arm64-PDBs.zip",
+          "OBS-Studio-32.2.2-Windows-arm64.zip",
+          "OBS-Studio-32.2.2-Windows-x64-Installer.exe",
+          "OBS-Studio-32.2.2-Windows-x64-PDBs.zip",
+          "OBS-Studio-32.2.2-Windows-x64.zip"
+        ],
+        "flavor": null,
+        "host": { "id": "ubuntu", "versionId": "28.04" },
+        "platform": "linux",
+        "type": "installer"
+      },
+      "name": "linux installer: picks the package built for THIS Ubuntu release [linux/x64/installer/ubuntu-28.04]",
+      "output": "OBS-Studio-32.2.2-Ubuntu-26.04-x86_64.deb",
+      "sources": ["pickplatform.test.js"]
+    },
+    {
+      "error": { "message": "this app only ships an installer — Edit the app and change its type to Installer" },
+      "input": {
+        "arch": "x64",
+        "assets": [
+          "OBS-Studio-32.2.2-macOS-Apple-dSYMs.tar.xz",
+          "OBS-Studio-32.2.2-macOS-Apple.dmg",
+          "OBS-Studio-32.2.2-macOS-Intel-dSYMs.tar.xz",
+          "OBS-Studio-32.2.2-macOS-Intel.dmg",
+          "OBS-Studio-32.2.2-Sources.tar.gz",
+          "OBS-Studio-32.2.2-Ubuntu-24.04-x86_64-dbsym.ddeb",
+          "OBS-Studio-32.2.2-Ubuntu-24.04-x86_64.deb",
+          "OBS-Studio-32.2.2-Ubuntu-26.04-x86_64-dbsym.ddeb",
+          "OBS-Studio-32.2.2-Ubuntu-26.04-x86_64.deb",
+          "OBS-Studio-32.2.2-Windows-arm64-PDBs.zip",
+          "OBS-Studio-32.2.2-Windows-arm64.zip",
+          "OBS-Studio-32.2.2-Windows-x64-Installer.exe",
+          "OBS-Studio-32.2.2-Windows-x64-PDBs.zip",
+          "OBS-Studio-32.2.2-Windows-x64.zip"
+        ],
+        "flavor": null,
+        "host": null,
+        "platform": "linux",
+        "type": "portable"
+      },
+      "name": "linux portable: a source tarball is never a portable build [linux/x64/portable] #3",
+      "sources": ["pickplatform.test.js"]
+    },
+    {
+      "error": { "message": "no Windows installer asset in release. Assets: thing.bin" },
+      "input": {
+        "arch": "x64",
+        "assets": ["thing.bin"],
+        "flavor": null,
+        "host": null,
+        "platform": "win32",
+        "type": "installer"
+      },
+      "name": "check: an update with no usable download comes back flagged chooseAsset [win32/x64/installer]",
+      "sources": ["assetchoice.test.js"]
+    },
+    {
+      "error": { "message": "no Windows installer asset in release. Assets: thing.bin" },
+      "input": {
+        "arch": "arm64",
+        "assets": ["thing.bin"],
+        "flavor": null,
+        "host": null,
+        "platform": "win32",
+        "type": "installer"
+      },
+      "name": "check: an update with no usable download comes back flagged chooseAsset [win32/arm64/installer]",
+      "sources": ["assetchoice.test.js"]
+    },
+    {
+      "error": { "message": "no Windows installer asset in release. Assets: thing.bin" },
+      "input": {
+        "arch": "ia32",
+        "assets": ["thing.bin"],
+        "flavor": null,
+        "host": null,
+        "platform": "win32",
+        "type": "installer"
+      },
+      "name": "check: an update with no usable download comes back flagged chooseAsset [win32/ia32/installer]",
+      "sources": ["assetchoice.test.js"]
+    },
+    {
+      "error": { "message": "no macOS installer asset in release. Assets: thing.bin" },
+      "input": {
+        "arch": "x64",
+        "assets": ["thing.bin"],
+        "flavor": null,
+        "host": null,
+        "platform": "darwin",
+        "type": "installer"
+      },
+      "name": "check: an update with no usable download comes back flagged chooseAsset [darwin/x64/installer]",
+      "sources": ["assetchoice.test.js"]
+    },
+    {
+      "error": { "message": "no macOS installer asset in release. Assets: thing.bin" },
+      "input": {
+        "arch": "arm64",
+        "assets": ["thing.bin"],
+        "flavor": null,
+        "host": null,
+        "platform": "darwin",
+        "type": "installer"
+      },
+      "name": "check: an update with no usable download comes back flagged chooseAsset [darwin/arm64/installer]",
+      "sources": ["assetchoice.test.js"]
+    },
+    {
+      "error": { "message": "no Linux installer asset in release. Assets: thing.bin" },
+      "input": {
+        "arch": "x64",
+        "assets": ["thing.bin"],
+        "flavor": null,
+        "host": null,
+        "platform": "linux",
+        "type": "installer"
+      },
+      "name": "check: an update with no usable download comes back flagged chooseAsset [linux/x64/installer]",
+      "sources": ["assetchoice.test.js"]
+    },
+    {
+      "error": { "message": "no Linux installer asset in release. Assets: thing.bin" },
+      "input": {
+        "arch": "arm64",
+        "assets": ["thing.bin"],
+        "flavor": null,
+        "host": null,
+        "platform": "linux",
+        "type": "installer"
+      },
+      "name": "check: an update with no usable download comes back flagged chooseAsset [linux/arm64/installer]",
+      "sources": ["assetchoice.test.js"]
+    },
+    {
+      "error": { "message": "no Linux installer asset in release. Assets: thing.bin" },
+      "input": {
+        "arch": "ia32",
+        "assets": ["thing.bin"],
+        "flavor": null,
+        "host": null,
+        "platform": "linux",
+        "type": "installer"
+      },
+      "name": "check: an update with no usable download comes back flagged chooseAsset [linux/ia32/installer]",
+      "sources": ["assetchoice.test.js"]
+    },
+    {
+      "input": {
+        "arch": "arm64",
+        "assets": ["tool-1.0-apple-silicon.dmg", "tool-1.0-intel.dmg"],
+        "flavor": null,
+        "host": null,
+        "platform": "darwin",
+        "type": "portable"
+      },
+      "name": "mac portable: apple-silicon and intel spelled out [darwin/arm64/portable]",
+      "output": "tool-1.0-apple-silicon.dmg",
+      "sources": ["pickplatform.test.js"]
+    },
+    {
+      "input": {
+        "arch": "x64",
+        "assets": ["tool-1.0-apple-silicon.dmg", "tool-1.0-intel.dmg"],
+        "flavor": null,
+        "host": null,
+        "platform": "darwin",
+        "type": "portable"
+      },
+      "name": "mac portable: apple-silicon and intel spelled out [darwin/x64/portable]",
+      "output": "tool-1.0-intel.dmg",
+      "sources": ["pickplatform.test.js"]
+    },
+    {
+      "input": {
+        "arch": "x64",
+        "assets": ["7z2602-x64.exe", "7z2602-arm64.exe", "7z2602-x64.msi", "7z2602.exe"],
+        "flavor": null,
+        "host": null,
+        "platform": "win32",
+        "type": "installer"
+      },
+      "name": "installer: prefers the x64 .msi (silent-installable) over exe/arm [win32/x64/installer]",
+      "output": "7z2602-x64.msi",
+      "sources": ["pickwindows.test.js"]
+    },
+    {
+      "input": {
+        "arch": "x64",
+        "assets": ["7z2602-x64.exe", "7z2602-x64.msi"],
+        "flavor": "exe",
+        "host": null,
+        "platform": "win32",
+        "type": "installer"
+      },
+      "name": "installer: matches the existing install flavor (exe-installed avoids the msi) [win32/x64/installer/exe]",
+      "output": "7z2602-x64.exe",
+      "sources": ["pickwindows.test.js"]
+    },
+    {
+      "input": {
+        "arch": "x64",
+        "assets": ["7z2602-x64.exe", "7z2602-x64.msi"],
+        "flavor": "msi",
+        "host": null,
+        "platform": "win32",
+        "type": "installer"
+      },
+      "name": "installer: matches the existing install flavor (exe-installed avoids the msi) [win32/x64/installer/msi]",
+      "output": "7z2602-x64.msi",
+      "sources": ["pickwindows.test.js"]
+    },
+    {
+      "input": {
+        "arch": "x64",
+        "assets": ["7z2602-x64.exe", "7z2602-x64.msi"],
+        "flavor": null,
+        "host": null,
+        "platform": "win32",
+        "type": "installer"
+      },
+      "name": "installer: matches the existing install flavor (exe-installed avoids the msi) [win32/x64/installer]",
+      "output": "7z2602-x64.msi",
+      "sources": ["pickwindows.test.js"]
+    },
+    {
+      "input": {
+        "arch": "arm64",
+        "assets": ["app-1.0-win-x64.zip", "app-1.0-win-arm64.zip"],
+        "flavor": null,
+        "host": null,
+        "platform": "win32",
+        "type": "portable"
+      },
+      "name": "pickWindowsAsset: on arm64 machine prefers the arm64 build [win32/arm64/portable]",
+      "output": "app-1.0-win-arm64.zip",
+      "sources": ["hardening.test.js"]
+    },
+    {
+      "input": {
+        "arch": "x64",
+        "assets": ["app-1.0-win-x64.zip", "app-1.0-win-arm64.zip"],
+        "flavor": null,
+        "host": null,
+        "platform": "win32",
+        "type": "portable"
+      },
+      "name": "pickWindowsAsset: on arm64 machine prefers the arm64 build [win32/x64/portable]",
+      "output": "app-1.0-win-x64.zip",
+      "sources": ["hardening.test.js"]
+    },
+    {
+      "input": {
+        "arch": "x64",
+        "assets": ["app-2.0-win-x64.7z", "app-2.0-linux.tar.gz"],
+        "flavor": null,
+        "host": null,
+        "platform": "win32",
+        "type": "portable"
+      },
+      "name": "portable: accepts a .7z when that is the Windows build [win32/x64/portable]",
+      "output": "app-2.0-win-x64.7z",
+      "sources": ["pickwindows.test.js"]
+    },
+    {
+      "input": {
+        "arch": "x64",
+        "assets": [
+          "bitwarden-2026.8.0-x64.nsis.7z",
+          "bitwarden-2026.8.0-arm64.nsis.7z",
+          "Bitwarden-Installer-2026.8.0.exe",
+          "Bitwarden-Portable-2026.8.0.exe"
+        ],
+        "flavor": null,
+        "host": null,
+        "platform": "win32",
+        "type": "portable"
+      },
+      "name": "portable: picks the vendor Portable build over an NSIS update payload [win32/x64/portable]",
+      "output": "Bitwarden-Portable-2026.8.0.exe",
+      "sources": ["pickwindows.test.js"]
+    },
+    {
+      "input": {
+        "arch": "x64",
+        "assets": ["deskflow-1.26.0-windows-x64.zip", "deskflow-1.26.0-linux-x64.deb", "deskflow-1.26.0.dmg"],
+        "flavor": null,
+        "host": null,
+        "platform": "win32",
+        "type": "portable"
+      },
+      "name": "portable: deskflow-style windows zip [win32/x64/portable]",
+      "output": "deskflow-1.26.0-windows-x64.zip",
+      "sources": ["pickwindows.test.js"]
+    },
+    {
+      "error": { "message": "this app only ships portable builds — Edit the app and change its type to Portable" },
+      "input": {
+        "arch": "x64",
+        "assets": [
+          "Godot_v4.7.2-stable_win64.exe.zip",
+          "Godot_v4.7.2-stable_mono_win64.zip",
+          "Godot_v4.7.2-stable_x11.64.zip",
+          "Godot_v4.7.2-stable_osx.universal.zip",
+          "Godot_v4.7.2-stable_web_editor.zip"
+        ],
+        "flavor": null,
+        "host": null,
+        "platform": "win32",
+        "type": "installer"
+      },
+      "name": "godot-style release: portable picks the win64 exe.zip; installer suggests Portable [win32/x64/installer]",
+      "sources": ["pickwindows.test.js"]
+    },
+    {
+      "input": {
+        "arch": "x64",
+        "assets": [
+          "Godot_v4.7.2-stable_win64.exe.zip",
+          "Godot_v4.7.2-stable_mono_win64.zip",
+          "Godot_v4.7.2-stable_x11.64.zip",
+          "Godot_v4.7.2-stable_osx.universal.zip",
+          "Godot_v4.7.2-stable_web_editor.zip"
+        ],
+        "flavor": null,
+        "host": null,
+        "platform": "win32",
+        "type": "portable"
+      },
+      "name": "godot-style release: portable picks the win64 exe.zip; installer suggests Portable [win32/x64/portable]",
+      "output": "Godot_v4.7.2-stable_win64.exe.zip",
+      "sources": ["pickwindows.test.js"]
+    },
+    {
+      "input": {
+        "arch": "x64",
+        "assets": ["open-quake-0.7.1-portable.exe", "open-quake-0.7.1-setup.exe"],
+        "flavor": null,
+        "host": null,
+        "platform": "win32",
+        "type": "installer"
+      },
+      "name": "installer: picks the setup .exe over the portable .exe [win32/x64/installer]",
+      "output": "open-quake-0.7.1-setup.exe",
+      "sources": ["pickwindows.test.js"]
+    },
+    {
+      "input": {
+        "arch": "x64",
+        "assets": ["open-quake-0.7.1-portable.exe", "open-quake-0.7.1-setup.exe"],
+        "flavor": null,
+        "host": null,
+        "platform": "win32",
+        "type": "portable"
+      },
+      "name": "portable: picks the portable .exe over the setup .exe [win32/x64/portable]",
+      "output": "open-quake-0.7.1-portable.exe",
+      "sources": ["pickwindows.test.js"]
+    },
+    {
+      "input": {
+        "arch": "x64",
+        "assets": [
+          "ShareX-21.0.0-portable-x64.zip",
+          "ShareX-21.0.0-portable-arm64.zip",
+          "ShareX-21.0.0-setup-x64.exe",
+          "ShareX-21.0.0-linux.tar.gz"
+        ],
+        "flavor": null,
+        "host": null,
+        "platform": "win32",
+        "type": "portable"
+      },
+      "name": "portable: picks the Windows x64 zip, not arm/linux/mac [win32/x64/portable]",
+      "output": "ShareX-21.0.0-portable-x64.zip",
+      "sources": ["pickwindows.test.js"]
+    },
+    {
+      "input": {
+        "arch": "x64",
+        "assets": ["ShareX-21.0.0-setup-x64.exe", "ShareX-21.0.0-portable-x64.zip"],
+        "flavor": null,
+        "host": null,
+        "platform": "win32",
+        "type": "installer"
+      },
+      "name": "installer: falls back to .exe when there is no .msi [win32/x64/installer]",
+      "output": "ShareX-21.0.0-setup-x64.exe",
+      "sources": ["pickwindows.test.js"]
+    },
+    {
+      "error": { "message": "no Windows portable asset in release. Assets: tool-linux.tar.gz, tool-macos.dmg" },
+      "input": {
+        "arch": "x64",
+        "assets": ["tool-linux.tar.gz", "tool-macos.dmg"],
+        "flavor": null,
+        "host": null,
+        "platform": "win32",
+        "type": "portable"
+      },
+      "name": "throws when no Windows asset of the requested type exists [win32/x64/portable]",
+      "sources": ["pickwindows.test.js"]
+    },
+    {
+      "input": {
+        "arch": "x64",
+        "assets": ["a-linux-x64.tar.gz", "b-linux-x64.tar.gz"],
+        "flavor": null,
+        "host": null,
+        "platform": "linux",
+        "type": "portable"
+      },
+      "name": "tie on score and length: the first asset wins [linux/x64/portable]",
+      "output": "a-linux-x64.tar.gz",
+      "sources": []
+    },
+    {
+      "input": {
+        "arch": "x64",
+        "assets": ["tool-linux-x64-extra-long-name.tar.gz", "tool-linux-x64.tar.gz"],
+        "flavor": null,
+        "host": null,
+        "platform": "linux",
+        "type": "portable"
+      },
+      "name": "tie on score: the SHORTER name wins even when listed second [linux/x64/portable]",
+      "output": "tool-linux-x64.tar.gz",
+      "sources": []
+    },
+    {
+      "error": { "message": "no Linux portable asset in release. Assets: (none)" },
+      "input": { "arch": "x64", "assets": [], "flavor": null, "host": null, "platform": "linux", "type": "portable" },
+      "name": "empty asset list [linux/x64/portable]",
+      "sources": []
+    },
+    {
+      "error": { "message": "no Windows installer asset in release. Assets: (none)" },
+      "input": {
+        "arch": "arm64",
+        "assets": [],
+        "flavor": null,
+        "host": null,
+        "platform": "win32",
+        "type": "installer"
+      },
+      "name": "empty asset list, installer [win32/arm64/installer]",
+      "sources": []
+    },
+    {
+      "error": { "message": "no macOS portable asset in release. Assets: (none)" },
+      "input": {
+        "arch": "x64",
+        "assets": null,
+        "flavor": null,
+        "host": null,
+        "platform": "darwin",
+        "type": "portable"
+      },
+      "name": "null asset list [darwin/x64/portable]",
+      "sources": []
+    },
+    {
+      "input": {
+        "arch": "x64",
+        "assets": ["app-win-x64.zip", "app-setup-x64.exe"],
+        "flavor": null,
+        "host": null,
+        "platform": "win32",
+        "type": "weird"
+      },
+      "name": "an unknown type is scored as portable [win32/x64/weird]",
+      "output": "app-win-x64.zip",
+      "sources": []
+    },
+    {
+      "input": {
+        "arch": "x64",
+        "assets": ["app-1.0-linux-x64.tar.gz", "app-1.0-win-x64.zip"],
+        "flavor": null,
+        "host": null,
+        "platform": "freebsd",
+        "type": "portable"
+      },
+      "name": "an unknown platform (freebsd) uses the Linux table [freebsd/x64/portable]",
+      "output": "app-1.0-linux-x64.tar.gz",
+      "sources": []
+    },
+    {
+      "input": {
+        "arch": "x64",
+        "assets": ["app_1.0_amd64.deb", "app-1.0.x86_64.rpm"],
+        "flavor": "rpm",
+        "host": null,
+        "platform": "aix",
+        "type": "installer"
+      },
+      "name": "an unknown platform (aix) uses the Linux table, installer [aix/x64/installer/rpm]",
+      "output": "app-1.0.x86_64.rpm",
+      "sources": []
+    },
+    {
+      "input": {
+        "arch": "riscv64",
+        "assets": ["app-linux-x64.tar.gz", "app-linux-arm64.tar.gz"],
+        "flavor": null,
+        "host": null,
+        "platform": "linux",
+        "type": "portable"
+      },
+      "name": "an unknown arch (riscv64) is treated like x64 on Linux [linux/riscv64/portable]",
+      "output": "app-linux-x64.tar.gz",
+      "sources": []
+    },
+    {
+      "input": {
+        "arch": "arm",
+        "assets": ["app-win-x64.zip", "app-win-arm64.zip"],
+        "flavor": null,
+        "host": null,
+        "platform": "win32",
+        "type": "portable"
+      },
+      "name": "an unknown arch (arm) is treated like x64 on Windows [win32/arm/portable]",
+      "output": "app-win-x64.zip",
+      "sources": []
+    },
+    {
+      "input": {
+        "arch": "ia32",
+        "assets": ["App-1.0-x64.dmg", "App-1.0-arm64.dmg"],
+        "flavor": null,
+        "host": null,
+        "platform": "darwin",
+        "type": "portable"
+      },
+      "name": "ia32 on macOS falls into the x64 branch [darwin/ia32/portable]",
+      "output": "App-1.0-x64.dmg",
+      "sources": []
+    },
+    {
+      "input": {
+        "arch": "ia32",
+        "assets": ["app-win-x86.zip", "app-win-x64.zip"],
+        "flavor": null,
+        "host": null,
+        "platform": "win32",
+        "type": "portable"
+      },
+      "name": "ia32 on Windows prefers the 32-bit build [win32/ia32/portable]",
+      "output": "app-win-x86.zip",
+      "sources": []
+    },
+    {
+      "input": {
+        "arch": "ia32",
+        "assets": ["app-linux-x86_64.tar.gz", "app-linux-i686.tar.gz"],
+        "flavor": null,
+        "host": null,
+        "platform": "linux",
+        "type": "portable"
+      },
+      "name": "ia32 on Linux rejects x64 and arm [linux/ia32/portable]",
+      "output": "app-linux-i686.tar.gz",
+      "sources": []
+    },
+    {
+      "input": {
+        "arch": "x64",
+        "assets": ["app_1.0_amd64.deb", "app-1.0.x86_64.rpm"],
+        "flavor": "flatpak",
+        "host": null,
+        "platform": "linux",
+        "type": "installer"
+      },
+      "name": "flatpak flavour on Linux behaves like no flavour [linux/x64/installer/flatpak]",
+      "output": "app_1.0_amd64.deb",
+      "sources": []
+    },
+    {
+      "input": {
+        "arch": "x64",
+        "assets": ["app-1.0.x86_64.rpm", "app_1.0_amd64.deb"],
+        "flavor": "snap",
+        "host": null,
+        "platform": "linux",
+        "type": "installer"
+      },
+      "name": "snap flavour on Linux behaves like no flavour [linux/x64/installer/snap]",
+      "output": "app_1.0_amd64.deb",
+      "sources": []
+    },
+    {
+      "input": {
+        "arch": "x64",
+        "assets": ["app-win-x64.zip", "app-win-x64.7z"],
+        "flavor": "msi",
+        "host": null,
+        "platform": "win32",
+        "type": "portable"
+      },
+      "name": "a flavour is ignored for portable picks [win32/x64/portable/msi]",
+      "output": "app-win-x64.zip",
+      "sources": []
+    },
+    {
+      "input": {
+        "arch": "x64",
+        "assets": ["setup-x64.exe", "setup-x64.msi"],
+        "flavor": "msi",
+        "host": null,
+        "platform": "win32",
+        "type": "installer"
+      },
+      "name": "msi flavour penalises exe on Windows [win32/x64/installer/msi]",
+      "output": "setup-x64.msi",
+      "sources": []
+    },
+    {
+      "input": {
+        "arch": "x64",
+        "assets": ["setup-x64.exe", "setup-x64.msi"],
+        "flavor": "exe",
+        "host": null,
+        "platform": "win32",
+        "type": "installer"
+      },
+      "name": "exe flavour penalises msi on Windows [win32/x64/installer/exe]",
+      "output": "setup-x64.exe",
+      "sources": []
+    },
+    {
+      "input": {
+        "arch": "x64",
+        "assets": ["setup-x64.exe", "setup-x64.msi"],
+        "flavor": "app",
+        "host": null,
+        "platform": "win32",
+        "type": "installer"
+      },
+      "name": "an unrecognised flavour on Windows is treated as msi/none [win32/x64/installer/app]",
+      "output": "setup-x64.msi",
+      "sources": []
+    },
+    {
+      "input": {
+        "arch": "x64",
+        "assets": ["APP-WIN-X64.ZIP", "app-linux.tar.gz"],
+        "flavor": null,
+        "host": null,
+        "platform": "win32",
+        "type": "portable"
+      },
+      "name": "extension match is case-insensitive [win32/x64/portable]",
+      "output": "APP-WIN-X64.ZIP",
+      "sources": []
+    },
+    {
+      "input": {
+        "arch": "x64",
+        "assets": ["a-Ubuntu-24.04.deb", "a-Ubuntu-26.04.deb"],
+        "flavor": null,
+        "host": { "id": "", "versionId": "26.04" },
+        "platform": "linux",
+        "type": "installer"
+      },
+      "name": "host with versionId but no id is ignored [linux/x64/installer/-26.04]",
+      "output": "a-Ubuntu-24.04.deb",
+      "sources": []
+    },
+    {
+      "input": {
+        "arch": "x64",
+        "assets": ["a-Ubuntu-24.04-win-x64.zip", "b-Ubuntu-26.04-win-x64.zip"],
+        "flavor": null,
+        "host": { "id": "ubuntu", "versionId": "26.04" },
+        "platform": "win32",
+        "type": "portable"
+      },
+      "name": "host release is ignored on Windows and macOS [win32/x64/portable/ubuntu-26.04]",
+      "output": "a-Ubuntu-24.04-win-x64.zip",
+      "sources": []
+    },
+    {
+      "input": {
+        "arch": "x64",
+        "assets": ["a-Ubuntu-24.04.deb", "a-Ubuntu-26.04.deb"],
+        "flavor": null,
+        "host": { "id": "ubuntu", "versionId": "26" },
+        "platform": "linux",
+        "type": "installer"
+      },
+      "name": "host with a minor-less versionId [linux/x64/installer/ubuntu-26]",
+      "output": "a-Ubuntu-24.04.deb",
+      "sources": []
+    },
+    {
+      "input": {
+        "arch": "x64",
+        "assets": ["a-Ubuntu-24.04.deb", "a-Ubuntu-26.04.deb"],
+        "flavor": null,
+        "host": { "id": "ubuntu", "versionId": "rolling" },
+        "platform": "linux",
+        "type": "installer"
+      },
+      "name": "host versionId that is not numeric [linux/x64/installer/ubuntu-rolling]",
+      "output": "a-Ubuntu-24.04.deb",
+      "sources": []
+    },
+    {
+      "input": {
+        "arch": "x64",
+        "assets": ["tool-gnu-x64.zip", "tool-x64.zip"],
+        "flavor": null,
+        "host": null,
+        "platform": "linux",
+        "type": "portable"
+      },
+      "name": "a .zip needs a platform word on Linux (gnu) [linux/x64/portable]",
+      "output": "tool-gnu-x64.zip",
+      "sources": []
+    },
+    {
+      "input": {
+        "arch": "arm64",
+        "assets": ["Foo-arm64.dmg", "Foo-arm64.zip"],
+        "flavor": null,
+        "host": null,
+        "platform": "darwin",
+        "type": "portable"
+      },
+      "name": "mac companion zip is kept on macOS [darwin/arm64/portable]",
+      "output": "Foo-arm64.dmg",
+      "sources": []
+    },
+    {
+      "input": {
+        "arch": "arm64",
+        "assets": ["Foo-arm64.dmg", "Foo-arm64.zip", "foo-linux-arm64.tar.gz"],
+        "flavor": null,
+        "host": null,
+        "platform": "linux",
+        "type": "portable"
+      },
+      "name": "mac companion zip is dropped on Linux so the other zip-less asset wins [linux/arm64/portable]",
+      "output": "foo-linux-arm64.tar.gz",
+      "sources": []
+    },
+    {
+      "input": {
+        "arch": "arm64",
+        "assets": ["Foo-arm64.DMG", "foo-ARM64.zip", "foo-win-arm64.7z"],
+        "flavor": null,
+        "host": null,
+        "platform": "win32",
+        "type": "portable"
+      },
+      "name": "mac companion zip stem match is case-insensitive [win32/arm64/portable]",
+      "output": "foo-win-arm64.7z",
+      "sources": []
+    },
+    {
+      "input": {
+        "arch": "x64",
+        "assets": ["a-linux-x64-dbsym.tar.gz", "a-linux-x64-debuginfo.tar.gz", "a-linux-x64.tar.gz"],
+        "flavor": null,
+        "host": null,
+        "platform": "linux",
+        "type": "portable"
+      },
+      "name": "debug symbols never win on Linux [linux/x64/portable]",
+      "output": "a-linux-x64.tar.gz",
+      "sources": []
+    },
+    {
+      "input": {
+        "arch": "x64",
+        "assets": ["app-darwin-x64.zip", "app-x64.zip"],
+        "flavor": null,
+        "host": null,
+        "platform": "win32",
+        "type": "portable"
+      },
+      "name": "darwin is a reject word on Windows even inside a longer name [win32/x64/portable]",
+      "output": "app-x64.zip",
+      "sources": []
+    },
+    {
+      "input": {
+        "arch": "x64",
+        "assets": ["app-macro-win-x64.zip"],
+        "flavor": null,
+        "host": null,
+        "platform": "win32",
+        "type": "portable"
+      },
+      "name": "reject needs a separator: 'macro' is not 'mac' [win32/x64/portable]",
+      "output": "app-macro-win-x64.zip",
+      "sources": []
+    },
+    {
+      "input": {
+        "arch": "x64",
+        "assets": ["app-portable-setup-x64.exe"],
+        "flavor": null,
+        "host": null,
+        "platform": "win32",
+        "type": "portable"
+      },
+      "name": "installer and portable words both present [win32/x64/portable]",
+      "output": "app-portable-setup-x64.exe",
+      "sources": []
+    },
+    {
+      "error": { "message": "no Linux portable asset in release. Assets: Source code (zip), Source code (tar.gz)" },
+      "input": {
+        "arch": "x64",
+        "assets": ["Source code (zip)", "Source code (tar.gz)"],
+        "flavor": null,
+        "host": null,
+        "platform": "linux",
+        "type": "portable"
+      },
+      "name": "name with spaces and parentheses (GitHub source archive style) [linux/x64/portable]",
+      "sources": []
+    },
+    {
+      "input": {
+        "arch": "x64",
+        "assets": ["app_1.0_amd64.deb"],
+        "flavor": "rpm",
+        "host": null,
+        "platform": "linux",
+        "type": "installer"
+      },
+      "name": "rpm flavour with only a .deb still picks the .deb [linux/x64/installer/rpm]",
+      "output": "app_1.0_amd64.deb",
+      "sources": []
+    },
+    {
+      "input": {
+        "arch": "x64",
+        "assets": ["app-1.0.x86_64.rpm"],
+        "flavor": "deb",
+        "host": null,
+        "platform": "linux",
+        "type": "installer"
+      },
+      "name": "deb flavour with only an .rpm still picks the .rpm [linux/x64/installer/deb]",
+      "output": "app-1.0.x86_64.rpm",
+      "sources": []
+    },
+    {
+      "input": {
+        "arch": "x64",
+        "assets": ["app_1.0_amd64.deb", "app-1.0.x86_64.rpm"],
+        "flavor": "rpm",
+        "host": null,
+        "platform": "linux",
+        "type": "installer"
+      },
+      "name": "rpm flavour prefers the .rpm when both exist [linux/x64/installer/rpm]",
+      "output": "app-1.0.x86_64.rpm",
+      "sources": []
+    },
+    {
+      "input": {
+        "arch": "x64",
+        "assets": ["app_1.0_amd64.deb", "app-1.0.x86_64.rpm"],
+        "flavor": "deb",
+        "host": null,
+        "platform": "linux",
+        "type": "installer"
+      },
+      "name": "deb flavour prefers the .deb when both exist [linux/x64/installer/deb]",
+      "output": "app_1.0_amd64.deb",
+      "sources": []
+    }
+  ],
+  "function": "core.pickAsset",
+  "notes": "input: { assets: [names], type, arch, flavor, platform, host }. output: the chosen asset NAME. Calls that left arch or platform unset in the JS tests are expanded to every real value, so nothing inherits the host.",
+  "source": "src/core.js",
+  "spec": {
+    "commit": "e91c02d232be844b01e99edc4f7f6cd07c21c01e",
+    "repo": "https://github.com/PlayingKarrde/git-updater"
+  }
+}

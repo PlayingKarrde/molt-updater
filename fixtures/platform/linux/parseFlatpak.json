@@ -1,0 +1,69 @@
+{
+  "cases": [
+    {
+      "emptyReason": "the input holds no row the parser accepts; the case name says what the input is",
+      "input": { "text": "" },
+      "name": "test: linux: an absent package manager contributes nothing, it does not throw",
+      "output": [],
+      "sources": ["platform.test.js"]
+    },
+    {
+      "input": { "text": "OBS Studio\t31.0.2\nGIMP\t3.0.4\n" },
+      "name": "test: linux: parses flatpak and snap listings",
+      "output": [
+        { "flavor": "flatpak", "name": "OBS Studio", "version": "31.0.2" },
+        { "flavor": "flatpak", "name": "GIMP", "version": "3.0.4" }
+      ],
+      "sources": ["platform.test.js"]
+    },
+    {
+      "emptyReason": "the input holds no row the parser accepts; the case name says what the input is",
+      "input": { "corpusFile": "corpus/platform/linux-flatpak/empty.txt", "text": "" },
+      "name": "corpus: empty",
+      "output": [],
+      "sources": []
+    },
+    {
+      "input": {
+        "corpusFile": "corpus/platform/linux-flatpak/header-and-blank.txt",
+        "text": "Name\tVersion\n\nOBS Studio\t31.0.2\n"
+      },
+      "name": "corpus: header-and-blank",
+      "output": [
+        { "flavor": "flatpak", "name": "Name", "version": "Version" },
+        { "flavor": "flatpak", "name": "OBS Studio", "version": "31.0.2" }
+      ],
+      "sources": []
+    },
+    {
+      "input": {
+        "corpusFile": "corpus/platform/linux-flatpak/typical.txt",
+        "text": "OBS Studio\t31.0.2\nGIMP\t3.0.4\nFirefox\t140.0\nBitwarden\t2026.11.0\nSteam\t\nNo Version Column\nSpaced Name  \t 1.2.3 \n"
+      },
+      "name": "corpus: typical",
+      "output": [
+        { "flavor": "flatpak", "name": "OBS Studio", "version": "31.0.2" },
+        { "flavor": "flatpak", "name": "GIMP", "version": "3.0.4" },
+        { "flavor": "flatpak", "name": "Firefox", "version": "140.0" },
+        { "flavor": "flatpak", "name": "Bitwarden", "version": "2026.11.0" },
+        { "flavor": "flatpak", "name": "Spaced Name", "version": "1.2.3" }
+      ],
+      "sources": []
+    },
+    {
+      "emptyReason": "the input holds no row the parser accepts; the case name says what the input is",
+      "input": { "text": "\n\n  \n" },
+      "name": "blank lines only",
+      "output": [],
+      "sources": []
+    }
+  ],
+  "emptyOutputs": "the input holds no row the parser accepts; the case name says what the input is",
+  "function": "platform/linux.parseFlatpak",
+  "notes": "Parses flatpak list --app --columns=name,version. Rows with no version are skipped. output is [{ name, version, flavor }] (parsePs: [{ name, pid }]).",
+  "source": "src/platform/linux.js",
+  "spec": {
+    "commit": "e91c02d232be844b01e99edc4f7f6cd07c21c01e",
+    "repo": "https://github.com/PlayingKarrde/git-updater"
+  }
+}

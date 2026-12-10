@@ -1,0 +1,918 @@
+{
+  "cases": [
+    {
+      "input": { "version": "0" },
+      "name": "splitVer(\"0\")",
+      "output": { "nums": [0], "pre": "" }
+    },
+    {
+      "input": { "version": "0.0.0" },
+      "name": "splitVer(\"0.0.0\")",
+      "output": { "nums": [0, 0, 0], "pre": "" }
+    },
+    {
+      "input": { "version": "0.0.1" },
+      "name": "splitVer(\"0.0.1\")",
+      "output": { "nums": [0, 0, 1], "pre": "" }
+    },
+    {
+      "input": { "version": "1" },
+      "name": "splitVer(\"1\")",
+      "output": { "nums": [1], "pre": "" }
+    },
+    {
+      "input": { "version": "1.0" },
+      "name": "splitVer(\"1.0\")",
+      "output": { "nums": [1, 0], "pre": "" }
+    },
+    {
+      "input": { "version": "1.0.0" },
+      "name": "splitVer(\"1.0.0\")",
+      "output": { "nums": [1, 0, 0], "pre": "" }
+    },
+    {
+      "input": { "version": "1.2" },
+      "name": "splitVer(\"1.2\")",
+      "output": { "nums": [1, 2], "pre": "" }
+    },
+    {
+      "input": { "version": "1.2.0" },
+      "name": "splitVer(\"1.2.0\")",
+      "output": { "nums": [1, 2, 0], "pre": "" }
+    },
+    {
+      "input": { "version": "1.2.1" },
+      "name": "splitVer(\"1.2.1\")",
+      "output": { "nums": [1, 2, 1], "pre": "" }
+    },
+    {
+      "input": { "version": "1.10.0" },
+      "name": "splitVer(\"1.10.0\")",
+      "output": { "nums": [1, 10, 0], "pre": "" }
+    },
+    {
+      "input": { "version": "1.9.9" },
+      "name": "splitVer(\"1.9.9\")",
+      "output": { "nums": [1, 9, 9], "pre": "" }
+    },
+    {
+      "input": { "version": "2.0.0" },
+      "name": "splitVer(\"2.0.0\")",
+      "output": { "nums": [2, 0, 0], "pre": "" }
+    },
+    {
+      "input": { "version": "10.0.0" },
+      "name": "splitVer(\"10.0.0\")",
+      "output": { "nums": [10, 0, 0], "pre": "" }
+    },
+    {
+      "input": { "version": "00.1" },
+      "name": "splitVer(\"00.1\")",
+      "output": { "nums": [0, 1], "pre": "" }
+    },
+    {
+      "input": { "version": "1.02.3" },
+      "name": "splitVer(\"1.02.3\")",
+      "output": { "nums": [1, 2, 3], "pre": "" }
+    },
+    {
+      "input": { "version": "1.2.3" },
+      "name": "splitVer(\"1.2.3\")",
+      "output": { "nums": [1, 2, 3], "pre": "" }
+    },
+    {
+      "input": { "version": "1.2.3.0" },
+      "name": "splitVer(\"1.2.3.0\")",
+      "output": {
+        "nums": [1, 2, 3, 0],
+        "pre": ""
+      }
+    },
+    {
+      "input": { "version": "v1.2.0" },
+      "name": "splitVer(\"v1.2.0\")",
+      "output": { "nums": [1, 2, 0], "pre": "" }
+    },
+    {
+      "input": { "version": "v2.0.0" },
+      "name": "splitVer(\"v2.0.0\")",
+      "output": { "nums": [2, 0, 0], "pre": "" }
+    },
+    {
+      "input": { "version": "v1.9.9" },
+      "name": "splitVer(\"v1.9.9\")",
+      "output": { "nums": [1, 9, 9], "pre": "" }
+    },
+    {
+      "input": { "version": "V1.2" },
+      "name": "splitVer(\"V1.2\")",
+      "output": { "nums": [1, 2], "pre": "" }
+    },
+    {
+      "input": { "version": "v0.0.0" },
+      "name": "splitVer(\"v0.0.0\")",
+      "output": { "nums": [0, 0, 0], "pre": "" }
+    },
+    {
+      "input": { "version": "vv1.2" },
+      "name": "splitVer(\"vv1.2\")",
+      "output": { "nums": [1, 2], "pre": "" }
+    },
+    {
+      "input": { "version": "v 1.2" },
+      "name": "splitVer(\"v 1.2\")",
+      "output": { "nums": [1, 2], "pre": "" }
+    },
+    {
+      "input": { "version": "Audacity-3.7.8" },
+      "name": "splitVer(\"Audacity-3.7.8\")",
+      "output": { "nums": [3, 7, 8], "pre": "" }
+    },
+    {
+      "input": { "version": "Audacity-4.0.2" },
+      "name": "splitVer(\"Audacity-4.0.2\")",
+      "output": { "nums": [4, 0, 2], "pre": "" }
+    },
+    {
+      "input": { "version": "release/v2.6.3" },
+      "name": "splitVer(\"release/v2.6.3\")",
+      "output": { "nums": [2, 6, 3], "pre": "" }
+    },
+    {
+      "input": { "version": "release/v2.6.2" },
+      "name": "splitVer(\"release/v2.6.2\")",
+      "output": { "nums": [2, 6, 2], "pre": "" }
+    },
+    {
+      "input": { "version": "release-5.3.1" },
+      "name": "splitVer(\"release-5.3.1\")",
+      "output": { "nums": [5, 3, 1], "pre": "" }
+    },
+    {
+      "input": { "version": "desktop-v2026.11.0" },
+      "name": "splitVer(\"desktop-v2026.11.0\")",
+      "output": { "nums": [2026, 11, 0], "pre": "" }
+    },
+    {
+      "input": { "version": "jdk-21.0.13.1+2" },
+      "name": "splitVer(\"jdk-21.0.13.1+2\")",
+      "output": {
+        "nums": [21, 0, 13, 1],
+        "pre": ""
+      }
+    },
+    {
+      "input": { "version": "jdk-21.0.5+11" },
+      "name": "splitVer(\"jdk-21.0.5+11\")",
+      "output": { "nums": [21, 0, 5], "pre": "" }
+    },
+    {
+      "input": { "version": "4.8-stable" },
+      "name": "splitVer(\"4.8-stable\")",
+      "output": { "nums": [4, 8], "pre": "stable" }
+    },
+    {
+      "input": { "version": "4.7.2-stable" },
+      "name": "splitVer(\"4.7.2-stable\")",
+      "output": { "nums": [4, 7, 2], "pre": "stable" }
+    },
+    {
+      "input": { "version": "app_v3.1" },
+      "name": "splitVer(\"app_v3.1\")",
+      "output": { "nums": [3, 1], "pre": "" }
+    },
+    {
+      "input": { "version": "1.2.3.4" },
+      "name": "splitVer(\"1.2.3.4\")",
+      "output": {
+        "nums": [1, 2, 3, 4],
+        "pre": ""
+      }
+    },
+    {
+      "input": { "version": "1.2.3.5" },
+      "name": "splitVer(\"1.2.3.5\")",
+      "output": {
+        "nums": [1, 2, 3, 5],
+        "pre": ""
+      }
+    },
+    {
+      "input": { "version": "10.0.19045.5555" },
+      "name": "splitVer(\"10.0.19045.5555\")",
+      "output": {
+        "nums": [10, 0, 19045, 5555],
+        "pre": ""
+      }
+    },
+    {
+      "input": { "version": "26246.1702.5102.8942" },
+      "name": "splitVer(\"26246.1702.5102.8942\")",
+      "output": {
+        "nums": [26246, 1702, 5102, 8942],
+        "pre": ""
+      }
+    },
+    {
+      "input": { "version": "26.032.0217" },
+      "name": "splitVer(\"26.032.0217\")",
+      "output": { "nums": [26, 32, 217], "pre": "" }
+    },
+    {
+      "input": { "version": "2.16.60.2" },
+      "name": "splitVer(\"2.16.60.2\")",
+      "output": {
+        "nums": [2, 16, 60, 2],
+        "pre": ""
+      }
+    },
+    {
+      "input": { "version": "2.16.60.3" },
+      "name": "splitVer(\"2.16.60.3\")",
+      "output": {
+        "nums": [2, 16, 60, 3],
+        "pre": ""
+      }
+    },
+    {
+      "input": { "version": "v2.56.1.windows.1" },
+      "name": "splitVer(\"v2.56.1.windows.1\")",
+      "output": { "nums": [2, 56, 1], "pre": "" }
+    },
+    {
+      "input": { "version": "v2.56.1.windows.2" },
+      "name": "splitVer(\"v2.56.1.windows.2\")",
+      "output": { "nums": [2, 56, 1], "pre": "" }
+    },
+    {
+      "input": { "version": "v2.56.1" },
+      "name": "splitVer(\"v2.56.1\")",
+      "output": { "nums": [2, 56, 1], "pre": "" }
+    },
+    {
+      "input": { "version": "v2.56.2.windows.1" },
+      "name": "splitVer(\"v2.56.2.windows.1\")",
+      "output": { "nums": [2, 56, 2], "pre": "" }
+    },
+    {
+      "input": { "version": "2.47.0.windows.2" },
+      "name": "splitVer(\"2.47.0.windows.2\")",
+      "output": { "nums": [2, 47, 0], "pre": "" }
+    },
+    {
+      "input": { "version": "152.1.94.117" },
+      "name": "splitVer(\"152.1.94.117\")",
+      "output": {
+        "nums": [152, 1, 94, 117],
+        "pre": ""
+      }
+    },
+    {
+      "input": { "version": "1.94.117" },
+      "name": "splitVer(\"1.94.117\")",
+      "output": { "nums": [1, 94, 117], "pre": "" }
+    },
+    {
+      "input": { "version": "1.94.118" },
+      "name": "splitVer(\"1.94.118\")",
+      "output": { "nums": [1, 94, 118], "pre": "" }
+    },
+    {
+      "input": { "version": "1.95.20" },
+      "name": "splitVer(\"1.95.20\")",
+      "output": { "nums": [1, 95, 20], "pre": "" }
+    },
+    {
+      "input": { "version": "v1.101.63" },
+      "name": "splitVer(\"v1.101.63\")",
+      "output": { "nums": [1, 101, 63], "pre": "" }
+    },
+    {
+      "input": { "version": "153.1.101.63" },
+      "name": "splitVer(\"153.1.101.63\")",
+      "output": {
+        "nums": [153, 1, 101, 63],
+        "pre": ""
+      }
+    },
+    {
+      "input": { "version": "152.1.101.63" },
+      "name": "splitVer(\"152.1.101.63\")",
+      "output": {
+        "nums": [152, 1, 101, 63],
+        "pre": ""
+      }
+    },
+    {
+      "input": { "version": "5.5.3.20260724" },
+      "name": "splitVer(\"5.5.3.20260724\")",
+      "output": {
+        "nums": [5, 5, 3, 20260724],
+        "pre": ""
+      }
+    },
+    {
+      "input": { "version": "5.5.3" },
+      "name": "splitVer(\"5.5.3\")",
+      "output": { "nums": [5, 5, 3], "pre": "" }
+    },
+    {
+      "input": { "version": "5.5.4" },
+      "name": "splitVer(\"5.5.4\")",
+      "output": { "nums": [5, 5, 4], "pre": "" }
+    },
+    {
+      "input": { "version": "5.5.5" },
+      "name": "splitVer(\"5.5.5\")",
+      "output": { "nums": [5, 5, 5], "pre": "" }
+    },
+    {
+      "input": { "version": "2026.12.06" },
+      "name": "splitVer(\"2026.12.06\")",
+      "output": { "nums": [2026, 12, 6], "pre": "" }
+    },
+    {
+      "input": { "version": "v2026.12.06" },
+      "name": "splitVer(\"v2026.12.06\")",
+      "output": { "nums": [2026, 12, 6], "pre": "" }
+    },
+    {
+      "input": { "version": "2026.12.07" },
+      "name": "splitVer(\"2026.12.07\")",
+      "output": { "nums": [2026, 12, 7], "pre": "" }
+    },
+    {
+      "input": { "version": "20261206" },
+      "name": "splitVer(\"20261206\")",
+      "output": { "nums": [20261206], "pre": "" }
+    },
+    {
+      "input": { "version": "20261207" },
+      "name": "splitVer(\"20261207\")",
+      "output": { "nums": [20261207], "pre": "" }
+    },
+    {
+      "input": { "version": "2026-12-06" },
+      "name": "splitVer(\"2026-12-06\")",
+      "output": { "nums": [2026], "pre": "12-06" }
+    },
+    {
+      "input": { "version": "2026-12-07" },
+      "name": "splitVer(\"2026-12-07\")",
+      "output": { "nums": [2026], "pre": "12-07" }
+    },
+    {
+      "input": { "version": "nightly-2026-12-06" },
+      "name": "splitVer(\"nightly-2026-12-06\")",
+      "output": { "nums": [2026], "pre": "12-06" }
+    },
+    {
+      "input": { "version": "2026.1.5" },
+      "name": "splitVer(\"2026.1.5\")",
+      "output": { "nums": [2026, 1, 5], "pre": "" }
+    },
+    {
+      "input": { "version": "2026.01.05" },
+      "name": "splitVer(\"2026.01.05\")",
+      "output": { "nums": [2026, 1, 5], "pre": "" }
+    },
+    {
+      "input": { "version": "1.0.0-alpha" },
+      "name": "splitVer(\"1.0.0-alpha\")",
+      "output": { "nums": [1, 0, 0], "pre": "alpha" }
+    },
+    {
+      "input": { "version": "1.0.0-alpha.1" },
+      "name": "splitVer(\"1.0.0-alpha.1\")",
+      "output": { "nums": [1, 0, 0], "pre": "alpha.1" }
+    },
+    {
+      "input": { "version": "1.0.0-beta" },
+      "name": "splitVer(\"1.0.0-beta\")",
+      "output": { "nums": [1, 0, 0], "pre": "beta" }
+    },
+    {
+      "input": { "version": "1.0.0-beta.1" },
+      "name": "splitVer(\"1.0.0-beta.1\")",
+      "output": { "nums": [1, 0, 0], "pre": "beta.1" }
+    },
+    {
+      "input": { "version": "1.0.0-beta.2" },
+      "name": "splitVer(\"1.0.0-beta.2\")",
+      "output": { "nums": [1, 0, 0], "pre": "beta.2" }
+    },
+    {
+      "input": { "version": "1.0.0-beta.10" },
+      "name": "splitVer(\"1.0.0-beta.10\")",
+      "output": { "nums": [1, 0, 0], "pre": "beta.10" }
+    },
+    {
+      "input": { "version": "1.0.0-beta.9" },
+      "name": "splitVer(\"1.0.0-beta.9\")",
+      "output": { "nums": [1, 0, 0], "pre": "beta.9" }
+    },
+    {
+      "input": { "version": "1.0.0-rc.1" },
+      "name": "splitVer(\"1.0.0-rc.1\")",
+      "output": { "nums": [1, 0, 0], "pre": "rc.1" }
+    },
+    {
+      "input": { "version": "1.0.0-RC1" },
+      "name": "splitVer(\"1.0.0-RC1\")",
+      "output": { "nums": [1, 0, 0], "pre": "RC1" }
+    },
+    {
+      "input": { "version": "1.0.0-rc1" },
+      "name": "splitVer(\"1.0.0-rc1\")",
+      "output": { "nums": [1, 0, 0], "pre": "rc1" }
+    },
+    {
+      "input": { "version": "1.0.0-rc2" },
+      "name": "splitVer(\"1.0.0-rc2\")",
+      "output": { "nums": [1, 0, 0], "pre": "rc2" }
+    },
+    {
+      "input": { "version": "1.0.0-rc10" },
+      "name": "splitVer(\"1.0.0-rc10\")",
+      "output": { "nums": [1, 0, 0], "pre": "rc10" }
+    },
+    {
+      "input": { "version": "1.2.0-rc1" },
+      "name": "splitVer(\"1.2.0-rc1\")",
+      "output": { "nums": [1, 2, 0], "pre": "rc1" }
+    },
+    {
+      "input": { "version": "1.2.0-rc2" },
+      "name": "splitVer(\"1.2.0-rc2\")",
+      "output": { "nums": [1, 2, 0], "pre": "rc2" }
+    },
+    {
+      "input": { "version": "1.2.0-rc10" },
+      "name": "splitVer(\"1.2.0-rc10\")",
+      "output": { "nums": [1, 2, 0], "pre": "rc10" }
+    },
+    {
+      "input": { "version": "1.0.0-1" },
+      "name": "splitVer(\"1.0.0-1\")",
+      "output": { "nums": [1, 0, 0], "pre": "1" }
+    },
+    {
+      "input": { "version": "1.0.0-2" },
+      "name": "splitVer(\"1.0.0-2\")",
+      "output": { "nums": [1, 0, 0], "pre": "2" }
+    },
+    {
+      "input": { "version": "2.0.0-pre" },
+      "name": "splitVer(\"2.0.0-pre\")",
+      "output": { "nums": [2, 0, 0], "pre": "pre" }
+    },
+    {
+      "input": { "version": "1.0.0-" },
+      "name": "splitVer(\"1.0.0-\")",
+      "output": { "nums": [1, 0, 0], "pre": "" }
+    },
+    {
+      "input": { "version": "1.0.0-0" },
+      "name": "splitVer(\"1.0.0-0\")",
+      "output": { "nums": [1, 0, 0], "pre": "0" }
+    },
+    {
+      "input": { "version": "1.2.0+abc" },
+      "name": "splitVer(\"1.2.0+abc\")",
+      "output": { "nums": [1, 2, 0], "pre": "" }
+    },
+    {
+      "input": { "version": "1.2.0+a" },
+      "name": "splitVer(\"1.2.0+a\")",
+      "output": { "nums": [1, 2, 0], "pre": "" }
+    },
+    {
+      "input": { "version": "1.2.0+b" },
+      "name": "splitVer(\"1.2.0+b\")",
+      "output": { "nums": [1, 2, 0], "pre": "" }
+    },
+    {
+      "input": { "version": "1.2.0+build.5" },
+      "name": "splitVer(\"1.2.0+build.5\")",
+      "output": { "nums": [1, 2, 0], "pre": "" }
+    },
+    {
+      "input": { "version": "1.2.0-rc1+build.5" },
+      "name": "splitVer(\"1.2.0-rc1+build.5\")",
+      "output": { "nums": [1, 2, 0], "pre": "rc1" }
+    },
+    {
+      "input": { "version": "1.2.0+" },
+      "name": "splitVer(\"1.2.0+\")",
+      "output": { "nums": [1, 2, 0], "pre": "" }
+    },
+    {
+      "input": { "version": "7.1.5 (84650)" },
+      "name": "splitVer(\"7.1.5 (84650)\")",
+      "output": { "nums": [7, 1, 5], "pre": "" }
+    },
+    {
+      "input": { "version": "7.1.6 (84651)" },
+      "name": "splitVer(\"7.1.6 (84651)\")",
+      "output": { "nums": [7, 1, 6], "pre": "" }
+    },
+    {
+      "input": { "version": "99.0.0 (1)" },
+      "name": "splitVer(\"99.0.0 (1)\")",
+      "output": { "nums": [99, 0, 0], "pre": "" }
+    },
+    {
+      "input": { "version": "1.2.3-rc1 (build 5)" },
+      "name": "splitVer(\"1.2.3-rc1 (build 5)\")",
+      "output": { "nums": [1, 2, 3], "pre": "rc1" }
+    },
+    {
+      "input": { "version": "1.2.3-rc2 (build 9)" },
+      "name": "splitVer(\"1.2.3-rc2 (build 9)\")",
+      "output": { "nums": [1, 2, 3], "pre": "rc2" }
+    },
+    {
+      "input": { "version": "1.2.3 (build 5)" },
+      "name": "splitVer(\"1.2.3 (build 5)\")",
+      "output": { "nums": [1, 2, 3], "pre": "" }
+    },
+    {
+      "input": { "version": "1.2.3 ()" },
+      "name": "splitVer(\"1.2.3 ()\")",
+      "output": { "nums": [1, 2, 3], "pre": "" }
+    },
+    {
+      "input": { "version": "(1.2.3)" },
+      "name": "splitVer(\"(1.2.3)\")",
+      "output": { "nums": [1, 2, 3], "pre": "" }
+    },
+    {
+      "input": { "version": "1.2.3 build 9" },
+      "name": "splitVer(\"1.2.3 build 9\")",
+      "output": { "nums": [1, 2, 3], "pre": "" }
+    },
+    {
+      "input": { "version": "1.2.3 beta" },
+      "name": "splitVer(\"1.2.3 beta\")",
+      "output": { "nums": [1, 2, 3], "pre": "" }
+    },
+    {
+      "input": { "version": "1.2.3abc" },
+      "name": "splitVer(\"1.2.3abc\")",
+      "output": { "nums": [1, 2, 3], "pre": "" }
+    },
+    {
+      "input": { "version": "1.2.x" },
+      "name": "splitVer(\"1.2.x\")",
+      "output": { "nums": [1, 2], "pre": "" }
+    },
+    {
+      "input": { "version": "1.2.3." },
+      "name": "splitVer(\"1.2.3.\")",
+      "output": { "nums": [1, 2, 3], "pre": "" }
+    },
+    {
+      "input": { "version": "1..2" },
+      "name": "splitVer(\"1..2\")",
+      "output": { "nums": [1], "pre": "" }
+    },
+    {
+      "input": { "version": "1.2.3_4" },
+      "name": "splitVer(\"1.2.3_4\")",
+      "output": { "nums": [1, 2, 3], "pre": "" }
+    },
+    {
+      "input": { "version": "1.2,3" },
+      "name": "splitVer(\"1.2,3\")",
+      "output": { "nums": [1, 2], "pre": "" }
+    },
+    {
+      "input": { "version": "3.0 Final" },
+      "name": "splitVer(\"3.0 Final\")",
+      "output": { "nums": [3, 0], "pre": "" }
+    },
+    {
+      "input": { "version": "" },
+      "name": "splitVer(\"\")",
+      "output": { "nums": [0], "pre": "" }
+    },
+    {
+      "input": { "version": " " },
+      "name": "splitVer(\" \")",
+      "output": { "nums": [0], "pre": "" }
+    },
+    {
+      "input": { "version": "nightly" },
+      "name": "splitVer(\"nightly\")",
+      "output": { "nums": [0], "pre": "" }
+    },
+    {
+      "input": { "version": "latest" },
+      "name": "splitVer(\"latest\")",
+      "output": { "nums": [0], "pre": "" }
+    },
+    {
+      "input": { "version": "stable" },
+      "name": "splitVer(\"stable\")",
+      "output": { "nums": [0], "pre": "" }
+    },
+    {
+      "input": { "version": "ODP" },
+      "name": "splitVer(\"ODP\")",
+      "output": { "nums": [0], "pre": "" }
+    },
+    {
+      "input": { "version": "build-abc" },
+      "name": "splitVer(\"build-abc\")",
+      "output": { "nums": [0], "pre": "" }
+    },
+    {
+      "input": { "version": "v" },
+      "name": "splitVer(\"v\")",
+      "output": { "nums": [0], "pre": "" }
+    },
+    {
+      "input": { "version": "alpha" },
+      "name": "splitVer(\"alpha\")",
+      "output": { "nums": [0], "pre": "" }
+    },
+    {
+      "input": { "version": "release-candidate" },
+      "name": "splitVer(\"release-candidate\")",
+      "output": { "nums": [0], "pre": "" }
+    },
+    {
+      "input": { "version": "N/A" },
+      "name": "splitVer(\"N/A\")",
+      "output": { "nums": [0], "pre": "" }
+    },
+    {
+      "input": { "version": " 1.2.3 " },
+      "name": "splitVer(\" 1.2.3 \")",
+      "output": { "nums": [1, 2, 3], "pre": "" }
+    },
+    {
+      "input": { "version": "\t1.2.3\n" },
+      "name": "splitVer(\"\\t1.2.3\\n\")",
+      "output": { "nums": [1, 2, 3], "pre": "" }
+    },
+    {
+      "input": { "version": "1 .2.3" },
+      "name": "splitVer(\"1 .2.3\")",
+      "output": { "nums": [1], "pre": "" }
+    },
+    {
+      "input": { "version": "99999999999999999999.1" },
+      "name": "splitVer(\"99999999999999999999.1\")",
+      "output": { "nums": [100000000000000000000, 1], "pre": "" }
+    },
+    {
+      "input": { "version": "9007199254740993" },
+      "name": "splitVer(\"9007199254740993\")",
+      "output": { "nums": [9007199254740992], "pre": "" }
+    },
+    {
+      "input": { "version": "9007199254740992" },
+      "name": "splitVer(\"9007199254740992\")",
+      "output": { "nums": [9007199254740992], "pre": "" }
+    },
+    {
+      "input": { "version": "9007199254740993.1" },
+      "name": "splitVer(\"9007199254740993.1\")",
+      "output": { "nums": [9007199254740992, 1], "pre": "" }
+    },
+    {
+      "input": { "version": "18446744073709551616" },
+      "name": "splitVer(\"18446744073709551616\")",
+      "output": { "nums": [18446744073709552000], "pre": "" }
+    },
+    {
+      "input": { "version": "4294967296.0" },
+      "name": "splitVer(\"4294967296.0\")",
+      "output": { "nums": [4294967296, 0], "pre": "" }
+    },
+    {
+      "input": { "version": "2147483648" },
+      "name": "splitVer(\"2147483648\")",
+      "output": { "nums": [2147483648], "pre": "" }
+    },
+    {
+      "input": { "version": "１.２.３" },
+      "name": "splitVer(\"１.２.３\")",
+      "output": { "nums": [0], "pre": "" }
+    },
+    {
+      "input": { "version": "1.2.3-ß" },
+      "name": "splitVer(\"1.2.3-ß\")",
+      "output": { "nums": [1, 2, 3], "pre": "ß" }
+    },
+    {
+      "input": { "version": "1.٢.3" },
+      "name": "splitVer(\"1.٢.3\")",
+      "output": { "nums": [1], "pre": "" }
+    },
+    {
+      "input": { "version": "16.0.0" },
+      "name": "splitVer(\"16.0.0\")",
+      "output": { "nums": [16, 0, 0], "pre": "" }
+    },
+    {
+      "input": { "version": "v2.2.8" },
+      "name": "splitVer(\"v2.2.8\")",
+      "output": { "nums": [2, 2, 8], "pre": "" }
+    },
+    {
+      "input": { "version": "v1.0.238" },
+      "name": "splitVer(\"v1.0.238\")",
+      "output": { "nums": [1, 0, 238], "pre": "" }
+    },
+    {
+      "input": { "version": "v5.0.1" },
+      "name": "splitVer(\"v5.0.1\")",
+      "output": { "nums": [5, 0, 1], "pre": "" }
+    },
+    {
+      "input": { "version": "1.11.2" },
+      "name": "splitVer(\"1.11.2\")",
+      "output": { "nums": [1, 11, 2], "pre": "" }
+    },
+    {
+      "input": { "version": "v0.3.0" },
+      "name": "splitVer(\"v0.3.0\")",
+      "output": { "nums": [0, 3, 0], "pre": "" }
+    },
+    {
+      "input": { "version": "v7.7.1" },
+      "name": "splitVer(\"v7.7.1\")",
+      "output": { "nums": [7, 7, 1], "pre": "" }
+    },
+    {
+      "input": { "version": "v22.5.0" },
+      "name": "splitVer(\"v22.5.0\")",
+      "output": { "nums": [22, 5, 0], "pre": "" }
+    },
+    {
+      "input": { "version": "v1.0.1" },
+      "name": "splitVer(\"v1.0.1\")",
+      "output": { "nums": [1, 0, 1], "pre": "" }
+    },
+    {
+      "input": { "version": "2.15.0" },
+      "name": "splitVer(\"2.15.0\")",
+      "output": { "nums": [2, 15, 0], "pre": "" }
+    },
+    {
+      "input": { "version": "v0.3.2" },
+      "name": "splitVer(\"v0.3.2\")",
+      "output": { "nums": [0, 3, 2], "pre": "" }
+    },
+    {
+      "input": { "version": "v1.38.1" },
+      "name": "splitVer(\"v1.38.1\")",
+      "output": { "nums": [1, 38, 1], "pre": "" }
+    },
+    {
+      "input": { "version": "v2.16.60.2" },
+      "name": "splitVer(\"v2.16.60.2\")",
+      "output": {
+        "nums": [2, 16, 60, 2],
+        "pre": ""
+      }
+    },
+    {
+      "input": { "version": "v2.5.2" },
+      "name": "splitVer(\"v2.5.2\")",
+      "output": { "nums": [2, 5, 2], "pre": "" }
+    },
+    {
+      "input": { "version": "0.13.14" },
+      "name": "splitVer(\"0.13.14\")",
+      "output": { "nums": [0, 13, 14], "pre": "" }
+    },
+    {
+      "input": { "version": "v2.11.9" },
+      "name": "splitVer(\"v2.11.9\")",
+      "output": { "nums": [2, 11, 9], "pre": "" }
+    },
+    {
+      "input": { "version": "v1.27.0" },
+      "name": "splitVer(\"v1.27.0\")",
+      "output": { "nums": [1, 27, 0], "pre": "" }
+    },
+    {
+      "input": { "version": "26.06" },
+      "name": "splitVer(\"26.06\")",
+      "output": { "nums": [26, 6], "pre": "" }
+    },
+    {
+      "input": { "version": "v0.67.0" },
+      "name": "splitVer(\"v0.67.0\")",
+      "output": { "nums": [0, 67, 0], "pre": "" }
+    },
+    {
+      "input": { "version": "v32.8.0" },
+      "name": "splitVer(\"v32.8.0\")",
+      "output": { "nums": [32, 8, 0], "pre": "" }
+    },
+    {
+      "input": { "version": "v3.7.24" },
+      "name": "splitVer(\"v3.7.24\")",
+      "output": { "nums": [3, 7, 24], "pre": "" }
+    },
+    {
+      "input": { "version": "v1.19.0" },
+      "name": "splitVer(\"v1.19.0\")",
+      "output": { "nums": [1, 19, 0], "pre": "" }
+    },
+    {
+      "input": { "version": "v0.24.0" },
+      "name": "splitVer(\"v0.24.0\")",
+      "output": { "nums": [0, 24, 0], "pre": "" }
+    },
+    {
+      "input": { "version": "v0.102.3290" },
+      "name": "splitVer(\"v0.102.3290\")",
+      "output": { "nums": [0, 102, 3290], "pre": "" }
+    },
+    {
+      "input": { "version": "v0.13.0" },
+      "name": "splitVer(\"v0.13.0\")",
+      "output": { "nums": [0, 13, 0], "pre": "" }
+    },
+    {
+      "input": { "version": "v3.10.0" },
+      "name": "splitVer(\"v3.10.0\")",
+      "output": { "nums": [3, 10, 0], "pre": "" }
+    },
+    {
+      "input": { "version": "v8.9.9.1" },
+      "name": "splitVer(\"v8.9.9.1\")",
+      "output": {
+        "nums": [8, 9, 9, 1],
+        "pre": ""
+      }
+    },
+    {
+      "input": { "version": "33.0.3" },
+      "name": "splitVer(\"33.0.3\")",
+      "output": { "nums": [33, 0, 3], "pre": "" }
+    },
+    {
+      "input": { "version": "v0.40.21" },
+      "name": "splitVer(\"v0.40.21\")",
+      "output": { "nums": [0, 40, 21], "pre": "" }
+    },
+    {
+      "input": { "version": "11.5.0" },
+      "name": "splitVer(\"11.5.0\")",
+      "output": { "nums": [11, 5, 0], "pre": "" }
+    },
+    {
+      "input": { "version": "v1.76.1" },
+      "name": "splitVer(\"v1.76.1\")",
+      "output": { "nums": [1, 76, 1], "pre": "" }
+    },
+    {
+      "input": { "version": "1.5.5" },
+      "name": "splitVer(\"1.5.5\")",
+      "output": { "nums": [1, 5, 5], "pre": "" }
+    },
+    {
+      "input": { "version": "v0.27.0" },
+      "name": "splitVer(\"v0.27.0\")",
+      "output": { "nums": [0, 27, 0], "pre": "" }
+    },
+    {
+      "input": { "version": "v2.2.0" },
+      "name": "splitVer(\"v2.2.0\")",
+      "output": { "nums": [2, 2, 0], "pre": "" }
+    },
+    {
+      "input": { "version": "v2.15.0" },
+      "name": "splitVer(\"v2.15.0\")",
+      "output": { "nums": [2, 15, 0], "pre": "" }
+    },
+    {
+      "input": { "version": "v1.1.19" },
+      "name": "splitVer(\"v1.1.19\")",
+      "output": { "nums": [1, 1, 19], "pre": "" }
+    },
+    {
+      "input": { "version": "v1.32.0" },
+      "name": "splitVer(\"v1.32.0\")",
+      "output": { "nums": [1, 32, 0], "pre": "" }
+    },
+    {
+      "input": { "version": null },
+      "name": "splitVer(null)",
+      "output": { "nums": [0], "pre": "" }
+    }
+  ],
+  "function": "core.splitVer (internal)",
+  "notes": "The parser behind cmpVersion/alignInstalledVersion, not exported by git-updater (reached by compiling the pinned file with one appended export line). output: { nums: [integers, parseInt: values past 2^53 lose precision], pre: string } ; pre is \"\" for a release. Strings that are not dotted numbers fall back (see the cases). A Rust port may keep this private but must reproduce its decisions.",
+  "source": "src/core.js",
+  "spec": {
+    "commit": "e91c02d232be844b01e99edc4f7f6cd07c21c01e",
+    "repo": "https://github.com/PlayingKarrde/git-updater"
+  }
+}

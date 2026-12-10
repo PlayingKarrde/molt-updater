@@ -1,0 +1,180 @@
+{
+  "cases": [
+    {
+      "input": { "n": 1, "tree": ["wrap/", "wrap/a.txt", "wrap/b.txt"] },
+      "name": "one wrapper folder, n=1",
+      "output": "wrap",
+      "sources": []
+    },
+    {
+      "input": { "n": 0, "tree": ["wrap/", "wrap/a.txt", "wrap/b.txt"] },
+      "name": "one wrapper folder, n=0 does nothing",
+      "note": "output \"\" means the stage root: nothing was stripped",
+      "output": "",
+      "sources": []
+    },
+    {
+      "input": {
+        "n": 2,
+        "tree": ["a/", "a/b/", "a/b/c/", "a/b/c/x.txt", "a/b/c/y.txt"]
+      },
+      "name": "nested wrappers, n=2 stops at the second",
+      "output": "a/b",
+      "sources": []
+    },
+    {
+      "input": {
+        "n": 99,
+        "tree": ["a/", "a/b/", "a/b/c/", "a/b/c/x.txt", "a/b/c/y.txt"]
+      },
+      "name": "nested wrappers, n large stops where there are siblings",
+      "output": "a/b/c",
+      "sources": ["extract.test.js"]
+    },
+    {
+      "input": { "n": 99, "tree": ["a/", "a/x.txt", "b.txt"] },
+      "name": "two top-level items: nothing to strip",
+      "note": "output \"\" means the stage root: nothing was stripped",
+      "output": "",
+      "sources": []
+    },
+    {
+      "input": { "n": 99, "tree": ["only.txt"] },
+      "name": "a single file: nothing to strip",
+      "note": "output \"\" means the stage root: nothing was stripped",
+      "output": "",
+      "sources": []
+    },
+    {
+      "input": { "n": 99, "tree": [] },
+      "name": "an empty folder",
+      "note": "output \"\" means the stage root: nothing was stripped",
+      "output": "",
+      "sources": []
+    },
+    {
+      "input": {
+        "n": 99,
+        "tree": ["w/", "w/inner/", "w/inner/x", "w/readme.txt"]
+      },
+      "name": "a wrapper holding another wrapper plus a file",
+      "output": "w",
+      "sources": []
+    },
+    {
+      "input": { "n": 99, "tree": ["Foo.app/", "Foo.app/Contents/", "Foo.app/Contents/Info.plist"] },
+      "name": "an .app is never entered",
+      "note": "output \"\" means the stage root: nothing was stripped",
+      "output": "",
+      "sources": ["extract.test.js"]
+    },
+    {
+      "input": { "n": 99, "tree": ["FOO.APP/", "FOO.APP/Contents/", "FOO.APP/Contents/Info.plist"] },
+      "name": "an .APP in capitals is never entered",
+      "note": "output \"\" means the stage root: nothing was stripped",
+      "output": "",
+      "sources": []
+    },
+    {
+      "input": {
+        "n": 99,
+        "tree": [
+          "Foo-1.2.3-mac/",
+          "Foo-1.2.3-mac/Foo.app/",
+          "Foo-1.2.3-mac/Foo.app/Contents/",
+          "Foo-1.2.3-mac/Foo.app/Contents/Info.plist"
+        ]
+      },
+      "name": "a wrapper around an .app is stripped, the .app is not",
+      "output": "Foo-1.2.3-mac",
+      "sources": ["extract.test.js"]
+    },
+    {
+      "input": { "n": 99, "tree": ["Foo.framework/", "Foo.framework/Versions/"] },
+      "name": ".framework is a bundle",
+      "note": "output \"\" means the stage root: nothing was stripped",
+      "output": "",
+      "sources": ["extract.test.js"]
+    },
+    {
+      "input": { "n": 99, "tree": ["Foo.bundle/", "Foo.bundle/x"] },
+      "name": ".bundle is a bundle",
+      "note": "output \"\" means the stage root: nothing was stripped",
+      "output": "",
+      "sources": []
+    },
+    {
+      "input": { "n": 99, "tree": ["Foo.plugin/", "Foo.plugin/x"] },
+      "name": ".plugin is a bundle",
+      "note": "output \"\" means the stage root: nothing was stripped",
+      "output": "",
+      "sources": []
+    },
+    {
+      "input": { "n": 99, "tree": ["Foo.appex/", "Foo.appex/x"] },
+      "name": ".appex is a bundle",
+      "note": "output \"\" means the stage root: nothing was stripped",
+      "output": "",
+      "sources": []
+    },
+    {
+      "input": { "n": 99, "tree": ["Foo.kext/", "Foo.kext/x"] },
+      "name": ".kext is a bundle",
+      "note": "output \"\" means the stage root: nothing was stripped",
+      "output": "",
+      "sources": []
+    },
+    {
+      "input": { "n": 99, "tree": ["Foo.xpc/", "Foo.xpc/x"] },
+      "name": ".xpc is a bundle",
+      "note": "output \"\" means the stage root: nothing was stripped",
+      "output": "",
+      "sources": []
+    },
+    {
+      "input": { "n": 99, "tree": ["Foo.prefPane/", "Foo.prefPane/x"] },
+      "name": ".prefPane is a bundle",
+      "note": "output \"\" means the stage root: nothing was stripped",
+      "output": "",
+      "sources": []
+    },
+    {
+      "input": { "n": 99, "tree": ["Foo.qlgenerator/", "Foo.qlgenerator/x"] },
+      "name": ".qlgenerator is a bundle",
+      "note": "output \"\" means the stage root: nothing was stripped",
+      "output": "",
+      "sources": []
+    },
+    {
+      "input": { "n": 99, "tree": ["my.application/", "my.application/x", "my.application/y"] },
+      "name": "a folder merely containing 'app' in its name is not a bundle",
+      "output": "my.application",
+      "sources": []
+    },
+    {
+      "input": { "n": 99, "tree": ["Fooapp/", "Fooapp/x", "Fooapp/y"] },
+      "name": "a folder named like a bundle suffix without a dot is not a bundle",
+      "output": "Fooapp",
+      "sources": []
+    },
+    {
+      "input": { "n": 99, "tree": [".hidden/", ".hidden/x", ".hidden/y"] },
+      "name": "a hidden single folder is still descended",
+      "output": ".hidden",
+      "sources": []
+    },
+    {
+      "input": { "n": 99, "tree": ["empty/"] },
+      "name": "a single empty subfolder is descended into",
+      "output": "empty",
+      "sources": []
+    }
+  ],
+  "function": "install.stripDirs",
+  "notes": "Descends past up to n single-folder wrappers in an extracted archive, never into a bundle directory (.app .framework .bundle .plugin .appex .kext .xpc .prefPane .qlgenerator, case-insensitive) and never into a file. input: { tree, n } where tree lists entries relative to the stage root (a trailing \"/\" marks a directory); the JS tests pass n = Infinity, written here as 99. output: the directory it ends in, relative to the stage root (\"\" is the root itself). Built in a scratch directory by the exporter, so the fixture holds no host paths.",
+  "source": "src/install.js",
+  "spec": {
+    "commit": "e91c02d232be844b01e99edc4f7f6cd07c21c01e",
+    "repo": "https://github.com/PlayingKarrde/git-updater"
+  }
+}

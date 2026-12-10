@@ -1,0 +1,98 @@
+{
+  "cases": [
+    {
+      "input": { "script": ["ok"] },
+      "name": "succeeds first time",
+      "output": { "calls": 1, "result": "renamed", "sleeps": [] }
+    },
+    {
+      "input": { "script": ["EPERM", "EPERM", "ok"] },
+      "name": "a lock that clears after two EPERMs",
+      "output": { "calls": 3, "result": "renamed", "sleeps": [100, 200] },
+      "sources": ["rename.test.js"]
+    },
+    {
+      "error": { "code": "EPERM", "message": "EPERM: operation not permitted, rename" },
+      "input": {
+        "script": ["EPERM", "EPERM", "EPERM", "EPERM", "EPERM", "ok"]
+      },
+      "name": "a lock that never clears: four waits then one last attempt",
+      "observed": {
+        "calls": 5,
+        "sleeps": [100, 200, 400, 800]
+      },
+      "sources": ["rename.test.js"]
+    },
+    {
+      "input": { "script": ["EACCES", "ok"] },
+      "name": "EACCES is retried",
+      "output": { "calls": 2, "result": "renamed", "sleeps": [100] }
+    },
+    {
+      "input": { "script": ["EBUSY", "ok"] },
+      "name": "EBUSY is retried",
+      "output": { "calls": 2, "result": "renamed", "sleeps": [100] }
+    },
+    {
+      "input": { "script": ["ENOTEMPTY", "ok"] },
+      "name": "ENOTEMPTY is retried",
+      "output": { "calls": 2, "result": "renamed", "sleeps": [100] }
+    },
+    {
+      "error": { "code": "ENOENT", "message": "ENOENT: operation not permitted, rename" },
+      "input": { "script": ["ENOENT", "ok"] },
+      "name": "ENOENT is raised immediately",
+      "observed": { "calls": 1, "sleeps": [] },
+      "sources": ["rename.test.js"]
+    },
+    {
+      "error": { "code": "EXDEV", "message": "EXDEV: operation not permitted, rename" },
+      "input": { "script": ["EXDEV", "ok"] },
+      "name": "EXDEV is raised immediately",
+      "observed": { "calls": 1, "sleeps": [] }
+    },
+    {
+      "error": { "message": "ERR: operation not permitted, rename" },
+      "input": { "script": [null, "ok"] },
+      "name": "an error with no code is raised immediately",
+      "observed": { "calls": 1, "sleeps": [] }
+    },
+    {
+      "error": { "code": "ENOENT", "message": "ENOENT: operation not permitted, rename" },
+      "input": { "script": ["EPERM", "ENOENT", "ok"] },
+      "name": "a transient error followed by a real one",
+      "observed": { "calls": 2, "sleeps": [100] }
+    },
+    {
+      "error": { "code": "EPERM", "message": "EPERM: operation not permitted, rename" },
+      "input": { "script": ["EPERM", "EPERM", "ok"], "waits": [5] },
+      "name": "custom waits: two attempts only",
+      "observed": { "calls": 2, "sleeps": [5] }
+    },
+    {
+      "error": { "code": "EPERM", "message": "EPERM: operation not permitted, rename" },
+      "input": { "script": ["EPERM", "ok"], "waits": [] },
+      "name": "custom waits: none at all",
+      "observed": { "calls": 1, "sleeps": [] }
+    },
+    {
+      "input": {
+        "script": ["EBUSY", "EBUSY", "EBUSY", "EBUSY", "EBUSY", "EBUSY", "ok"],
+        "waits": [1, 2, 3, 4, 5, 6]
+      },
+      "name": "custom waits: longer schedule",
+      "output": {
+        "calls": 7,
+        "result": "renamed",
+        "sleeps": [1, 2, 3, 4, 5, 6]
+      }
+    }
+  ],
+  "function": "install.renameWithRetry",
+  "notes": "Scripted: input.script lists what each successive rename() call does: \"ok\" returns, an error code string throws an error carrying that code (null = no code). waits is the backoff schedule (default [100, 200, 400, 800]). Only EPERM, EACCES, EBUSY and ENOTEMPTY are retried. output: { calls, sleeps, result } on success, or error with { calls, sleeps } alongside. The sleeps are what the injected sleep() was asked for, in ms.",
+  "source": "src/install.js",
+  "spec": {
+    "commit": "e91c02d232be844b01e99edc4f7f6cd07c21c01e",
+    "repo": "https://github.com/PlayingKarrde/git-updater"
+  }
+}

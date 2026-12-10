@@ -1,0 +1,32 @@
+HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\{23170F69-40C1-2702-2602-000001000000}
+    DisplayName    REG_SZ    7-Zip 26.02 (x64 edition)
+    DisplayVersion    REG_SZ    26.02
+    DisplayIcon    REG_SZ    C:\Program Files\7-Zip\7zFM.exe
+    InstallLocation    REG_SZ    C:\Program Files\7-Zip\
+    UninstallString    REG_EXPAND_SZ    MsiExec.exe /I{23170F69-40C1-2702-2602-000001000000}
+    EstimatedSize    REG_DWORD    0x00001f40
+
+HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\Notepad++
+    DisplayName    REG_SZ    Notepad++ (64-bit x64)
+    DisplayVersion    REG_SZ    8.9.9.1
+    DisplayIcon    REG_SZ    C:\Program Files\Notepad++\notepad++.exe
+    UninstallString    REG_SZ    C:\Program Files\Notepad++\uninstall.exe
+    InstallLocation    REG_SZ    C:\Program Files\Notepad++
+
+HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\Git_is1
+    DisplayName    REG_SZ    Git
+    DisplayVersion    REG_SZ    2.56.1
+    DisplayIcon    REG_SZ    C:\Program Files\Git\mingw64\share\git\git-for-windows.ico
+    InstallLocation    REG_SZ    C:\Program Files\Git\
+    UninstallString    REG_SZ    "C:\Program Files\Git\unins000.exe"
+
+HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\NoVersion
+    DisplayName    REG_SZ    Something Without A Version
+
+HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\NoName
+    DisplayVersion    REG_SZ    1.0.0
+    UninstallString    REG_SZ    C:\x\uninstall.exe
+
+HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\{GUID-ONLY}
+    (Default)    REG_SZ    (value not set)
+    UninstallString    REG_SZ    MsiExec.exe /X{GUID-ONLY}

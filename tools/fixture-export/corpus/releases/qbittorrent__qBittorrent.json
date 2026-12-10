@@ -1,0 +1,18 @@
+{
+  "owner": "qbittorrent",
+  "repo": "qBittorrent",
+  "tag": "release-5.3.1",
+  "prerelease": false,
+  "assets": [
+    "qbittorrent-5.3.1.tar.xz",
+    "qbittorrent-5.3.1.tar.xz.asc",
+    "qbittorrent-5.3.1_lt12_x86_64.AppImage",
+    "qbittorrent-5.3.1_lt12_x86_64.AppImage.asc",
+    "qbittorrent-5.3.1_x86_64.AppImage",
+    "qbittorrent-5.3.1_x86_64.AppImage.asc",
+    "qbittorrent_5.3.1_lt12_x64_setup.exe",
+    "qbittorrent_5.3.1_lt12_x64_setup.exe.asc",
+    "qbittorrent_5.3.1_x64_setup.exe",
+    "qbittorrent_5.3.1_x64_setup.exe.asc"
+  ]
+}

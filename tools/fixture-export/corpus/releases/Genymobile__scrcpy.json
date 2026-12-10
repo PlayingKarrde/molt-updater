@@ -1,0 +1,17 @@
+{
+  "owner": "Genymobile",
+  "repo": "scrcpy",
+  "tag": "v5.0.1",
+  "prerelease": false,
+  "assets": [
+    "SHA256SUMS.txt",
+    "SHA256SUMS.txt.asc",
+    "scrcpy-linux-x86_64-v5.0.1.tar.gz",
+    "scrcpy-macos-aarch64-v5.0.1.tar.gz",
+    "scrcpy-macos-x86_64-v5.0.1.tar.gz",
+    "scrcpy-server-v5.0.1",
+    "scrcpy-win32-v5.0.1.zip",
+    "scrcpy-win64-v5.0.1.zip",
+    "scrcpy-winarm64-v5.0.1.zip"
+  ]
+}

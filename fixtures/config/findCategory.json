@@ -1,0 +1,136 @@
+{
+  "cases": [
+    {
+      "input": {
+        "category": "Games",
+        "config": {
+          "categories": [
+            { "dir": "C:/Games", "name": "Games" }
+          ]
+        }
+      },
+      "name": "exact",
+      "output": { "dir": "C:/Games", "name": "Games" }
+    },
+    {
+      "input": {
+        "category": "GAMES",
+        "config": {
+          "categories": [
+            { "dir": "C:/Games", "name": "Games" }
+          ]
+        }
+      },
+      "name": "case-folded",
+      "output": { "dir": "C:/Games", "name": "Games" }
+    },
+    {
+      "input": {
+        "category": "games ",
+        "config": {
+          "categories": [
+            { "dir": "C:/Games", "name": " Games" }
+          ]
+        }
+      },
+      "name": "trimmed both sides",
+      "output": { "dir": "C:/Games", "name": " Games" }
+    },
+    {
+      "input": {
+        "category": "A",
+        "config": {
+          "categories": [
+            { "dir": "1", "name": "A" },
+            { "dir": "2", "name": "a" }
+          ]
+        }
+      },
+      "name": "first of two equal names wins",
+      "output": { "dir": "1", "name": "A" }
+    },
+    {
+      "input": {
+        "category": "Tools",
+        "config": {
+          "categories": [
+            { "dir": "C:/Games", "name": "Games" }
+          ]
+        }
+      },
+      "name": "unknown",
+      "output": null
+    },
+    {
+      "input": {
+        "category": null,
+        "config": {
+          "categories": [
+            { "dir": "C:/Games", "name": "Games" }
+          ]
+        }
+      },
+      "name": "null category",
+      "output": null
+    },
+    {
+      "input": {
+        "category": "",
+        "config": {
+          "categories": [
+            { "dir": "C:/Games", "name": "Games" }
+          ]
+        }
+      },
+      "name": "empty category",
+      "output": null
+    },
+    {
+      "input": {
+        "category": 5,
+        "config": {
+          "categories": [
+            { "dir": "C:/Games", "name": "5" }
+          ]
+        }
+      },
+      "name": "number category",
+      "output": null
+    },
+    {
+      "input": {
+        "category": "Games",
+        "config": {}
+      },
+      "name": "no categories key",
+      "output": null
+    },
+    {
+      "input": { "category": "Games", "config": null },
+      "name": "null config",
+      "output": null
+    },
+    {
+      "input": {
+        "category": "Games",
+        "config": {
+          "categories": [
+            null,
+            5,
+            { "name": 7 },
+            { "dir": "C:/G", "name": "Games" }
+          ]
+        }
+      },
+      "name": "categories contain junk entries",
+      "output": { "dir": "C:/G", "name": "Games" }
+    }
+  ],
+  "function": "core.findCategory",
+  "notes": "output is the matching category object ({name, dir}) or null.",
+  "source": "src/core.js",
+  "spec": {
+    "commit": "e91c02d232be844b01e99edc4f7f6cd07c21c01e",
+    "repo": "https://github.com/PlayingKarrde/git-updater"
+  }
+}

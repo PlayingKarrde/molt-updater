@@ -1,0 +1,22 @@
+{
+  "owner": "git-for-windows",
+  "repo": "git",
+  "tag": "v2.56.1.windows.2",
+  "prerelease": false,
+  "assets": [
+    "Git-2.56.1.2-64-bit.exe",
+    "Git-2.56.1.2-64-bit.tar.bz2",
+    "Git-2.56.1.2-arm64.exe",
+    "Git-2.56.1.2-arm64.tar.bz2",
+    "MinGit-2.56.1.2-32-bit.zip",
+    "MinGit-2.56.1.2-64-bit.zip",
+    "MinGit-2.56.1.2-arm64.zip",
+    "MinGit-2.56.1.2-busybox-32-bit.zip",
+    "MinGit-2.56.1.2-busybox-64-bit.zip",
+    "MinGit-2.56.1.2-busybox-arm64.zip",
+    "PortableGit-2.56.1.2-64-bit.7z.exe",
+    "PortableGit-2.56.1.2-arm64.7z.exe",
+    "pdbs-for-git-arm64-2.56.1.2-1.zip",
+    "pdbs-for-git-ucrt64-2.56.1.2-1.zip"
+  ]
+}
