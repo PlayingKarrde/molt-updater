@@ -1,0 +1,15 @@
+[package]
+name = "molt-catalog"
+description = "Known-apps catalog used by Scan this PC and Browse all."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+molt-core.workspace = true

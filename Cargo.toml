@@ -1,0 +1,38 @@
+[workspace]
+resolver = "3"
+members = ["crates/*", "apps/*"]
+
+[workspace.package]
+version = "0.0.0"
+edition = "2024"
+rust-version = "1.85"
+license = "MIT"
+repository = "https://github.com/PlayingKarrde/molt-updater"
+publish = false
+
+[workspace.dependencies]
+molt-core = { path = "crates/molt-core" }
+molt-store = { path = "crates/molt-store" }
+molt-import = { path = "crates/molt-import" }
+molt-github = { path = "crates/molt-github" }
+molt-platform = { path = "crates/molt-platform" }
+molt-install = { path = "crates/molt-install" }
+molt-engine = { path = "crates/molt-engine" }
+molt-catalog = { path = "crates/molt-catalog" }
+
+[workspace.lints.rust]
+unsafe_code = "deny"
+missing_debug_implementations = "warn"
+
+# The crates are still empty stubs, so the dependency graph laid down in O0 is not
+# used by any code yet. Remove this once O1 lands real contracts between the crates.
+[workspace.lints.cargo]
+unused_dependencies = "allow"
+
+[workspace.lints.clippy]
+all = { level = "warn", priority = -1 }
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+strip = "symbols"

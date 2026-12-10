@@ -1,0 +1,15 @@
+[package]
+name = "molt-github"
+description = "GitHub release client: release lookup, ETag cache, rate-limit tracking, downloads and verification."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+molt-core.workspace = true

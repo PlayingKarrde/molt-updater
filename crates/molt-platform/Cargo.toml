@@ -1,0 +1,15 @@
+[package]
+name = "molt-platform"
+description = "OS-specific inventory, process control, launching and bundle handling behind one trait."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+molt-core.workspace = true

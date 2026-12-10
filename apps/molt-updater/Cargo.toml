@@ -1,0 +1,19 @@
+[package]
+name = "molt-updater"
+description = "Molt Updater: keeps apps up to date from their GitHub releases."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[[bin]]
+name = "molt-updater"
+path = "src/main.rs"
+
+[lints]
+workspace = true
+
+[dependencies]
+molt-engine.workspace = true

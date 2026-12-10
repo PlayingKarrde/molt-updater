@@ -1,0 +1,21 @@
+[package]
+name = "molt-engine"
+description = "Orchestrator: job scheduler, per-app state machines, caches, events, self-update."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+molt-core.workspace = true
+molt-store.workspace = true
+molt-import.workspace = true
+molt-github.workspace = true
+molt-platform.workspace = true
+molt-install.workspace = true
+molt-catalog.workspace = true
