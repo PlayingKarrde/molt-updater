@@ -1,0 +1,62 @@
+// Molt Updater icon set (WP-U2). 16 x 16 grid, 1.5 px stroke, round caps and joins,
+// drawn in black so `colorize` can tint them with a Theme role:
+//
+//     Image { source: MoltIcons.family(row.family, Theme.reduced-motion);
+//             colorize: Theme.role-color(row.role);
+//             width: Theme.icon-sm; height: Theme.icon-sm; }
+//
+// Shapes come from docs/ux/row-states.md §1: every family has its own silhouette, so a
+// state never depends on colour alone (WCAG 1.4.1). State icons are not separate
+// accessibility nodes; the row or cell name carries the state in words.
+
+// Icon families named by row-states.md. `progress` has no glyph: the inline bar replaces it.
+export enum IconFamily { idle, spinner, queued, progress, hourglass, check, update, download, pause, skip, attention, error }
+
+export global MoltIcons {
+    // Status families
+    out property <image> idle: @image-url("icons/idle.svg");
+    out property <image> spinner: @image-url("icons/spinner.svg");
+    // The spinner family's static form, for reduced motion (accessibility.md §4).
+    out property <image> spinner-static: @image-url("icons/spinner-static.svg");
+    out property <image> queued: @image-url("icons/queued.svg");
+    out property <image> hourglass: @image-url("icons/hourglass.svg");
+    out property <image> check: @image-url("icons/check.svg");
+    out property <image> update: @image-url("icons/update.svg");
+    out property <image> download: @image-url("icons/download.svg");
+    out property <image> pause: @image-url("icons/pause.svg");
+    out property <image> skip: @image-url("icons/skip.svg");
+    out property <image> attention: @image-url("icons/attention.svg");
+    out property <image> error: @image-url("icons/error.svg");
+
+    // Interface icons used by the main window spec
+    out property <image> refresh: @image-url("icons/refresh.svg");
+    out property <image> search: @image-url("icons/search.svg");
+    out property <image> close: @image-url("icons/close.svg");
+    out property <image> more: @image-url("icons/more.svg");
+    out property <image> chevron-down: @image-url("icons/chevron-down.svg");
+    out property <image> chevron-right: @image-url("icons/chevron-right.svg");
+    out property <image> lock: @image-url("icons/lock.svg");
+    out property <image> external: @image-url("icons/external.svg");
+    out property <image> plus: @image-url("icons/plus.svg");
+    out property <image> activity: @image-url("icons/activity.svg");
+    out property <image> menu: @image-url("icons/menu.svg");
+    out property <image> info: @image-url("icons/info.svg");
+    out property <image> settings: @image-url("icons/settings.svg");
+
+    // The glyph for a family. `spinner` turns static under reduced motion; callers
+    // rotate the moving one themselves (see design/motion.md).
+    public pure function family(f: IconFamily, reduced-motion: bool) -> image {
+        if f == IconFamily.idle { return idle; }
+        if f == IconFamily.spinner { return reduced-motion ? spinner-static : spinner; }
+        if f == IconFamily.queued { return queued; }
+        if f == IconFamily.hourglass { return hourglass; }
+        if f == IconFamily.check { return check; }
+        if f == IconFamily.update { return update; }
+        if f == IconFamily.download { return download; }
+        if f == IconFamily.pause { return pause; }
+        if f == IconFamily.skip { return skip; }
+        if f == IconFamily.attention { return attention; }
+        if f == IconFamily.error { return error; }
+        return idle;
+    }
+}

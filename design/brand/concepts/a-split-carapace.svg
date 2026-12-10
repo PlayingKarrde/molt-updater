@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <!-- Concept A: split carapace. The old shell parts down the middle; the new one rises from the gap. -->
+  <defs>
+    <linearGradient id="tile" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#11545A"/><stop offset="1" stop-color="#0A3236"/>
+    </linearGradient>
+  </defs>
+  <rect x="44" y="44" width="424" height="424" rx="96" fill="url(#tile)"/>
+  <!-- old shell, two halves tilted apart -->
+  <path d="M244 150 C190 156 146 206 140 300 L140 352 L244 352 Z" fill="#7FB3AE" transform="rotate(-10 244 352)"/>
+  <path d="M268 150 C322 156 366 206 372 300 L372 352 L268 352 Z" fill="#7FB3AE" transform="rotate(10 268 352)"/>
+  <!-- new shell rising -->
+  <path d="M256 104 C300 112 326 160 326 228 L326 300 C304 290 280 286 256 286 C232 286 208 290 186 300 L186 228 C186 160 212 112 256 104 Z" fill="#5EEAD4"/>
+</svg>

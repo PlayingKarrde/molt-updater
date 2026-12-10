@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="16" height="16">
+  <title>Molt Updater symbolic icon</title>
+  <!-- One colour, no tile. Linux symbolic (molt-updater-symbolic.svg) and the source of
+       the macOS menu-bar template images. The toolkit or OS recolours it. -->
+  <path d="M8 1.25 C10.7 1.85 12.45 4.2 12.7 8.1 C11.2 7.4 9.65 7.05 8 7.05 C6.35 7.05 4.8 7.4 3.3 8.1 C3.55 4.2 5.3 1.85 8 1.25 Z" fill="#000" stroke="#000" stroke-width="0.6" stroke-linejoin="round"/>
+  <g fill="none" stroke="#000" stroke-width="1.9" stroke-linecap="round">
+    <path d="M3.6 14.3 C3.85 12.6 4.75 11.35 6.35 10.75"/>
+    <path d="M12.4 14.3 C12.15 12.6 11.25 11.35 9.65 10.75"/>
+  </g>
+</svg>
