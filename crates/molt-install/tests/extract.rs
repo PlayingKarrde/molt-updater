@@ -6,6 +6,7 @@
 //! the filesystem where the OS has them: gating a whole test on the OS is how a vacuous test
 //! goes unnoticed.
 
+#[path = "common_archive/mod.rs"]
 mod common;
 
 use std::fs;

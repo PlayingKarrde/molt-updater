@@ -5,6 +5,7 @@
 //! Every case is executed and the count is asserted against `fixtures/index.json`. Paths are
 //! compared with `/` separators so the same fixtures hold on Windows.
 
+#[path = "common_archive/mod.rs"]
 mod common;
 
 use std::path::{Path, PathBuf};

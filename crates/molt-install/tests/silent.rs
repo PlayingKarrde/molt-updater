@@ -2,6 +2,7 @@
 //! executed: the fake platform records the argv it was asked to run and answers with the exit
 //! the test configures. The OS is always pinned by the test.
 
+#[path = "common_archive/mod.rs"]
 mod common;
 
 use std::path::Path;

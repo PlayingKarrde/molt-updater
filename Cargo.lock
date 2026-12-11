@@ -1442,6 +1442,7 @@ dependencies = [
  "lzma-rust2 0.26.1",
  "molt-core",
  "molt-platform",
+ "serde",
  "serde_json",
  "sevenz-rust2",
  "tempfile",

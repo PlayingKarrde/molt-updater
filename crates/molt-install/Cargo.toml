@@ -19,9 +19,10 @@ flate2.workspace = true
 bzip2.workspace = true
 lzma-rust2.workspace = true
 sevenz-rust2.workspace = true
+serde.workspace = true
+serde_json.workspace = true
 
 [dev-dependencies]
 tempfile.workspace = true
-serde_json.workspace = true
 # Writers for the test archives (the runtime dependency is decode-only).
 lzma-rust2 = { workspace = true, features = ["encoder"] }
