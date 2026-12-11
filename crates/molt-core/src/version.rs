@@ -9,8 +9,10 @@
 //!
 //! - **D8-F5**: numeric components compare exactly, however long. JS `parseInt`s them into
 //!   doubles, so `99999999999999999999.1` equalled `99999999999999999998.1`.
-//! - **D8-F6**: a trailing `.<word>.<n>` rebuild counter (`v2.56.1.windows.2`) is compared
-//!   after the main version, so `2.56.1.windows.2 > 2.56.1.windows.1 > 2.56.1`.
+//! - **D8-F6**: a trailing `.windows.<n>` rebuild counter (git-for-windows,
+//!   `v2.56.1.windows.2`; `windows` matches ASCII case-insensitively) is compared after the
+//!   main version, so `2.56.1.windows.2 > 2.56.1.windows.1 > 2.56.1`. Any other word
+//!   (`1.2.3.beta.2`) is not a rebuild and stays as JS has it: equal to `1.2.3`.
 //!
 //! Everything else, including the ordering of date tags (`2026-12-06 < 2026`) and of
 //! `-stable` suffixes (`4.8-stable < 4.8`), is reproduced as is (D8-K1).
@@ -103,7 +105,7 @@ pub struct Version {
     pub nums: Vec<Num>,
     /// Empty for a release.
     pub pre: String,
-    /// The `<n>` of a trailing `.<word>.<n>` rebuild suffix such as `.windows.2` (D8-F6).
+    /// The `<n>` of a trailing `.windows.<n>` git-for-windows rebuild suffix (D8-F6).
     pub rebuild: Option<Num>,
 }
 
@@ -145,11 +147,12 @@ fn strip_trailing_paren(s: &str) -> &str {
     }
 }
 
-/// `^\.([A-Za-z]+)\.(\d+)$`, returning the counter.
+/// `/^\.windows\.(\d+)$/i`, returning the counter. Only git-for-windows uses this shape
+/// for rebuilds; `.beta.2` and friends must never outrank their release.
 fn rebuild_counter(rest: &str) -> Option<Num> {
     let rest = rest.strip_prefix('.')?;
     let (word, n) = rest.split_once('.')?;
-    let word_ok = !word.is_empty() && word.bytes().all(|b| b.is_ascii_alphabetic());
+    let word_ok = word.eq_ignore_ascii_case("windows");
     let n_ok = !n.is_empty() && n.bytes().all(|b| b.is_ascii_digit());
     (word_ok && n_ok).then(|| Num::from_digits(n))
 }

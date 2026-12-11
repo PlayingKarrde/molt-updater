@@ -177,10 +177,24 @@ fn d8_f6_git_for_windows_rebuilds_are_ordered() {
 }
 
 #[test]
+fn d8_f6_other_words_are_not_rebuilds_and_never_outrank_their_release() {
+    // As JS: the suffix is dropped, so these equal the plain release.
+    assert_eq!(cmp("1.2.3.beta.2", "1.2.3"), Equal);
+    assert_eq!(cmp("1.2.3", "1.2.3.beta.2"), Equal);
+    assert_eq!(cmp("1.2.3.beta.2", "1.2.3.beta.1"), Equal);
+    assert_eq!(cmp("1.2.3.rc.1", "1.2.3"), Equal);
+    assert_eq!(cmp("1.2.3.linux.9", "1.2.3"), Equal);
+    // The word is case-insensitive for windows only.
+    assert_eq!(cmp("1.2.3.Windows.2", "1.2.3.windows.1"), Greater);
+}
+
+#[test]
 fn d8_f6_only_the_exact_dot_word_dot_number_shape_counts() {
     let rebuild = |s: &str| Version::parse(s).rebuild.map(|n| n.to_string());
     assert_eq!(rebuild("v2.56.1.windows.2").as_deref(), Some("2"));
     assert_eq!(rebuild("2.56.1.windows.0").as_deref(), Some("0"));
+    assert_eq!(rebuild("2.56.1.Windows.3").as_deref(), Some("3"));
+    assert_eq!(rebuild("2.56.1.WINDOWS.4").as_deref(), Some("4"));
     for other in [
         "2.56.1",
         "2.56.1.windows",
@@ -188,6 +202,9 @@ fn d8_f6_only_the_exact_dot_word_dot_number_shape_counts() {
         "2.56.1.windows.x",
         "2.56.1.2.3",
         "2.56.1.win32.2",
+        "2.56.1.beta.2",
+        "2.56.1.rc.1",
+        "2.56.1.linux.3",
         "2.56.1windows.2",
         "2.56.1 windows 2",
         "2.56.1-windows.2",
