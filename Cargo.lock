@@ -136,6 +136,8 @@ version = "0.0.0"
 dependencies = [
  "molt-core",
  "molt-platform",
+ "serde",
+ "serde_json",
 ]
 
 [[package]]

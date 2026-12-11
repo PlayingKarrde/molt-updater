@@ -18,13 +18,14 @@
 #![allow(unused_variables)]
 
 pub mod fs;
+pub mod swap;
 
 use std::path::{Path, PathBuf};
 use std::time::Duration;
 
 use molt_core::config::{InstallerKind, Relocation};
 use molt_core::{AppKey, MoltError};
-use molt_platform::Platform;
+use molt_platform::{BundleCheck, Platform};
 
 use crate::fs::FsOps;
 
@@ -105,24 +106,70 @@ pub async fn unpack<P: Platform>(
 /// stage beside the target, unpack, verify bundles differentially, swap by rename, carry
 /// user files over (never into a bundle), restore the old version whole on any failure.
 /// `prev_manifest` is what Molt shipped last time. Returns the new manifest.
+///
+/// `journal_dir` is Molt's swap journal folder (in its data dir); see [`swap`].
 pub async fn install_portable<P: Platform, F: FsOps>(
     platform: &P,
     fs: &F,
+    journal_dir: &Path,
     archive: &Path,
     target: &PortableTarget,
     prev_manifest: &[String],
     retry: &RetryPolicy,
 ) -> Result<Vec<String>, MoltError> {
-    todo!("WP-O3")
+    let staged = swap::begin(fs, journal_dir, &target.dir)?;
+    let unpacked = match unpack(platform, archive, staged.stage(), target.strip).await {
+        Ok(u) => u,
+        Err(e) => {
+            let _ = staged.abort(fs);
+            return Err(e);
+        }
+    };
+    // Differential, never absolute: only a valid-before, invalid-after transition means
+    // this install broke the bundle (git-updater `verifyPayload`).
+    let check = if fs.exists(&target.dir) {
+        match platform.verify_bundle(&unpacked.root).await {
+            Ok(before) => before == BundleCheck::Valid,
+            Err(e) => {
+                let _ = staged.abort(fs);
+                return Err(e);
+            }
+        }
+    } else {
+        false
+    };
+    let opts = swap::SwapOptions {
+        prev_manifest,
+        carry_over: true,
+        retry,
+    };
+    let swapped = staged.swap_in(fs, &unpacked.root, &unpacked.files, &opts)?;
+    if check {
+        match platform.verify_bundle(&target.dir).await {
+            Ok(BundleCheck::Invalid { reason, .. }) => {
+                swapped.rollback(fs)?;
+                return Err(MoltError::SignatureBroken { reason });
+            }
+            Err(e) => {
+                swapped.rollback(fs)?;
+                return Err(e);
+            }
+            Ok(_) => {}
+        }
+    }
+    swapped.commit(fs)?;
+    Ok(unpacked.files)
 }
 
-/// Finish or undo a swap a crash interrupted: if `<dir>.molt-old` exists and `<dir>` does
-/// not, put the old version back; remove other leftovers (stage folders, a parked copy
-/// beside a complete new one). Run at startup for every portable app, and before a swap.
-pub fn recover<F: FsOps>(fs: &F, dir: &Path) -> Result<Recovery, MoltError> {
-    todo!("WP-O3")
+/// Finish or undo a swap of `dir` a crash interrupted, from its journal in `journal_dir`
+/// (uncommitted: the old version is put back; committed: the leftovers go), then
+/// git-updater's rule: `<dir>.molt-old` without `<dir>` is put back, beside it it's
+/// removed. Run before a swap; at startup run [`swap::recover_all`].
+pub fn recover<F: FsOps>(fs: &F, journal_dir: &Path, dir: &Path) -> Result<Recovery, MoltError> {
+    swap::recover(fs, journal_dir, dir)
 }
 
+/// What [`recover`] did.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Recovery {
     Clean,
@@ -153,8 +200,13 @@ pub async fn install_silent<P: Platform>(
 /// Moves app folders all or nothing (git-updater `relocate()` in `electron/main.js`):
 /// same volume by rename, across volumes by copy (originals deleted only on
 /// [`RelocationTxn::commit`]). A folder that can't move puts back every one already moved.
-pub fn relocate<F: FsOps>(fs: &F, moves: &[Relocation]) -> Result<RelocationTxn, MoltError> {
-    todo!("WP-O3")
+/// Journaled in `journal_dir`; at startup run [`swap::recover_relocation`].
+pub fn relocate<F: FsOps>(
+    fs: &F,
+    journal_dir: &Path,
+    moves: &[Relocation],
+) -> Result<RelocationTxn, MoltError> {
+    swap::relocate::relocate(fs, journal_dir, moves)
 }
 
 /// An applied set of moves, not yet final. The engine saves the config, then commits; if
@@ -164,6 +216,8 @@ pub struct RelocationTxn {
     pub moved: Vec<Relocation>,
     /// Non-fatal notes for Activity.
     pub notes: Vec<RelocationNote>,
+    journal: PathBuf,
+    record: swap::journal::RelocRecord,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -176,18 +230,6 @@ pub enum RelocationNote {
         path: String,
         detail: String,
     },
-}
-
-impl RelocationTxn {
-    /// Make the moves final (delete cross-volume originals). Returns any new notes.
-    pub fn commit<F: FsOps>(self, fs: &F) -> Vec<RelocationNote> {
-        todo!("WP-O3")
-    }
-
-    /// Put every moved folder back.
-    pub fn undo<F: FsOps>(self, fs: &F) {
-        todo!("WP-O3")
-    }
 }
 
 #[cfg(test)]

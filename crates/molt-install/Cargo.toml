@@ -14,3 +14,8 @@ workspace = true
 [dependencies]
 molt-core.workspace = true
 molt-platform.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+
+[dev-dependencies]
+serde_json.workspace = true
