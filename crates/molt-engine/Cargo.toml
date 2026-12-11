@@ -31,3 +31,13 @@ tokio = { workspace = true, features = ["sync", "rt", "rt-multi-thread", "macros
 proptest.workspace = true
 tempfile.workspace = true
 zip.workspace = true
+criterion.workspace = true
+
+# S12. `cargo bench -p molt-engine`; never part of `cargo test`. See benches/engine.rs.
+[[bench]]
+name = "engine"
+harness = false
+
+[[bench]]
+name = "inventory"
+harness = false

@@ -3,6 +3,8 @@
 //! and nothing touches the user's folders, keyring or config.
 #![allow(dead_code)]
 
+pub mod perf;
+
 use std::collections::{HashMap, VecDeque};
 use std::io::Write;
 use std::path::{Path, PathBuf};
