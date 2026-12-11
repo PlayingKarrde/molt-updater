@@ -24,6 +24,7 @@ use molt_core::inventory::{InventoryRecord, LaunchTarget, ProcessRecord};
 
 pub mod detect;
 pub mod parse;
+pub mod win;
 
 /// How thorough an inventory scan is.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
