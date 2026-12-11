@@ -3,11 +3,6 @@
 //! The records are produced by `molt-platform`'s pure parsers; the matching is pure and
 //! lives here so `molt-catalog` and the engine share it. git-updater: `nameMatches`,
 //! `tokenRuns`, `procMatches`, `installedVersion`, `installedFlavor` in `src/detect.js`.
-//! Bodies land in WP-S4.
-
-// Signatures are the O1 contract; bodies are `todo!()` until their work package lands.
-// Remove this allow with the last `todo!()` in this module.
-#![allow(unused_variables)]
 
 use serde::{Deserialize, Serialize};
 
@@ -43,20 +38,102 @@ pub struct LaunchTarget {
     pub location: Option<String>,
 }
 
+/// git-updater's `norm`: lower-cased, one trailing `.exe`/`.app` removed.
+fn lower_without_ext(s: &str) -> String {
+    let lower = s.to_lowercase();
+    match lower
+        .strip_suffix(".exe")
+        .or_else(|| lower.strip_suffix(".app"))
+    {
+        Some(stripped) => stripped.to_owned(),
+        None => lower,
+    }
+}
+
+/// git-updater's `norm`: [`lower_without_ext`] with everything but `[a-z0-9]` dropped.
+fn norm(s: &str) -> String {
+    lower_without_ext(s)
+        .chars()
+        .filter(|c| matches!(c, 'a'..='z' | '0'..='9'))
+        .collect()
+}
+
+/// git-updater's `tokens`: lower-cased, a trailing `.exe`/`.app` removed, split on runs of
+/// anything but `[a-z0-9]`.
+fn tokens(s: &str) -> Vec<String> {
+    lower_without_ext(s)
+        .split(|c: char| !matches!(c, 'a'..='z' | '0'..='9'))
+        .filter(|t| !t.is_empty())
+        .map(str::to_owned)
+        .collect()
+}
+
+/// Is `target` the join of some contiguous run of `tokens`?
+fn has_run(tokens: &[String], target: &str) -> bool {
+    (0..tokens.len()).any(|i| {
+        let mut run = String::new();
+        for t in &tokens[i..] {
+            run.push_str(t);
+            if run.len() > target.len() {
+                return false;
+            }
+            if run == target {
+                return true;
+            }
+        }
+        false
+    })
+}
+
 /// Every contiguous run of a name's tokens, joined: `obs-studio` → obs, obsstudio, studio.
+///
+/// A set in git-updater: no duplicates, in first-seen order.
 pub fn token_runs(name: &str) -> Vec<String> {
-    todo!("WP-S4: port detect.tokenRuns")
+    let t = tokens(name);
+    let mut out: Vec<String> = Vec::new();
+    for i in 0..t.len() {
+        let mut run = String::new();
+        for tok in &t[i..] {
+            run.push_str(tok);
+            if !out.contains(&run) {
+                out.push(run.clone());
+            }
+        }
+    }
+    out
 }
 
 /// Do an inventory name and a needle (repo name or `detect`) refer to the same app?
 /// Token-boundary matching; on Linux only the needle may be the shorter side.
+///
+/// The platform is always explicit: git-updater defaulted it to the host's (D8-F4).
 pub fn name_matches(name: &str, needle: &str, os: Os) -> bool {
-    todo!("WP-S4: port detect.nameMatches")
+    let n = norm(name);
+    let t = norm(needle);
+    if n.len() < 2 || t.len() < 2 {
+        return false;
+    }
+    if n == t {
+        return true;
+    }
+    // Linux: the inventory name is the upstream's own identifier, so only the needle may be
+    // the shorter side (D8-K5). Elsewhere the names are human-facing and either side may
+    // carry the extra words, so a run in either direction counts.
+    let needle_in_name = has_run(&tokens(name), &t);
+    if os == Os::Linux {
+        return needle_in_name;
+    }
+    needle_in_name || has_run(&tokens(needle), &n)
 }
 
 /// Process-name match: [`name_matches`] plus Linux's 15-character `comm` truncation.
 pub fn proc_matches(proc_name: &str, needle: &str, os: Os) -> bool {
-    todo!("WP-S4: port detect.procMatches")
+    if name_matches(proc_name, needle, os) {
+        return true;
+    }
+    // Linux `comm` is cut at 15 characters mid-token; accept that prefix of the needle.
+    let pn = norm(proc_name);
+    pn.len() >= 15 && norm(needle).starts_with(&pn)
 }
 
 /// The matching records for a needle.
@@ -81,6 +158,12 @@ pub fn best_match<'a>(
     matching(records, needle, os)
         .into_iter()
         .max_by(|a, b| crate::version::cmp_version(&a.version, &b.version))
+}
+
+/// UTF-16 length, which is what JavaScript's `.length` (and so git-updater's sort
+/// tie-breaks) counts.
+fn js_len(s: &str) -> usize {
+    s.encode_utf16().count()
 }
 
 /// Which file to launch for a portable app from its install manifest (git-updater
@@ -255,11 +338,6 @@ fn launch_base(p: &str) -> &str {
 
 fn launch_depth(p: &str) -> usize {
     p.split('/').count()
-}
-
-/// JS `String.length` (UTF-16 code units).
-fn js_len(s: &str) -> usize {
-    s.encode_utf16().count()
 }
 
 fn ends_with_ci(s: &str, suffix: &str) -> bool {
