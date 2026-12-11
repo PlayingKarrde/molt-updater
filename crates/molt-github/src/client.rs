@@ -761,19 +761,37 @@ fn network_error(e: &reqwest::Error, url: &str, tls_untrusted: bool) -> MoltErro
 /// the error's source chain (R2 F13). An expired certificate, a wrong host name or a
 /// revoked one also mention "certificate" but are a different problem with different
 /// advice, and they get the ordinary retry.
+///
+/// One platform needs a second form. On macOS `rustls-platform-verifier` maps only
+/// `errSecCreateChainFailed` to `UnknownIssuer`; a root nobody trusts evaluates to
+/// `errSecNotTrusted` (-67843), which it reports as `CertificateError::Other` with the OS's
+/// text ending in `: -67843` (measured on the macOS CI runner). The status code is what is
+/// matched, not the word "certificate".
 fn is_tls_untrusted(e: &reqwest::Error) -> bool {
     chain_has_unknown_issuer(e)
+}
+
+/// Security.framework's `errSecNotTrusted`, as it ends the text `rustls-platform-verifier`
+/// builds for an error it has no rustls kind for.
+const APPLE_NOT_TRUSTED: &str = ": -67843";
+
+fn is_untrusted_verdict(e: &rustls::Error) -> bool {
+    match e {
+        rustls::Error::InvalidCertificate(rustls::CertificateError::UnknownIssuer) => true,
+        rustls::Error::InvalidCertificate(rustls::CertificateError::Other(other)) => {
+            other.to_string().ends_with(APPLE_NOT_TRUSTED)
+        }
+        _ => false,
+    }
 }
 
 fn chain_has_unknown_issuer(err: &(dyn std::error::Error + 'static)) -> bool {
     let mut cur: Option<&(dyn std::error::Error + 'static)> = Some(err);
     while let Some(err) = cur {
-        if matches!(
-            err.downcast_ref::<rustls::Error>(),
-            Some(rustls::Error::InvalidCertificate(
-                rustls::CertificateError::UnknownIssuer
-            ))
-        ) {
+        if err
+            .downcast_ref::<rustls::Error>()
+            .is_some_and(is_untrusted_verdict)
+        {
             return true;
         }
         // `io::Error::source` skips the error it wraps, and the TLS layer reports the
@@ -849,6 +867,27 @@ mod tests {
             );
             assert!(!chain_has_unknown_issuer(&e), "{other:?}");
         }
+        // macOS reports an untrusted root as `Other`, carrying errSecNotTrusted (measured on
+        // CI); another status code, or the same words with no code, is not that.
+        let apple = |text: &str| {
+            let tls =
+                rustls::Error::InvalidCertificate(CertificateError::Other(rustls::OtherError(
+                    std::sync::Arc::from(Box::<dyn Error + Send + Sync>::from(text.to_owned())),
+                )));
+            Layer(
+                "error sending request",
+                Some(Box::new(std::io::Error::other(tls))),
+            )
+        };
+        assert!(chain_has_unknown_issuer(&apple(
+            "\u{201c}some cert\u{201d} certificate is not trusted: -67843"
+        )));
+        assert!(!chain_has_unknown_issuer(&apple(
+            "certificate has expired: -67818"
+        )));
+        assert!(!chain_has_unknown_issuer(&apple(
+            "certificate is not trusted"
+        )));
         // Wording alone proves nothing.
         let text_only = Layer("invalid peer certificate: UnknownIssuer", None);
         assert!(!chain_has_unknown_issuer(&text_only));

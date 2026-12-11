@@ -176,7 +176,9 @@ mod tests {
         );
         assert_eq!(clamped_join_for(dest, "file.txt:stream", true), None);
         assert_eq!(clamped_join_for(dest, "D:", true), None);
-        // Elsewhere a colon is an ordinary character.
+        // Elsewhere a colon is an ordinary character. (Not asserted on a Windows host, where
+        // `PathBuf` itself treats `C:evil` as a drive: that is the reason for the rule.)
+        #[cfg(not(windows))]
         assert_eq!(
             clamped_join_for(dest, "a/C:evil/b.txt", false),
             Some(PathBuf::from("/dest/a/C:evil/b.txt"))
