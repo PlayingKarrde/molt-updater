@@ -61,6 +61,15 @@ fn tasklist_drops_rows_without_a_numeric_pid() {
     assert_eq!((got[0].name.as_str(), got[0].pid), ("c.exe", 7));
 }
 
+/// JS `Number("0x1A")` is 26; Molt takes decimal pids only and drops the row. `tasklist`
+/// never prints hex, so this is a documented narrowing, not a behaviour change in practice.
+#[test]
+fn tasklist_pid_is_decimal_only() {
+    let got = windows_tasklist("\"a.exe\",\"0x1A\"\r\n\"b.exe\",\" 26 \"\r\n");
+    assert_eq!(got.len(), 1);
+    assert_eq!((got[0].name.as_str(), got[0].pid), ("b.exe", 26));
+}
+
 // --- the winreg path ----------------------------------------------------------------
 
 fn values(pairs: &[(&str, &str)]) -> RegistryValues {

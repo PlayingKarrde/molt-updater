@@ -4,8 +4,9 @@ mod common;
 
 use common::*;
 use molt_platform::parse::{
-    LICENCE_AGREEMENT, PKG_IN_DMG, STORE_MANAGED, ToolResult, macos_info_plist_version,
-    macos_mount_failure, macos_stderr_reason, macos_system_profiler, unix_ps,
+    LICENCE_AGREEMENT, MountFailure, PKG_IN_DMG, STORE_MANAGED, ToolResult,
+    macos_info_plist_version, macos_mount_failure, macos_stderr_reason, macos_system_profiler,
+    unix_ps,
 };
 
 /// Run by `molt-core/tests/assets_fixtures.rs`, not here.
@@ -91,6 +92,7 @@ fn stderr_reason_fixtures() {
 
 #[test]
 fn mount_failure_fixtures() {
+    let mut seen = std::collections::BTreeSet::new();
     let ran = run_cases("platform/mac/mountFailure.json", |name, case| {
         let attach = &case["input"]["attach"];
         let result = ToolResult {
@@ -102,9 +104,44 @@ fn mount_failure_fixtures() {
             &result,
             case["input"]["hasLicence"].as_bool().expect("bool"),
         );
-        assert_eq!(Some(got.as_str()), case["output"].as_str(), "{name}");
+        // D8-F13: Molt returns a typed reason. The fixture's text is rebuilt from it, so
+        // the whole line is still compared; the user-facing words come from copy.md.
+        assert_eq!(
+            Some(fixture_text(&got).as_str()),
+            case["output"].as_str(),
+            "{name}"
+        );
+        // And the variant is the one the case is about.
+        let variant = match &got {
+            MountFailure::TimedOut => "timed-out",
+            MountFailure::LicenceAgreement => "licence",
+            MountFailure::Hdiutil(_) => "hdiutil",
+            MountFailure::ExitCode(_) => "exit-code",
+        };
+        seen.insert(variant);
     });
     assert_eq!(ran, 13);
+    // Every variant is exercised by the fixture.
+    assert_eq!(
+        seen.into_iter().collect::<Vec<_>>(),
+        ["exit-code", "hdiutil", "licence", "timed-out"]
+    );
+}
+
+/// git-updater's text for a reason (D8-F13: fixture data, never shown to users).
+fn fixture_text(reason: &MountFailure) -> String {
+    match reason {
+        MountFailure::TimedOut => {
+            "mounting the disk image timed out \u{2014} the file may be on slow or failing media"
+                .to_owned()
+        }
+        MountFailure::LicenceAgreement => LICENCE_AGREEMENT.to_owned(),
+        MountFailure::Hdiutil(r) => format!("could not mount the disk image: {r}"),
+        MountFailure::ExitCode(code) => format!(
+            "could not mount the disk image (hdiutil exit {})",
+            code.map_or_else(|| "n/a".to_owned(), |c| c.to_string())
+        ),
+    }
 }
 
 #[test]

@@ -50,7 +50,8 @@ enum Tok {
 
 impl PatternMatcher {
     /// Whether `asset_name` matches. A `fancy-regex` pattern that exceeds its backtracking
-    /// limit counts as not matching.
+    /// limit counts as not matching (D8-K3): JS would run to the end and might match, so
+    /// this is a possible silent mismatch, accepted because asset names are short.
     pub fn is_match(&self, asset_name: &str) -> bool {
         match &self.kind {
             Kind::Glob(toks) => glob_match(toks, asset_name),

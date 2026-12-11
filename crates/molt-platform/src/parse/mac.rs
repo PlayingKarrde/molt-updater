@@ -15,14 +15,19 @@ use super::{is_js_line_terminator, is_js_ws, js_trim, posix_basename, split_line
 /// match, and replacing an App Store bundle destroys its receipt.
 pub const STORE_MANAGED: [&str; 3] = ["apple", "apple_sw", "mac_app_store"];
 
-/// Said when a disk image's licence agreement is the known cause of a failed mount.
-///
-/// The wording is git-updater's, verbatim, because the fixtures pin it.
+/// Fixture-parity data only (D8-F13): git-updater's wording for a licence-agreement dmg,
+/// verbatim, because `fixtures/platform/mac/constants.json` and `mountFailure.json` pin it.
+/// It names the old product and is **never shown to users**. The user path is
+/// [`MountFailure::LicenceAgreement`], rendered from `docs/ux/copy.md` ("Licence dmg").
+#[doc(hidden)]
 pub const LICENCE_AGREEMENT: &str = "this disk image requires agreeing to a licence agreement before it can be opened, and git-updater will not agree to one for you \u{2014} open the image yourself, accept the licence, and install the app by hand";
 
-/// Said when a disk image holds an installer package and no application.
-///
-/// The wording is git-updater's, verbatim, because the fixtures pin it.
+/// Fixture-parity data only (D8-F13): git-updater's wording for a dmg that holds a `.pkg`
+/// and no application, verbatim, because `fixtures/platform/mac/constants.json` pins it.
+/// It names the old product and is **never shown to users**. The user path is
+/// `MoltError::DmgContainsPkg`, rendered from `docs/ux/copy.md` ("macOS dmg contains a
+/// .pkg").
+#[doc(hidden)]
 pub const PKG_IN_DMG: &str = "this disk image contains an installer package (.pkg) rather than an application, which git-updater cannot install on macOS \u{2014} install it by hand from the disk image";
 
 /// `system_profiler SPApplicationsDataType -json`, limited to `dirs` (macOS Scan).
@@ -181,24 +186,43 @@ pub fn macos_stderr_reason(err: &str, tool: &str) -> Option<String> {
         .map(str::to_owned)
 }
 
-/// Why a `hdiutil attach` failed, in words a user can act on.
+/// Why a `hdiutil attach` failed, as a typed reason (git-updater returns free text; the
+/// words a user reads come from `docs/ux/copy.md`, D8-F13). One variant per case of the JS
+/// `mountFailure`, in its precedence order.
+///
+/// Mapping to `molt_core::MoltError` (done by the macOS platform code, WP-O4/O6):
+///
+/// | Variant | Error | copy.md row |
+/// |---|---|---|
+/// | `TimedOut` | `DiskImage { step: Mount, timed_out: true, .. }` | "macOS dmg mount timed out" |
+/// | `LicenceAgreement` | `InstallerNeedsWindow { why: LicenceAgreement, file }` | "Licence dmg" |
+/// | `Hdiutil(reason)` | `DiskImage { step: Mount, timed_out: false, reason }` | "macOS dmg mount failed" |
+/// | `ExitCode(code)` | the same, with the reason `hdiutil exit <code>` (`n/a` for `None`) | "macOS dmg mount failed" |
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub enum MountFailure {
+    /// The attach was killed after its time limit.
+    TimedOut,
+    /// A licence agreement is the known cause of the failure.
+    LicenceAgreement,
+    /// hdiutil's own last stderr line, with its `hdiutil:` prefix and padding removed.
+    Hdiutil(String),
+    /// hdiutil said nothing; its exit code (`None` when it has none).
+    ExitCode(Option<i32>),
+}
+
+/// Why a `hdiutil attach` failed.
 ///
 /// Precedence: a timeout, then a known licence agreement, then hdiutil's own words, then
-/// its exit code (`n/a` when it has none).
-pub fn macos_mount_failure(attach: &ToolResult, has_licence: bool) -> String {
+/// its exit code.
+pub fn macos_mount_failure(attach: &ToolResult, has_licence: bool) -> MountFailure {
     if attach.timed_out {
-        return "mounting the disk image timed out \u{2014} the file may be on slow or failing media".to_owned();
+        return MountFailure::TimedOut;
     }
     if has_licence {
-        return LICENCE_AGREEMENT.to_owned();
+        return MountFailure::LicenceAgreement;
     }
     match macos_stderr_reason(&attach.err, "hdiutil") {
-        Some(reason) => format!("could not mount the disk image: {reason}"),
-        None => format!(
-            "could not mount the disk image (hdiutil exit {})",
-            attach
-                .code
-                .map_or_else(|| "n/a".to_owned(), |c| c.to_string())
-        ),
+        Some(reason) => MountFailure::Hdiutil(reason),
+        None => MountFailure::ExitCode(attach.code),
     }
 }

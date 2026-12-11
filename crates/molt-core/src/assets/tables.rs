@@ -431,9 +431,13 @@ fn linux_type_score(name: &str, app_type: AppType, flavor: Option<Flavor>) -> i3
 /// nothing about this distro ("Ubuntu-24.04", "ubuntu_24.04", "ubuntu2404", "ubuntu-24",
 /// "opensuse-15.6"). The minor is one or two digits and kept as its own integer: 15.6 and
 /// 15.06 are the same release.
+///
+/// Case is folded like JavaScript's `/i` without the `u` flag: ASCII letters fold with each
+/// other and a non-ASCII letter never folds to an ASCII one, so `(?i-u)`, not `(?i)`
+/// (D8-K3). Otherwise the Kelvin sign (U+212A) would read as the `k` of `kali`.
 fn release_tokens(name: &str, id: &str) -> Option<[f64; 2]> {
     let re = Regex::new(&format!(
-        "(?i)(?:^|[-_.]){}[-_.]?([0-9]{{2}})(?:\\.?([0-9]{{1,2}}))?(?:[-_.]|$)",
+        "(?i-u)(?:^|[-_.]){}[-_.]?([0-9]{{2}})(?:\\.?([0-9]{{1,2}}))?(?:[-_.]|$)",
         regex::escape(id)
     ))
     .ok()?;
@@ -509,6 +513,25 @@ pub fn mac_companion_zips<'a>(names: &[&'a str]) -> HashSet<&'a str> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    /// R1 gate (D8-K3): the distro id folds case the JavaScript way. `Kali` matches
+    /// `kali`, but the Kelvin sign (U+212A) is not a `k` and the long s (U+017F) is not an
+    /// `s`, which Unicode `(?i)` would have accepted.
+    #[test]
+    fn release_tokens_fold_ascii_case_only() {
+        assert_eq!(
+            release_tokens("Kali-2024.1.zip", "kali"),
+            Some([20.0, 24.0])
+        );
+        assert_eq!(release_tokens("KALI-24.04.deb", "kali"), Some([24.0, 4.0]));
+        assert_eq!(release_tokens("\u{212a}ali-24.04.deb", "kali"), None);
+        assert_eq!(release_tokens("kali-24.04.deb", "\u{212a}ali"), None);
+        assert_eq!(release_tokens("\u{17f}use-15.6.rpm", "suse"), None);
+        assert_eq!(
+            release_tokens("opensuse-15.6.rpm", "opensuse"),
+            Some([15.0, 6.0])
+        );
+    }
 
     #[test]
     fn table_regexes_compile() {

@@ -138,6 +138,23 @@ fn check_error(
             "{id}: {e:?}"
         );
         assert_eq!(expected["type"], "SyntaxError", "{id}");
+        // D8-F12: git-updater's `resolveAsset` flags an invalid saved regex `chooseAsset`
+        // (the fixture name says "without", which is wrong). Molt returns a `Config`
+        // error, which is not a chooser error. Assert both sides of the difference.
+        let molt_offers_chooser = matches!(err, MoltError::ChooseAsset { .. });
+        if resolve {
+            assert_eq!(
+                expected["chooseAsset"],
+                json!(true),
+                "{id}: git-updater flags it chooseAsset"
+            );
+            assert!(
+                !molt_offers_chooser,
+                "{id}: D8-F12: Molt reports Config(BadAssetPattern), not chooseAsset"
+            );
+        } else {
+            assert!(expected.get("chooseAsset").is_none(), "{id}");
+        }
         return;
     }
     let (got, flagged) = js_message(err, assets, elide);

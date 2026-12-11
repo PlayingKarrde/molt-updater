@@ -108,50 +108,89 @@ pub fn on_platform(entry: &CatalogEntry, os: Os) -> bool {
 /// Compile a catalog `match` (a JavaScript regex source, flags `i`) with the `regex`
 /// crate, keeping JavaScript meaning where the two engines differ:
 ///
+/// - case folding is ASCII-only (`(?i-u)`). JavaScript's `/i` without the `u` flag never
+///   maps a non-ASCII letter to an ASCII one, so `^Syncthing\b` must not match "ſyncthing"
+///   (U+017F) and `k` must not match the Kelvin sign (U+212A), which Unicode `(?i)` would
+///   allow (D8-K3);
 /// - `\b`, `\d`, `\D`, `\w`, `\W` are ASCII-only, as in JS without the `u` flag;
 /// - `.` excludes all four JS line terminators;
 /// - a trailing `(?!\d)` (the only lookaround in the catalog: the Temurin entries) becomes
 ///   `(?:[^0-9]|$)`. This is equivalent for a yes/no test, which is all that is needed.
 ///
 /// Any other lookaround is rejected by `regex` with a clear error.
+///
+/// With Unicode off, a negated class would also match stray bytes of a multi-byte
+/// character, which `Regex` refuses to compile. Every construct that is negated, or that
+/// names non-ASCII text, is therefore wrapped in its own `(?u:...)` group. Case folding
+/// inside such a group is still Unicode folding; no catalog entry has one.
 fn compile_match(source: &str) -> Result<Regex, regex::Error> {
+    #[cfg(test)]
+    COMPILES.with(|c| c.set(c.get() + 1));
     let source = source.strip_suffix("(?!\\d)").map_or_else(
         || translate_js(source),
-        |head| format!("{}(?:[^0-9]|$)", translate_js(head)),
+        |head| format!("{}(?:{NOT_DIGIT}|$)", translate_js(head)),
     );
-    Regex::new(&format!("(?i){source}"))
+    Regex::new(&format!("(?i-u){source}"))
 }
+
+#[cfg(test)]
+thread_local! {
+    /// How many times this thread has compiled a catalog regex (to prove the cache).
+    static COMPILES: std::cell::Cell<usize> = const { std::cell::Cell::new(0) };
+}
+
+const NOT_DIGIT: &str = "(?u:[^0-9])";
+const NOT_WORD: &str = "(?u:[^0-9A-Za-z_])";
+const NOT_LINE_TERMINATOR: &str = "(?u:[^\\n\\r\\u{2028}\\u{2029}])";
 
 fn translate_js(source: &str) -> String {
     let mut out = String::with_capacity(source.len() + 8);
-    let mut chars = source.chars();
-    let mut in_class = false;
+    let mut chars = source.chars().peekable();
+    // Where the open class starts in `out`, and whether it needs Unicode mode.
+    let mut class: Option<(usize, bool)> = None;
     while let Some(c) = chars.next() {
         match c {
-            '\\' => match (chars.next(), in_class) {
-                (Some('b'), false) => out.push_str("(?-u:\\b)"),
-                (Some('d'), false) => out.push_str("[0-9]"),
-                (Some('D'), false) => out.push_str("[^0-9]"),
-                (Some('w'), false) => out.push_str("[0-9A-Za-z_]"),
-                (Some('W'), false) => out.push_str("[^0-9A-Za-z_]"),
-                (Some('d'), true) => out.push_str("0-9"),
-                (Some('w'), true) => out.push_str("0-9A-Za-z_"),
-                (Some(n), _) => {
-                    out.push('\\');
-                    out.push(n);
+            '\\' => {
+                let next = chars.next();
+                let in_class = class.is_some();
+                match (next, in_class) {
+                    (Some('b'), false) => out.push_str("(?-u:\\b)"),
+                    (Some('d'), false) => out.push_str("[0-9]"),
+                    (Some('D'), false) => out.push_str(NOT_DIGIT),
+                    (Some('w'), false) => out.push_str("[0-9A-Za-z_]"),
+                    (Some('W'), false) => out.push_str(NOT_WORD),
+                    (Some('s'), false) => out.push_str("(?u:\\s)"),
+                    (Some('S'), false) => out.push_str("(?u:\\S)"),
+                    (Some('d'), true) => out.push_str("0-9"),
+                    (Some('w'), true) => out.push_str("0-9A-Za-z_"),
+                    (Some(n), _) => {
+                        if let (Some((_, u)), 's' | 'S' | 'D' | 'W') = (&mut class, n) {
+                            *u = true;
+                        }
+                        out.push('\\');
+                        out.push(n);
+                    }
+                    (None, _) => out.push('\\'),
                 }
-                (None, _) => out.push('\\'),
-            },
-            '[' if !in_class => {
-                in_class = true;
+            }
+            '[' if class.is_none() => {
+                class = Some((out.len(), chars.peek() == Some(&'^')));
                 out.push(c);
             }
-            ']' if in_class => {
-                in_class = false;
+            ']' if class.is_some() => {
+                out.push(c);
+                if let Some((start, true)) = class.take() {
+                    out.insert_str(start, "(?u:");
+                    out.push(')');
+                }
+            }
+            '.' if class.is_none() => out.push_str(NOT_LINE_TERMINATOR),
+            _ => {
+                if let (Some((_, u)), false) = (&mut class, c.is_ascii()) {
+                    *u = true;
+                }
                 out.push(c);
             }
-            '.' if !in_class => out.push_str("[^\\n\\r\\u{2028}\\u{2029}]"),
-            _ => out.push(c),
         }
     }
     out
@@ -171,6 +210,12 @@ pub fn find_installed<'a>(
     installed: &'a [InventoryRecord],
     os: Os,
 ) -> Option<&'a InventoryRecord> {
+    let cat = catalog();
+    // A catalog entry (from `entries()`) uses the regex compiled once with the catalog.
+    // Any other entry value is compiled on the spot.
+    if let Some(i) = cat.entries.iter().position(|e| std::ptr::eq(e, entry)) {
+        return find_with(entry, cat.regexes[i].as_ref(), installed, os);
+    }
     let re = entry
         .r#match
         .as_deref()
@@ -250,4 +295,38 @@ pub fn match_installed(
 /// Whether Scan this PC exists on this OS.
 pub const fn can_scan(os: Os) -> bool {
     matches!(os, Os::Windows | Os::Macos)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    /// R1 gate: the catalog's regexes are compiled once, with the catalog, not on every
+    /// `find_installed` call.
+    #[test]
+    fn find_installed_does_not_recompile_catalog_regexes() {
+        let cat = entries(); // forces the one-time compile (maybe on another thread)
+        let rows = [InventoryRecord {
+            name: "Syncthing".into(),
+            version: "1".into(),
+            flavor: None,
+            path: None,
+            location: None,
+        }];
+        let before = COMPILES.with(std::cell::Cell::get);
+        for entry in cat {
+            let _ = find_installed(entry, &rows, Os::Windows);
+        }
+        assert_eq!(COMPILES.with(std::cell::Cell::get), before);
+        let sync = cat.iter().find(|e| e.name == "Syncthing").unwrap();
+        assert!(find_installed(sync, &rows, Os::Windows).is_some());
+        assert_eq!(COMPILES.with(std::cell::Cell::get), before);
+        // An entry that is not from the catalog still works, compiled on the spot.
+        let own = CatalogEntry {
+            r#match: Some("^sync".into()),
+            ..sync.clone()
+        };
+        assert!(find_installed(&own, &rows, Os::Windows).is_some());
+        assert_eq!(COMPILES.with(std::cell::Cell::get), before + 1);
+    }
 }

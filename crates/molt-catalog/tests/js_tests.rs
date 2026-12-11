@@ -287,3 +287,66 @@ fn class_escapes_are_ascii_like_javascript() {
     assert!(find_installed(&word, &inv(&["a_b"]), Os::Windows).is_some());
     assert!(find_installed(&word, &inv(&["a\u{e9}b"]), Os::Windows).is_none());
 }
+
+/// R1 gate, D8-K3: catalog patterns are case-insensitive the JavaScript way. `/i` without
+/// the `u` flag folds ASCII letters with each other and never maps a non-ASCII letter to
+/// an ASCII one, so U+017F (long s) is not "s" and U+212A (Kelvin sign) is not "k".
+#[test]
+fn case_folding_never_maps_non_ascii_to_ascii() {
+    let entry = |src: &str| CatalogEntry {
+        name: "X".into(),
+        repo: "o/x".parse().unwrap(),
+        r#match: Some(src.into()),
+        linux: vec![],
+        platforms: None,
+    };
+    let found =
+        |e: &CatalogEntry, name: &str| find_installed(e, &inv(&[name]), Os::Windows).is_some();
+
+    // The real catalog entry: ASCII case is folded, the long s is not.
+    let sync = entries()
+        .iter()
+        .find(|e| e.repo.to_string() == "syncthing/syncthing")
+        .unwrap();
+    assert!(found(sync, "Syncthing"));
+    assert!(found(sync, "SYNCTHING 1.0"));
+    assert!(!found(sync, "\u{17f}yncthing"));
+
+    // A pattern with `k`: the Kelvin sign is not a `k`, in either direction.
+    let k = entry("^k$");
+    assert!(found(&k, "k"));
+    assert!(found(&k, "K"));
+    assert!(!found(&k, "\u{212a}"));
+    let kelvin = entry("^\u{212a}$");
+    assert!(!found(&kelvin, "k"));
+    assert!(found(&kelvin, "\u{212a}"));
+
+    // ASCII classes fold too (`[a-z]` matches "Q"), and still reject non-ASCII.
+    let class = entry("^[a-z]+$");
+    assert!(found(&class, "Qwerty"));
+    assert!(!found(&class, "\u{17f}"));
+    assert!(!found(&class, "\u{212a}"));
+}
+
+/// R1 gate: negated classes and `\W`, `\S` still compile and match whole characters.
+#[test]
+fn negated_classes_match_whole_characters() {
+    let entry = |src: &str| CatalogEntry {
+        name: "X".into(),
+        repo: "o/x".parse().unwrap(),
+        r#match: Some(src.into()),
+        linux: vec![],
+        platforms: None,
+    };
+    let found =
+        |e: &CatalogEntry, name: &str| find_installed(e, &inv(&[name]), Os::Windows).is_some();
+    let neg = entry("^a[^x]b$");
+    assert!(found(&neg, "a\u{e9}b"));
+    assert!(!found(&neg, "axb"));
+    let non_word = entry(r"^a\Wb$");
+    assert!(found(&non_word, "a\u{e9}b"));
+    assert!(!found(&non_word, "a_b"));
+    let non_space = entry(r"^a\Sb$");
+    assert!(found(&non_space, "a\u{e9}b"));
+    assert!(!found(&non_space, "a b"));
+}

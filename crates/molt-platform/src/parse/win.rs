@@ -150,8 +150,9 @@ fn tasklist_columns(line: &str) -> Option<(&str, &str)> {
 /// `tasklist /fo csv /nh`. Only the first two quoted columns are read.
 ///
 /// git-updater keeps the pid as the raw text; `ProcessRecord.pid` is a `u32`, so the text is
-/// trimmed and parsed (what JS `Number(pid)` does), and a row whose pid is not a number is
-/// dropped.
+/// trimmed and parsed as a decimal number, and a row whose pid is not one is dropped. This
+/// is narrower than JS `Number(pid)`, which also accepts hex such as `0x1A`; Molt drops
+/// such a row. `tasklist` only ever prints decimal pids, and no fixture has anything else.
 pub fn windows_tasklist(stdout: &str) -> Vec<ProcessRecord> {
     split_lines(stdout)
         .filter_map(tasklist_columns)

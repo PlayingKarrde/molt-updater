@@ -56,11 +56,23 @@ fn rust_files(dir: &Path, out: &mut Vec<PathBuf>) {
     }
 }
 
-/// The lines of `text` that are code outside the trailing test module.
+/// The lines of `text` that are code outside the trailing test module. Only a
+/// `#[cfg(test)]` that opens a `mod` ends the code: a `#[cfg(test)]` on a single item in
+/// the middle of a file must not hide the rest of the file from the scan.
 fn code_lines(text: &str) -> impl Iterator<Item = (usize, &str)> {
-    text.lines()
+    let lines: Vec<&str> = text.lines().collect();
+    let end = (0..lines.len())
+        .find(|&i| {
+            lines[i].trim() == "#[cfg(test)]"
+                && lines
+                    .get(i + 1)
+                    .is_some_and(|l| l.trim_start().starts_with("mod "))
+        })
+        .unwrap_or(lines.len());
+    lines
+        .into_iter()
         .enumerate()
-        .take_while(|(_, l)| l.trim() != "#[cfg(test)]")
+        .take(end)
         .filter(|(_, l)| !l.trim_start().starts_with("//"))
         .map(|(i, l)| (i + 1, l))
 }
@@ -134,11 +146,25 @@ fn the_scan_catches_what_it_looks_for() {
         "// std::env::consts::OS in a comment\n\
          fn os() -> &'static str { std::env::consts::OS }\n\
          #[cfg(test)]\n\
+         fn only_in_tests() {}\n\
+         fn cwd() { let _ = std::env::current_dir(); }\n\
+         #[cfg(test)]\n\
          mod tests { fn t() { let _ = std::env::var(\"X\"); } }\n",
     )
     .unwrap();
     let found = violations(std::slice::from_ref(&f));
     std::fs::remove_dir_all(&dir).unwrap();
-    assert_eq!(found.len(), 2, "{found:?}"); // `std::env` and `env::consts` on line 2
-    assert!(found.iter().all(|v| v.contains(":2: ")), "{found:?}");
+    // Line 2: `std::env` and `env::consts`. Line 5, after a lone `#[cfg(test)]` item and
+    // before the test module: `std::env`, `env::current_dir` and `current_dir(`.
+    assert_eq!(found.len(), 5, "{found:?}");
+    assert_eq!(
+        found.iter().filter(|v| v.contains(":2: ")).count(),
+        2,
+        "{found:?}"
+    );
+    assert_eq!(
+        found.iter().filter(|v| v.contains(":5: ")).count(),
+        3,
+        "{found:?}"
+    );
 }
