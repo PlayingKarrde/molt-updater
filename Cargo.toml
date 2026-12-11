@@ -42,6 +42,8 @@ tracing = "0.1"
 tempfile = "3"
 # molt-engine (O5): property tests for the scheduler and cancellation.
 proptest = { version = "1", default-features = false, features = ["std"] }
+# molt-engine (S12): benchmarks. No plots or rayon: the numbers go to the terminal.
+criterion = { version = "0.8", default-features = false, features = ["cargo_bench_support"] }
 # molt-github (S7). reqwest 0.13's `rustls` feature uses rustls-platform-verifier (the OS
 # trust store); `system-proxy` reads the OS proxy settings on Windows and macOS (PLAN R2).
 # HTTP/2 is left off, and the client also calls `http1_only()`.

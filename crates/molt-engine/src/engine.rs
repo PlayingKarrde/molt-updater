@@ -127,11 +127,11 @@ pub(crate) struct Inner<B: Bk> {
     pub job_ended: Notify,
     /// Config changes one at a time within this process (the file lock covers others).
     pub cfg_mutex: tokio::sync::Mutex<()>,
+    /// Held across a check-cache flush, so a second flush (shutdown's) waits for one still
+    /// writing instead of seeing the dirty flag clear and returning before the file is there.
+    pub cache_flush: std::sync::Mutex<()>,
     /// Startup recovery is owed: it runs the first time this engine takes the update lock.
     pub recovery_pending: std::sync::atomic::AtomicBool,
-    /// One cache write at a time, and a flush that finds nothing dirty still waits for the
-    /// write in flight: `Stopped` means the file on disk is the final one.
-    flush_lock: Mutex<()>,
     ids: AtomicU64,
     activity_id: AtomicU64,
 }
@@ -185,8 +185,8 @@ pub(crate) fn start<P, R, F, S, C>(
         root: CancellationToken::new(),
         job_ended: Notify::new(),
         cfg_mutex: tokio::sync::Mutex::new(()),
+        cache_flush: std::sync::Mutex::new(()),
         recovery_pending: std::sync::atomic::AtomicBool::new(false),
-        flush_lock: Mutex::new(()),
         ids: AtomicU64::new(1),
         activity_id: AtomicU64::new(1),
     });
@@ -347,7 +347,7 @@ impl<B: Bk> Inner<B> {
     /// Persist the check cache if a check changed it.
     pub fn flush_cache(&self) {
         let _writing = self
-            .flush_lock
+            .cache_flush
             .lock()
             .unwrap_or_else(std::sync::PoisonError::into_inner);
         let cache = {
