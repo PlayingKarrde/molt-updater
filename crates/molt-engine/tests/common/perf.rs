@@ -331,15 +331,9 @@ impl World {
         self.releases.set_fixed_latency(None);
         self.releases.forget_etags();
         *self.platform.0.scan_delay.lock().unwrap() = saved_scan;
-        // `Stopped` can arrive while a flush that began at the end of the batch is still
-        // writing (a second flush sees the dirty flag already clear and returns at once).
-        let deadline = std::time::Instant::now() + Duration::from_secs(10);
-        while !self.paths.check_cache_file().exists() {
-            assert!(
-                std::time::Instant::now() < deadline,
-                "the check cache was never written"
-            );
-            tokio::time::sleep(Duration::from_millis(10)).await;
-        }
+        assert!(
+            self.paths.check_cache_file().exists(),
+            "Stopped means the check cache is on disk"
+        );
     }
 }
