@@ -221,6 +221,8 @@ pub struct FaultFs {
     pub other_volume: Option<PathBuf>,
     /// Renames of this folder fail with `PermissionDenied` (a running app on Windows).
     pub locked: Option<PathBuf>,
+    /// Every call of this operation on this path fails.
+    pub fail_on: Option<(&'static str, PathBuf)>,
 }
 
 impl FaultFs {
@@ -233,7 +235,13 @@ impl FaultFs {
             log: Mutex::new(Vec::new()),
             other_volume: None,
             locked: None,
+            fail_on: None,
         }
+    }
+
+    pub fn with_error_on(mut self, op: &'static str, path: &Path) -> FaultFs {
+        self.fail_on = Some((op, path.to_path_buf()));
+        self
     }
 
     pub fn with_locked(mut self, dir: &Path) -> FaultFs {
@@ -270,6 +278,11 @@ impl FaultFs {
             path: path.to_path_buf(),
             infallible,
         });
+        if let Some((op, p)) = &self.fail_on {
+            if *op == name && p == path {
+                return Err(io::Error::from(io::ErrorKind::PermissionDenied));
+            }
+        }
         match self.fault {
             Fault::ErrorAt(n) if n == i && !infallible => {
                 Err(io::Error::other(format!("injected failure at {name}")))

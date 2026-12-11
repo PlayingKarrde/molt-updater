@@ -33,6 +33,16 @@ fn dir_has_files<F: FsOps>(fs: &F, dir: &Path) -> bool {
         && fs.read_dir(dir).is_ok_and(|names| !names.is_empty())
 }
 
+/// [`dir_has_files`] for a move's source, where a folder that is there but can't be listed
+/// is an error, not "not installed" (D8-F17: git-updater skipped the move and saved a
+/// config pointing at an empty folder).
+fn source_has_files<F: FsOps>(fs: &F, dir: &Path) -> io::Result<bool> {
+    if dir.as_os_str().is_empty() || !fs.exists(dir) {
+        return Ok(false);
+    }
+    fs.read_dir(dir).map(|names| !names.is_empty())
+}
+
 /// git-updater's guard, as written: `to.toLowerCase().startsWith(from.toLowerCase() + sep)`.
 fn inside(to: &Path, from: &Path) -> bool {
     let to = to.to_string_lossy().to_lowercase();
@@ -75,8 +85,18 @@ pub fn relocate<F: FsOps>(
     for m in moves {
         let from = PathBuf::from(&m.from);
         let to = PathBuf::from(&m.to);
-        if !dir_has_files(fs, &from) {
-            continue; // not installed yet: it simply installs in the new place
+        match source_has_files(fs, &from) {
+            Ok(true) => {}
+            Ok(false) => continue, // not installed yet: it simply installs in the new place
+            Err(e) => {
+                // All or nothing: put back every folder already moved.
+                let _ = undo_record(fs, &jp, &mut record);
+                return Err(MoltError::RelocationFailed {
+                    app: m.key.clone(),
+                    to: m.to.clone(),
+                    why: failure(&e),
+                });
+            }
         }
         if dir_has_files(fs, &to) {
             notes.push(RelocationNote::TargetHadFiles {

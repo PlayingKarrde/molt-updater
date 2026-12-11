@@ -8,7 +8,7 @@ use std::path::{Path, PathBuf};
 use std::time::SystemTime;
 
 use common::scenario::{
-    CARRIED, Ending, RelocCase, SwapCase, config_saved, run_relocation, run_swap, setup_relocation,
+    Ending, RelocCase, SwapCase, config_saved, run_relocation, run_swap, setup_relocation,
     setup_swap,
 };
 use common::{Fault, FaultFs, Op, TempDir, names, run_until_crash, snapshot};
@@ -30,44 +30,14 @@ struct Tally {
     new: usize,
 }
 
-/// A carry-over copy that fails is skipped, as in git-updater: the new version without
-/// that one user file (and its folder) is then the expected result.
-fn carried_file_hit(c: &SwapCase, fault: Fault, ops: &[Op]) -> Option<(&'static str, bool)> {
-    let Fault::ErrorAt(i) = fault else {
-        return None;
-    };
-    let op = &ops[i];
-    if !matches!(op.name, "copy_file" | "create_dir_all") {
-        return None;
-    }
-    let rel = op.path.to_string_lossy().replace('\\', "/");
-    CARRIED
-        .iter()
-        .copied()
-        .find(|f| {
-            let top = f.split('/').next().expect("top");
-            rel.contains(&format!("/{top}")) && !rel.starts_with(&*c.target.to_string_lossy())
-        })
-        .map(|f| (f, op.name == "copy_file"))
-}
-
-fn check_swap(c: &SwapCase, label: &str, fault: Fault, ops: &[Op], ending: Ending, t: &mut Tally) {
+fn check_swap(c: &SwapCase, label: &str, fault: Fault, ending: Ending, t: &mut Tally) {
     let got = snapshot(&c.target);
     let is_old = got == c.old;
     let is_new = got.as_ref() == Some(&c.new);
-    let is_new_minus = carried_file_hit(c, fault, ops).is_some_and(|(f, copy)| {
-        let mut want = c.new.clone();
-        if copy {
-            // The folder was made; the copy into it failed.
-            want.remove(f);
-        } else {
-            let top = f.split('/').next().expect("top");
-            want.retain(|k, _| k != top && !k.starts_with(&format!("{top}/")));
-        }
-        got.as_ref() == Some(&want)
-    });
+    // D8-F17: a failed carry-over copy aborts the update (git-updater skipped the file),
+    // so there is no "new version minus a user file" outcome.
     assert!(
-        is_old || is_new || is_new_minus,
+        is_old || is_new,
         "{label}: the target is neither the old nor the new version: {got:#?}"
     );
     if ending == Ending::Rollback {
@@ -174,7 +144,7 @@ fn every_swap_fault(fresh: bool, ending: Ending) -> Tally {
                 run_ops[i].path.display()
             );
             recover_swap(&c, &label);
-            check_swap(&c, &label, fault, &run_ops, ending, &mut t);
+            check_swap(&c, &label, fault, ending, &mut t);
         }
     }
     t
@@ -234,7 +204,6 @@ fn recovery_survives_a_crash_at_every_operation() {
                     &c,
                     &label,
                     Fault::CrashAt(i),
-                    &ops,
                     Ending::Commit,
                     &mut Tally::default(),
                 );
@@ -272,20 +241,8 @@ fn empty_or_missing(p: &Path) -> bool {
 fn check_reloc(c: &RelocCase, label: &str, fault: Fault, ops: &[Op]) -> bool {
     let saved = config_saved(c);
     for (from, to, content) in &c.moving {
-        // git-updater's `dirHasFiles` treats an unreadable folder as "not installed yet":
-        // the move is skipped and the folder stays where it was (reproduced, reported).
-        let unreadable = matches!(fault, Fault::ErrorAt(i)
-            if ops[i].name == "read_dir" && ops[i].path == *from);
-        if unreadable {
-            assert_eq!(
-                snapshot(from).as_ref(),
-                Some(content),
-                "{label}: {} changed",
-                from.display()
-            );
-            assert!(empty_or_missing(to), "{label}: {} touched", to.display());
-            continue;
-        }
+        // D8-F17: an unreadable source fails the relocation (git-updater skipped it), so
+        // there is no third outcome.
         if saved {
             assert_eq!(
                 snapshot(to).as_ref(),

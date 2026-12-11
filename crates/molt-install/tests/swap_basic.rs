@@ -528,3 +528,144 @@ fn cleanup_spares_live_journals_and_the_parked_copy_recovery_needs() {
     assert_eq!(names(&apps), want);
     staged.abort(&StdFs).expect("abort");
 }
+
+// ---- D8-F17: failures that git-updater skipped silently ------------------------------------
+
+/// A user file that can't be carried over aborts the update before the swap, with the
+/// old version live and the file named (git-updater skipped it; once the parked copy is
+/// pruned it would be lost).
+#[test]
+fn a_carry_over_copy_failure_aborts_the_update_and_names_the_file() {
+    for op in ["copy_file", "create_dir_all"] {
+        let tmp = TempDir::new("carryfail");
+        let c = setup_swap(tmp.path(), false);
+        let fs = CarryFail { op };
+        let err = run_swap(&fs, &c, Ending::Commit).expect_err("aborted");
+        match &err {
+            MoltError::Io { path, .. } => assert!(
+                path.ends_with("user.cfg"),
+                "{op}: the error names the file: {err:?}"
+            ),
+            other => panic!("{op}: {other:?}"),
+        }
+        assert_eq!(snapshot(&c.target), c.old, "{op}: the old version is live");
+        assert_eq!(names(c.target.parent().expect("apps")), ["App"], "{op}");
+        assert_eq!(names(&c.journal), Vec::<String>::new(), "{op}");
+    }
+}
+
+/// Fails `op` when it targets the stage copy of `settings/user.cfg` (the stage's name is
+/// unique, so the path is matched by shape).
+struct CarryFail {
+    op: &'static str,
+}
+
+impl CarryFail {
+    fn hit(&self, op: &str, path: &Path) -> std::io::Result<()> {
+        let rel_file = "settings/user.cfg";
+        let p = path.to_string_lossy().replace('\\', "/");
+        let is_stage = p.contains("/.molt-stage-");
+        let hit = match op {
+            "copy_file" => is_stage && p.ends_with(rel_file),
+            "create_dir_all" => is_stage && p.ends_with("/settings"),
+            _ => false,
+        };
+        if op == self.op && hit {
+            Err(std::io::Error::from(std::io::ErrorKind::StorageFull))
+        } else {
+            Ok(())
+        }
+    }
+}
+
+impl FsOps for CarryFail {
+    fn exists(&self, p: &Path) -> bool {
+        StdFs.exists(p)
+    }
+    fn is_dir(&self, p: &Path) -> bool {
+        StdFs.is_dir(p)
+    }
+    fn read_dir(&self, p: &Path) -> std::io::Result<Vec<String>> {
+        StdFs.read_dir(p)
+    }
+    fn create_dir_all(&self, p: &Path) -> std::io::Result<()> {
+        self.hit("create_dir_all", p)?;
+        StdFs.create_dir_all(p)
+    }
+    fn rename(&self, a: &Path, b: &Path) -> std::io::Result<()> {
+        StdFs.rename(a, b)
+    }
+    fn remove_dir_all(&self, p: &Path) -> std::io::Result<()> {
+        StdFs.remove_dir_all(p)
+    }
+    fn remove_dir(&self, p: &Path) -> std::io::Result<()> {
+        StdFs.remove_dir(p)
+    }
+    fn copy_file(&self, a: &Path, b: &Path) -> std::io::Result<()> {
+        self.hit("copy_file", b)?;
+        StdFs.copy_file(a, b)
+    }
+    fn copy_tree(&self, a: &Path, b: &Path) -> std::io::Result<()> {
+        StdFs.copy_tree(a, b)
+    }
+    fn walk(&self, p: &Path) -> std::io::Result<Vec<String>> {
+        StdFs.walk(p)
+    }
+    fn make_temp_dir(&self, p: &Path, prefix: &str) -> std::io::Result<PathBuf> {
+        StdFs.make_temp_dir(p, prefix)
+    }
+    fn create_dir(&self, p: &Path) -> std::io::Result<()> {
+        StdFs.create_dir(p)
+    }
+    fn remove_file(&self, p: &Path) -> std::io::Result<()> {
+        StdFs.remove_file(p)
+    }
+    fn read_file(&self, p: &Path) -> std::io::Result<Vec<u8>> {
+        StdFs.read_file(p)
+    }
+    fn write_atomic(&self, p: &Path, b: &[u8]) -> std::io::Result<()> {
+        StdFs.write_atomic(p, b)
+    }
+    fn modified(&self, p: &Path) -> std::io::Result<SystemTime> {
+        StdFs.modified(p)
+    }
+}
+
+/// A source folder that is there but can't be listed fails the whole relocation; folders
+/// already moved go back (git-updater treated it as "not installed" and saved a config
+/// pointing at an empty folder).
+#[test]
+fn an_unreadable_relocation_source_fails_the_whole_relocation() {
+    let tmp = TempDir::new("unreadable");
+    let c = setup_relocation(tmp.path());
+    let (b_from, _, _) = &c.moving[1];
+    let fs = FaultFs::new(Fault::None)
+        .with_other_volume(&c.other_volume)
+        .with_error_on("read_dir", b_from);
+    let err = relocate(&fs, &c.journal, &c.moves).expect_err("unreadable source");
+    match err {
+        MoltError::RelocationFailed { app, why, .. } => {
+            assert_eq!(app, c.moves[1].key);
+            assert_eq!(
+                why,
+                RelocationFailure::InUse,
+                "PermissionDenied reads as in use"
+            );
+        }
+        other => panic!("{other:?}"),
+    }
+    for (from, to, content) in &c.moving {
+        assert_eq!(
+            snapshot(from).as_ref(),
+            Some(content),
+            "{} put back",
+            from.display()
+        );
+        assert!(
+            snapshot(to).is_none_or(|s| s.is_empty()),
+            "{}",
+            to.display()
+        );
+    }
+    assert_eq!(names(&c.journal), Vec::<String>::new());
+}

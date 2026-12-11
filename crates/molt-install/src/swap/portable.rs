@@ -403,7 +403,9 @@ fn join_rel(base: &Path, rel: &str) -> PathBuf {
 /// so a poisoned manifest can't reach outside. Never writes inside a bundle: one foreign
 /// file breaks a macOS app's signature seal.
 ///
-/// As in git-updater, a file that fails to copy is skipped, not fatal.
+/// A file that fails to copy is an error naming it, and the caller aborts the update with
+/// the old version still live (D8-F17; git-updater skipped it silently, and once the parked
+/// old version is pruned that file would be gone).
 pub fn carry_over<F: FsOps>(
     fs: &F,
     old: &Path,
@@ -425,11 +427,16 @@ pub fn carry_over<F: FsOps>(
         if n.split('/').any(is_bundle_dir) {
             continue;
         }
+        let from = join_rel(old, &n);
         let to = join_rel(new, &n);
-        if let Some(parent) = to.parent() {
-            let _ = fs.create_dir_all(parent);
+        let copied = match to.parent() {
+            Some(parent) => fs.create_dir_all(parent),
+            None => Ok(()),
         }
-        let _ = fs.copy_file(&join_rel(old, &n), &to);
+        .and_then(|()| fs.copy_file(&from, &to));
+        if let Err(e) = copied {
+            return Err(io_err("carrying over your file", &from, &e));
+        }
     }
     Ok(())
 }
