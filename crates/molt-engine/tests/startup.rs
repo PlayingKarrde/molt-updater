@@ -110,17 +110,22 @@ async fn a_second_engine_does_not_roll_back_a_swap_in_flight() {
 async fn deferred_recovery_runs_when_the_engine_first_takes_the_lock() {
     let env = Env::new(linux());
     let dir = tool_dir(&env);
-    env.write_config(vec![portable("tool", &dir)]);
+    // Another app's swap crashed: only startup recovery (not the next swap of `tool`)
+    // puts it back.
+    let other = env.apps_dir().join("other");
+    std::fs::create_dir_all(&other).unwrap();
+    std::fs::write(other.join("tool"), "old").unwrap();
+    env.write_config(vec![portable("tool", &dir), portable("other", &other)]);
     let journal = env.paths.journal_dir();
     let lock = env.store().acquire_update_lock().unwrap();
     // A process that crashed mid-swap, and another that holds the lock now.
-    drop(swap_in_flight(&journal, &dir, "half-done"));
+    drop(swap_in_flight(&journal, &other, "half-done"));
 
     let mut e = env.start();
     e.ready().await;
     tokio::time::sleep(Duration::from_millis(100)).await;
     assert_eq!(
-        std::fs::read_to_string(dir.join("tool")).unwrap(),
+        std::fs::read_to_string(other.join("tool")).unwrap(),
         "half-done"
     );
     drop(lock);
@@ -141,8 +146,9 @@ async fn deferred_recovery_runs_when_the_engine_first_takes_the_lock() {
     let s = e.batch_done().await;
     assert_eq!(s.counts.failed, 0, "{s:?}");
     assert_eq!(std::fs::read_to_string(dir.join("tool")).unwrap(), "v2");
+    assert_eq!(std::fs::read_to_string(other.join("tool")).unwrap(), "old");
     assert!(entries(&journal).is_empty(), "{:?}", entries(&journal));
-    assert_eq!(entries(&env.apps_dir()), vec!["tool"]);
+    assert_eq!(entries(&env.apps_dir()), vec!["other", "tool"]);
     e.stop().await;
 }
 
