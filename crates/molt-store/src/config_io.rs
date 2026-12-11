@@ -3,7 +3,7 @@
 use std::fs;
 use std::path::PathBuf;
 
-use molt_core::config::{CONFIG_SCHEMA_VERSION, Config, ConfigError, ConfigProblem, validate};
+use molt_core::config::{CONFIG_SCHEMA_VERSION, Config, ConfigError, ConfigProblem};
 use molt_core::{MoltError, Timestamp};
 
 use crate::fsutil::{
@@ -33,7 +33,7 @@ pub(crate) fn syntax_error(e: &serde_json::Error) -> ConfigError {
 /// looked at: a newer Molt's file may well not parse as v1, and the user must hear
 /// "newer version", not a confusing syntax error.
 pub(crate) fn newer_version(text: &str) -> Option<u32> {
-    let value: serde_json::Value = serde_json::from_str(text).ok()?;
+    let value: serde_json::Value = serde_json::from_str(strip_bom(text)).ok()?;
     let found = value.get("version")?.as_u64()?;
     (found > u64::from(CONFIG_SCHEMA_VERSION)).then(|| u32::try_from(found).unwrap_or(u32::MAX))
 }
@@ -48,8 +48,17 @@ fn newer_version_error(found: u32) -> MoltError {
     })
 }
 
-/// Parse and validate a config file's text. Used for the live file and for backups.
+/// One leading UTF-8 byte-order mark, which Notepad adds when it saves a file.
+fn strip_bom(text: &str) -> &str {
+    text.strip_prefix('\u{FEFF}').unwrap_or(text)
+}
+
+/// Parse a config file's text (the live file, or a backup). Refuses what can't be held:
+/// a syntax error or wrong field type, a newer `version`, a version below 1. It does not
+/// run `molt_core::config::validate`: a config with a problem the user can fix in the app
+/// (a portable app with no folder, say) must still load so the engine can show it.
 pub(crate) fn parse_config(text: &str) -> Result<Config, MoltError> {
+    let text = strip_bom(text);
     // Syntax first, so a broken file is reported with its line and column (D8).
     let _: serde_json::Value =
         serde_json::from_str(text).map_err(|e| MoltError::Config(syntax_error(&e)))?;
@@ -58,8 +67,25 @@ pub(crate) fn parse_config(text: &str) -> Result<Config, MoltError> {
     }
     let config: Config =
         serde_json::from_str(text).map_err(|e| MoltError::Config(syntax_error(&e)))?;
-    validate(&config).map_err(MoltError::Config)?;
+    check_version(&config)?;
     Ok(config)
+}
+
+/// `0` is not a schema version; a newer one is [`newer_version_error`].
+fn check_version(config: &Config) -> Result<(), MoltError> {
+    if config.version > CONFIG_SCHEMA_VERSION {
+        return Err(newer_version_error(config.version));
+    }
+    if config.version < CONFIG_SCHEMA_VERSION {
+        return Err(MoltError::Config(ConfigError {
+            at: None,
+            problem: ConfigProblem::UnsupportedVersion {
+                found: config.version,
+                supported: CONFIG_SCHEMA_VERSION,
+            },
+        }));
+    }
+    Ok(())
 }
 
 fn read_text(path: &std::path::Path) -> Result<Option<String>, MoltError> {
@@ -75,8 +101,8 @@ impl Store {
     /// The config, or `Config::default()` if there is none yet. A newer `version` is
     /// `MoltError::Config { NewerVersion }`: refused, never overwritten. Invalid JSON is
     /// `MoltError::Config { Syntax }` with line and column (D8). A file that parses is
-    /// then checked with `molt_core::config::validate`, so a config that comes back from
-    /// here is one the engine can use.
+    /// A leading UTF-8 BOM is ignored. The config is **not** validated here: the engine calls
+    /// `molt_core::config::validate`, so a config with a fixable problem still loads.
     pub fn load_config(&self) -> Result<Config, MoltError> {
         match read_text(&self.paths.config_file)? {
             None => Ok(Config::default()),
@@ -86,11 +112,11 @@ impl Store {
 
     /// Back up the current file (keeping [`BACKUPS_KEPT`]), then write atomically.
     ///
-    /// The config is validated first, and a file on disk with a newer `version` is never
-    /// overwritten: a save must not produce a file `load_config` would refuse. Saving
+    /// Not validated (the engine does that), but a file on disk with a newer `version` is
+    /// never overwritten, and a config whose own `version` isn't 1 is refused. Saving
     /// exactly what is already on disk changes nothing and makes no backup.
     pub fn save_config(&self, config: &Config) -> Result<(), MoltError> {
-        validate(config).map_err(MoltError::Config)?;
+        check_version(config)?;
         let mut bytes = serde_json::to_vec_pretty(config).map_err(|e| MoltError::Internal {
             detail: format!("serializing the config: {e}"),
         })?;
@@ -111,7 +137,7 @@ impl Store {
     }
 
     /// Restore last backup (Q14, D8): replace config.json with the newest backup that
-    /// parses and validates, keeping the broken file beside it as
+    /// parses, keeping the broken file beside it as
     /// `config.broken-{timestamp}.json`. Returns the restored config, or `NoConfigBackup`.
     /// The backup used stays where it is.
     pub fn restore_config_backup(&self, now: Timestamp) -> Result<Config, MoltError> {

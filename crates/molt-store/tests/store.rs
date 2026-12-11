@@ -231,31 +231,70 @@ fn a_newer_config_is_refused_and_never_overwritten() {
 }
 
 #[test]
-fn load_validates_and_save_refuses_what_load_would() {
+fn a_config_the_engine_would_flag_still_loads_and_saves() {
     let (_root, store) = temp_store();
+    // A portable app with no folder (no dir, category or portableRoot): a designed row
+    // state, shown by the engine, so the store must not refuse it.
+    let no_folder = r#"{ "version": 1, "apps": [
+        { "owner": "a", "repo": "b", "type": "portable" } ] }"#;
+    write_config(&store, no_folder);
+    let config = store.load_config().unwrap();
+    assert_eq!(config.apps.len(), 1);
+    assert!(molt_core::config::validate(&config).is_err());
+    let mut changed = config.clone();
+    changed.check_on_open = true;
+    store.save_config(&changed).unwrap();
+    assert_eq!(store.load_config().unwrap(), changed);
+
+    // Duplicates and an unknown category are the engine's to report too.
     let dup = r#"{ "version": 1, "apps": [
         { "owner": "a", "repo": "b", "type": "installer" },
         { "owner": "A", "repo": "B", "type": "installer" } ] }"#;
     write_config(&store, dup);
-    assert!(matches!(
-        config_error(store.load_config().unwrap_err()),
-        ConfigProblem::DuplicateApp { .. }
-    ));
+    assert_eq!(store.load_config().unwrap().apps.len(), 2);
+}
+
+#[test]
+fn version_zero_is_not_a_schema_version() {
+    let (_root, store) = temp_store();
     write_config(&store, r#"{ "version": 0 }"#);
     assert!(matches!(
         config_error(store.load_config().unwrap_err()),
         ConfigProblem::UnsupportedVersion { .. }
     ));
+    let zero = Config {
+        version: 0,
+        ..Config::default()
+    };
+    assert!(store.save_config(&zero).is_err());
+}
 
-    let (_root2, store2) = temp_store();
-    let mut bad = Config::default();
-    bad.categories.push(molt_core::config::Category {
-        name: "X".into(),
-        dir: String::new(),
-        extra: Default::default(),
-    });
-    assert!(store2.save_config(&bad).is_err());
-    assert!(!store2.paths().config_file.exists());
+#[test]
+fn one_leading_bom_is_ignored() {
+    let (_root, store) = temp_store();
+    write_config(&store, &format!("\u{FEFF}{CONFIG_WITH_UNKNOWNS}"));
+    let config = store.load_config().unwrap();
+    assert_eq!(config.apps.len(), 2);
+    // Saving writes it back without the BOM, keeping the old file as a backup.
+    let mut changed = config.clone();
+    changed.check_on_open = false;
+    store.save_config(&changed).unwrap();
+    let bytes = std::fs::read(&store.paths().config_file).unwrap();
+    assert!(!bytes.starts_with(&[0xEF, 0xBB, 0xBF]));
+    assert_eq!(store.load_config().unwrap(), changed);
+    // A newer-version file with a BOM is still recognised as newer.
+    write_config(&store, "\u{FEFF}{ \"version\": 2, \"x\": [] }");
+    assert!(matches!(
+        config_error(store.load_config().unwrap_err()),
+        ConfigProblem::NewerVersion { found: 2, .. }
+    ));
+    assert!(store.save_config(&Config::default()).is_err());
+    // Two BOMs are not one: that stays a syntax error.
+    write_config(&store, "\u{FEFF}\u{FEFF}{ \"version\": 1 }");
+    assert!(matches!(
+        config_error(store.load_config().unwrap_err()),
+        ConfigProblem::Syntax { .. }
+    ));
 }
 
 #[test]
@@ -302,12 +341,8 @@ fn restore_without_a_usable_backup_is_no_config_backup() {
         .into_iter()
         .find(|n| n.ends_with(".bak"))
         .unwrap();
-    // A backup that parses but doesn't validate doesn't count either.
-    std::fs::write(
-        dir.join(backup),
-        r#"{"version":1,"apps":[{"owner":"a","repo":"b","type":"portable"}]}"#,
-    )
-    .unwrap();
+    // A backup that doesn't parse (here: a newer version) doesn't count.
+    std::fs::write(dir.join(backup), r#"{"version":2}"#).unwrap();
     let live = std::fs::read(&store.paths().config_file).unwrap();
     assert_eq!(
         store.restore_config_backup(Timestamp(0)).unwrap_err(),
