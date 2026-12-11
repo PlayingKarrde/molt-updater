@@ -18,9 +18,7 @@
 //! separator the user used (`resolvePortableDir`), compares folders case-insensitively on
 //! Windows (`normDir`), and needs to do so for any platform from any host.
 
-// Signatures are the O1 contract; bodies are `todo!()` until their work package lands.
-// Remove this allow with the last `todo!()` in this module.
-#![allow(unused_variables)]
+use std::collections::{HashMap, HashSet};
 
 use serde::{Deserialize, Serialize};
 
@@ -284,7 +282,8 @@ pub enum ConfigProblem {
     CategoryDirMissing { name: String },
     #[error("category \"{name}\" is defined twice")]
     CategoryDuplicate { name: String },
-    #[error("\"tagPrefix\" must be a non-empty string")]
+    /// Empty, or only spaces (D8-F2: git-updater let a whitespace-only prefix through).
+    #[error("\"tagPrefix\" must not be empty or only spaces")]
     EmptyTagPrefix,
     #[error("\"asset\" is not a valid pattern ({reason})")]
     BadAssetPattern { reason: String },
@@ -294,44 +293,207 @@ pub enum ConfigProblem {
     DuplicateApp { key: String },
 }
 
+/// JavaScript's `String.prototype.trim` strips this set (WhiteSpace and LineTerminator).
+/// It is not Rust's `char::is_whitespace`: that also strips U+0085 and misses U+FEFF.
+fn is_js_space(c: char) -> bool {
+    matches!(
+        c,
+        '\u{9}'..='\u{D}'
+            | ' '
+            | '\u{A0}'
+            | '\u{1680}'
+            | '\u{2000}'..='\u{200A}'
+            | '\u{2028}'
+            | '\u{2029}'
+            | '\u{202F}'
+            | '\u{205F}'
+            | '\u{3000}'
+            | '\u{FEFF}'
+    )
+}
+
+fn js_trim(s: &str) -> &str {
+    s.trim_matches(is_js_space)
+}
+
+fn located(at: String, problem: ConfigProblem) -> ConfigError {
+    ConfigError {
+        at: Some(at),
+        problem,
+    }
+}
+
 /// Validates a whole config, returning the first problem (git-updater throws the first).
-/// Unlike git-updater it does not fill in derived folders; use [`effective_dir`].
+/// Unlike git-updater it does not fill in derived folders and never changes `config`;
+/// use [`effective_dir`] (D8-F7).
+///
+/// Order, as in git-updater: the schema version, then every category and every app's
+/// category reference ([`validate_categories`]), then each app in list order (owner and
+/// repo, duplicate, tag prefix, asset pattern, portable folder).
+///
+/// An app's `type`, an installer kind and the types of its other fields can't be wrong in
+/// a [`Config`]: serde refuses them when the file is read, which is where git-updater's
+/// "type must be portable or installer" and "install.kind must be one of" now live
+/// (D8-F1).
 pub fn validate(config: &Config) -> Result<(), ConfigError> {
-    todo!("WP-S3: port core.validateConfig + validateCategories")
+    validate_with(config, |pattern| {
+        crate::assets::compile_pattern(pattern).map(|_| ())
+    })
 }
 
-/// The category an app names, matched case-insensitively (git-updater `findCategory`).
+/// [`validate`] with the asset-pattern check passed in (`Err` carries the reason for
+/// [`ConfigProblem::BadAssetPattern`]). Lets a caller that has already compiled the
+/// patterns, or a test, supply its own.
+pub fn validate_with(
+    config: &Config,
+    check_asset: impl Fn(&AssetPattern) -> Result<(), String>,
+) -> Result<(), ConfigError> {
+    if config.version > CONFIG_SCHEMA_VERSION {
+        return Err(ConfigError {
+            at: None,
+            problem: ConfigProblem::NewerVersion {
+                found: config.version,
+                supported: CONFIG_SCHEMA_VERSION,
+            },
+        });
+    }
+    validate_categories(config)?;
+    let mut seen = HashSet::new();
+    for (i, app) in config.apps.iter().enumerate() {
+        let at = || format!("apps[{i}]");
+        if app.owner.is_empty() || app.repo.is_empty() {
+            return Err(located(at(), ConfigProblem::MissingOwnerOrRepo));
+        }
+        // D8-F2. `AppKey` compares owner/repo case-insensitively.
+        if !seen.insert(app.key()) {
+            return Err(located(
+                at(),
+                ConfigProblem::DuplicateApp {
+                    key: app.key().to_string(),
+                },
+            ));
+        }
+        // tagPrefix pins release lookup to one train of a multi-product repo.
+        // D8-F2: whitespace-only is rejected too.
+        if app
+            .tag_prefix
+            .as_deref()
+            .is_some_and(|p| js_trim(p).is_empty())
+        {
+            return Err(located(at(), ConfigProblem::EmptyTagPrefix));
+        }
+        if let Some(pattern) = &app.asset {
+            check_asset(pattern)
+                .map_err(|reason| located(at(), ConfigProblem::BadAssetPattern { reason }))?;
+        }
+        if app.app_type == AppType::Portable && effective_dir(config, app).is_none() {
+            return Err(located(at(), ConfigProblem::NoPortableFolder));
+        }
+    }
+    Ok(())
+}
+
+/// Every category needs a name and a folder, names are unique (trimmed, case-folded), and
+/// every app's `category` names one that exists (git-updater `validateCategories`).
+pub fn validate_categories(config: &Config) -> Result<(), ConfigError> {
+    let mut seen = HashSet::new();
+    for (i, c) in config.categories.iter().enumerate() {
+        let at = || format!("categories[{i}]");
+        if js_trim(&c.name).is_empty() {
+            return Err(located(at(), ConfigProblem::CategoryNameMissing));
+        }
+        if js_trim(&c.dir).is_empty() {
+            return Err(located(
+                at(),
+                ConfigProblem::CategoryDirMissing {
+                    name: c.name.clone(),
+                },
+            ));
+        }
+        if !seen.insert(js_trim(&c.name).to_lowercase()) {
+            return Err(located(
+                at(),
+                ConfigProblem::CategoryDuplicate {
+                    name: c.name.clone(),
+                },
+            ));
+        }
+    }
+    for (i, app) in config.apps.iter().enumerate() {
+        if let Some(name) = &app.category {
+            if find_category(config, name).is_none() {
+                return Err(located(
+                    format!("apps[{i}]"),
+                    ConfigProblem::UnknownCategory { name: name.clone() },
+                ));
+            }
+        }
+    }
+    Ok(())
+}
+
+/// The category an app names, matched case-insensitively and ignoring surrounding spaces
+/// (git-updater `findCategory`). The first of two equal names wins.
 pub fn find_category<'a>(config: &'a Config, name: &str) -> Option<&'a Category> {
-    todo!("WP-S3: port core.findCategory")
+    if name.is_empty() {
+        return None;
+    }
+    let wanted = js_trim(name).to_lowercase();
+    config
+        .categories
+        .iter()
+        .find(|c| js_trim(&c.name).to_lowercase() == wanted)
 }
 
-/// The folder a portable app's own folder goes in: its category's, else `portableRoot`.
+/// The folder a portable app's own folder goes in: its category's (verbatim, trailing
+/// slash and all), else `portableRoot`. `None` when neither is set; an empty
+/// `portableRoot` counts as unset (git-updater `portableRootFor`).
 pub fn portable_root_for<'a>(config: &'a Config, app: &AppDef) -> Option<&'a str> {
-    todo!("WP-S3: port core.portableRootFor")
+    match app
+        .category
+        .as_deref()
+        .and_then(|name| find_category(config, name))
+    {
+        Some(category) => Some(category.dir.as_str()),
+        None => config.portable_root.as_deref().filter(|r| !r.is_empty()),
+    }
 }
 
 /// `root` + `repo`, joined with the separator the user typed (git-updater
-/// `resolvePortableDir`: a backslash if the root has one, else `/`).
+/// `resolvePortableDir`: a backslash if the root has one, else `/`). Trailing separators
+/// on `root` are dropped. The root is not optional here (D8-F8): an app with no folder
+/// never reaches this call.
 pub fn resolve_portable_dir(root: &str, repo: &str) -> String {
-    todo!("WP-S3: port core.resolvePortableDir")
+    let sep = if root.contains('\\') { '\\' } else { '/' };
+    format!("{}{sep}{repo}", root.trim_end_matches(['\\', '/']))
 }
 
 /// Where a portable app lives when `dir` does not pin it (git-updater `defaultPortableDir`).
 pub fn default_portable_dir(config: &Config, app: &AppDef) -> Option<String> {
-    todo!("WP-S3: port core.defaultPortableDir")
+    portable_root_for(config, app)
+        .filter(|root| !root.is_empty())
+        .map(|root| resolve_portable_dir(root, &app.repo))
 }
 
-/// Where a portable app actually lives: `dir`, else [`default_portable_dir`].
+/// Where a portable app actually lives: `dir`, else [`default_portable_dir`]. An empty
+/// `dir` is no pin (git-updater treated `install.dir: ""` the same way).
 pub fn effective_dir(config: &Config, app: &AppDef) -> Option<String> {
     app.dir
         .clone()
+        .filter(|d| !d.is_empty())
         .or_else(|| default_portable_dir(config, app))
 }
 
 /// Folder comparison key: one separator, no trailing slash, case-folded on Windows
 /// (git-updater `normDir`). `os` is explicit so the rule is testable from any host.
 pub fn norm_dir(dir: &str, os: Os) -> String {
-    todo!("WP-S3: port core.normDir")
+    let s = dir.replace('\\', "/");
+    let s = s.trim_end_matches('/');
+    if os == Os::Windows {
+        s.to_lowercase()
+    } else {
+        s.to_owned()
+    }
 }
 
 /// A folder that has to move because a config edit changed where an app lives.
@@ -343,14 +505,76 @@ pub struct Relocation {
     pub to: String,
 }
 
+/// What [`plan_relocations`] decided: the moves, and the config to save.
+#[derive(Debug, Clone, PartialEq)]
+pub struct RelocationPlan {
+    /// In the new config's app order.
+    pub moves: Vec<Relocation>,
+    /// The new config with any redundant `dir` pin dropped (see [`plan_relocations`]).
+    /// Equal to the input when nothing was dropped.
+    pub config: Config,
+}
+
 /// Which portable folders move when the config goes from `old` to `new`: an app put in or
 /// taken out of a category, a category whose `dir` changed, or an app whose `dir` was set,
-/// changed or cleared. A plain `portableRoot` change moves nothing. May drop from `new` a
-/// `dir` pin that only restates the old default while a category is involved (git-updater
-/// `planRelocations`; such pins come from imported retypes). Executed all-or-nothing by
+/// changed or cleared. A plain `portableRoot` change moves nothing. Installer apps and
+/// apps new in `new` never move.
+///
+/// A `dir` that was already there, unchanged, and merely equals the old default while a
+/// category is involved is not a choice anyone made (an automatic type correction wrote
+/// it); it is dropped from the returned config and the app follows its category like any
+/// other. One just set is a choice, even when it names the default folder, and is kept.
+///
+/// Pure (D8-F7): git-updater's `planRelocations` edited the new config in place; this
+/// returns the edited copy in [`RelocationPlan::config`]. Executed all-or-nothing by
 /// `molt-install`.
-pub fn plan_relocations(old: &Config, new: &mut Config, os: Os) -> Vec<Relocation> {
-    todo!("WP-S3: port core.planRelocations")
+pub fn plan_relocations(old: &Config, new: &Config, os: Os) -> RelocationPlan {
+    let same = |a: &str, b: &str| norm_dir(a, os) == norm_dir(b, os);
+    let pin_of = |app: &AppDef| app.dir.clone().filter(|d| !d.is_empty());
+    let in_a_category = |app: &AppDef| app.category.as_deref().is_some_and(|c| !c.is_empty());
+    // A later duplicate replaces an earlier one, as git-updater's Map does.
+    let old_by_key: HashMap<AppKey, &AppDef> = old.apps.iter().map(|a| (a.key(), a)).collect();
+
+    let mut config = new.clone();
+    let mut moves = Vec::new();
+    for app in &mut config.apps {
+        if app.app_type != AppType::Portable {
+            continue;
+        }
+        let Some(prev) = old_by_key.get(&app.key()) else {
+            continue;
+        };
+        let old_default = default_portable_dir(old, prev);
+        let old_pin = pin_of(prev);
+        let mut pin = pin_of(app);
+        let in_category = in_a_category(prev) || in_a_category(app);
+        let repeats_old_default = match (&pin, &old_pin, &old_default) {
+            (Some(p), Some(op), Some(od)) => same(p, op) && same(p, od),
+            _ => false,
+        };
+        if in_category && repeats_old_default {
+            app.dir = None;
+            pin = None;
+        }
+        // Neither end pinned and no category: only portableRoot can differ, which moves nothing.
+        if pin.is_none() && old_pin.is_none() && !in_category {
+            continue;
+        }
+        let from = old_pin.or(old_default);
+        let to = pin.or_else(|| default_portable_dir(new, app));
+        let (Some(from), Some(to)) = (from, to) else {
+            continue;
+        };
+        if same(&from, &to) {
+            continue;
+        }
+        moves.push(Relocation {
+            key: app.key(),
+            from,
+            to,
+        });
+    }
+    RelocationPlan { moves, config }
 }
 
 #[cfg(test)]
@@ -430,6 +654,163 @@ mod tests {
                 "apps": [{ "owner": "a", "repo": "b", "type": "portable" }]
             })
         );
+    }
+
+    fn category(name: &str, dir: &str) -> Category {
+        Category {
+            name: name.into(),
+            dir: dir.into(),
+            extra: Extra::new(),
+        }
+    }
+
+    fn ok_pattern(_: &AssetPattern) -> Result<(), String> {
+        Ok(())
+    }
+
+    #[test]
+    fn category_lookup_trims_like_javascript() {
+        let config = Config {
+            categories: vec![category("\u{FEFF}Games\u{A0}", "C:/G")],
+            ..Config::default()
+        };
+        // U+FEFF and U+00A0 are trimmed by JavaScript's `trim`, so these match.
+        assert!(find_category(&config, " games\t").is_some());
+        // U+0085 is white space to Rust but not to JavaScript: it stays part of the name.
+        let config = Config {
+            categories: vec![category("Games\u{85}", "C:/G")],
+            ..Config::default()
+        };
+        assert!(find_category(&config, "games").is_none());
+        assert!(find_category(&config, "").is_none());
+    }
+
+    #[test]
+    fn norm_dir_folds_case_only_on_windows() {
+        assert_eq!(norm_dir("C:\\Games\\", Os::Windows), "c:/games");
+        assert_eq!(norm_dir("C:\\Games\\", Os::Linux), "C:/Games");
+        assert_eq!(norm_dir("/g///", Os::Macos), "/g");
+        assert_eq!(norm_dir("", Os::Linux), "");
+    }
+
+    #[test]
+    fn a_newer_schema_is_refused_before_anything_else() {
+        let mut config = Config {
+            version: CONFIG_SCHEMA_VERSION + 1,
+            ..Config::default()
+        };
+        // Also invalid in other ways; the version wins.
+        config.categories.push(category("", ""));
+        let err = validate_with(&config, ok_pattern).unwrap_err();
+        assert_eq!(err.at, None);
+        assert_eq!(
+            err.problem,
+            ConfigProblem::NewerVersion {
+                found: 2,
+                supported: 1
+            }
+        );
+        assert_eq!(
+            err.to_string(),
+            "config version 2 is newer than this Molt understands (1)"
+        );
+    }
+
+    #[test]
+    fn problems_are_found_in_git_updaters_order() {
+        // categories, then app categories, then each app in turn.
+        let mut config = Config {
+            categories: vec![category("Games", "C:/G")],
+            ..Config::default()
+        };
+        let mut bad_category = AppDef::new(RepoRef::new("o", "a"), AppType::Installer);
+        bad_category.category = Some("Nope".into());
+        let mut no_owner = AppDef::new(RepoRef::new("", "b"), AppType::Installer);
+        no_owner.tag_prefix = Some(" ".into());
+        config.apps = vec![no_owner.clone(), bad_category];
+        let err = validate_with(&config, ok_pattern).unwrap_err();
+        assert_eq!(
+            err.to_string(),
+            "apps[1]: category \"Nope\" is not defined in \"categories\""
+        );
+        config.apps.pop();
+        let err = validate_with(&config, ok_pattern).unwrap_err();
+        assert_eq!(
+            err.to_string(),
+            "apps[0]: \"owner\" and \"repo\" are required"
+        );
+        config.apps[0].owner = "o".into();
+        let err = validate_with(&config, ok_pattern).unwrap_err();
+        assert_eq!(
+            err.to_string(),
+            "apps[0]: \"tagPrefix\" must not be empty or only spaces"
+        );
+        config.apps[0].tag_prefix = Some("desktop-v".into());
+        assert_eq!(validate_with(&config, ok_pattern), Ok(()));
+    }
+
+    #[test]
+    fn an_asset_pattern_problem_carries_the_reason() {
+        let mut app = AppDef::new(RepoRef::new("o", "r"), AppType::Installer);
+        app.asset = Some(AssetPattern("/(/".into()));
+        let config = Config {
+            apps: vec![app],
+            ..Config::default()
+        };
+        let err = validate_with(&config, |_| Err("Unterminated group".into())).unwrap_err();
+        assert_eq!(
+            err.to_string(),
+            "apps[0]: \"asset\" is not a valid pattern (Unterminated group)"
+        );
+    }
+
+    #[test]
+    fn an_empty_dir_is_no_pin() {
+        let config = Config {
+            portable_root: Some("/a///".into()),
+            ..Config::default()
+        };
+        let mut app = AppDef::new(RepoRef::new("o", "r"), AppType::Portable);
+        app.dir = Some(String::new());
+        assert_eq!(effective_dir(&config, &app).as_deref(), Some("/a/r"));
+    }
+
+    #[test]
+    fn an_empty_portable_root_is_unset() {
+        let mut config = Config {
+            portable_root: Some(String::new()),
+            ..Config::default()
+        };
+        let app = AppDef::new(RepoRef::new("o", "r"), AppType::Portable);
+        assert_eq!(portable_root_for(&config, &app), None);
+        config.portable_root = Some("D:\\Apps\\".into());
+        assert_eq!(portable_root_for(&config, &app), Some("D:\\Apps\\"));
+        assert_eq!(
+            default_portable_dir(&config, &app).as_deref(),
+            Some("D:\\Apps\\r")
+        );
+    }
+
+    #[test]
+    fn plan_relocations_returns_a_copy_and_leaves_its_inputs_alone() {
+        let old = Config {
+            portable_root: Some("/a".into()),
+            categories: vec![category("G", "/g")],
+            apps: vec![{
+                let mut app = AppDef::new(RepoRef::new("o", "r"), AppType::Portable);
+                app.dir = Some("/a/r".into());
+                app
+            }],
+            ..Config::default()
+        };
+        let mut new = old.clone();
+        new.apps[0].category = Some("G".into());
+        let (old_copy, new_copy) = (old.clone(), new.clone());
+        let plan = plan_relocations(&old, &new, Os::Linux);
+        assert_eq!((old, new.clone()), (old_copy, new_copy));
+        assert_eq!(plan.moves.len(), 1);
+        assert_eq!(plan.config.apps[0].dir, None);
+        assert_eq!(new.apps[0].dir.as_deref(), Some("/a/r"));
     }
 
     #[test]
