@@ -52,6 +52,8 @@ flate2 = "1"
 bzip2 = "0.6"
 lzma-rust2 = { version = "0.26", default-features = false, features = ["std", "xz"] }
 sevenz-rust2 = { version = "0.20", default-features = false, features = ["bzip2"] }
+# Safe wrappers over syscalls (signals) without libc or unsafe; molt-platform (Linux).
+rustix = { version = "1", default-features = false, features = ["std"] }
 
 [workspace.lints.rust]
 unsafe_code = "deny"

@@ -14,3 +14,11 @@ workspace = true
 [dependencies]
 molt-core.workspace = true
 serde_json.workspace = true
+
+# The Linux implementation (WP-S10): subprocesses with timeouts, /proc, signals.
+[target.'cfg(target_os = "linux")'.dependencies]
+tokio = { workspace = true, features = ["fs", "io-util", "macros", "process", "rt", "time"] }
+rustix = { workspace = true, features = ["process"] }
+
+[target.'cfg(target_os = "linux")'.dev-dependencies]
+tokio = { workspace = true, features = ["fs", "io-util", "macros", "process", "rt", "rt-multi-thread", "time"] }
