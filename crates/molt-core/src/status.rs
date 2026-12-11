@@ -15,10 +15,6 @@
 //! The transition tables are row-states.md §7. They are the spec for
 //! [`RowState::can_become`] (WP-O5).
 
-// Signatures are the O1 contract; bodies are `todo!()` until their work package lands.
-// Remove this allow with the last `todo!()` in this module.
-#![allow(unused_variables)]
-
 use serde::{Deserialize, Serialize};
 
 use crate::config::InstallerKind;
@@ -345,8 +341,70 @@ impl RowState {
 
     /// Whether the engine may move a row from `self` to `next` (row-states.md §7), made
     /// checkable for O5's property tests.
+    ///
+    /// The tables name events; this checks the states on either side. Rules:
+    ///
+    /// - A row may always be re-sent in the state it is in.
+    /// - From a state no job owns (idle, result, failure; §7.1, §7.2, §7.3, §7.5), a job
+    ///   starts with `checking`, `queued` or `moving`; Close & retry starts `closing-app`
+    ///   from `app-running`. Every other non-working state is reachable directly: launch
+    ///   recomputes, skip/pause toggles, a dismissed wait.
+    /// - A working state ends in any non-working state: its result, its failure, or the
+    ///   previous result after a cancel (§7.2–§7.4). Besides that, each working state moves
+    ///   only along its own pipeline: `checking` ↔ `waiting-github`; `queued` →
+    ///   `waiting-github` / `downloading` / `installing` (after a lane or lock wait);
+    ///   `downloading` → `verifying`; `verifying` → `installing` or back to `queued` for an
+    ///   install lane or the update lock; `installing` → `waiting-installer`;
+    ///   `waiting-installer` → `checking`; `closing-app` → `queued`.
+    /// - `installing` ends only in `updated`, `installed` or a failure: never in another
+    ///   result, and never by cancel (it can't stop part-way).
     pub fn can_become(&self, next: &RowState) -> bool {
-        todo!("WP-O5: encode row-states.md §7")
+        use RowState as S;
+        if std::mem::discriminant(self) == std::mem::discriminant(next) {
+            return true;
+        }
+        let is_failure = |s: &RowState| {
+            matches!(
+                s,
+                S::Failed { .. }
+                    | S::AppRunning { .. }
+                    | S::ChooseDownload { .. }
+                    | S::RateLimited { .. }
+                    | S::BadToken { .. }
+                    | S::RepoMissing
+                    | S::NoReleases { .. }
+                    | S::TypeUnavailable { .. }
+                    | S::InstallerUnfinished
+                    | S::FinishByHand
+            )
+        };
+        if !self.is_working() {
+            return match next {
+                S::Checking | S::Queued { .. } | S::Moving { .. } => true,
+                S::ClosingApp => matches!(self, S::AppRunning { .. }),
+                n => !n.is_working(),
+            };
+        }
+        match self {
+            S::Installing { .. } => {
+                matches!(
+                    next,
+                    S::Updated | S::Installed | S::WaitingInstaller { .. }
+                ) || is_failure(next)
+            }
+            _ if !next.is_working() => true,
+            S::Checking => matches!(next, S::WaitingGithub { .. }),
+            S::WaitingGithub { .. } => matches!(next, S::Checking | S::Queued { .. }),
+            S::Queued { .. } => matches!(
+                next,
+                S::WaitingGithub { .. } | S::Downloading | S::Installing { .. }
+            ),
+            S::Downloading => matches!(next, S::Verifying { .. }),
+            S::Verifying { .. } => matches!(next, S::Installing { .. } | S::Queued { .. }),
+            S::WaitingInstaller { .. } => matches!(next, S::Checking),
+            S::ClosingApp => matches!(next, S::Queued { .. }),
+            _ => false,
+        }
     }
 }
 
@@ -529,5 +587,52 @@ mod tests {
             }
             .is_cancellable()
         );
+    }
+
+    #[test]
+    fn transitions_follow_section_7() {
+        use crate::error::ChooseAssetReason;
+        let queued = RowState::Queued {
+            op: Operation::Update,
+            reason: QueueReason::DownloadSlot,
+        };
+        let installing = RowState::Installing {
+            method: InstallMethod::Swap,
+        };
+        let failed = RowState::Failed {
+            error: MoltError::FilesInUse,
+        };
+        let choose = RowState::ChooseDownload {
+            reason: ChooseAssetReason::PatternMatchesNothing {
+                pattern: "x".into(),
+            },
+        };
+        // §7.2: a check starts from any non-working state and ends in a result.
+        assert!(RowState::Current.can_become(&RowState::Checking));
+        assert!(RowState::Checking.can_become(&RowState::UpdateAvailable));
+        assert!(RowState::Checking.can_become(&choose));
+        // §7.3: the update pipeline.
+        assert!(RowState::UpdateAvailable.can_become(&queued));
+        assert!(queued.can_become(&RowState::Downloading));
+        assert!(RowState::Downloading.can_become(&RowState::Verifying {
+            method: crate::release::Verification::Skipped { why: "x".into() }
+        }));
+        assert!(installing.can_become(&RowState::Updated));
+        assert!(installing.can_become(&failed));
+        // Cancel returns to the previous result, except while installing.
+        assert!(RowState::Downloading.can_become(&RowState::UpdateAvailable));
+        assert!(!installing.can_become(&RowState::UpdateAvailable));
+        // No skipping phases, and no starting mid-pipeline.
+        assert!(!RowState::Current.can_become(&RowState::Downloading));
+        assert!(!queued.can_become(&RowState::Verifying {
+            method: crate::release::Verification::Skipped { why: "x".into() }
+        }));
+        assert!(!RowState::Checking.can_become(&RowState::Downloading));
+        assert!(!RowState::Downloading.can_become(&installing));
+        // Close & retry only from app-running.
+        let running = RowState::for_failure(&MoltError::FilesInUse).unwrap();
+        assert!(running.can_become(&RowState::ClosingApp));
+        assert!(!RowState::Current.can_become(&RowState::ClosingApp));
+        assert!(RowState::ClosingApp.can_become(&queued));
     }
 }
