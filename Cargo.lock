@@ -703,6 +703,7 @@ dependencies = [
  "molt-core",
  "serde",
  "serde_json",
+ "thiserror",
 ]
 
 [[package]]

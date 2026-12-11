@@ -1,0 +1,79 @@
+{
+  "about": "D8-F12: an asset pattern Molt can't compile is cleared and the app imports on auto-pick, with the reason. An empty pattern is one git-updater refused ('asset pattern is required'). Valid globs and regexes (including a lone slash) are kept.",
+  "config": {
+    "repos": [
+      {
+        "owner": "acme",
+        "repo": "a",
+        "type": "installer",
+        "asset": "/(/"
+      },
+      {
+        "owner": "acme",
+        "repo": "b",
+        "type": "installer",
+        "asset": ""
+      },
+      {
+        "owner": "acme",
+        "repo": "c",
+        "type": "installer",
+        "asset": "*-setup.exe"
+      },
+      {
+        "owner": "acme",
+        "repo": "d",
+        "type": "installer",
+        "asset": "/setup\\.exe$/"
+      },
+      {
+        "owner": "acme",
+        "repo": "e",
+        "type": "installer",
+        "asset": "/"
+      },
+      {
+        "owner": "acme",
+        "repo": "f",
+        "type": "installer",
+        "asset": "/(a)\\1/"
+      }
+    ]
+  },
+  "expect": {
+    "apps": [
+      "acme/a#installer",
+      "acme/b#installer",
+      "acme/c#installer",
+      "acme/d#installer",
+      "acme/e#installer",
+      "acme/f#installer"
+    ],
+    "skipped": [],
+    "assets": {
+      "acme/a#installer": null,
+      "acme/b#installer": null,
+      "acme/c#installer": "*-setup.exe",
+      "acme/d#installer": "/setup\\.exe$/",
+      "acme/e#installer": "/",
+      "acme/f#installer": null
+    },
+    "cleared": [
+      {
+        "at": "repos[0]",
+        "label": "acme/a",
+        "pattern": "/(/"
+      },
+      {
+        "at": "repos[1]",
+        "label": "acme/b",
+        "pattern": ""
+      },
+      {
+        "at": "repos[5]",
+        "label": "acme/f",
+        "pattern": "/(a)\\1/"
+      }
+    ]
+  }
+}

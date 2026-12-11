@@ -1,0 +1,89 @@
+{
+  "about": "import.skip.type, D8-F11. Only exactly portable or installer; found is the value as written (JSON text when not a string, empty when missing).",
+  "config": {
+    "repos": [
+      {
+        "owner": "acme",
+        "repo": "a",
+        "type": "weird"
+      },
+      {
+        "owner": "acme",
+        "repo": "b",
+        "type": "Portable"
+      },
+      {
+        "owner": "acme",
+        "repo": "c"
+      },
+      {
+        "owner": "acme",
+        "repo": "d",
+        "type": 5
+      },
+      {
+        "owner": "acme",
+        "repo": "e",
+        "type": null
+      },
+      {
+        "owner": "acme",
+        "repo": "f",
+        "type": ""
+      }
+    ]
+  },
+  "expect": {
+    "apps": [],
+    "skipped": [
+      {
+        "at": "repos[0]",
+        "label": "acme/a",
+        "reason": {
+          "kind": "badType",
+          "found": "weird"
+        }
+      },
+      {
+        "at": "repos[1]",
+        "label": "acme/b",
+        "reason": {
+          "kind": "badType",
+          "found": "Portable"
+        }
+      },
+      {
+        "at": "repos[2]",
+        "label": "acme/c",
+        "reason": {
+          "kind": "badType",
+          "found": ""
+        }
+      },
+      {
+        "at": "repos[3]",
+        "label": "acme/d",
+        "reason": {
+          "kind": "badType",
+          "found": "5"
+        }
+      },
+      {
+        "at": "repos[4]",
+        "label": "acme/e",
+        "reason": {
+          "kind": "badType",
+          "found": "null"
+        }
+      },
+      {
+        "at": "repos[5]",
+        "label": "acme/f",
+        "reason": {
+          "kind": "badType",
+          "found": ""
+        }
+      }
+    ]
+  }
+}

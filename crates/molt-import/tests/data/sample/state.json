@@ -1,0 +1,154 @@
+{
+  "lumenworks/quillnote#portable": {
+    "repo": "lumenworks/quillnote",
+    "type": "portable",
+    "tag": "v2.4.1",
+    "version": "2.4.1",
+    "assetName": "quillnote-2.4.1-win64.zip",
+    "installedAt": "2026-11-02T09:14:07.512Z",
+    "files": [
+      "quillnote.exe",
+      "lang/en.json",
+      "lang/de.json"
+    ]
+  },
+  "lumenworks/ripplebar#portable": {
+    "repo": "lumenworks/ripplebar",
+    "type": "portable",
+    "tag": "v0.9.0-beta.2",
+    "version": "0.9.0-beta.2",
+    "assetName": "ripplebar-0.9.0-beta.2.zip",
+    "installedAt": "2026-11-20T18:02:44.001Z",
+    "files": [
+      "ripplebar.exe"
+    ]
+  },
+  "pixelhaus/mosaic-viewer#portable": {
+    "repo": "pixelhaus/mosaic-viewer",
+    "type": "portable",
+    "tag": "release-5.1",
+    "version": "release-5.1",
+    "assetName": "mosaic-viewer-5.1-portable.zip",
+    "installedAt": "2026-10-30T07:00:00.000Z",
+    "files": [
+      "MosaicViewer.exe",
+      "plugins/tiff.dll"
+    ]
+  },
+  "pixelhaus/glowtone#portable": {
+    "repo": "pixelhaus/glowtone",
+    "type": "portable",
+    "tag": "1.12",
+    "installedAt": "2026-09-01T12:30:00.000Z"
+  },
+  "driftline/skyhopper#portable": {
+    "repo": "driftline/skyhopper",
+    "type": "portable",
+    "tag": "v3.0.0",
+    "version": "3.0.0",
+    "assetName": "skyhopper-3.0.0-win64.zip",
+    "installedAt": "2026-11-25T21:45:10.250Z",
+    "files": [
+      "skyhopper.exe",
+      "data/levels.pak"
+    ]
+  },
+  "driftline/cobblestone-quest#portable": {
+    "repo": "driftline/cobblestone-quest",
+    "type": "portable",
+    "tag": "2026.11.1",
+    "version": "2026.11.1",
+    "assetName": "cobblestone-quest-2026.11.1.zip",
+    "installedAt": "2026-11-01T00:00:00.000Z",
+    "files": [
+      "cq.exe"
+    ]
+  },
+  "driftline/pocket-arcade#portable": {
+    "repo": "driftline/pocket-arcade",
+    "type": "portable",
+    "tag": "v1.7.3",
+    "version": "1.7.3",
+    "assetName": "pocket-arcade-1.7.3-x64.zip",
+    "installedAt": "2026-08-15T16:20:00.000Z"
+  },
+  "orchard-labs/pebble-shell#portable": {
+    "repo": "orchard-labs/pebble-shell",
+    "type": "portable",
+    "tag": "v0.31.0",
+    "version": "0.31.0",
+    "assetName": "pebble-shell-0.31.0-win.zip",
+    "installedAt": "2026-11-28T10:10:10.000Z",
+    "files": [
+      "pebble.exe"
+    ]
+  },
+  "orchard-labs/loglantern#portable": {
+    "repo": "orchard-labs/loglantern",
+    "type": "portable",
+    "tag": "v4.2.0",
+    "version": "4.2.0",
+    "assetName": "loglantern-4.2.0.zip",
+    "installedAt": "2026-07-04T08:08:08.808Z",
+    "files": [
+      "loglantern.exe",
+      "themes/dark.css"
+    ],
+    "note": "kept by an older build"
+  },
+  "tinkerbell-dev/gearbox#portable": {
+    "repo": "tinkerbell-dev/gearbox",
+    "type": "portable",
+    "tag": "v8.0.2",
+    "version": "8.0.2",
+    "assetName": "gearbox-8.0.2-portable.zip",
+    "installedAt": "2026-11-11T11:11:11.111Z"
+  },
+  "tinkerbell-dev/nodepad#portable": {
+    "repo": "tinkerbell-dev/nodepad",
+    "type": "portable",
+    "tag": "v1.0.0",
+    "version": "1.0.0",
+    "assetName": "nodepad.zip",
+    "installedAt": "2026-06-30T23:59:59.999Z",
+    "files": [
+      "nodepad.exe"
+    ]
+  },
+  "northgate/clipwhisper#installer": {
+    "repo": "northgate/clipwhisper",
+    "type": "installer",
+    "tag": "v2.2.0",
+    "version": "2.2.0",
+    "assetName": "clipwhisper-setup-2.2.0.exe",
+    "installedAt": "2026-10-10T10:10:10.000Z"
+  },
+  "tinkerbell-dev/gearbox#installer": {
+    "repo": "tinkerbell-dev/gearbox",
+    "type": "installer",
+    "tag": "v8.0.2",
+    "version": "8.0.2",
+    "assetName": "gearbox-setup-8.0.2.exe",
+    "installedAt": "2026-11-11T11:12:00.000Z"
+  },
+  "Northgate/Hushdrop#portable": {
+    "repo": "Northgate/Hushdrop",
+    "type": "portable",
+    "tag": "v0.5.0",
+    "version": "0.5.0",
+    "assetName": "hushdrop-0.5.0.zip"
+  },
+  "lumenworks/stackwatch#portable": {
+    "repo": "lumenworks/stackwatch",
+    "type": "portable",
+    "assetName": "stackwatch.zip"
+  },
+  "pixelhaus/old-photo-tool#portable": {
+    "repo": "pixelhaus/old-photo-tool",
+    "type": "portable",
+    "tag": "v1.0.0",
+    "version": "1.0.0",
+    "assetName": "old.zip",
+    "installedAt": "2025-01-01T00:00:00.000Z"
+  }
+}
