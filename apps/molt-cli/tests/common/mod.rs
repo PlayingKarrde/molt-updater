@@ -298,10 +298,12 @@ pub fn run_cli_with(args: &[&str], script: impl FnOnce(Presses) -> Script) -> Ra
                     let (handle, mut inbox) = channel();
                     let (events, stream): (EventSender, EventStream) = event_channel();
                     let apps = script.apps.clone();
+                    // The startup events are on the stream before the CLI reads it, as a
+                    // real engine's usually are by the time a slow terminal gets there.
+                    for event in std::mem::take(&mut script.start) {
+                        events.emit(event);
+                    }
                     engine_task = Some(tokio::spawn(async move {
-                        for event in std::mem::take(&mut script.start) {
-                            events.emit(event);
-                        }
                         if script.die_after_start {
                             return;
                         }

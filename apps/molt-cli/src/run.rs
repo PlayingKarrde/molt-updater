@@ -142,6 +142,9 @@ impl Session<'_, '_> {
         if !self.until_ready().await {
             return self.leave(kind).await;
         }
+        // A Ctrl-C that came in while the engine was starting waits in the channel behind
+        // the startup events: count it before deciding to send anything.
+        self.take_pending_interrupts();
         if self.findings.interrupted || self.findings.config_error.is_some() {
             return self.wind_down(kind).await;
         }
@@ -308,6 +311,7 @@ impl Session<'_, '_> {
         if !self.until_ready().await {
             return self.leave(Kind::Check).await;
         }
+        self.take_pending_interrupts();
         if self.findings.interrupted {
             return self.wind_down(Kind::Check).await;
         }
@@ -386,6 +390,15 @@ impl Session<'_, '_> {
                         return false;
                     }
                 }
+            }
+        }
+    }
+
+    /// Presses of Ctrl-C that are already waiting.
+    fn take_pending_interrupts(&mut self) {
+        while self.interrupts.try_recv().is_ok() {
+            if self.interrupt() == Interrupt::Abandon {
+                break;
             }
         }
     }
