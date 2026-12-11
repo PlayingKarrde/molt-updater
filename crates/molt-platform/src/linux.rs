@@ -227,13 +227,43 @@ impl LinuxPlatform {
         }
     }
 
-    /// `gio launch` / `gtk-launch`: did the launcher start the app (exit 0)?
-    async fn launcher_started(&self, program: &str, args: &[&OsStr]) -> bool {
-        matches!(
-            capture(program, args, self.cfg.launcher_timeout).await,
-            Ok(done) if done.code == Some(0)
-        )
+    /// `gio launch` / `gtk-launch`: did the launcher start the app?
+    async fn launcher(&self, program: &str, args: &[&OsStr]) -> Launcher {
+        match capture(program, args, self.cfg.launcher_timeout).await {
+            Ok(done) if done.timed_out => Launcher::TimedOut,
+            Ok(done) if done.code == Some(0) => Launcher::Started,
+            // Not installed, or it ran and refused.
+            _ => Launcher::Failed,
+        }
     }
+
+    /// The Flatpak application ID of the one app called `name`, as `flatpak list` names it.
+    /// `None` when no app has exactly that name, or several different ones do.
+    async fn flatpak_application_id(&self, name: &str) -> Option<String> {
+        let args = ["list", "--app", "--columns=application,name"];
+        let out = self.tool_stdout(&self.cfg.tools.flatpak, &args).await;
+        let mut ids: Vec<&str> = out
+            .split('\n')
+            .filter_map(|line| line.split_once('\t'))
+            .filter(|(id, app)| !id.is_empty() && js_trim(app) == name)
+            .map(|(id, _)| js_trim(id))
+            .collect();
+        ids.sort_unstable();
+        ids.dedup();
+        match ids.as_slice() {
+            [id] => Some((*id).to_owned()),
+            _ => None,
+        }
+    }
+}
+
+/// How `gio launch` or `gtk-launch` went.
+#[derive(Debug, PartialEq, Eq)]
+enum Launcher {
+    Started,
+    /// Still running at the timeout. The app may well be up, so nothing else is tried.
+    TimedOut,
+    Failed,
 }
 
 impl Platform for LinuxPlatform {
@@ -321,8 +351,24 @@ impl Platform for LinuxPlatform {
             }
             // Both keep their own `.desktop` where the desktop looks, and it handles the
             // sandbox setup that running the binary would skip.
+            //
+            // D8-F14: Flatpak rows carry the human name, which never matches a reverse-DNS
+            // desktop file, so git-updater's name scoring picked the shortest `.desktop` of
+            // ALL exported apps (a different app). Resolve the name to its application ID and
+            // use exactly `<id>.desktop`; no exact name, no target.
             Some(Flavor::Flatpak) => {
-                Self::exported_desktop_files(&self.cfg.flatpak_desktop_dirs).await
+                let Some(id) = self.flatpak_application_id(name).await else {
+                    return Ok(None);
+                };
+                let mut found = Vec::new();
+                for dir in &self.cfg.flatpak_desktop_dirs {
+                    let file = dir.join(format!("{id}.desktop"));
+                    if tokio::fs::try_exists(&file).await.unwrap_or(false) {
+                        found.push(file.to_string_lossy().into_owned());
+                        break;
+                    }
+                }
+                found
             }
             Some(Flavor::Snap) => Self::exported_desktop_files(&self.cfg.snap_desktop_dirs).await,
             _ => return Ok(None),
@@ -345,17 +391,14 @@ impl Platform for LinuxPlatform {
                 .map_err(|e| io_error("launch", &shown, &spawn_failure(&shown, &e)));
         }
         let tools = &self.cfg.tools;
-        if self
-            .launcher_started(&tools.gio, &[OsStr::new("launch"), target.as_os_str()])
-            .await
-        {
+        // D8-F14: only a real failure falls through to the next option. git-updater also
+        // fell through after a timeout, which could start the app a second time.
+        let gio = [OsStr::new("launch"), target.as_os_str()];
+        if self.launcher(&tools.gio, &gio).await != Launcher::Failed {
             return Ok(());
         }
         let id = desktop_id(&shown);
-        if self
-            .launcher_started(&tools.gtk_launch, &[OsStr::new(id)])
-            .await
-        {
+        if self.launcher(&tools.gtk_launch, &[OsStr::new(id)]).await != Launcher::Failed {
             return Ok(());
         }
         // Last resort: run what the entry says to run. It loses D-Bus activation and

@@ -16,6 +16,8 @@ pub(super) struct Captured {
     /// The exit status; `None` when killed by a signal, which includes the watchdog.
     pub code: Option<i32>,
     pub stdout: Vec<u8>,
+    /// The watchdog killed it: it was still running at the limit.
+    pub timed_out: bool,
 }
 
 impl Captured {
@@ -67,6 +69,7 @@ pub(super) async fn capture<S: AsRef<OsStr>>(
         Ok((status, stdout)) => Ok(Captured {
             code: status?.code(),
             stdout,
+            timed_out: false,
         }),
         Err(_) => {
             let _ = child.start_kill();
@@ -74,6 +77,7 @@ pub(super) async fn capture<S: AsRef<OsStr>>(
             Ok(Captured {
                 code: None,
                 stdout: Vec::new(),
+                timed_out: true,
             })
         }
     }

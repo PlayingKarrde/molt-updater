@@ -517,36 +517,91 @@ async fn launch_target_asks_the_package_manager_what_the_package_owns() {
 }
 
 #[tokio::test]
-async fn flatpak_and_snap_launch_targets_come_from_their_exported_entries() {
+async fn a_flatpak_launches_its_own_exported_entry_by_application_id() {
+    // D8-F14. A name with a space never matches a reverse-DNS file name, so git-updater's
+    // scoring gave every export the same score and took the SHORTEST one: `a.b.desktop`.
     let tmp = Tmp::new();
-    tmp.write(
-        "flatpak/share/applications/org.gnome.Calculator.desktop",
-        "",
+    let mut cfg = config(&tmp);
+    for f in [
+        "org.gnome.Calculator.desktop",
+        "a.b.desktop",
+        "com.example.Zed.desktop",
+        "org.dup.A.desktop",
+        "org.dup.B.desktop",
+    ] {
+        tmp.write(&format!("flatpak/share/applications/{f}"), "");
+    }
+    cfg.tools.flatpak = tmp.tool(
+        "bin/flatpak",
+        r"printf 'org.gnome.Calculator\tGnome Calc\na.b\tTiny\ncom.example.Zed\tZed\norg.dup.A\tTwin\norg.dup.B\tTwin\norg.gone.App\tGone\n'",
     );
-    tmp.write(
-        "flatpak/share/applications/org.gnome.Calculator.Extra.desktop",
-        "",
-    );
-    tmp.write("snap/share/applications/firefox_firefox.desktop", "");
-    tmp.write("snap/share/applications/firefox_helper-tool.desktop", "");
-    let p = platform(config(&tmp));
+    let p = platform(cfg.clone());
     let dir = tmp.path("flatpak/share/applications");
     let calc = p
-        .launch_target_for(&rec("Calculator", "1", Flavor::Flatpak))
+        .launch_target_for(&rec("Gnome Calc", "1", Flavor::Flatpak))
         .await
-        .unwrap()
         .unwrap();
     assert_eq!(
-        calc.path,
-        Some(format!("{}/org.gnome.Calculator.desktop", dir.display()))
+        calc,
+        Some(LaunchTarget {
+            path: Some(format!("{}/org.gnome.Calculator.desktop", dir.display())),
+            location: Some(dir.display().to_string()),
+        })
     );
-    assert_eq!(calc.location, Some(dir.display().to_string()));
+    assert_eq!(
+        tmp.argv(&cfg.tools.flatpak),
+        "list\n--app\n--columns=application,name\n"
+    );
+    let zed = p
+        .launch_target_for(&rec("Zed", "1", Flavor::Flatpak))
+        .await
+        .unwrap();
+    assert!(
+        zed.unwrap()
+            .path
+            .unwrap()
+            .ends_with("/com.example.Zed.desktop")
+    );
+
+    // No exact name (a prefix is not enough), two apps with the name, an app whose entry
+    // is not exported, and no flatpak tool: no target, never a guess.
+    for (name, why) in [
+        ("Gnome", "prefix"),
+        ("gnome calc", "case"),
+        ("Twin", "ambiguous"),
+        ("Gone", "entry not exported"),
+        ("Nobody", "unknown"),
+    ] {
+        let t = p
+            .launch_target_for(&rec(name, "1", Flavor::Flatpak))
+            .await
+            .unwrap();
+        assert_eq!(t, None, "{why}");
+    }
+    let t = platform(config(&tmp))
+        .launch_target_for(&rec("Gnome Calc", "1", Flavor::Flatpak))
+        .await
+        .unwrap();
+    assert_eq!(t, None, "flatpak missing");
+}
+
+#[tokio::test]
+async fn snap_and_other_flavours_launch_targets() {
+    let tmp = Tmp::new();
+    tmp.write("snap/share/applications/firefox_firefox.desktop", "");
+    tmp.write("snap/share/applications/firefox_helper-tool.desktop", "");
+    tmp.write("flatpak/share/applications/firefox.desktop", "");
+    let p = platform(config(&tmp));
     let snap = p
         .launch_target_for(&rec("firefox", "130", Flavor::Snap))
         .await
         .unwrap()
         .unwrap();
-    assert!(snap.path.unwrap().ends_with("/firefox_firefox.desktop"));
+    assert!(
+        snap.path
+            .unwrap()
+            .ends_with("/snap/share/applications/firefox_firefox.desktop")
+    );
     // Only deb, rpm, flatpak and snap rows have a package to ask.
     assert_eq!(
         p.launch_target_for(&rec("x", "1", Flavor::Msi))
@@ -592,6 +647,37 @@ async fn desktop_entries_fall_back_to_gtk_launch_by_id() {
     cfg.tools.gtk_launch = tmp.tool("gtk-launch", "exit 0");
     platform(cfg.clone()).launch(&entry).await.unwrap();
     assert_eq!(tmp.argv(&cfg.tools.gtk_launch), "Test.App\n");
+}
+
+#[tokio::test]
+async fn a_launcher_that_times_out_counts_as_started_and_nothing_else_is_tried() {
+    // D8-F14: git-updater fell through to the next option after a timeout, which could
+    // start the app twice.
+    let tmp = Tmp::new();
+    let mut cfg = config(&tmp);
+    cfg.launcher_timeout = Duration::from_millis(300);
+    let marker = tmp.path("exec-ran");
+    let app = tmp.tool("exec-app", &format!("touch '{}'", marker.display()));
+    let entry = tmp.write("apps/slow.desktop", &desktop_entry(&app));
+    cfg.tools.gio = tmp.tool("gio", "sleep 30");
+    cfg.tools.gtk_launch = tmp.tool("gtk-launch", "exit 0");
+    let started = Instant::now();
+    platform(cfg.clone()).launch(&entry).await.unwrap();
+    assert!(started.elapsed() < Duration::from_secs(10));
+    assert_eq!(
+        tmp.argv(&cfg.tools.gtk_launch),
+        "",
+        "gtk-launch ran after the timeout"
+    );
+    tokio::time::sleep(Duration::from_millis(300)).await;
+    assert!(!marker.exists(), "Exec= ran after the timeout");
+
+    // gtk-launch timing out stops the chain the same way.
+    cfg.tools.gio = tmp.tool("gio2", "exit 1");
+    cfg.tools.gtk_launch = tmp.tool("gtk-launch2", "sleep 30");
+    platform(cfg).launch(&entry).await.unwrap();
+    tokio::time::sleep(Duration::from_millis(300)).await;
+    assert!(!marker.exists(), "Exec= ran after gtk-launch timed out");
 }
 
 #[tokio::test]
