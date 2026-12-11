@@ -65,10 +65,22 @@ pub(crate) fn apply_mode(_path: &Path, _mode: u32) {}
 /// removed first, never written through: it could point anywhere (D8-F16).
 pub(crate) fn write_file(path: &Path, data: &mut (impl Read + ?Sized)) -> io::Result<u64> {
     if fs::symlink_metadata(path).is_ok_and(|m| m.file_type().is_symlink()) {
-        fs::remove_file(path)?;
+        remove_link(path)?;
     }
     let mut file = File::create(path)?;
     io::copy(data, &mut file)
+}
+
+/// Remove whatever is at `path` when it is a symlink (never what it points at). Windows
+/// removes a link to a directory with `remove_dir`, not `remove_file`.
+pub(crate) fn remove_link(path: &Path) -> io::Result<()> {
+    match fs::remove_file(path) {
+        #[cfg(windows)]
+        Err(_) if fs::symlink_metadata(path).is_ok_and(|m| m.file_type().is_symlink()) => {
+            fs::remove_dir(path)
+        }
+        other => other,
+    }
 }
 
 /// Create a symlink holding `target` verbatim.
@@ -82,10 +94,13 @@ pub(crate) fn make_symlink(target: &str, link: &Path) -> io::Result<()> {
     // Windows wants to know whether the target is a directory; decide the way Node does,
     // by looking at what the target is right now.
     let resolved = link.parent().unwrap_or(Path::new("")).join(target);
+    // Windows does not follow a link whose text has `/` in it (the lookup fails with
+    // "filename syntax is incorrect"), so the text uses `\`.
+    let text = target.replace('/', "\\");
     if resolved.is_dir() {
-        std::os::windows::fs::symlink_dir(target, link)
+        std::os::windows::fs::symlink_dir(text, link)
     } else {
-        std::os::windows::fs::symlink_file(target, link)
+        std::os::windows::fs::symlink_file(text, link)
     }
 }
 

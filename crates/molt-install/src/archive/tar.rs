@@ -17,7 +17,7 @@ use std::io::{self, BufRead, BufReader, Read};
 use std::path::{Path, PathBuf};
 
 use super::path::{Containment, relative, safe_join, safe_link_target};
-use super::{EntryKind, MODE_MASK, Written, apply_mode, make_symlink, write_file};
+use super::{EntryKind, MODE_MASK, Written, apply_mode, make_symlink, remove_link, write_file};
 
 const BLOCK: usize = 512;
 /// Longest GNU long name or pax header read into memory (git-updater has no limit).
@@ -279,7 +279,7 @@ fn hardlink_source_ok(contained: &mut Containment, target: &Path) -> bool {
 fn link_entry(full: &Path, target: &Path, linkname: &str, symlink: bool) -> io::Result<()> {
     match fs::symlink_metadata(full) {
         Ok(m) if m.is_dir() => return Err(io::Error::other("a directory is in the way")),
-        Ok(_) => fs::remove_file(full)?,
+        Ok(_) => remove_link(full)?,
         Err(_) => {}
     }
     if symlink {
