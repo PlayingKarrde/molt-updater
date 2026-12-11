@@ -215,10 +215,8 @@ async fn missing_repo_is_found_through_the_list_endpoints_too() {
     );
 }
 
-#[tokio::test]
-async fn probe_failure_other_than_404_counts_as_not_missing() {
-    // git-updater's `repoMissing` returns `e.status === 404`, so a 500 (or a rate limit)
-    // on the probe is "not missing" and the answer is "no releases". Reproduced.
+/// Mount a 404 for the release lookup and `probe` for the repo-exists probe.
+async fn server_with_probe(probe: ResponseTemplate) -> MockServer {
     let server = MockServer::start().await;
     Mock::given(method("GET"))
         .and(path("/repos/o/r/releases/latest"))
@@ -227,19 +225,85 @@ async fn probe_failure_other_than_404_counts_as_not_missing() {
         .await;
     Mock::given(method("GET"))
         .and(path("/repos/o/r"))
-        .respond_with(ResponseTemplate::new(500))
+        .respond_with(probe)
         .mount(&server)
         .await;
+    server
+}
+
+// D8-F15: git-updater's `repoMissing` returns `e.status === 404`, so a failing probe was shown
+// as "no releases". Molt returns the probe's own error; only 200 is NoReleases, 404 RepoMissing.
+#[tokio::test]
+async fn probe_5xx_is_that_error_not_no_releases() {
+    // D8-F15
+    let server = server_with_probe(ResponseTemplate::new(500)).await;
     let err = client(&server.uri())
         .latest_release(&repo(), &ReleaseQuery::default())
         .await
         .unwrap_err();
     assert_eq!(
         err,
-        MoltError::NoReleases {
-            why: NoReleasesReason::None
+        MoltError::Http {
+            status: 500,
+            url: format!("{}/repos/o/r", server.uri())
         }
     );
+}
+
+#[tokio::test]
+async fn probe_rate_limit_is_the_rate_limit_error_not_no_releases() {
+    // D8-F15, primary then secondary.
+    let server = server_with_probe(
+        ResponseTemplate::new(403)
+            .insert_header("x-ratelimit-remaining", "0")
+            .insert_header("x-ratelimit-reset", "100"),
+    )
+    .await;
+    assert_eq!(
+        client(&server.uri())
+            .latest_release(&repo(), &ReleaseQuery::default())
+            .await
+            .unwrap_err(),
+        MoltError::RateLimited {
+            limit: RateLimitKind::Primary {
+                reset: Some(Timestamp(100_000))
+            },
+            authenticated: false
+        }
+    );
+    let server =
+        server_with_probe(ResponseTemplate::new(429).insert_header("retry-after", "30")).await;
+    assert_eq!(
+        client(&server.uri())
+            .latest_release(&repo(), &query(Some("x-"), false))
+            .await
+            .unwrap_err(),
+        MoltError::RateLimited {
+            limit: RateLimitKind::Secondary {
+                retry_after_secs: Some(30)
+            },
+            authenticated: false
+        }
+    );
+}
+
+#[tokio::test]
+async fn probe_network_failure_is_a_network_error_not_no_releases() {
+    // D8-F15: the lookup answers 404, then the connection dies for the probe.
+    let not_found =
+        b"HTTP/1.1 404 Not Found\r\ncontent-length: 0\r\nconnection: close\r\n\r\n".to_vec();
+    let server = raw_server(vec![
+        Conn::Reply(not_found),
+        Conn::Close,
+        Conn::Close,
+        Conn::Close,
+    ])
+    .await;
+    let err = client(&server.base)
+        .latest_release(&repo(), &ReleaseQuery::default())
+        .await
+        .unwrap_err();
+    assert!(matches!(err, MoltError::Network { .. }), "{err:?}");
 }
 
 #[tokio::test]

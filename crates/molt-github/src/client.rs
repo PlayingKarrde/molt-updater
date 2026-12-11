@@ -426,27 +426,22 @@ impl GithubClient {
         serde_json::from_slice(&body).map_err(|_| not_json(&self.api_url(path)))
     }
 
-    /// True if the repo itself is gone rather than just release-less. As in git-updater, any
-    /// failure other than a 404 (a rate limit, the network) counts as "not missing".
-    async fn repo_missing(&self, repo: &RepoRef) -> bool {
-        matches!(
-            self.api_get(&Self::repo_path(repo, ""), None).await,
-            Err(MoltError::Http { status: 404, .. })
-        )
-    }
-
-    /// Turn a 404 or an empty search into the right "nothing to follow" error.
+    /// Turn a 404 or an empty search into the right "nothing to follow" error by asking
+    /// whether the repo exists. D8-F15: git-updater counts any probe failure as "not
+    /// missing" and so shows a rate limit or an outage as "no releases". Molt returns the
+    /// probe's own error instead: only a 200 means `NoReleases`, only a 404 `RepoMissing`.
     async fn not_found(&self, repo: &RepoRef, prefix: Option<&str>) -> MoltError {
-        if self.repo_missing(repo).await {
-            return MoltError::RepoMissing;
-        }
-        MoltError::NoReleases {
-            why: match prefix {
-                Some(p) => NoReleasesReason::NoneWithPrefix {
-                    prefix: p.to_owned(),
+        match self.api_get(&Self::repo_path(repo, ""), None).await {
+            Ok(_) => MoltError::NoReleases {
+                why: match prefix {
+                    Some(p) => NoReleasesReason::NoneWithPrefix {
+                        prefix: p.to_owned(),
+                    },
+                    None => NoReleasesReason::None,
                 },
-                None => NoReleasesReason::None,
             },
+            Err(MoltError::Http { status: 404, .. }) => MoltError::RepoMissing,
+            Err(e) => e,
         }
     }
 
