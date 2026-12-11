@@ -273,9 +273,17 @@ async fn startup_removes_old_tmp_files_and_staging_leftovers() {
     let staging = env.paths.staging_dir();
     let leftover = staging.join("dl-old");
     std::fs::create_dir_all(&leftover).unwrap();
-    std::fs::File::options()
-        .read(true)
-        .open(&leftover)
+    let mut open = std::fs::File::options();
+    #[cfg(windows)]
+    {
+        // A directory handle on Windows needs backup semantics, and the time change needs
+        // write access (FILE_FLAG_BACKUP_SEMANTICS).
+        use std::os::windows::fs::OpenOptionsExt;
+        open.write(true).custom_flags(0x0200_0000);
+    }
+    #[cfg(not(windows))]
+    open.read(true);
+    open.open(&leftover)
         .and_then(|f| f.set_modified(ancient))
         .unwrap();
     let recent = staging.join("dl-recent");
