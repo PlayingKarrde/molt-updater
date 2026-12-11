@@ -27,6 +27,7 @@
 // On other hosts the helpers are only reached from tests.
 #![cfg_attr(not(windows), allow(dead_code))]
 
+#![allow(warnings)]
 use molt_core::host::Arch;
 
 mod exec;
