@@ -342,12 +342,18 @@ async fn checksum_from_release_returns_none_when_there_is_nothing() {
 #[tokio::test]
 async fn checksum_from_release_does_not_trust_a_listed_size() {
     // The API says 10 bytes; the server sends well over the 1 MB cap. Not read in full.
+    // The file does name the asset, past the cap, so `None` proves the cap stopped the read
+    // (R2: without that line the assertion held even with no cap at all).
     let server = MockServer::start().await;
+    let h = "ab".repeat(32);
     mount_file(
         &server,
         "/sums",
         200,
-        &"x".repeat(MAX_SUMS_BYTES as usize + 10),
+        &format!(
+            "{}\n{h}  app.zip\n",
+            "x".repeat(MAX_SUMS_BYTES as usize + 10)
+        ),
     )
     .await;
     let rel = release(vec![asset(

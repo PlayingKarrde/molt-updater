@@ -1371,3 +1371,91 @@ fn unpack_asks_the_platform_with_the_archive_and_stage_it_was_given() {
     unpack_with(&platform, &src, &stage, None).unwrap();
     assert_eq!(seen.lock().unwrap().clone(), Some((src, stage)));
 }
+
+// ---- R2 additions --------------------------------------------------------------------------
+
+#[test]
+fn tar_a_hardlink_to_a_symlink_is_refused_even_when_the_link_text_looks_inside() {
+    // D8-F16: a hardlink's source must be a real file. macOS `link(2)` follows a symlink, so
+    // linking to `s` (lexically inside, really outside) would hardlink the outside file.
+    if !can_symlink() {
+        return;
+    }
+    let base = tmp();
+    let dest = base.path().join("stage");
+    fs::create_dir(&dest).unwrap();
+    fs::write(base.path().join("victim.txt"), "SECRET").unwrap();
+    let mut entries = escape_via_planted_link_entries();
+    entries.push(TarEntry::symlink("s", "c-link/victim.txt"));
+    entries.push(TarEntry::hardlink("h", "s"));
+    tar_into(&entries, &dest);
+    assert!(is_symlink(&dest.join("s")), "the symlink itself is kept");
+    assert!(!exists_or_link(&dest.join("h")), "the hardlink is skipped");
+    assert_eq!(read(base.path().join("victim.txt")), "SECRET");
+}
+
+#[test]
+fn tar_a_file_entry_replaces_a_link_to_a_directory_and_leaves_the_directory_alone() {
+    // On Windows a directory link needs `remove_dir`, not `remove_file` (`remove_link`).
+    if !can_symlink() {
+        return;
+    }
+    let dest = tmp();
+    let written = tar_into(
+        &[
+            TarEntry::dir("sub/", 0o755),
+            TarEntry::file("sub/keep.txt", "kept", 0o644),
+            TarEntry::symlink("d", "sub"),
+            TarEntry::file("d", "now a file", 0o644),
+        ],
+        dest.path(),
+    );
+    assert!(
+        written
+            .iter()
+            .any(|w| w.path == "d" && w.kind == EntryKind::Symlink),
+        "{written:?}"
+    );
+    assert!(!is_symlink(&dest.path().join("d")));
+    assert_eq!(read(dest.path().join("d")), "now a file");
+    assert_eq!(read(dest.path().join("sub/keep.txt")), "kept");
+}
+
+#[test]
+fn tar_a_link_through_a_nested_path_resolves_on_every_os() {
+    // Windows cannot follow a link whose text uses `/`; the text is written with `\` there.
+    if !can_symlink() {
+        return;
+    }
+    let dest = tmp();
+    tar_into(
+        &[
+            TarEntry::dir("a/b/", 0o755),
+            TarEntry::file("a/b/lib.txt", "lib", 0o644),
+            TarEntry::dir("c/", 0o755),
+            TarEntry::symlink("c/lib.txt", "../a/b/lib.txt"),
+            TarEntry::symlink("c/dir", "../a/b"),
+        ],
+        dest.path(),
+    );
+    assert!(is_symlink(&dest.path().join("c/lib.txt")));
+    assert_eq!(read(dest.path().join("c/lib.txt")), "lib");
+    assert_eq!(read(dest.path().join("c/dir/lib.txt")), "lib");
+}
+
+/// R2: on Windows a drive-relative segment (`C:evil`) after the first makes `PathBuf::push`
+/// replace the whole path, so any `:` in an entry name is refused there.
+#[cfg(windows)]
+#[test]
+fn a_colon_inside_an_entry_name_is_refused_on_windows() {
+    let dest = Path::new(r"C:\dest");
+    assert_eq!(molt_install::archive::safe_join(dest, "a/C:evil"), None);
+    assert_eq!(
+        molt_install::archive::safe_join(dest, "file.txt:stream"),
+        None
+    );
+    assert_eq!(
+        molt_install::archive::safe_join(dest, "a/b.txt"),
+        Some(PathBuf::from(r"C:\dest\a\b.txt"))
+    );
+}

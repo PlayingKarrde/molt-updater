@@ -669,3 +669,87 @@ fn an_unreadable_relocation_source_fails_the_whole_relocation() {
     }
     assert_eq!(names(&c.journal), Vec::<String>::new());
 }
+
+// ---- R2 additions --------------------------------------------------------------------------
+
+/// `copy_tree` (cross-volume moves) never overwrites: a file or folder already at the
+/// destination is an error and is left as it was.
+#[test]
+fn copy_tree_refuses_to_overwrite_a_file_or_a_folder() {
+    let tmp = TempDir::new("copytree");
+    let from = tmp.path().join("from");
+    write_tree(&from, &[("a.txt", "new"), ("sub/b.txt", "new")]);
+
+    let file_there = tmp.path().join("file-there.txt");
+    std::fs::write(&file_there, "mine").expect("w");
+    let e = StdFs
+        .copy_tree(&from.join("a.txt"), &file_there)
+        .expect_err("a file is in the way");
+    assert_eq!(e.kind(), std::io::ErrorKind::AlreadyExists);
+    assert_eq!(read(&file_there), "mine");
+
+    let dir_there = tmp.path().join("dir-there");
+    write_tree(&dir_there, &[("a.txt", "mine")]);
+    let e = StdFs
+        .copy_tree(&from, &dir_there)
+        .expect_err("a folder is in the way");
+    assert_eq!(e.kind(), std::io::ErrorKind::AlreadyExists);
+    assert_eq!(read(&dir_there.join("a.txt")), "mine");
+
+    let fresh = tmp.path().join("fresh");
+    StdFs.copy_tree(&from, &fresh).expect("copy");
+    assert_eq!(read(&fresh.join("sub/b.txt")), "new");
+}
+
+/// A committing relocation whose last state write failed (still `moving`) with both folders
+/// present was a finished cross-volume copy: its original is deleted, the copy kept.
+#[test]
+fn a_committing_move_still_marked_moving_with_both_folders_is_a_copy() {
+    let tmp = TempDir::new("commitmoving");
+    let from = tmp.path().join("a").join("App");
+    let to = tmp.path().join("b").join("App");
+    write_tree(&from, &[("app.exe", "v1")]);
+    write_tree(&to, &[("app.exe", "v1")]);
+    let journal_dir = tmp.path().join("journal");
+    std::fs::create_dir_all(&journal_dir).expect("j");
+    let record = serde_json::json!({
+        "version": 1,
+        "phase": "committing",
+        "moves": [{
+            "key": "owner/app#portable",
+            "from": from,
+            "to": to,
+            "toExisted": false,
+            "state": "moving",
+        }],
+    });
+    std::fs::write(
+        swap::journal::relocate_journal_path(&journal_dir),
+        record.to_string(),
+    )
+    .expect("journal");
+    let r = recover_relocation(&StdFs, &journal_dir, |_| None).expect("recover");
+    assert_eq!(r, RelocationRecovery::Completed { notes: vec![] });
+    assert!(!from.exists(), "the original of the copy is deleted");
+    assert_eq!(read(&to.join("app.exe")), "v1");
+    assert_eq!(names(&journal_dir), Vec::<String>::new());
+}
+
+/// A swap journal that doesn't parse (outside damage: every write is atomic) is dropped,
+/// and git-updater's parked-folder rule still puts the old version back.
+#[test]
+fn a_garbled_swap_journal_falls_back_to_the_parked_folder_rule() {
+    let tmp = TempDir::new("garbled");
+    let apps = tmp.path().join("apps");
+    let target = apps.join("App");
+    write_tree(&parked_path(&target), &[("app.exe", "v1")]);
+    let journal_dir = tmp.path().join("journal");
+    std::fs::create_dir_all(&journal_dir).expect("j");
+    let jp = swap::journal::swap_journal_path(&journal_dir, &target);
+    std::fs::write(&jp, "{ not json").expect("w");
+    let r = swap::recover(&StdFs, &journal_dir, &target).expect("recover");
+    assert_eq!(r, Recovery::RestoredPrevious);
+    assert_eq!(read(&target.join("app.exe")), "v1");
+    assert_eq!(names(&apps), ["App"]);
+    assert!(!jp.exists());
+}

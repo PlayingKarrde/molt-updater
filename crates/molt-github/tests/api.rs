@@ -1201,3 +1201,61 @@ async fn a_304_still_updates_the_quota() {
         .expect("release");
     assert_eq!(c.last_quota().map(|q| q.remaining), Some(59));
 }
+
+// ---- R2 gate additions -------------------------------------------------------------------
+
+#[tokio::test]
+async fn owner_and_repo_are_percent_encoded_into_their_own_path_segments() {
+    // A `/` or `#` in a config value must not reach another endpoint or cut the URL short.
+    let server = MockServer::start().await;
+    Mock::given(method("GET"))
+        .and(path("/repos/a%2Fb/c%23d%3Fe/releases/latest"))
+        .respond_with(json_ok(rel("v1")))
+        .expect(1)
+        .mount(&server)
+        .await;
+    let release = client(&server.uri())
+        .latest_release(&RepoRef::new("a/b", "c#d?e"), &ReleaseQuery::default())
+        .await
+        .expect("release");
+    assert_eq!(release.tag, "v1");
+}
+
+#[tokio::test]
+async fn an_api_redirect_to_another_host_does_not_carry_the_token() {
+    // GitHub answers a renamed repo with a redirect. One that leads to another origin must
+    // not take the Authorization header with it.
+    let api = MockServer::start().await;
+    let elsewhere = MockServer::start().await;
+    Mock::given(method("GET"))
+        .respond_with(json_ok(rel("v1")))
+        .mount(&elsewhere)
+        .await;
+    Mock::given(method("GET"))
+        .and(path("/repos/o/r/releases/latest"))
+        .respond_with(ResponseTemplate::new(301).insert_header(
+            "location",
+            format!("{}/repositories/1/releases/latest", elsewhere.uri()).as_str(),
+        ))
+        .mount(&api)
+        .await;
+    let c = client(&api.uri());
+    c.set_token(Some(token("secret-token")));
+    let release = c
+        .latest_release(&repo(), &ReleaseQuery::default())
+        .await
+        .expect("release");
+    assert_eq!(release.tag, "v1");
+    let sent = api.received_requests().await.expect("requests");
+    assert_eq!(
+        sent[0].headers.get("authorization").map(|v| v.as_bytes()),
+        Some(&b"Bearer secret-token"[..]),
+        "the API itself gets the token"
+    );
+    let followed = elsewhere.received_requests().await.expect("requests");
+    assert_eq!(followed.len(), 1, "the redirect was followed");
+    assert!(
+        followed[0].headers.get("authorization").is_none(),
+        "the token went to another origin"
+    );
+}

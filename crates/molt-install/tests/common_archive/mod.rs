@@ -225,6 +225,7 @@ pub fn is_symlink(path: &Path) -> bool {
 // ---- a fake Platform --------------------------------------------------------------------
 
 type BundleHook = Box<dyn Fn(&Path, &Path) -> Result<Extracted, MoltError> + Send + Sync>;
+type VerifyHook = Box<dyn Fn(&Path) -> Result<BundleCheck, MoltError> + Send + Sync>;
 
 /// Everything pinned: the host is whatever the test says, `run` answers with the configured
 /// exit and records what it was asked, `extract_bundle` is a hook.
@@ -233,6 +234,8 @@ pub struct FakePlatform {
     pub exit: Mutex<ProcessExit>,
     pub ran: Mutex<Vec<(InstallerCommand, Duration)>>,
     pub bundle: BundleHook,
+    /// `verify_bundle`; `NoBundle` unless a test sets it.
+    pub verify: VerifyHook,
 }
 
 impl std::fmt::Debug for FakePlatform {
@@ -260,6 +263,7 @@ impl FakePlatform {
             exit: Mutex::new(exit_code(0)),
             ran: Mutex::new(Vec::new()),
             bundle: Box::new(|_, _| Ok(Extracted::NotHandled)),
+            verify: Box::new(|_| Ok(BundleCheck::NoBundle)),
         }
     }
 }
@@ -303,7 +307,7 @@ impl Platform for FakePlatform {
     async fn extract_bundle(&self, archive: &Path, dest: &Path) -> Result<Extracted, MoltError> {
         (self.bundle)(archive, dest)
     }
-    async fn verify_bundle(&self, _: &Path) -> Result<BundleCheck, MoltError> {
-        Ok(BundleCheck::NoBundle)
+    async fn verify_bundle(&self, dir: &Path) -> Result<BundleCheck, MoltError> {
+        (self.verify)(dir)
     }
 }
