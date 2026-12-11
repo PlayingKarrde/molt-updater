@@ -239,8 +239,7 @@ All of these are recorded as-is. Case names are exact.
 - `resolvePortableDir.json`: `null + "x"` gives `"null/x"`.
 
 **Catalog / detection**
-- `catalog/onPlatform.json`: `an empty platforms array means nowhere` while `platforms null means everywhere`. molt-catalog's `on_platform` treats an
-  empty `platforms` vector as *everywhere*; the data file must never contain `platforms: []`.
+- `catalog/onPlatform.json`: `an empty platforms array means nowhere` while `platforms null means everywhere`. molt-catalog matches this (D8-K4): `CatalogEntry.platforms` is `Option<Vec<Os>>`, `None` is everywhere and `Some([])` is nowhere. The data file still must never contain `platforms: []`, because that would hide the app everywhere.
 - `catalog/CATALOG.json` has 120 entries, only 6 apps are in `config.example.json`, and the catalog is offered on Windows (120), macOS (108) and Linux (108) with a Linux identifier list on 40 entries.
 - Linux inventory matching ignores the catalog regex entirely and compares identifiers exactly (`catalog/findInstalled.json`: `linux ignores the regex entirely [linux]`).
 
@@ -258,7 +257,7 @@ harness needs a small adapter in these places:
 - `installerCmd` returns `{ exe, args }`; `InstallerCommand` is `{ program, args }`.
 - Inventory: fixtures use JS records `{ name, version, flavor, path?, location? }` (matches `InventoryRecord`), but process `pid` is a **string** (`ProcessRecord.pid` is `u32`). `catalog.matchInstalled` input rows are registry-shaped `{ DisplayName, DisplayVersion }`, and output rows are `{ name, repo, displayName, version, tracked }` where `CatalogMatch` has `installed_version`, `flavor`, `suggested_type`.
 - `trackedRepos` is an array of lower-cased `"owner/repo"` strings (a JS `Set`); `match_installed` takes `BTreeSet<RepoRef>`.
-- Catalog data: `match` is `{ source, flags }` (JS `RegExp`, always case-insensitive); `CatalogEntry.match` is `Option<String>`. `platforms` absent = everywhere, **`[]` = nowhere** in JS but `on_platform` treats empty as everywhere.
+- Catalog data: `match` is `{ source, flags }` (JS `RegExp`, always case-insensitive); `CatalogEntry.match` is `Option<String>`. `platforms` absent = everywhere, **`[]` = nowhere** in JS; molt-catalog now does the same (`Option<Vec<Os>>`, D8-K4).
 - `dpkg`: fixtures parse `dpkg-query -W -f='${db:Status-Abbrev}\t${Package}\t${Version}\n'` output (the JS behaviour); `molt_platform::parse::linux_dpkg_status` is declared for the dpkg *status file*, which has no JS fixtures. There is also no fixture for `windows_uninstall_entry` (JS maps registry values inline inside `parseHive`; `parseHive` fixtures cover it through `reg query` text).
 - `parsePs` is separate for macOS and Linux in JS (both fixtured); `unix_ps` is one function.
 - `cmpVersion` outputs are `-1 | 0 | 1` (map to `Ordering`); `alignInstalledVersion` returns `null` where `align_installed_version` returns `None`.

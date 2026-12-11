@@ -22,6 +22,7 @@ use molt_core::assets::InstallerCommand;
 use molt_core::host::HostInfo;
 use molt_core::inventory::{InventoryRecord, LaunchTarget, ProcessRecord};
 
+pub mod detect;
 pub mod parse;
 
 /// How thorough an inventory scan is.
