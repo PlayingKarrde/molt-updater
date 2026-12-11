@@ -32,6 +32,15 @@ thiserror = "2"
 fancy-regex = "0.21"
 tokio = { version = "1", default-features = false }
 tokio-util = { version = "0.7", default-features = false }
+# molt-github (S7). reqwest 0.13's `rustls` feature uses rustls-platform-verifier (the OS
+# trust store); `system-proxy` reads the OS proxy settings on Windows and macOS (PLAN R2).
+# HTTP/2 is left off, and the client also calls `http1_only()`.
+reqwest = { version = "0.13", default-features = false, features = ["rustls", "system-proxy"] }
+sha2 = "0.10"
+wiremock = "0.6"
+tempfile = "3"
+rcgen = { version = "0.14", default-features = false, features = ["aws_lc_rs"] }
+tokio-rustls = { version = "0.26", default-features = false, features = ["aws-lc-rs"] }
 
 [workspace.lints.rust]
 unsafe_code = "deny"
