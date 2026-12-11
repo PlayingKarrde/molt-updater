@@ -4,7 +4,7 @@
 use std::path::{Path, PathBuf};
 use std::sync::Arc;
 
-use molt_core::config::effective_dir;
+use molt_core::config::{AppDef, effective_dir};
 use molt_core::inventory::{InventoryRecord, pick_launch_file};
 use molt_core::status::RowState;
 use molt_core::{AppKey, AppType, MoltError};
@@ -13,7 +13,7 @@ use molt_platform::detect::{LaunchLookup, launch_lookup};
 use molt_store::SecretStore;
 
 use crate::Ack;
-use crate::command::{CancelTarget, Command};
+use crate::command::{CancelTarget, Command, Selection, UpdateScope};
 use crate::engine::{Bk, Inner};
 use crate::event::{BannerKind, Event, ToastKind, ToastLevel, TokenStatus};
 use crate::jobs::Kind;
@@ -69,14 +69,30 @@ impl<B: Bk> Inner<B> {
                 scope,
                 include_held,
                 dry_run,
-            } => self.start_jobs(
-                apps,
-                Kind::Update {
+            } => {
+                // These two scopes pick by "is it installed", which a command sent right
+                // after `Ready` would judge before the launch scan has said (and from a
+                // stale cached row). Wait for the scan, which is shared with the one
+                // already running.
+                if matches!(
                     scope,
-                    include_held,
-                    dry_run,
-                },
-            ),
+                    UpdateScope::UpdatesOnly | UpdateScope::InstallMissing
+                ) {
+                    let keys = match &apps {
+                        Selection::All => self.st().config.apps.iter().map(AppDef::key).collect(),
+                        Selection::Apps(keys) => keys.clone(),
+                    };
+                    self.refresh_installed(keys, None).await;
+                }
+                self.start_jobs(
+                    apps,
+                    Kind::Update {
+                        scope,
+                        include_held,
+                        dry_run,
+                    },
+                )
+            }
             Command::Cancel { target } => {
                 self.cancel(&target);
                 Ok(Ack::Done)

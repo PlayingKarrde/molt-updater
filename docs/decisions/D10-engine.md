@@ -93,6 +93,12 @@ update: queued(download slot) ─▶ downloading ─▶ verifying ─▶ [queued
         ─▶ installing ─▶ updated / installed / waiting-installer / failure
 ```
 
+- **Scopes.** `UpdatesAndInstalls` (git-updater's `update`, the CLI's default) and `Force`
+  take every selected app; `UpdatesOnly` and `InstallMissing` keep the installed or the
+  missing ones, from `All` and from an explicit list that doesn't set `include_held`. A
+  command with one of those two scopes first waits for the launch inventory scan (shared
+  with the one already running), so a command sent right after `Ready` doesn't judge
+  "installed" from rows the scan hasn't filled in.
 - **Snapshot of the config.** A job reads its app's definition when it starts and again
   when it takes a download slot and when it gets its lane: if an install field changed
   meanwhile, it starts over with the new one (row-states.md §5 "queued"). A check restarts

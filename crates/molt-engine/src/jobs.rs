@@ -218,8 +218,15 @@ impl<B: Bk> Inner<B> {
                 }
                 let op = match kind {
                     Kind::Check => Operation::Check,
-                    Kind::Update { scope, .. } => {
-                        if all {
+                    Kind::Update {
+                        scope,
+                        include_held,
+                        ..
+                    } => {
+                        // The scope picks apps from "all" and from a list that doesn't
+                        // ask for held apps; a row's own button (`include_held`) names its
+                        // app and always acts on it.
+                        if all || !include_held {
                             let keep = match scope {
                                 UpdateScope::UpdatesOnly => row.present(),
                                 UpdateScope::InstallMissing => !row.present(),

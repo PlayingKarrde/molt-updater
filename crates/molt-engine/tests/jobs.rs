@@ -446,3 +446,86 @@ async fn cancelling_a_download_leaves_nothing_behind() {
     assert_transitions(&e.states_of(&k));
     e.stop().await;
 }
+
+/// The CLI's `update --updates-only` (and the GUI's "Update N") send their command right
+/// after `Ready`, before the launch scan has said which apps are installed. The scope
+/// must still pick the installed ones.
+#[tokio::test(flavor = "multi_thread", worker_threads = 4)]
+async fn updates_only_and_install_missing_wait_for_the_launch_scan() {
+    for (scope, wanted) in [
+        (UpdateScope::UpdatesOnly, "have"),
+        (UpdateScope::InstallMissing, "lack"),
+    ] {
+        for explicit in [false, true] {
+            let env = Env::new(linux());
+            *env.platform.0.scan_delay.lock().unwrap() = Duration::from_millis(300);
+            let have_dir = env.apps_dir().join("have");
+            std::fs::create_dir_all(&have_dir).unwrap();
+            std::fs::write(have_dir.join("have"), "old").unwrap();
+            let lack_dir = env.apps_dir().join("lack");
+            env.write_config(vec![
+                portable("have", &have_dir),
+                portable("lack", &lack_dir),
+            ]);
+            let mut state = molt_core::state::StateFile::default();
+            state.apps.insert(
+                key("have", AppType::Portable),
+                molt_core::state::InstalledRecord {
+                    tag: "v1.0.0".into(),
+                    version: "1.0.0".into(),
+                    asset_name: None,
+                    installed_at: None,
+                    files: vec!["have".into()],
+                    extra: Default::default(),
+                },
+            );
+            env.store().save_state(&state).unwrap();
+            for name in ["have", "lack"] {
+                env.releases.set(
+                    name,
+                    release("v2.0.0", &[&format!("{name}-2.0.0-linux-x64.zip")]),
+                );
+            }
+
+            let mut e = env.start();
+            e.ready().await;
+            let apps = if explicit {
+                Selection::Apps(vec![
+                    key("have", AppType::Portable),
+                    key("lack", AppType::Portable),
+                ])
+            } else {
+                Selection::All
+            };
+            let ack = e
+                .send(Command::Update {
+                    apps,
+                    scope,
+                    include_held: false,
+                    dry_run: true,
+                })
+                .await
+                .unwrap();
+            // One job, not none: a scope judged before the scan plans nothing.
+            assert!(
+                matches!(&ack, molt_engine::Ack::Started { jobs, .. } if jobs.len() == 1),
+                "{scope:?} explicit={explicit}: {ack:?}"
+            );
+            let summary = e.batch_done().await;
+            let planned: Vec<String> = e
+                .seen
+                .iter()
+                .filter_map(|ev| match ev {
+                    Event::JobFinished { result, .. } => Some(result.key.repo.repo.clone()),
+                    _ => None,
+                })
+                .collect();
+            assert_eq!(
+                planned,
+                vec![wanted.to_owned()],
+                "{scope:?} explicit={explicit}: {summary:?}"
+            );
+            e.stop().await;
+        }
+    }
+}
