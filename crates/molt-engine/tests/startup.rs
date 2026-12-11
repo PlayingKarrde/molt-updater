@@ -475,3 +475,49 @@ async fn install_fields_are_locked_only_for_the_app_that_is_updating() {
     assert!(b.asset.is_none() && b.paused);
     e.stop().await;
 }
+
+/// The config's "check on open" runs at startup only where the settings honour it (the
+/// window does; the CLI doesn't, or `molt update` would find its apps busy checking).
+#[tokio::test(flavor = "multi_thread", worker_threads = 4)]
+async fn check_on_open_follows_the_engine_settings() {
+    for honoured in [true, false] {
+        let mut env = Env::new(linux());
+        env.check_on_open = honoured;
+        let dir = env.apps_dir().join("tool");
+        let config = molt_core::config::Config {
+            apps: vec![portable("tool", &dir)],
+            check_on_open: true,
+            ..Default::default()
+        };
+        env.store().save_config(&config).unwrap();
+        env.releases
+            .set("tool", release("v1.0.0", &["tool-1.0.0-linux-x64.zip"]));
+
+        let mut e = env.start();
+        e.ready().await;
+        if honoured {
+            let summary = e.batch_done().await;
+            assert_eq!(summary.counts.available, 1, "{summary:?}");
+        } else {
+            // Nothing starts by itself: give a launch batch time to show up, then ask for
+            // a check by hand to show the engine is alive and the release is findable.
+            let quiet = tokio::time::timeout(Duration::from_millis(700), async {
+                while let Some(ev) = e.events.recv().await {
+                    e.seen.push(ev);
+                }
+            })
+            .await;
+            assert!(quiet.is_err(), "the engine stopped");
+            assert!(
+                !e.seen
+                    .iter()
+                    .any(|ev| matches!(ev, Event::BatchStarted { .. } | Event::JobStarted { .. })),
+                "a batch started by itself: {:?}",
+                e.seen
+            );
+            let summary = e.check(Selection::All).await;
+            assert_eq!(summary.counts.available, 1, "{summary:?}");
+        }
+        e.stop().await;
+    }
+}

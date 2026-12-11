@@ -66,6 +66,9 @@ pub struct EngineSettings {
     pub molt_version: String,
     /// Where Molt's own releases come from (`PlayingKarrde/molt-updater`).
     pub self_repo: RepoRef,
+    /// Run the config's "check on open" batch at startup. The window does; the CLI doesn't:
+    /// a `molt update` must not find its apps already busy with a check it never asked for.
+    pub check_on_open: bool,
 }
 
 /// Start the engine on the current tokio runtime. Loads config, state and the check cache,

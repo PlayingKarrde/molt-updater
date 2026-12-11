@@ -144,7 +144,7 @@ impl<B: Bk> Inner<B> {
         self.emit(Event::Ready);
 
         let me = self.clone();
-        let check_on_open = self.st().config.check_on_open;
+        let check_on_open = self.st().config.check_on_open && self.settings.check_on_open;
         tokio::spawn(async move {
             // The launch scan fills in the Current column; a check-on-open batch shares it.
             let generation = me.inv.begin_batch();

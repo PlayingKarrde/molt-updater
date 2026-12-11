@@ -487,6 +487,7 @@ pub struct Env {
     pub releases: FakeReleases,
     pub clock: FakeClock,
     pub limits: Limits,
+    pub check_on_open: bool,
 }
 
 impl Env {
@@ -502,6 +503,7 @@ impl Env {
             releases: FakeReleases::new(),
             clock: FakeClock::default(),
             limits: Limits::default(),
+            check_on_open: true,
         }
     }
 
@@ -544,6 +546,7 @@ impl Env {
                 owner: "acme".into(),
                 repo: "molt".into(),
             },
+            check_on_open: self.check_on_open,
         };
         let (handle, events) = molt_engine::spawn(deps, settings);
         Engine {

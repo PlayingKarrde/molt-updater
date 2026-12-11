@@ -27,7 +27,8 @@ pub const SELF_REPO: (&str, &str) = ("PlayingKarrde", "molt-updater");
 /// The GitHub API.
 pub const GITHUB_API: &str = "https://api.github.com";
 
-/// Settings for the real app: default limits, this version, Molt's own repo.
+/// Settings for the real app: default limits, this version, Molt's own repo, and the
+/// config's check-on-open honoured (the CLI turns that off).
 pub fn production_settings(molt_version: &str) -> EngineSettings {
     EngineSettings {
         limits: Limits::default(),
@@ -36,6 +37,7 @@ pub fn production_settings(molt_version: &str) -> EngineSettings {
             owner: SELF_REPO.0.to_owned(),
             repo: SELF_REPO.1.to_owned(),
         },
+        check_on_open: true,
     }
 }
 

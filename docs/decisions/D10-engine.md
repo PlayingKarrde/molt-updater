@@ -156,6 +156,10 @@ check cache and ends with `Stopped`.
    while the CLI swaps therefore never rolls that swap back (R2 carry-forward, HIGH).
 4. Token, rows (from the check cache, marked stale), `Ready`; then in the background the
    launch inventory scan (which a check-on-open batch shares) and a quota fetch.
+   The check-on-open batch runs only if the config asks for it **and**
+   `EngineSettings::check_on_open` is set: the window sets it, the CLI doesn't (a `molt
+   update` would otherwise find its apps busy checking, and every `molt` command would spend
+   a library's worth of API quota).
 
 ## Deliberately left for later
 

@@ -7,7 +7,9 @@
 use std::collections::BTreeMap;
 
 use molt_core::MoltError;
-use molt_engine::{EngineHandle, EventStream, production_deps, production_settings, spawn};
+use molt_engine::{
+    EngineHandle, EngineSettings, EventStream, production_deps, production_settings, spawn,
+};
 use molt_store::{Env, MoltPaths, Store};
 
 use crate::args::Cli;
@@ -44,7 +46,17 @@ pub fn resolve_paths(cli: &Cli, env: &Env) -> Result<MoltPaths, MoltError> {
 pub fn start_engine(opts: &EngineOptions) -> Result<(EngineHandle, EventStream), MoltError> {
     let version = env!("CARGO_PKG_VERSION");
     let deps = production_deps(Store::new(opts.paths.clone()), version)?;
-    Ok(spawn(deps, production_settings(version)))
+    Ok(spawn(deps, cli_settings(version)))
+}
+
+/// The production settings, except that the config's "check on open" is for the window: a
+/// CLI run does what its verb says, and `molt update` must not find its apps busy with a
+/// check it never asked for (nor `list-assets` spend a whole library's API quota).
+pub fn cli_settings(version: &str) -> EngineSettings {
+    EngineSettings {
+        check_on_open: false,
+        ..production_settings(version)
+    }
 }
 
 #[cfg(test)]
@@ -68,6 +80,16 @@ mod tests {
                 .map(|(k, v)| ((*k).to_owned(), (*v).to_owned()))
                 .collect(),
         }
+    }
+
+    #[test]
+    fn a_cli_run_never_checks_on_open() {
+        let settings = cli_settings("1.2.3");
+        assert!(!settings.check_on_open);
+        // Everything else is the production setting.
+        assert!(production_settings("1.2.3").check_on_open);
+        assert_eq!(settings.molt_version, "1.2.3");
+        assert_eq!(settings.self_repo.to_string(), "PlayingKarrde/molt-updater");
     }
 
     #[test]
