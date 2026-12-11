@@ -349,7 +349,7 @@ GUI thread ──Command──▶ Engine (tokio) ──Event──▶ GUI (appli
                          │                   invalidated per app after its install,
                          │                   not globally; scan runs at launch in the
                          │                   background
-                         ├─ ReleaseCache     ETag + body on disk; 304s are free (P8)
+                         ├─ ReleaseCache     ETag + body on disk; 304s are free with a token (P8)
                          ├─ Scheduler
                          │    net semaphore      8 concurrent API calls
                          │    download semaphore 3 concurrent downloads

@@ -128,7 +128,8 @@ git-updater never expired its leftovers. One machine had 33 config `.bak` files
 (`electron/main.js` `saveConfigFile` writes one per save). `prune(dir, is_candidate, now,
 policy)` removes the matching entries that are older than `max_age`, or beyond the newest
 `keep_last` (default: one day, two kept). It takes `now` as a parameter, so it reads no
-clock. molt-store should run it on config backups.
+clock. It is for swap leftovers: molt-store keeps its own rotation of 10 config backups
+(PLAN §5.1), which this policy must not replace.
 
 `cleanup_leftovers` applies `prune` to what a swap can leave beside an app folder:
 `.molt-stage-*` folders whose removal failed, and `<app>.molt-old-<unique>` folders that
