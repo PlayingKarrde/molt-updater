@@ -19,6 +19,7 @@
 //! | `update.lock`, `update.lock.pid` | config | the GUI/CLI lock; see [`UpdateLock`] |
 //! | `check-cache.json` | data | the last result per app |
 //! | `release-cache/` | data | the ETag + body cache; `molt-github` owns what is inside |
+//! | `journal/` | data | swap and relocation journals; `molt-install` owns what is inside |
 //!
 //! `Store` writes only the files above, and the `*.tmp-*`, `*.corrupt-*` and
 //! `*.broken-*` files its own atomic writes and recovery make beside them.

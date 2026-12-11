@@ -49,3 +49,21 @@ jobs:
       - run: cargo fmt --all --check
       - run: cargo clippy --workspace --all-targets --locked -- -D warnings
       - run: cargo test --workspace --locked
+
+  # S12. The perf guard (crates/molt-engine/tests/perf_guard.rs) is an ordinary test, so the
+  # jobs above already run it. This job only shows the benchmarks still build and run, once
+  # each (`-- --test`): no timing is read or compared. The inventory bench scans the runner's
+  # own installed apps (macOS skips it with a message: the macOS platform is an O4 stub).
+  bench-smoke:
+    name: bench smoke (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, macos-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v5
+      - name: Install toolchain from rust-toolchain.toml
+        run: rustup toolchain install && rustc --version
+      - uses: Swatinem/rust-cache@v2
+      - run: cargo bench -p molt-engine --locked --bench engine --bench inventory -- --test

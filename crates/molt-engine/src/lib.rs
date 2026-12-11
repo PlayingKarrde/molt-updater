@@ -14,11 +14,21 @@
 //! See `docs/PLAN.md` §5.3 and WP-O5, and `docs/ARCHITECTURE.md` § Engine API.
 #![forbid(unsafe_code)]
 
+mod actions;
 pub mod clock;
 pub mod command;
+mod config_ops;
+mod engine;
 pub mod event;
+mod inventory;
 pub mod job;
+mod jobs;
+pub mod production;
 pub mod protocol;
+mod queries;
+mod rows;
+mod sched;
+mod startup;
 
 use molt_core::MoltError;
 use molt_core::RepoRef;
@@ -32,6 +42,7 @@ pub use crate::clock::{Clock, SystemClock};
 pub use crate::command::{Ack, Command, Query, Reply};
 pub use crate::event::Event;
 pub use crate::job::{BatchId, JobId, Limits, UndoId};
+pub use crate::production::{ProductionDeps, production_deps, production_settings};
 
 /// What the engine runs on. Generic so tests substitute fakes for the OS, GitHub, the
 /// filesystem used by swaps, the keyring and the clock, while production uses
@@ -75,8 +86,10 @@ where
     S: SecretStore,
     C: Clock,
 {
-    let _ = (deps, settings);
-    todo!("WP-O5")
+    let (handle, inbox) = channel();
+    let (events, stream) = event_channel();
+    engine::start(deps, settings, inbox, events);
+    (handle, stream)
 }
 
 /// A request plus the slot its answer goes in. What the engine task receives.
