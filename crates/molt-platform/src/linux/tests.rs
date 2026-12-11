@@ -423,6 +423,10 @@ fn only_ordinary_pids_may_be_signalled() {
     for bad in [0, 1, u32::MAX, i32::MAX as u32 + 1] {
         assert!(signal_target(bad).is_none(), "pid {bad}");
     }
+    assert!(
+        signal_target(std::process::id()).is_none(),
+        "Molt never signals itself"
+    );
     assert_eq!(signal_target(2).map(|p| p.as_raw_nonzero().get()), Some(2));
     assert!(signal_target(i32::MAX as u32).is_some());
 }

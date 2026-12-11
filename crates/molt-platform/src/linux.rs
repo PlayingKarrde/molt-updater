@@ -505,11 +505,12 @@ pub(crate) fn host_info(arch: &str, os_release_text: Option<&str>) -> Result<Hos
 }
 
 /// The process a signal may be sent to. `kill(2)` gives 0 and negative ids a different
-/// meaning (a whole group), and 1 is init; neither is ever an app Molt closes.
+/// meaning (a whole group), and 1 is init; neither is ever an app Molt closes. Nor is Molt
+/// itself (as on Windows): closing ourselves would end the run that asked.
 fn signal_target(pid: u32) -> Option<rustix::process::Pid> {
     i32::try_from(pid)
         .ok()
-        .filter(|p| *p > 1)
+        .filter(|p| *p > 1 && p.unsigned_abs() != std::process::id())
         .and_then(rustix::process::Pid::from_raw)
 }
 
