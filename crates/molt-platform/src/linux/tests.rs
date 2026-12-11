@@ -418,6 +418,15 @@ async fn sigterm_then_wait_then_sigkill_ends_a_process_that_ignores_term() {
     assert_eq!(status.signal(), Some(9));
 }
 
+#[test]
+fn only_ordinary_pids_may_be_signalled() {
+    for bad in [0, 1, u32::MAX, i32::MAX as u32 + 1] {
+        assert!(signal_target(bad).is_none(), "pid {bad}");
+    }
+    assert_eq!(signal_target(2).map(|p| p.as_raw_nonzero().get()), Some(2));
+    assert!(signal_target(i32::MAX as u32).is_some());
+}
+
 #[tokio::test]
 async fn signals_refuse_ids_that_would_hit_a_group_or_init() {
     let p = platform(config(&Tmp::new()));
@@ -590,16 +599,18 @@ async fn desktop_entries_fall_back_to_their_exec_line() {
     let tmp = Tmp::new();
     let cfg = config(&tmp); // no launcher exists
     let marker = tmp.path("started-by-exec");
-    // `%U` is a field code and must not reach the program.
+    let app = tmp.tool("exec-app", &format!("touch '{}'", marker.display()));
+    // `%U` is a field code and must not reach the program; the other argument must.
     let entry = tmp.write(
         "apps/exec.desktop",
-        &desktop_entry(&format!("touch {} %U", marker.display())),
+        &desktop_entry(&format!("{app} %U --flag")),
     );
     platform(cfg).launch(&entry).await.unwrap();
     assert!(
         eventually(10, || marker.exists()).await,
         "Exec= was not run"
     );
+    assert_eq!(tmp.argv(&app), "--flag\n");
 }
 
 #[tokio::test]

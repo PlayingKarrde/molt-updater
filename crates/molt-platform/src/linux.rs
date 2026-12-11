@@ -288,13 +288,8 @@ impl Platform for LinuxPlatform {
 
     async fn signal_process(&self, pid: u32, force: bool) -> Result<(), MoltError> {
         use rustix::io::Errno;
-        use rustix::process::{Pid, Signal, kill_process};
-        // pid 0 and negative ids would signal a whole group; 1 is init.
-        let target = i32::try_from(pid)
-            .ok()
-            .filter(|p| *p > 1)
-            .and_then(Pid::from_raw);
-        let Some(target) = target else {
+        use rustix::process::{Signal, kill_process};
+        let Some(target) = signal_target(pid) else {
             return Err(io_error(
                 "signal",
                 &pid.to_string(),
@@ -464,6 +459,15 @@ pub(crate) fn host_info(arch: &str, os_release_text: Option<&str>) -> Result<Hos
         arch,
         os_release: os_release_text.and_then(os_release),
     })
+}
+
+/// The process a signal may be sent to. `kill(2)` gives 0 and negative ids a different
+/// meaning (a whole group), and 1 is init; neither is ever an app Molt closes.
+fn signal_target(pid: u32) -> Option<rustix::process::Pid> {
+    i32::try_from(pid)
+        .ok()
+        .filter(|p| *p > 1)
+        .and_then(rustix::process::Pid::from_raw)
 }
 
 /// git-updater flags every failed system-package install as needing elevation, whatever the
