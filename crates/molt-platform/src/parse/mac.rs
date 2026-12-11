@@ -1,8 +1,10 @@
-//! macOS: `system_profiler` JSON, `Info.plist`, `ps`, the "is this an installed app" path
-//! rule, and the user-facing reasons for a failed disk-image mount.
+//! macOS: `system_profiler` JSON, `Info.plist`, `ps`, and the user-facing reasons for a
+//! failed disk-image mount. The "is this an installed app" path rule lives in
+//! `molt_core::assets::appfilter` and is applied here.
 //!
-//! git-updater `src/platform/mac.js` and `src/platform/appfilter.js` at `e91c02d`.
+//! git-updater `src/platform/mac.js` at `e91c02d`.
 
+use molt_core::assets::appfilter::is_installed_app_path;
 use molt_core::host::Flavor;
 use molt_core::inventory::{InventoryRecord, ProcessRecord};
 
@@ -27,7 +29,7 @@ pub const PKG_IN_DMG: &str = "this disk image contains an installer package (.pk
 ///
 /// Dropped: store-managed provenances, rows with no name or version, and bundles that are
 /// not installed applications (Spotlight reports every bundle on disk: build outputs,
-/// caches, template stubs; see [`macos_is_installed_app_path`]). Malformed JSON gives no
+/// caches, template stubs; see [`is_installed_app_path`]). Malformed JSON gives no
 /// records. git-updater throws on a `SPApplicationsDataType` that is neither a list nor
 /// falsy; the signature has no error to carry, so that gives no records too.
 pub fn macos_system_profiler(stdout: &str, dirs: &[&str]) -> Vec<InventoryRecord> {
@@ -55,7 +57,7 @@ pub fn macos_system_profiler(stdout: &str, dirs: &[&str]) -> Vec<InventoryRecord
             }
             let version = text(row, "version")?;
             let path = text(row, "path")?;
-            macos_is_installed_app_path(&path, dirs).then_some(InventoryRecord {
+            is_installed_app_path(&path, dirs).then_some(InventoryRecord {
                 name,
                 version,
                 flavor: Some(Flavor::App),
@@ -141,101 +143,6 @@ pub fn unix_ps(stdout: &str) -> Vec<ProcessRecord> {
             })
         })
         .collect()
-}
-
-/// Node's `path.posix.dirname`.
-fn posix_dirname(p: &str) -> &str {
-    if p.is_empty() {
-        return ".";
-    }
-    let bytes = p.as_bytes();
-    let has_root = bytes[0] == b'/';
-    let mut end = None;
-    let mut matched_slash = true;
-    for i in (1..bytes.len()).rev() {
-        if bytes[i] == b'/' {
-            if !matched_slash {
-                end = Some(i);
-                break;
-            }
-        } else {
-            matched_slash = false;
-        }
-    }
-    match end {
-        None if has_root => "/",
-        None => ".",
-        Some(1) if has_root => "//",
-        Some(end) => &p[..end],
-    }
-}
-
-/// The components of an absolute POSIX path after `.`, `..` and repeated `/` are resolved.
-fn normalized_components(p: &str) -> Vec<&str> {
-    let mut parts: Vec<&str> = Vec::new();
-    for part in p.split('/') {
-        match part {
-            "" | "." => {}
-            ".." => {
-                parts.pop();
-            }
-            other => parts.push(other),
-        }
-    }
-    parts
-}
-
-/// Node's `path.posix.relative(from, to)` for two absolute paths.
-fn posix_relative(from: &str, to: &str) -> String {
-    let from = normalized_components(from);
-    let to = normalized_components(to);
-    let common = from.iter().zip(&to).take_while(|(a, b)| a == b).count();
-    let ups = std::iter::repeat_n("..", from.len() - common);
-    ups.chain(to[common..].iter().copied())
-        .collect::<Vec<_>>()
-        .join("/")
-}
-
-/// Which `.app` paths count as an installed application (git-updater `isInstalledAppPath`).
-///
-/// Three structural clauses, no name patterns: the path ends in `.app` (case-insensitive),
-/// no component before the last is itself a `.app`, and its directory is one of `dirs` or
-/// one folder below one (`/Applications/Utilities`, Setapp's vendor folders). The fourth
-/// clause (not Apple's own, has a version) is the caller's.
-///
-/// `dirs` are absolute POSIX directories, always passed in: git-updater read the home
-/// directory of the host. A path or directory that is not absolute is never an installed
-/// path (git-updater resolved it against the working directory, which is host state).
-pub fn macos_is_installed_app_path(path: &str, dirs: &[&str]) -> bool {
-    if path.is_empty() {
-        return false;
-    }
-    let parts: Vec<&str> = path.split(['/', '\\']).filter(|s| !s.is_empty()).collect();
-    let is_app = |s: &str| {
-        s.len() >= 4
-            && s.is_char_boundary(s.len() - 4)
-            && s[s.len() - 4..].eq_ignore_ascii_case(".app")
-    };
-    let Some((leaf, ancestors)) = parts.split_last() else {
-        return false;
-    };
-    if !is_app(leaf) || ancestors.iter().any(|seg| is_app(seg)) {
-        return false;
-    }
-    let dir = posix_dirname(path);
-    dirs.iter().any(|root| {
-        if dir == *root {
-            return true;
-        }
-        if !dir.starts_with('/') || !root.starts_with('/') {
-            return false;
-        }
-        let rel = posix_relative(root, dir);
-        !rel.is_empty()
-            && !rel.starts_with("..")
-            && !rel.starts_with('/')
-            && !rel.contains(['\\', '/'])
-    })
 }
 
 /// A finished subprocess, as far as a failure message needs it.

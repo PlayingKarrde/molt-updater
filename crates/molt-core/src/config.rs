@@ -272,6 +272,9 @@ pub enum ConfigProblem {
     },
     #[error("config version {found} is newer than this Molt understands ({supported})")]
     NewerVersion { found: u32, supported: u32 },
+    /// A version below the one this build reads (`0` is not a schema version).
+    #[error("config version {found} is not supported (this Molt reads version {supported})")]
+    UnsupportedVersion { found: u32, supported: u32 },
     #[error("\"owner\" and \"repo\" are required")]
     MissingOwnerOrRepo,
     #[error("category \"{name}\" is not defined in \"categories\"")]
@@ -348,12 +351,14 @@ pub fn validate_with(
     config: &Config,
     check_asset: impl Fn(&AssetPattern) -> Result<(), String>,
 ) -> Result<(), ConfigError> {
-    if config.version > CONFIG_SCHEMA_VERSION {
+    if config.version != CONFIG_SCHEMA_VERSION {
+        let (found, supported) = (config.version, CONFIG_SCHEMA_VERSION);
         return Err(ConfigError {
             at: None,
-            problem: ConfigProblem::NewerVersion {
-                found: config.version,
-                supported: CONFIG_SCHEMA_VERSION,
+            problem: if found > supported {
+                ConfigProblem::NewerVersion { found, supported }
+            } else {
+                ConfigProblem::UnsupportedVersion { found, supported }
             },
         });
     }
@@ -714,6 +719,32 @@ mod tests {
             err.to_string(),
             "config version 2 is newer than this Molt understands (1)"
         );
+    }
+
+    #[test]
+    fn a_version_other_than_the_current_one_is_refused() {
+        // 0 is below the first schema version: not "newer", but still not understood.
+        let config = Config {
+            version: 0,
+            ..Config::default()
+        };
+        let err = validate_with(&config, ok_pattern).unwrap_err();
+        assert_eq!(err.at, None);
+        assert_eq!(
+            err.problem,
+            ConfigProblem::UnsupportedVersion {
+                found: 0,
+                supported: 1
+            }
+        );
+        assert_eq!(
+            err.to_string(),
+            "config version 0 is not supported (this Molt reads version 1)"
+        );
+        // The current version is accepted.
+        let current = Config::default();
+        assert_eq!(current.version, 1);
+        assert_eq!(validate_with(&current, ok_pattern), Ok(()));
     }
 
     #[test]

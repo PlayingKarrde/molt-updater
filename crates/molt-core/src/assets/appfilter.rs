@@ -148,6 +148,20 @@ mod tests {
             &DIRS
         ));
         assert!(!is_installed_app_path("/Applications/T.app.in", &DIRS));
+        // A folder that merely sits beside a bundle is fine; only a bundle ancestor is not.
+        assert!(is_installed_app_path(
+            "/Applications/Foo/Helper.app",
+            &["/Applications"]
+        ));
+        // A directory called `..x` is refused by the same prefix test git-updater applies.
+        assert!(!is_installed_app_path(
+            "/Applications/..x/App.app",
+            &["/Applications"]
+        ));
+        assert!(is_installed_app_path(
+            "/Applications/.x/App.app",
+            &["/Applications"]
+        ));
         assert_eq!(
             app_dirs("/Users/example"),
             ["/Applications", "/Users/example/Applications"]

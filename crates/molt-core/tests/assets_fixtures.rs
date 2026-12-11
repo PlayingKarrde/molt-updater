@@ -942,5 +942,5 @@ fn is_installed_app_path_cases() {
         n += 1;
     }
     assert_count(rel, &f, n);
-    assert!(yes > 5 && non_string == 1, "{yes} {non_string}");
+    assert_eq!((yes, non_string), (12, 1));
 }

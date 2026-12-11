@@ -236,17 +236,6 @@ fn is_js_space(c: char) -> bool {
     )
 }
 
-/// `normTag`: strips everything before the first digit, unless there is no digit.
-// TEMP until S1 lands: `crate::version::norm_tag` is a `todo!()` stub in this branch and
-// this is the only piece of version logic `assetPatternFor` needs. Replace with it.
-fn norm_tag_temp(tag: &str) -> &str {
-    let s = tag.trim_matches(is_js_space);
-    match s.find(|c: char| c.is_ascii_digit()) {
-        Some(i) => &s[i..],
-        None => s,
-    }
-}
-
 fn has_digit_dot_digit(s: &str) -> bool {
     s.as_bytes()
         .windows(3)
@@ -271,7 +260,7 @@ fn pattern_for(n: &str, tag: &str, names: Option<&[&str]>) -> AssetPattern {
         return AssetPattern(out);
     }
     let raw = tag.trim_matches(is_js_space);
-    let ver = norm_tag_temp(raw);
+    let ver = crate::version::norm_tag(raw);
     // Longest form first: "v1.2.3" before "1.2.3", so the "v" is not left stranded.
     let mut forms: Vec<&str> = Vec::new();
     for v in [raw, ver] {

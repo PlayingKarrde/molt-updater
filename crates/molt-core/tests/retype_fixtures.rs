@@ -9,20 +9,12 @@
 mod common;
 
 use common::*;
-use molt_core::config::{AppDef, AssetPattern};
+use molt_core::config::{AppDef, AssetPattern, resolve_portable_dir};
 use molt_core::host::HostInfo;
 use molt_core::outcome::{RetypeNotice, retype_decision};
 use molt_core::release::Release;
 use molt_core::{AppType, RepoRef};
 use serde_json::{Value, json};
-
-/// A test-local copy of `core.resolvePortableDir` (the separator follows what was typed).
-/// `molt_core::config::resolve_portable_dir` belongs to WP-S3; this keeps the retype tests
-/// independent of it.
-fn resolve_portable_dir(root: &str, repo: &str) -> String {
-    let sep = if root.contains('\\') { '\\' } else { '/' };
-    format!("{}{sep}{repo}", root.trim_end_matches(['\\', '/']))
-}
 
 const NOTE_TO_PORTABLE: &str = "switched to Portable \u{2014} this app publishes no installer, so the portable copy installs alongside any existing one";
 const NOTE_TO_INSTALLER: &str = "switched to Installer \u{2014} this app publishes no portable build for this platform, so updates install system-wide and will ask for authorization";

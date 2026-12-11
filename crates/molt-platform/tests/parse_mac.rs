@@ -5,13 +5,17 @@ mod common;
 use common::*;
 use molt_platform::parse::{
     LICENCE_AGREEMENT, PKG_IN_DMG, STORE_MANAGED, ToolResult, macos_info_plist_version,
-    macos_is_installed_app_path, macos_mount_failure, macos_stderr_reason, macos_system_profiler,
-    unix_ps,
+    macos_mount_failure, macos_stderr_reason, macos_system_profiler, unix_ps,
 };
 
-const FIXTURES: [&str; 7] = [
+/// Run by `molt-core/tests/assets_fixtures.rs`, not here.
+const APP_PATH_FIXTURE: &str = "platform/mac/isInstalledAppPath.json";
+
+/// The fixtures this file runs. `isInstalledAppPath.json` is not one of them: the rule
+/// lives in `molt_core::assets::appfilter`, and `molt-core/tests/assets_fixtures.rs` runs
+/// that fixture once, against that implementation.
+const FIXTURES: [&str; 6] = [
     "platform/mac/constants.json",
-    "platform/mac/isInstalledAppPath.json",
     "platform/mac/mountFailure.json",
     "platform/mac/parseInfoPlistXml.json",
     "platform/mac/parsePs.json",
@@ -21,8 +25,14 @@ const FIXTURES: [&str; 7] = [
 
 #[test]
 fn every_mac_fixture_is_run() {
+    // Every fixture under platform/mac/ is run by exactly one of the two crates' tests.
+    let mut covered = FIXTURES.to_vec();
+    covered.push(APP_PATH_FIXTURE);
     // 1 + 49 + 13 + 12 + 4 + 12 + 12
-    assert_eq!(assert_directory_covered("platform/mac/", &FIXTURES), 103);
+    assert_eq!(assert_directory_covered("platform/mac/", &covered), 103);
+    // 1 + 13 + 12 + 4 + 12 + 12: this file's share.
+    assert_eq!(FIXTURES.iter().map(|p| index_count(p)).sum::<usize>(), 54);
+    assert_eq!(index_count(APP_PATH_FIXTURE), 49);
 }
 
 fn dirs(case: &serde_json::Value) -> Vec<String> {
@@ -66,23 +76,6 @@ fn ps_fixtures() {
         assert_eq!(got, processes(&case["output"]), "{name}");
     });
     assert_eq!(ran, 4);
-}
-
-#[test]
-fn installed_app_path_fixtures() {
-    let mut accepted = 0;
-    let ran = run_cases("platform/mac/isInstalledAppPath.json", |name, case| {
-        let dirs = dirs(case);
-        let dirs: Vec<&str> = dirs.iter().map(String::as_str).collect();
-        // `String(appPath || '')`: null, undefined, numbers and objects are never a path.
-        let path = text_or_empty(&case["input"]["path"]);
-        let got = macos_is_installed_app_path(path, &dirs);
-        assert_eq!(got, case["output"].as_bool().expect("bool"), "{name}");
-        accepted += usize::from(got);
-    });
-    assert_eq!(ran, 49);
-    // Not vacuous: the fixture has both answers.
-    assert_eq!(accepted, 12);
 }
 
 #[test]
@@ -185,29 +178,6 @@ fn ps_pids_that_do_not_fit_are_dropped() {
     let got = unix_ps("99999999999 big\n 5 ok\n");
     assert_eq!(got.len(), 1);
     assert_eq!((got[0].name.as_str(), got[0].pid), ("ok", 5));
-}
-
-/// A bundle nested inside another bundle is a helper, not an installed app, even one folder
-/// below an app directory (clause 2 of git-updater's `isInstalledAppPath`).
-#[test]
-fn a_bundle_inside_a_bundle_is_not_an_installed_app() {
-    assert!(!macos_is_installed_app_path(
-        "/Applications/Foo.app/Helper.app",
-        &["/Applications"]
-    ));
-    assert!(macos_is_installed_app_path(
-        "/Applications/Foo/Helper.app",
-        &["/Applications"]
-    ));
-    // A directory called `..x` is refused by the same prefix test git-updater applies.
-    assert!(!macos_is_installed_app_path(
-        "/Applications/..x/App.app",
-        &["/Applications"]
-    ));
-    assert!(macos_is_installed_app_path(
-        "/Applications/.x/App.app",
-        &["/Applications"]
-    ));
 }
 
 #[test]

@@ -44,18 +44,16 @@
 //!   refused by serde. The importer rejects a file with no `repos` (`import.badFile`).
 //! - `find_category` takes a `&str`; a non-string category (`5`) can't be passed, and the
 //!   adapter answers `None` itself, which is also git-updater's answer.
-//! - `asset` pattern validity needs WP-S2's `assets::compile_pattern`. Until it lands the
-//!   `validateConfig` cases run through `validate_with` and a stand-in checker that knows
-//!   the fixture patterns; `validate_config_fixtures_with_real_compile_pattern` (ignored
-//!   until S2 is merged) runs the same cases through `validate`.
+//! - `asset` pattern validity is `assets::compile_pattern`'s: the `validateConfig` cases run
+//!   through the real `validate`, which calls it.
 
 use std::path::PathBuf;
 
 use molt_core::MoltError;
 use molt_core::config::{
-    AppDef, AssetPattern, Category, Config, ConfigError, ConfigProblem, Relocation,
-    default_portable_dir, effective_dir, find_category, plan_relocations, portable_root_for,
-    resolve_portable_dir, validate, validate_categories, validate_with,
+    AppDef, Category, Config, ConfigError, ConfigProblem, Relocation, default_portable_dir,
+    effective_dir, find_category, plan_relocations, portable_root_for, resolve_portable_dir,
+    validate, validate_categories,
 };
 use molt_core::error::{ChooseAssetReason, RunningCheck, WindowReason};
 use molt_core::host::Os;
@@ -517,32 +515,6 @@ fn meaning(msg: &str, js: &Value, m: Option<&Mapped>) -> Meaning {
 // validateConfig and validateCategories
 // ---------------------------------------------------------------------------------------
 
-/// Stand-in for `assets::compile_pattern` (WP-S2) that knows the fixture patterns:
-/// empty is refused, `/(/` is an unterminated group, everything else compiles.
-fn stand_in_compile(p: &AssetPattern) -> Result<(), String> {
-    let s = p.as_str();
-    if s.is_empty() {
-        return Err("asset pattern is required".into());
-    }
-    if s.len() > 1 && s.starts_with('/') && s.ends_with('/') {
-        let mut depth = 0i32;
-        for ch in s[1..s.len() - 1].chars() {
-            match ch {
-                '(' => depth += 1,
-                ')' => depth -= 1,
-                _ => {}
-            }
-            if depth < 0 {
-                return Err("Unmatched ')'".into());
-            }
-        }
-        if depth != 0 {
-            return Err("Unterminated group".into());
-        }
-    }
-    Ok(())
-}
-
 type ValidateFn<'a> = &'a dyn Fn(&Config) -> Result<(), ConfigError>;
 
 /// Checks one error case. `Meaning::BadAsset` is compared by kind (and by reason when the
@@ -715,15 +687,6 @@ fn run_validate_config(validate_fn: ValidateFn) {
 
 #[test]
 fn validate_config_fixtures() {
-    run_validate_config(&|c| validate_with(c, stand_in_compile));
-}
-
-/// Same cases through the real `validate`. Needs WP-S2's `assets::compile_pattern`
-/// (still `todo!()` on this branch): run with `--ignored` once S2 is merged, then drop
-/// the `ignore` and `stand_in_compile`.
-#[test]
-#[ignore = "needs WP-S2 assets::compile_pattern"]
-fn validate_config_fixtures_with_real_compile_pattern() {
     run_validate_config(&validate);
 }
 
@@ -773,7 +736,7 @@ fn missing_apps_list_is_valid_in_molt() {
     // is a valid, empty config. The importer rejects a file with no `repos` itself.
     let config: Config = serde_json::from_value(json!({"version": 1})).unwrap();
     assert!(config.apps.is_empty());
-    assert_eq!(validate_with(&config, stand_in_compile), Ok(()));
+    assert_eq!(validate(&config), Ok(()));
 }
 
 // ---------------------------------------------------------------------------------------
@@ -1227,7 +1190,7 @@ fn no_portable_folder_is_none_not_a_guess() {
     assert_eq!(effective_dir(&config, &app), None, "empty root is unset");
     config.apps.push(app);
     assert_eq!(
-        validate_with(&config, stand_in_compile),
+        validate(&config),
         Err(ConfigError {
             at: Some("apps[0]".into()),
             problem: ConfigProblem::NoPortableFolder
@@ -1341,9 +1304,9 @@ fn duplicate_apps_ignore_case_but_not_type() {
         RepoRef::new("ShareX", "ShareX"),
         AppType::Installer,
     ));
-    assert_eq!(validate_with(&config, stand_in_compile), Ok(()));
+    assert_eq!(validate(&config), Ok(()));
     config.apps.push(portable("sharex", "SHAREX"));
-    let err = validate_with(&config, stand_in_compile).unwrap_err();
+    let err = validate(&config).unwrap_err();
     assert_eq!(err.at.as_deref(), Some("apps[2]"));
     assert_eq!(
         err.problem,
