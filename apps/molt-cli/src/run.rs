@@ -45,7 +45,9 @@ enum Waited<T> {
 #[derive(Debug, Default)]
 struct Findings {
     config_error: Option<ConfigError>,
-    /// The update lock is held by another Molt (its pid, when known).
+    /// The update lock is held by another Molt (its pid, when known). The engine reports it
+    /// as banner B6 while its jobs wait in the queue; the two other forms (the command
+    /// refused, a job failed with it) are not how the engine says it today.
     locked: Option<Option<u32>>,
     /// The engine failed the command, or went away.
     engine_error: Option<String>,
@@ -99,12 +101,13 @@ pub async fn execute(
                 .await
         }
         Verb::Update(args) => {
+            // git-updater's `update` updated what was installed and installed what wasn't.
             let scope = if args.force {
                 UpdateScope::Force
-            } else if args.install_missing {
-                UpdateScope::InstallMissing
-            } else {
+            } else if args.updates_only {
                 UpdateScope::UpdatesOnly
+            } else {
+                UpdateScope::UpdatesAndInstalls
             };
             let (dry_run, command_scope) = (args.dry_run, scope);
             let command = move |apps| Command::Update {
@@ -232,8 +235,10 @@ impl Session<'_, '_> {
     async fn wind_down(&mut self, kind: Kind) -> Exit {
         let finished = self.started.is_some() && self.findings.engine_error.is_none();
         let summary = finished.then(|| self.summary());
+        // Jobs that never got the lock aren't worth a summary, but an app installed before
+        // the lock went to someone else is.
         if let Some(summary) = &summary
-            && self.findings.locked.is_none()
+            && (self.findings.locked.is_none() || self.installed_something())
         {
             self.print_summary(summary);
         }
@@ -249,13 +254,17 @@ impl Session<'_, '_> {
             ));
         }
         if let Some(pid) = self.findings.locked {
-            self.out.note(&match pid {
-                Some(pid) => format!(
-                    "Another Molt is already updating (process {pid}). Nothing was changed. Try again when it finishes."
-                ),
-                None => "Another Molt is already updating. Nothing was changed. Try again when it finishes."
-                    .to_owned(),
-            });
+            let who = match pid {
+                Some(pid) => format!("Another Molt is already updating (process {pid})."),
+                None => "Another Molt is already updating.".to_owned(),
+            };
+            let changed = if self.installed_something() {
+                "Apps finished before that are listed above; the rest weren't changed."
+            } else {
+                "Nothing was changed."
+            };
+            self.out
+                .note(&format!("{who} {changed} Try again when it finishes."));
         }
         if let Some(text) = self.findings.engine_error.clone() {
             self.out.note(&text);
@@ -263,6 +272,13 @@ impl Session<'_, '_> {
         if self.findings.interrupted {
             self.out.note("Cancelled.");
         }
+    }
+
+    /// Did an install finish in this run?
+    fn installed_something(&self) -> bool {
+        self.results
+            .iter()
+            .any(|r| matches!(r.outcome, Outcome::Updated | Outcome::Installed))
     }
 
     fn exit_for(&self, kind: Kind, summary: Option<&Summary>) -> Exit {

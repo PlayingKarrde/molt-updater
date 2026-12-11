@@ -5,7 +5,7 @@ engine as the window. (PLAN §5.6, WP-S11.)
 
 ```text
 molt check        [--only owner/repo]
-molt update       [--only owner/repo] [--dry-run] [--force | --install-missing]
+molt update       [--only owner/repo] [--dry-run] [--force | --updates-only]
 molt list-assets  owner/repo
 ```
 
@@ -21,7 +21,7 @@ Global flags, before or after the verb: `--json`, `--config FILE`, `--config-dir
 | `--only owner/repo` | Same. Also `owner/repo#portable` or `#installer`. Case is ignored. A repo tracked as both types matches both. Matching nothing runs nothing: an empty summary, exit 0, and a line on stderr. |
 | `--dry-run`, `--force` | Same on `update`. Accepted and ignored on `check`, as before. |
 | `--json` | One protocol line per engine event (below), not one `{results, summary}` object. |
-| `update` also installed apps that weren't installed | `update` covers apps with a known update (U8). `update --install-missing` installs the ones that aren't installed. `--force` reinstalls everything. |
+| `update` also installed apps that weren't installed | Same: `update` updates the installed apps that have a newer release and installs the ones that aren't installed. `update --updates-only` leaves the missing ones alone. `--force` reinstalls everything. |
 | output | The summary text from `molt-core`'s `build_summary`: a header, then one line per app (`✓` updated, `·` current or skipped, `✗` failed, `…` waiting for an installer). Failures use Molt's wording. |
 
 ## Exit codes
@@ -44,6 +44,13 @@ time Molt starts. Either way the exit code is 130.
 
 A GitHub rate limit ends the run, as it did in `watch.js`: the CLI says when the limit
 resets, cancels the jobs waiting for it, and shows the summary.
+
+## The update lock
+
+An install holds the update lock; `check` and `--dry-run` never wait for it. When another
+Molt holds it, the engine queues the installs and raises its "another Molt is updating" banner;
+the CLI cancels the queue, says who holds the lock, and exits 4. Apps that finished before
+the lock went elsewhere are still listed.
 
 ## `--json`
 

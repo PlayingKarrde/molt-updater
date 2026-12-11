@@ -6,14 +6,9 @@
 
 use std::collections::BTreeMap;
 
-use molt_core::{MoltError, RepoRef};
-use molt_engine::{
-    EngineDeps, EngineHandle, EngineSettings, EventStream, Limits, SystemClock, spawn,
-};
-use molt_github::{ClientConfig, GithubClient};
-use molt_install::fs::StdFs;
-use molt_platform::Native;
-use molt_store::{Env, Keyring, MoltPaths, Store};
+use molt_core::MoltError;
+use molt_engine::{EngineHandle, EventStream, production_deps, production_settings, spawn};
+use molt_store::{Env, MoltPaths, Store};
 
 use crate::args::Cli;
 
@@ -39,36 +34,17 @@ pub fn resolve_paths(cli: &Cli, env: &Env) -> Result<MoltPaths, MoltError> {
     MoltPaths::resolve(&Env { vars })
 }
 
-/// Start the real engine on the current tokio runtime, with the production dependencies.
+/// Start the real engine on the current tokio runtime, with the production dependencies
+/// (`molt_engine::production_deps`): the real platform, a GitHub client with its ETag
+/// cache on disk under `release-cache/`, the OS keyring and the system clock.
 ///
-/// WIRING POINT (S11 / O5). This is the only function in the CLI that calls
-/// `molt_engine::spawn`. It compiles against the signature on main, where `spawn` is
-/// `todo!()`, so `molt check` panics here until O5 lands. When it does, check that the
-/// dependencies below are what O5 wants (in particular the GitHub client's disk ETag cache,
-/// `ClientBuilder::cache`, and the saved token, `ReleaseSource::set_token`, which the
-/// engine may do itself) and nothing else in the CLI should need to change.
+/// This is the only function in the CLI that calls `molt_engine::spawn`. The engine reads
+/// the saved token itself at startup (and the client falls back to `GITHUB_TOKEN`), so
+/// nothing else is wired here.
 pub fn start_engine(opts: &EngineOptions) -> Result<(EngineHandle, EventStream), MoltError> {
     let version = env!("CARGO_PKG_VERSION");
-    let releases = GithubClient::new(ClientConfig {
-        user_agent: format!("molt-updater/{version}"),
-        token: None,
-        cache_dir: opts.paths.release_cache_dir(),
-        api_base: "https://api.github.com".to_owned(),
-    })?;
-    let deps = EngineDeps {
-        platform: Native::new()?,
-        releases,
-        fs: StdFs,
-        secrets: Keyring,
-        clock: SystemClock,
-        store: Store::new(opts.paths.clone()),
-    };
-    let settings = EngineSettings {
-        limits: Limits::default(),
-        molt_version: version.to_owned(),
-        self_repo: RepoRef::new("PlayingKarrde", "molt-updater"),
-    };
-    Ok(spawn(deps, settings))
+    let deps = production_deps(Store::new(opts.paths.clone()), version)?;
+    Ok(spawn(deps, production_settings(version)))
 }
 
 #[cfg(test)]

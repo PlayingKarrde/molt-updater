@@ -46,7 +46,7 @@ fn help_lists_the_verbs_flags_and_exit_codes() {
         assert!(help.contains(needle), "{needle}: {help}");
     }
     let update = text(&molt(&["update", "--help"]).stdout);
-    for needle in ["--dry-run", "--force", "--only", "--install-missing"] {
+    for needle in ["--dry-run", "--force", "--only", "--updates-only"] {
         assert!(update.contains(needle), "{needle}: {update}");
     }
     assert!(

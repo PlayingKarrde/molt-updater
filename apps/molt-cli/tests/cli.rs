@@ -249,7 +249,7 @@ fn update_prints_the_summary_and_exits_1_when_an_app_failed() {
         panic!()
     };
     assert!(matches!(apps, Selection::All));
-    assert_eq!(*scope, UpdateScope::UpdatesOnly);
+    assert_eq!(*scope, UpdateScope::UpdatesAndInstalls);
     assert!(!include_held && !dry_run);
 }
 
@@ -309,17 +309,17 @@ fn update_dry_run_sends_dry_run_and_prints_the_plan() {
         ran.commands()[0],
         Command::Update {
             dry_run: true,
-            scope: UpdateScope::UpdatesOnly,
+            scope: UpdateScope::UpdatesAndInstalls,
             ..
         }
     ));
 }
 
 #[test]
-fn update_force_and_install_missing_pick_their_scope() {
+fn update_flags_pick_their_scope() {
     for (flag, want) in [
         ("--force", UpdateScope::Force),
-        ("--install-missing", UpdateScope::InstallMissing),
+        ("--updates-only", UpdateScope::UpdatesOnly),
     ] {
         let ran = run_cli(
             &["update", flag, "--dry-run"],
@@ -593,7 +593,7 @@ fn usage_errors_exit_2_and_start_no_engine() {
         &["list-assets"],
         &["check", "--bogus"],
         &["check", "--only"],
-        &["update", "--force", "--install-missing"],
+        &["update", "--force", "--updates-only"],
     ] {
         let ran = run_cli(args, Script::new(&[]));
         assert_eq!(ran.exit, Exit::Usage, "{args:?}");
@@ -756,6 +756,63 @@ fn the_lock_banner_cancels_the_queued_jobs_and_exits_4() {
         })
         .count();
     assert_eq!(cancels, 1);
+}
+
+#[test]
+fn an_app_installed_before_the_lock_was_lost_is_still_listed() {
+    // One job installed, then another Molt took the lock: the engine raises B6 and the
+    // CLI cancels the rest. "Nothing was changed" would be untrue here.
+    let ran = run_cli(
+        &["update"],
+        Script::new(APPS).command(|command, events| match command {
+            Command::Update { .. } => {
+                let done = result("a/one#portable", Outcome::Updated, Some("1"), Some("2"));
+                events.emit(Event::BatchStarted {
+                    batch: BatchId(1),
+                    op: Operation::Update,
+                    apps: 3,
+                });
+                events.emit(Event::JobFinished {
+                    job: JobId(101),
+                    result: done,
+                });
+                events.emit(Event::Banner {
+                    banner: Banner::UpdateLocked { pid: Some(4242) },
+                });
+                Ok(Ack::Started {
+                    batch: Some(BatchId(1)),
+                    jobs: jobs_of(1, 3),
+                })
+            }
+            Command::Cancel {
+                target: CancelTarget::All,
+            } => {
+                let results = vec![
+                    result("a/one#portable", Outcome::Updated, Some("1"), Some("2")),
+                    result("b/two#portable", Outcome::Cancelled, None, None),
+                    result("c/three#portable", Outcome::Cancelled, None, None),
+                ];
+                for event in batch_events(1, Operation::Update, &results)
+                    .into_iter()
+                    .skip(1)
+                {
+                    if !matches!(&event, Event::JobFinished { job, .. } if *job == JobId(101))
+                        && !matches!(&event, Event::JobStarted { job, .. } if *job == JobId(101))
+                    {
+                        events.emit(event);
+                    }
+                }
+                Ok(Ack::Done)
+            }
+            other => panic!("{other:?}"),
+        }),
+    );
+    assert_eq!(ran.exit, Exit::Locked);
+    assert!(ran.stdout.contains("✓ a/one  1 → 2"), "{}", ran.stdout);
+    assert_eq!(
+        ran.stderr,
+        "Another Molt is already updating (process 4242). Apps finished before that are listed above; the rest weren't changed. Try again when it finishes.\n"
+    );
 }
 
 #[test]

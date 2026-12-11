@@ -1434,13 +1434,9 @@ dependencies = [
  "clap",
  "molt-core",
  "molt-engine",
- "molt-github",
- "molt-install",
- "molt-platform",
  "molt-store",
  "serde",
  "serde_json",
- "tempfile",
  "tokio",
 ]
 

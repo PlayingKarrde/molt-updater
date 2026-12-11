@@ -77,7 +77,7 @@ pub struct Cli {
 pub enum Verb {
     /// Check every tracked app for a newer release. Installs nothing.
     Check(CheckArgs),
-    /// Update the apps that have a newer release.
+    /// Update the apps that have a newer release, and install the ones that aren't installed.
     Update(UpdateArgs),
     /// List the files in an app's latest release.
     #[command(name = "list-assets")]
@@ -115,10 +115,10 @@ pub struct UpdateArgs {
     #[arg(long)]
     pub force: bool,
 
-    /// Install the apps that aren't installed yet, instead of updating the installed ones.
-    /// (git-updater's update did both; Molt keeps them separate, as its window does.)
-    #[arg(long = "install-missing", conflicts_with = "force")]
-    pub install_missing: bool,
+    /// Update the installed apps only: don't install the ones that aren't installed yet.
+    /// (git-updater's update did both, and so does `molt update` without this flag.)
+    #[arg(long = "updates-only", conflicts_with = "force")]
+    pub updates_only: bool,
 }
 
 #[derive(Debug, Clone, Args)]
@@ -208,7 +208,7 @@ mod tests {
         let Verb::Update(update) = cli.verb else {
             panic!()
         };
-        assert!(update.dry_run && update.force && !update.install_missing);
+        assert!(update.dry_run && update.force && !update.updates_only);
         assert_eq!(update.only.as_deref(), Some("o/r#portable"));
 
         // `watch list-assets owner/repo`
@@ -248,7 +248,7 @@ mod tests {
             &["list-assets"],
             &["check", "--nope"],
             &["check", "--only"],
-            &["update", "--force", "--install-missing"],
+            &["update", "--force", "--updates-only"],
         ] {
             let text = usage(bad);
             assert!(!text.is_empty(), "{bad:?}");
