@@ -38,7 +38,35 @@ pub fn retype_decision(
     host: &HostInfo,
     portable_dir: Option<&str>,
 ) -> Option<RetypeNotice> {
-    todo!("WP-S3: port runner.retypeIfUnavailable (decision only)")
+    // A hand-pinned asset pattern means the user has already said exactly what they want.
+    // (An empty pattern is falsy in git-updater, so it does not count.)
+    if app.asset.as_ref().is_some_and(|p| !p.as_str().is_empty()) {
+        return None;
+    }
+    // Only the specific "ships the OTHER type" case retypes. "No <platform> <type> asset"
+    // means the release has nothing usable at all, which stays an error the user should see.
+    match crate::assets::pick_asset(&release.assets, app.app_type, host, None) {
+        Err(crate::MoltError::OnlyShipsOtherType { .. }) => {}
+        _ => return None,
+    }
+    let from = app.app_type;
+    let to = from.other();
+    let pinned = app.dir.as_deref().filter(|d| !d.is_empty());
+    if to == AppType::Portable {
+        let dir = pinned.or(portable_dir.filter(|d| !d.is_empty()))?;
+        return Some(RetypeNotice {
+            from,
+            to,
+            dir: Some(dir.to_owned()),
+        });
+    }
+    // `dir` is kept rather than dropped: it is unused while the entry is an installer, and
+    // it means switching back by hand does not lose the chosen folder.
+    Some(RetypeNotice {
+        from,
+        to,
+        dir: pinned.map(str::to_owned),
+    })
 }
 
 /// Why an app was left out of a run.
