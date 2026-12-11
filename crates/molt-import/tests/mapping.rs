@@ -660,6 +660,87 @@ fn a_category_molt_has_keeps_molts_folder() {
 }
 
 #[test]
+fn an_imported_app_keeps_its_folder_when_molt_has_another_root_or_category_folder() {
+    // Molt already has a root and a Games folder; git-updater's differ. The imported
+    // install records say "installed", so each app must still resolve to the folder it
+    // is really in, or the next update installs elsewhere and orphans the user's files.
+    let existing = molt_with(
+        &[],
+        &[("GAMES", "E:/Molt/Games"), ("Dev", "D:/Dev/")],
+        Some("E:/Molt"),
+    );
+    let source = json!({
+        "portableRoot": "C:/Apps",
+        "categories": [{"name": "Games", "dir": "D:/Games"}, {"name": "Dev", "dir": "D:/Dev"}],
+        "repos": [
+            {"owner": "acme", "repo": "alpha", "type": "portable", "category": "Games"},
+            {"owner": "acme", "repo": "gamma", "type": "portable", "category": "Dev"},
+            {"owner": "acme", "repo": "delta", "type": "portable"},
+            {"owner": "acme", "repo": "pinned", "type": "portable", "category": "Games",
+             "install": {"dir": "F:/Elsewhere/pinned"}},
+            {"owner": "acme", "repo": "beta", "type": "installer"},
+        ]
+    });
+    let state = json!({
+        "acme/alpha#portable": {"tag": "v1", "version": "1"},
+        "acme/delta#portable": {"tag": "v1", "version": "1"},
+    });
+    let p = map(&raw(source, state), &existing);
+    let dirs: Vec<_> = p
+        .apps
+        .iter()
+        .map(|a| a.source_dir.as_deref().map(|d| d.to_str().unwrap()))
+        .collect();
+    assert_eq!(
+        dirs,
+        [
+            Some("D:/Games/alpha"),
+            Some("D:/Dev/gamma"),
+            Some("C:/Apps/delta"),
+            Some("F:/Elsewhere/pinned"),
+            None,
+        ]
+    );
+
+    let mut cfg = existing.clone();
+    let mut state = StateFile::default();
+    apply(&p, &mut cfg, &mut state);
+    let dir_of = |repo: &str| {
+        let app = cfg.apps.iter().find(|a| a.repo == repo).unwrap();
+        config::effective_dir(&cfg, app)
+    };
+    // Molt's folders differ, so these two are pinned to where the apps really are.
+    assert_eq!(dir_of("alpha").as_deref(), Some("D:/Games/alpha"));
+    assert_eq!(dir_of("delta").as_deref(), Some("C:/Apps/delta"));
+    // The same folder either way: no pin, so the app still follows its category.
+    assert_eq!(dir_of("gamma").as_deref(), Some("D:/Dev/gamma"));
+    assert_eq!(
+        cfg.apps.iter().find(|a| a.repo == "gamma").unwrap().dir,
+        None
+    );
+    assert_eq!(dir_of("pinned").as_deref(), Some("F:/Elsewhere/pinned"));
+    // An installer has no folder to keep.
+    assert_eq!(
+        cfg.apps.iter().find(|a| a.repo == "beta").unwrap().dir,
+        None
+    );
+    assert!(state.apps.contains_key(&AppKey::new(
+        RepoRef::new("acme", "alpha"),
+        AppType::Portable
+    )));
+    config::validate(&cfg).unwrap();
+
+    // When Molt has nothing of its own, nothing needs pinning.
+    let mut fresh = Config::default();
+    apply(
+        &map(&raw(source_json(), json!({})), &Config::default()),
+        &mut fresh,
+        &mut StateFile::default(),
+    );
+    assert!(fresh.apps.iter().all(|a| a.dir.is_none()));
+}
+
+#[test]
 fn preferences_are_only_switched_on_and_only_on_a_first_import() {
     let p = map(&raw(source_json(), json!({})), &Config::default());
     let mut fresh = Config::default();

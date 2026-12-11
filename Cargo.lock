@@ -1413,6 +1413,7 @@ dependencies = [
  "rcgen",
  "regex",
  "reqwest",
+ "rustls",
  "serde",
  "serde_json",
  "sha2 0.10.9",

@@ -34,7 +34,8 @@
 use std::collections::BTreeMap;
 use std::path::PathBuf;
 
-use molt_core::config::{AppDef, Category, Config, find_category};
+use molt_core::config::{AppDef, Category, Config, effective_dir, find_category, norm_dir};
+use molt_core::host::Os;
 use molt_core::state::{InstalledRecord, StateFile};
 use molt_core::{AppKey, MoltError};
 use serde::{Deserialize, Serialize};
@@ -121,6 +122,13 @@ pub struct ImportedApp {
     /// Portable apps' installed version and tag from git-updater's `state.json`.
     /// Installers have none: their version comes from the OS.
     pub installed: Option<InstalledRecord>,
+    /// Portable apps: the folder the app lives in under git-updater's own config (its pin,
+    /// else its root or category folder). [`apply`] pins the app there when Molt's root or
+    /// category folder would resolve somewhere else, so the app keeps its folder and the
+    /// user's files in it (`import.info.files`). `None` for installers, and for a
+    /// portable app git-updater had no folder for.
+    #[serde(default)]
+    pub source_dir: Option<PathBuf>,
     /// Already tracked in Molt: a re-run skips it rather than overwriting.
     pub already_present: bool,
 }
@@ -220,8 +228,8 @@ pub enum SkipReason {
 ///
 /// Entries Molt can't hold are in [`ImportPreview::skipped`] with a [`SkipReason`]; the
 /// first of two entries with the same key (ignoring case) stays. A portable app whose
-/// folder can't be derived is still imported (git-updater only needed one at check time,
-/// and Molt's "folder unset" banner covers it). Only portable apps bring an install
+/// folder can't be derived is still imported (D8-F20: git-updater only needed one at check
+/// time, and Molt's "folder unset" banner covers it). Only portable apps bring an install
 /// record from `state.json`, matched by key ignoring case (D8-F9).
 pub fn map(raw: &RawSource, existing: &Config) -> ImportPreview {
     mapping::map(raw, existing)
@@ -236,7 +244,9 @@ pub fn map(raw: &RawSource, existing: &Config) -> ImportPreview {
 /// only while Molt tracks no apps, which is the first import (the wizard doesn't change
 /// them on later runs).
 ///
-/// A category Molt already has keeps Molt's folder. Apps already in Molt (checked here,
+/// A category Molt already has keeps Molt's folder, and so does a root it has already set,
+/// but an app that would then resolve to a different folder than the one it has under
+/// git-updater is pinned there (`dir` = [`ImportedApp::source_dir`]). Apps already in Molt (checked here,
 /// against `config`, not trusted from the preview) are left exactly as they are, and so is
 /// their state; a new app's install record is stored only if Molt has none for it.
 pub fn apply(preview: &ImportPreview, config: &mut Config, state: &mut StateFile) -> ImportReport {
@@ -268,7 +278,20 @@ pub fn apply(preview: &ImportPreview, config: &mut Config, state: &mut StateFile
             report.apps_already_present += 1;
             continue;
         }
-        config.apps.push(app.def.clone());
+        let mut def = app.def.clone();
+        // Molt keeps its own root and category folders (above), which can resolve this app
+        // somewhere else than git-updater did. Its install record is imported, so the next
+        // update would install into the new folder and orphan the old one with the user's
+        // settings in it. Pin the folder the app really has.
+        if let Some(source) = &app.source_dir {
+            let source = source.to_string_lossy();
+            let same = effective_dir(config, &def)
+                .is_some_and(|d| norm_dir(&d, Os::Linux) == norm_dir(&source, Os::Linux));
+            if !same {
+                def.dir = Some(source.into_owned());
+            }
+        }
+        config.apps.push(def);
         report.apps_added += 1;
         if let Some(record) = &app.installed {
             state.apps.entry(key).or_insert_with(|| record.clone());

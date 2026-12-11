@@ -236,6 +236,15 @@ pub fn recover<F: FsOps>(fs: &F, journal_dir: &Path, target: &Path) -> Result<Re
             let _ = journal::clear(fs, &jp); // a stale .tmp from an interrupted first write
             Recovery::Clean
         }
+        // A newer Molt's journal may name the only copy of the app (R2 F4). Not ours to
+        // clear, and `begin` (which calls this) must not start a swap beside it.
+        Read::Unsupported(version) => {
+            return Err(journal::unsupported_err(
+                "reading the swap journal",
+                &jp,
+                version,
+            ));
+        }
         Read::Corrupt(_) => {
             // Written atomically, so this is outside damage. Nothing in it can be trusted;
             // git-updater's rule below is the fallback.
@@ -292,6 +301,14 @@ pub fn recover_all<F: FsOps>(
                 let target = record.target.clone();
                 out.push((target.clone(), recover(fs, journal_dir, &target)));
             }
+            Read::Unsupported(version) => out.push((
+                path.clone(),
+                Err(journal::unsupported_err(
+                    "reading the swap journal",
+                    &path,
+                    version,
+                )),
+            )),
             Read::Corrupt(why) => out.push((
                 path.clone(),
                 Err(MoltError::Io {
@@ -435,10 +452,38 @@ pub fn carry_over<F: FsOps>(
             Some(parent) => fs.create_dir_all(parent),
             None => Ok(()),
         }
-        .and_then(|()| fs.copy_file(&from, &to));
+        .and_then(|()| copy_user_entry(fs, &from, &to))
+        // D8-F17: on disk before the swap is journaled, so the old copy can be deleted at
+        // commit without a power cut leaving the carried file empty.
+        .and_then(|()| fs.sync_file(&to));
         if let Err(e) = copied {
             return Err(io_err("carrying over your file", &from, &e));
         }
     }
     Ok(())
+}
+
+/// One carried-over entry. `copy_tree` copies a regular file's bytes and mode, and a user
+/// symlink as a link (D8-F17), so a dangling link or a link to a folder no longer aborts
+/// the update the way following it did.
+///
+/// `copy_tree` refuses to overwrite. The only way something is already there is a name
+/// that the case-insensitive file systems (Windows, macOS) fold onto a file the new
+/// version ships (`config.ini` against `Config.ini`; the manifests are compared as exact
+/// strings). For a plain file the user's copy still wins, as it did before, so their
+/// settings are not lost; a link is never allowed to replace a shipped file.
+fn copy_user_entry<F: FsOps>(fs: &F, from: &Path, to: &Path) -> std::io::Result<()> {
+    match fs.copy_tree(from, to) {
+        Err(e) if e.kind() == std::io::ErrorKind::AlreadyExists && !is_link(from, to) => {
+            fs.copy_file(from, to)
+        }
+        r => r,
+    }
+}
+
+/// Whether either side is a symlink (a link entry, or a link already in the stage).
+fn is_link(from: &Path, to: &Path) -> bool {
+    [from, to]
+        .iter()
+        .any(|p| std::fs::symlink_metadata(p).is_ok_and(|m| m.file_type().is_symlink()))
 }

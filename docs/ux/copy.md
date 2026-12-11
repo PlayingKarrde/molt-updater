@@ -675,6 +675,7 @@ engine's technical text, shown in Activity's detail only.
 | activity.import | Imported {n} apps and {c} categories from git-updater |
 | activity.config.reloaded | Reloaded config.json |
 | activity.config.error | config.json has a mistake: {error} |
+| config.problem.invalidOwnerRepo | "owner" and "repo" can't contain "/" or "#". Shown as the {error} of activity.config.error, banner b1 and dialog d8, after the app's position (for example apps[2]). |
 | activity.detail.asset | Downloaded {file} ({size}) in {duration}. |
 | activity.detail.verify.digest | Verified with GitHub's {algo} digest. |
 | activity.detail.verify.file | Verified with the release's {file} file. |

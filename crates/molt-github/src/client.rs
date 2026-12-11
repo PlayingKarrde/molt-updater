@@ -756,14 +756,104 @@ fn network_error(e: &reqwest::Error, url: &str, tls_untrusted: bool) -> MoltErro
 
 /// Did the handshake fail because the certificate isn't trusted? That is a TLS-inspecting
 /// proxy or EDR whose root isn't installed, and it never recovers on retry.
+///
+/// It is the verifier's own verdict, `rustls::CertificateError::UnknownIssuer`, found in
+/// the error's source chain (R2 F13). An expired certificate, a wrong host name or a
+/// revoked one also mention "certificate" but are a different problem with different
+/// advice, and they get the ordinary retry.
 fn is_tls_untrusted(e: &reqwest::Error) -> bool {
-    let mut cur: Option<&(dyn std::error::Error + 'static)> = Some(e);
+    chain_has_unknown_issuer(e)
+}
+
+fn chain_has_unknown_issuer(err: &(dyn std::error::Error + 'static)) -> bool {
+    let mut cur: Option<&(dyn std::error::Error + 'static)> = Some(err);
     while let Some(err) = cur {
-        let text = err.to_string().to_ascii_lowercase();
-        if text.contains("certificate") || text.contains("unknownissuer") {
+        if matches!(
+            err.downcast_ref::<rustls::Error>(),
+            Some(rustls::Error::InvalidCertificate(
+                rustls::CertificateError::UnknownIssuer
+            ))
+        ) {
+            return true;
+        }
+        // `io::Error::source` skips the error it wraps, and the TLS layer reports the
+        // verifier's `rustls::Error` inside one. Look at what it holds ourselves.
+        if let Some(inner) = err
+            .downcast_ref::<std::io::Error>()
+            .and_then(std::io::Error::get_ref)
+            && chain_has_unknown_issuer(inner)
+        {
             return true;
         }
         cur = err.source();
     }
     false
+}
+
+#[cfg(test)]
+mod tests {
+    use std::error::Error;
+    use std::fmt;
+
+    use rustls::CertificateError;
+
+    use super::chain_has_unknown_issuer;
+
+    /// One link of a source chain, like the layers reqwest and hyper put around a TLS error.
+    #[derive(Debug)]
+    struct Layer(&'static str, Option<Box<dyn Error + Send + Sync>>);
+
+    impl fmt::Display for Layer {
+        fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+            f.write_str(self.0)
+        }
+    }
+
+    impl Error for Layer {
+        fn source(&self) -> Option<&(dyn Error + 'static)> {
+            self.1.as_deref().map(|e| e as &(dyn Error + 'static))
+        }
+    }
+
+    fn wrapped(cert: CertificateError) -> Layer {
+        let tls = rustls::Error::InvalidCertificate(cert);
+        // As the TLS connector reports it: the rustls error inside an io::Error.
+        let io = std::io::Error::other(tls);
+        Layer(
+            "error sending request",
+            Some(Box::new(Layer(
+                "client error (Connect)",
+                Some(Box::new(io)),
+            ))),
+        )
+    }
+
+    #[test]
+    fn only_the_verifiers_unknown_issuer_counts_as_an_untrusted_certificate() {
+        assert!(chain_has_unknown_issuer(&wrapped(
+            CertificateError::UnknownIssuer
+        )));
+        // Each of these says "certificate" in its text and is something else (R2 F13).
+        for other in [
+            CertificateError::Expired,
+            CertificateError::NotValidForName,
+            CertificateError::Revoked,
+            CertificateError::BadSignature,
+        ] {
+            let e = wrapped(other.clone());
+            assert!(
+                e.source()
+                    .and_then(Error::source)
+                    .is_some_and(|io| io.to_string().to_ascii_lowercase().contains("certificate")),
+                "{other:?}: the text still mentions a certificate"
+            );
+            assert!(!chain_has_unknown_issuer(&e), "{other:?}");
+        }
+        // Wording alone proves nothing.
+        let text_only = Layer("invalid peer certificate: UnknownIssuer", None);
+        assert!(!chain_has_unknown_issuer(&text_only));
+        assert!(!chain_has_unknown_issuer(&std::io::Error::other(
+            "unknown issuer certificate"
+        )));
+    }
 }

@@ -298,6 +298,79 @@ fn a_journal_from_a_newer_molt_is_not_guessed_at() {
     assert!(jp.exists(), "left for a Molt that understands it");
 }
 
+/// R2 F4: `recover` (which `begin` runs before every install) used to treat a newer
+/// Molt's journal as damage and delete it, while `recover_all` left it alone (D9).
+#[test]
+fn a_newer_molts_journal_survives_recover_begin_and_the_relocation_recovery() {
+    let tmp = TempDir::new("newer-kept");
+    let apps = tmp.path().join("apps");
+    let journal_dir = tmp.path().join("journal");
+    let target = apps.join("App");
+    write_tree(&target, &[("app.exe", "v1")]);
+    std::fs::create_dir_all(&journal_dir).expect("j");
+    // Fields this Molt has never heard of, and a phase it doesn't know.
+    let newer = r#"{"version":2,"phase":"verify","target":"/elsewhere","extra":{"x":[1]}}"#;
+    let jp = swap::journal::swap_journal_path(&journal_dir, &target);
+    std::fs::write(&jp, newer).expect("w");
+    let still_there = |what: &str| {
+        assert_eq!(
+            read(&jp),
+            newer,
+            "{what}: the journal is left byte for byte"
+        );
+        assert_eq!(read(&target.join("app.exe")), "v1", "{what}");
+    };
+
+    let err = swap::recover(&StdFs, &journal_dir, &target).expect_err("not ours to recover");
+    assert!(matches!(err, MoltError::Io { .. }), "{err:?}");
+    still_there("recover");
+    // `begin` recovers first, so a swap can't start beside a journal it can't read.
+    assert!(swap::begin(&StdFs, &journal_dir, &target).is_err());
+    still_there("begin");
+    assert_eq!(names(&apps), ["App"], "no stage was created");
+    let all = swap::recover_all(&StdFs, &journal_dir);
+    assert_eq!((all.len(), all[0].1.is_err()), (1, true));
+    still_there("recover_all");
+
+    // A journal that isn't one at all is still cleared (the parked-folder rule decides).
+    std::fs::write(&jp, "not json at all").expect("w");
+    assert!(swap::recover(&StdFs, &journal_dir, &target).is_ok());
+    assert!(!jp.exists());
+
+    // The relocation journal is held to the same rule.
+    let rp = journal_dir.join("relocate.json");
+    std::fs::write(&rp, newer).expect("w");
+    let err = recover_relocation(&StdFs, &journal_dir, |_| None).expect_err("newer");
+    assert!(matches!(err, MoltError::Io { .. }), "{err:?}");
+    assert_eq!(read(&rp), newer);
+}
+
+/// R2 F4: while a journal can't be read it may name any stage, so no `.molt-stage-*` is
+/// pruned. Orphaned `.molt-old-*` folders still go, and once the journal is gone so do stages.
+#[test]
+fn cleanup_keeps_stages_while_a_journal_cannot_be_read() {
+    let tmp = TempDir::new("cleanup-unreadable");
+    let apps = tmp.path().join("apps");
+    let journal = tmp.path().join("journal");
+    std::fs::create_dir_all(&journal).expect("j");
+    let later = SystemTime::now() + Duration::from_secs(7 * 24 * 3600);
+    for (what, content) in [
+        ("newer", r#"{"version":2,"anything":true}"#),
+        ("damaged", r#"{"version":1,"phase":"#),
+    ] {
+        touch_dirs(&apps, &[".molt-stage-App-1-2-3", "App.molt-old-1-2-3"]);
+        let jp = journal.join("swap-0000000000000000.json");
+        std::fs::write(&jp, content).expect("w");
+        let r = swap::cleanup_leftovers(&StdFs, &journal, &apps, later, CleanupPolicy::default());
+        assert!(r.failed.is_empty(), "{what}: {r:?}");
+        assert_eq!(names(&apps), [".molt-stage-App-1-2-3"], "{what}");
+        std::fs::remove_file(&jp).expect("rm");
+        let r = swap::cleanup_leftovers(&StdFs, &journal, &apps, later, CleanupPolicy::default());
+        assert_eq!(r.removed.len(), 1, "{what}: {r:?}");
+        assert!(names(&apps).is_empty(), "{what}");
+    }
+}
+
 // ---- relocations ------------------------------------------------------------------------
 
 fn reloc(key: &str, from: &Path, to: &Path) -> Relocation {
@@ -536,10 +609,10 @@ fn cleanup_spares_live_journals_and_the_parked_copy_recovery_needs() {
 /// pruned it would be lost).
 #[test]
 fn a_carry_over_copy_failure_aborts_the_update_and_names_the_file() {
-    for op in ["copy_file", "create_dir_all"] {
+    for op in ["copy_tree", "create_dir_all"] {
         let tmp = TempDir::new("carryfail");
         let c = setup_swap(tmp.path(), false);
-        let fs = CarryFail { op };
+        let fs = CarryFail { op, collide: false };
         let err = run_swap(&fs, &c, Ending::Commit).expect_err("aborted");
         match &err {
             MoltError::Io { path, .. } => assert!(
@@ -558,6 +631,9 @@ fn a_carry_over_copy_failure_aborts_the_update_and_names_the_file() {
 /// unique, so the path is matched by shape).
 struct CarryFail {
     op: &'static str,
+    /// Before the copy, put a shipped file at the destination: what a case-insensitive file
+    /// system does when the user's `user.cfg` folds onto a shipped `User.cfg`.
+    collide: bool,
 }
 
 impl CarryFail {
@@ -566,7 +642,7 @@ impl CarryFail {
         let p = path.to_string_lossy().replace('\\', "/");
         let is_stage = p.contains("/.molt-stage-");
         let hit = match op {
-            "copy_file" => is_stage && p.ends_with(rel_file),
+            "copy_tree" => is_stage && p.ends_with(rel_file),
             "create_dir_all" => is_stage && p.ends_with("/settings"),
             _ => false,
         };
@@ -602,10 +678,17 @@ impl FsOps for CarryFail {
         StdFs.remove_dir(p)
     }
     fn copy_file(&self, a: &Path, b: &Path) -> std::io::Result<()> {
-        self.hit("copy_file", b)?;
         StdFs.copy_file(a, b)
     }
     fn copy_tree(&self, a: &Path, b: &Path) -> std::io::Result<()> {
+        self.hit("copy_tree", b)?;
+        if self.collide
+            && b.to_string_lossy()
+                .replace('\\', "/")
+                .ends_with("settings/user.cfg")
+        {
+            std::fs::write(b, "shipped").expect("shipped file");
+        }
         StdFs.copy_tree(a, b)
     }
     fn walk(&self, p: &Path) -> std::io::Result<Vec<String>> {
@@ -628,6 +711,9 @@ impl FsOps for CarryFail {
     }
     fn modified(&self, p: &Path) -> std::io::Result<SystemTime> {
         StdFs.modified(p)
+    }
+    fn sync_file(&self, p: &Path) -> std::io::Result<()> {
+        StdFs.sync_file(p)
     }
 }
 
@@ -671,6 +757,106 @@ fn an_unreadable_relocation_source_fails_the_whole_relocation() {
 }
 
 // ---- R2 additions --------------------------------------------------------------------------
+
+/// D8-F17 (R2 F3): a user symlink is carried over as a link. A dangling one, or one to a
+/// folder, used to fail the copy and abort the update on every retry.
+#[cfg(unix)]
+#[test]
+fn user_symlinks_are_carried_over_as_links_and_never_block_the_update() {
+    let tmp = TempDir::new("carrylinks");
+    let dest = tmp.path().join("app");
+    write_tree(
+        &dest,
+        &[
+            ("app.exe", "v1"),
+            ("notes.txt", "mine"),
+            ("docs/readme.md", "in a folder"),
+        ],
+    );
+    for (name, target) in [
+        ("dangling", "/nowhere/at/all"),
+        ("to-folder", "docs"),
+        ("to-file", "notes.txt"),
+    ] {
+        std::os::unix::fs::symlink(target, dest.join(name)).expect("symlink");
+    }
+    swap_with(
+        &dest,
+        &tmp.path().join("journal"),
+        &[("app.exe", "v2")],
+        &["app.exe"],
+        true,
+    );
+    assert_eq!(read(&dest.join("app.exe")), "v2");
+    assert_eq!(read(&dest.join("notes.txt")), "mine");
+    for (name, target) in [
+        ("dangling", "/nowhere/at/all"),
+        ("to-folder", "docs"),
+        ("to-file", "notes.txt"),
+    ] {
+        let link = dest.join(name);
+        assert!(
+            std::fs::symlink_metadata(&link)
+                .expect("carried")
+                .file_type()
+                .is_symlink(),
+            "{name} is still a link"
+        );
+        assert_eq!(
+            std::fs::read_link(&link).expect("target"),
+            Path::new(target)
+        );
+    }
+    // The folder the link points at came across as a folder, not twice.
+    assert_eq!(read(&dest.join("docs/readme.md")), "in a folder");
+    assert_eq!(read(&dest.join("to-folder/readme.md")), "in a folder");
+}
+
+/// A user file whose name a case-insensitive file system folds onto a shipped file: the
+/// user's copy still wins, as before the carry-over used `copy_tree` (which won't overwrite).
+#[test]
+fn a_carried_file_that_lands_on_a_shipped_name_replaces_it() {
+    let tmp = TempDir::new("carrycollide");
+    let c = setup_swap(tmp.path(), false);
+    let fs = CarryFail {
+        op: "",
+        collide: true,
+    };
+    run_swap(&fs, &c, Ending::Commit).expect("the update succeeds");
+    assert_eq!(read(&c.target.join("settings/user.cfg")), "my settings");
+    assert_eq!(read(&c.target.join("app.exe")), "v2");
+}
+
+/// D8-F17 (R2 F11): every carried-over file is flushed to disk before the swap is
+/// journaled, so deleting the old copy at commit can't lose it to a power cut.
+#[test]
+fn carried_files_are_synced_before_the_swap_is_journaled() {
+    let tmp = TempDir::new("carrysync");
+    let c = setup_swap(tmp.path(), false);
+    let fs = FaultFs::new(Fault::None);
+    run_swap(&fs, &c, Ending::Commit).expect("swap");
+    let ops = fs.ops();
+    let slash = |p: &Path| p.to_string_lossy().replace('\\', "/");
+    let first_copy = ops
+        .iter()
+        .position(|o| o.name == "copy_tree")
+        .expect("carry-over copies");
+    let swap_journal = first_copy
+        + ops[first_copy..]
+            .iter()
+            .position(|o| o.name == "write_atomic")
+            .expect("the swap is journaled");
+    for rel in common::scenario::CARRIED {
+        let at = ops
+            .iter()
+            .position(|o| o.name == "sync_file" && slash(&o.path).ends_with(rel))
+            .unwrap_or_else(|| panic!("{rel} was never synced: {ops:?}"));
+        assert!(
+            (first_copy..swap_journal).contains(&at),
+            "{rel} is synced after its copy and before the journal write"
+        );
+    }
+}
 
 /// `copy_tree` (cross-volume moves) never overwrites: a file or folder already at the
 /// destination is an error and is left as it was.

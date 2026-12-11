@@ -66,6 +66,7 @@ gated! {
     fn read_file(&self, path: &Path) -> io::Result<Vec<u8>>;
     fn write_atomic(&self, path: &Path, bytes: &[u8]) -> io::Result<()>;
     fn modified(&self, path: &Path) -> io::Result<SystemTime>;
+    fn sync_file(&self, path: &Path) -> io::Result<()>;
 }
 
 /// The child's side. A no-op in a normal test run (the variable is unset); the parent runs

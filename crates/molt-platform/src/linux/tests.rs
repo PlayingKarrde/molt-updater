@@ -380,7 +380,12 @@ async fn a_spawned_child_shows_up_and_dies_of_sigterm() {
         "pid {pid} not among {} processes",
         procs.len()
     );
-    p.signal_process(pid, false).await.unwrap();
+    let record = procs.iter().find(|r| r.pid == pid).unwrap();
+    assert!(
+        record.started_at.is_some_and(|t| t > 0),
+        "the listing reads the start time: {record:?}"
+    );
+    p.signal_process(record, false).await.unwrap();
     let status = tokio::time::timeout(Duration::from_secs(10), child.wait())
         .await
         .expect("SIGTERM ended it")
@@ -388,7 +393,70 @@ async fn a_spawned_child_shows_up_and_dies_of_sigterm() {
     use std::os::unix::process::ExitStatusExt;
     assert_eq!(status.signal(), Some(15));
     // Gone now, and signalling a gone process is not an error.
-    p.signal_process(pid, true).await.unwrap();
+    p.signal_process(record, true).await.unwrap();
+}
+
+/// What `running_processes` lists for `pid`.
+async fn listed(p: &LinuxPlatform, pid: u32) -> ProcessRecord {
+    p.running_processes()
+        .await
+        .unwrap()
+        .into_iter()
+        .find(|r| r.pid == pid)
+        .unwrap_or_else(|| panic!("pid {pid} is not listed"))
+}
+
+/// R2 F5 (D8-F22): a pid that has been reused is a stranger. A record whose start time
+/// doesn't match the live process is "already gone": nothing is sent, and it is `Ok`.
+#[tokio::test]
+async fn a_record_with_the_wrong_start_time_is_not_signalled() {
+    let mut child = sleeper();
+    let pid = child.id().expect("running");
+    let p = LinuxPlatform::new().unwrap();
+    let real = listed(&p, pid).await;
+    let started = real.started_at.expect("the listing reads the start time");
+
+    for wrong in [started + 1, started - 1, 0] {
+        let stale = ProcessRecord {
+            started_at: Some(wrong),
+            ..real.clone()
+        };
+        p.signal_process(&stale, true).await.unwrap();
+        p.signal_process(&stale, false).await.unwrap();
+    }
+    tokio::time::sleep(Duration::from_millis(200)).await;
+    assert!(
+        child.try_wait().unwrap().is_none(),
+        "a process that started at another time was left alone"
+    );
+
+    // The record that matches is signalled.
+    p.signal_process(&real, true).await.unwrap();
+    use std::os::unix::process::ExitStatusExt;
+    let status = tokio::time::timeout(Duration::from_secs(10), child.wait())
+        .await
+        .expect("the matching record ended it")
+        .unwrap();
+    assert_eq!(status.signal(), Some(9));
+}
+
+#[test]
+fn the_start_time_is_field_22_after_a_comm_that_may_hold_parentheses() {
+    let line = |comm: &str, start: u64| {
+        format!(
+            "4242 ({comm}) S 1 4242 4242 0 -1 4194560 100 0 0 0 1 2 0 0 20 0 1 0 {start} 1000 100 18446744073709551615 0 0 0 0 0 0 0 0 0 0 0 0 17 3 0 0 0 0 0\n"
+        )
+    };
+    assert_eq!(start_time_from_stat(&line("sleep", 987_654)), Some(987_654));
+    // The process picks its own comm: spaces, `)` and what looks like more fields.
+    assert_eq!(start_time_from_stat(&line("a b) S 9 (c", 555)), Some(555));
+    assert_eq!(start_time_from_stat("4242 (x) S 1 2 3"), None, "too short");
+    assert_eq!(start_time_from_stat("no parentheses"), None);
+    assert_eq!(
+        start_time_from_stat(&line("x", 1).replace(" 1 1000 ", " nope 1000 ")),
+        None,
+        "not a number"
+    );
 }
 
 #[tokio::test]
@@ -406,11 +474,12 @@ async fn sigterm_then_wait_then_sigkill_ends_a_process_that_ignores_term() {
     // Let the shell install its trap before the first signal.
     tokio::time::sleep(Duration::from_millis(300)).await;
 
-    p.signal_process(pid, false).await.unwrap();
+    let record = listed(&p, pid).await;
+    p.signal_process(&record, false).await.unwrap();
     tokio::time::sleep(Duration::from_millis(400)).await;
     assert!(child.try_wait().unwrap().is_none(), "it ignored SIGTERM");
 
-    p.signal_process(pid, true).await.unwrap();
+    p.signal_process(&record, true).await.unwrap();
     let status = tokio::time::timeout(Duration::from_secs(10), child.wait())
         .await
         .expect("SIGKILL ended it")
@@ -434,17 +503,28 @@ fn only_ordinary_pids_may_be_signalled() {
 #[tokio::test]
 async fn signals_refuse_ids_that_would_hit_a_group_or_init() {
     let p = platform(config(&Tmp::new()));
-    for bad in [0, 1, u32::MAX, i32::MAX as u32 + 1] {
-        assert!(
-            matches!(
-                p.signal_process(bad, false).await,
-                Err(MoltError::Io { .. })
-            ),
-            "pid {bad}"
-        );
+    let by_pid = |pid, started_at| ProcessRecord {
+        name: "x".to_owned(),
+        pid,
+        started_at,
+    };
+    for bad in [0, 1, u32::MAX, i32::MAX as u32 + 1, std::process::id()] {
+        for started_at in [None, Some(1)] {
+            assert!(
+                matches!(
+                    p.signal_process(&by_pid(bad, started_at), false).await,
+                    Err(MoltError::Io { .. })
+                ),
+                "pid {bad}"
+            );
+        }
     }
     // Larger than any pid_max, so nothing can have it: already gone.
-    p.signal_process(i32::MAX as u32, true).await.unwrap();
+    for started_at in [None, Some(1)] {
+        p.signal_process(&by_pid(i32::MAX as u32, started_at), true)
+            .await
+            .unwrap();
+    }
 }
 
 #[tokio::test]
@@ -453,6 +533,11 @@ async fn processes_are_read_from_proc_comm_like_ps() {
     tmp.write("proc/101/comm", "sleep\n");
     tmp.write("proc/202/comm", "Web Content\n");
     tmp.write("proc/303/comm", "obs\n");
+    // Only 101 has a stat file here: its start time (field 22) is read, the rest's is not.
+    tmp.write(
+        "proc/101/stat",
+        "101 (sleep) S 1 101 101 0 -1 4194560 1 0 0 0 1 2 0 0 20 0 1 0 31337 1000 100 0\n",
+    );
     // A process naming itself with a line break must not become a second row.
     tmp.write("proc/404/comm", "x\n999 init\n");
     tmp.write("proc/self/comm", "not-a-pid\n");
@@ -461,6 +546,11 @@ async fn processes_are_read_from_proc_comm_like_ps() {
     fs::create_dir_all(tmp.path("proc/505")).unwrap();
     let mut procs = platform(config(&tmp)).running_processes().await.unwrap();
     procs.sort_by_key(|r| r.pid);
+    let started: Vec<(u32, Option<u64>)> = procs.iter().map(|r| (r.pid, r.started_at)).collect();
+    assert_eq!(
+        started,
+        vec![(101, Some(31337)), (202, None), (303, None), (404, None)]
+    );
     let got: Vec<(u32, &str)> = procs.iter().map(|r| (r.pid, r.name.as_str())).collect();
     assert_eq!(
         got,
@@ -766,8 +856,53 @@ async fn open_hands_the_target_to_xdg_open_as_one_argument() {
         "https://github.com/o/r/releases\n"
     );
     // Spaces and shell syntax are one argv entry, never parsed.
-    p.open("/home/u/My Apps; rm -rf x").await.unwrap();
-    assert_eq!(tmp.argv(&cfg.tools.xdg_open), "/home/u/My Apps; rm -rf x\n");
+    let odd = tmp.path("My Apps; rm -rf x");
+    fs::create_dir_all(&odd).unwrap();
+    p.open(odd.to_str().unwrap()).await.unwrap();
+    assert_eq!(
+        tmp.argv(&cfg.tools.xdg_open),
+        format!("{}\n", odd.display())
+    );
+}
+
+/// R2 F7 (D8-F22): only `http(s)` addresses and paths that exist reach `xdg-open`. Any other
+/// scheme (`file:`, `ms-settings:`, a handler someone registered) and a path that isn't
+/// there are refused without starting anything.
+#[tokio::test]
+async fn open_takes_only_http_urls_and_existing_paths() {
+    let tmp = Tmp::new();
+    let mut cfg = config(&tmp);
+    cfg.tools.xdg_open = tmp.tool("xdg-open", "exit 0");
+    let p = platform(cfg.clone());
+    for refused in [
+        "file:///usr/bin/xterm",
+        "javascript:alert(1)",
+        "ms-settings:privacy",
+        "ftp://example.invalid/x",
+        "tel:+15551234",
+        "/no/such/folder",
+        "relative/not/there",
+    ] {
+        let err = p.open(refused).await.unwrap_err();
+        assert!(matches!(err, MoltError::Io { .. }), "{refused}: {err:?}");
+        assert_eq!(
+            tmp.argv(&cfg.tools.xdg_open),
+            "",
+            "xdg-open ran for {refused}"
+        );
+    }
+    // Both kinds that are allowed get through, with any case in the scheme.
+    p.open("HTTPS://example.invalid/releases").await.unwrap();
+    assert_eq!(
+        tmp.argv(&cfg.tools.xdg_open),
+        "HTTPS://example.invalid/releases\n"
+    );
+    let file = tmp.write("notes/log.txt", "x");
+    p.open(file.to_str().unwrap()).await.unwrap();
+    assert_eq!(
+        tmp.argv(&cfg.tools.xdg_open),
+        format!("{}\n", file.display())
+    );
 }
 
 #[tokio::test]
@@ -775,7 +910,10 @@ async fn open_reports_failure_and_refuses_option_lookalikes() {
     let tmp = Tmp::new();
     let mut cfg = config(&tmp);
     cfg.tools.xdg_open = tmp.tool("xdg-open", "exit 4");
-    let err = platform(cfg.clone()).open("/some/dir").await.unwrap_err();
+    let dir = tmp.path("some-dir");
+    fs::create_dir_all(&dir).unwrap();
+    let dir = dir.to_str().unwrap();
+    let err = platform(cfg.clone()).open(dir).await.unwrap_err();
     assert!(
         matches!(&err, MoltError::Io { detail, .. } if detail.contains("exit 4")),
         "{err:?}"
@@ -793,7 +931,7 @@ async fn open_reports_failure_and_refuses_option_lookalikes() {
     );
 
     // Missing xdg-open is an error that says so.
-    let err = platform(config(&tmp)).open("/some/dir").await.unwrap_err();
+    let err = platform(config(&tmp)).open(dir).await.unwrap_err();
     assert!(
         matches!(&err, MoltError::Io { detail, .. } if detail.contains("not installed")),
         "{err:?}"

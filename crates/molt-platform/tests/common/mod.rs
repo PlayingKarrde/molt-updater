@@ -119,6 +119,7 @@ pub fn processes(value: &Value) -> Vec<ProcessRecord> {
                 .trim()
                 .parse()
                 .expect("fixture pids are numbers"),
+            started_at: None,
         })
         .collect()
 }

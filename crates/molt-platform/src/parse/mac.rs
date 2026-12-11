@@ -145,6 +145,7 @@ pub fn unix_ps(stdout: &str) -> Vec<ProcessRecord> {
             Some(ProcessRecord {
                 name: posix_basename(&command).to_owned(),
                 pid: pid.parse().ok()?,
+                started_at: None,
             })
         })
         .collect()

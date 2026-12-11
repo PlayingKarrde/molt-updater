@@ -86,8 +86,8 @@ fn cleaned(name: &str) -> Option<String> {
     let cleaned = name.replace('\\', "/");
     let bytes = cleaned.as_bytes();
     let drive = bytes.len() >= 2 && bytes[0].is_ascii_alphabetic() && bytes[1] == b':';
-    // On Windows a `C:` inside a later segment would make `PathBuf::push` replace the
-    // whole path (and a `:` names an alternate data stream), so it is refused there too.
+    // D8-F16: on Windows a `C:` inside a later segment would make `PathBuf::push` replace
+    // the whole path (and a `:` names an alternate data stream), so it is refused there too.
     if cleaned.is_empty()
         || cleaned.starts_with('/')
         || drive
@@ -128,7 +128,16 @@ pub fn safe_link_target(dest: &Path, base_dir: &Path, linkname: &str) -> Option<
 /// the name at the destination root instead (`../x` becomes `x`, `/etc/p` becomes `etc/p`,
 /// backslashes are separators), so an entry can never leave `dest` but is never dropped for
 /// trying. `None` only for an empty name or an unresolvable `dest`.
+///
+/// On Windows a segment containing `:` is dropped (D8-F16, R2 F8, as [`cleaned`] refuses the whole
+/// name there): `PathBuf::push` of `C:evil` replaces the path built so far, and `a.txt:s`
+/// names an alternate data stream. If that leaves nothing of the name, the entry is skipped.
 pub(crate) fn clamped_join(dest: &Path, name: &str) -> Option<PathBuf> {
+    clamped_join_for(dest, name, cfg!(windows))
+}
+
+/// [`clamped_join`] with the Windows rule chosen by the caller, so it is testable anywhere.
+fn clamped_join_for(dest: &Path, name: &str, windows: bool) -> Option<PathBuf> {
     if name.is_empty() {
         return None;
     }
@@ -138,8 +147,47 @@ pub(crate) fn clamped_join(dest: &Path, name: &str) -> Option<PathBuf> {
         segs: Vec::new(),
     };
     rel.apply(&name.replace('\\', "/"));
+    if windows {
+        let before = rel.segs.len();
+        rel.segs.retain(|s| !s.to_string_lossy().contains(':'));
+        if rel.segs.is_empty() && before > 0 {
+            return None;
+        }
+    }
     full.segs.extend(rel.segs);
     Some(full.to_path())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn a_segment_with_a_colon_is_dropped_on_windows_only() {
+        let dest = Path::new("/dest");
+        // R2 F8: a drive-relative or stream-named segment can't replace or extend the path.
+        assert_eq!(
+            clamped_join_for(dest, "a/C:evil/b.txt", true),
+            Some(PathBuf::from("/dest/a/b.txt"))
+        );
+        assert_eq!(
+            clamped_join_for(dest, "C:\\Windows\\x.dll", true),
+            Some(PathBuf::from("/dest/Windows/x.dll"))
+        );
+        assert_eq!(clamped_join_for(dest, "file.txt:stream", true), None);
+        assert_eq!(clamped_join_for(dest, "D:", true), None);
+        // Elsewhere a colon is an ordinary character.
+        assert_eq!(
+            clamped_join_for(dest, "a/C:evil/b.txt", false),
+            Some(PathBuf::from("/dest/a/C:evil/b.txt"))
+        );
+        // Nothing else changes: `..` still clamps, an empty name is still no entry.
+        assert_eq!(
+            clamped_join_for(dest, "../x", true),
+            Some(PathBuf::from("/dest/x"))
+        );
+        assert_eq!(clamped_join_for(dest, "", true), None);
+    }
 }
 
 /// Whether `name`, used as written (no backslash handling, no clamping), resolves strictly

@@ -4,11 +4,13 @@ use std::fs::{self, OpenOptions};
 use std::io::Write;
 use std::path::Path;
 
-use molt_core::MoltError;
 use molt_core::activity::{ACTIVITY_KEPT, ActivityEntry};
 use molt_core::config::{ConfigError, ConfigProblem};
-use molt_core::state::{CheckCache, STATE_SCHEMA_VERSION, StateFile};
-use serde::Serialize;
+use molt_core::ids::AppKey;
+use molt_core::state::{CheckCache, InstalledRecord, STATE_SCHEMA_VERSION, StateFile};
+use molt_core::{Extra, MoltError};
+use serde::{Deserialize, Serialize};
+use serde_json::Value;
 
 use crate::fsutil::{atomic_write, io_err, now_millis, read_optional, stamp};
 use crate::{Store, WindowState};
@@ -40,10 +42,54 @@ fn move_aside(path: &Path) -> Option<std::path::PathBuf> {
     fs::rename(path, &target).ok().map(|()| target)
 }
 
+/// `state.json` with its `apps` entries still raw, so one entry that can't be read (a key
+/// that isn't `owner/repo#type`, a record of the wrong shape) is dropped on its own
+/// instead of costing the user every other app's installed version (D8-F19).
+#[derive(Deserialize)]
+struct RawState {
+    version: u32,
+    #[serde(default)]
+    apps: std::collections::BTreeMap<String, Value>,
+    #[serde(flatten)]
+    extra: Extra,
+}
+
+impl RawState {
+    fn into_state(self, path: &Path) -> StateFile {
+        let mut apps = std::collections::BTreeMap::new();
+        for (key, record) in self.apps {
+            let parsed = key
+                .parse::<AppKey>()
+                .map_err(|e| e.to_string())
+                .and_then(|k| {
+                    serde_json::from_value::<InstalledRecord>(record)
+                        .map(|r| (k, r))
+                        .map_err(|e| e.to_string())
+                });
+            match parsed {
+                Ok((key, record)) => {
+                    apps.insert(key, record);
+                }
+                Err(problem) => tracing::warn!(
+                    "dropping the entry \"{key}\" of {} ({problem}); the other apps are kept",
+                    path.display()
+                ),
+            }
+        }
+        StateFile {
+            version: self.version,
+            apps,
+            extra: self.extra,
+        }
+    }
+}
+
 impl Store {
     /// A corrupt state file is moved aside and an empty one returned (git-updater starts
     /// fresh too), with the problem logged. A state file from a newer Molt is refused
-    /// (`Config { NewerVersion }`, at `state.json`) and left alone.
+    /// (`Config { NewerVersion }`, at `state.json`) and left alone. A readable file with
+    /// one bad `apps` entry keeps every other entry; only that one is dropped, with a
+    /// warning (D8-F19).
     pub fn load_state(&self) -> Result<StateFile, MoltError> {
         let path = self.paths.state_file();
         let Some(bytes) = read_optional(&path)? else {
@@ -51,18 +97,16 @@ impl Store {
         };
         let parsed = std::str::from_utf8(&bytes)
             .map_err(|e| e.to_string())
-            .and_then(|text| serde_json::from_str::<StateFile>(text).map_err(|e| e.to_string()));
+            .and_then(|text| serde_json::from_str::<RawState>(text).map_err(|e| e.to_string()));
         match parsed {
-            Ok(state) if state.version > STATE_SCHEMA_VERSION => {
-                Err(MoltError::Config(ConfigError {
-                    at: Some("state.json".into()),
-                    problem: ConfigProblem::NewerVersion {
-                        found: state.version,
-                        supported: STATE_SCHEMA_VERSION,
-                    },
-                }))
-            }
-            Ok(state) => Ok(state),
+            Ok(raw) if raw.version > STATE_SCHEMA_VERSION => Err(MoltError::Config(ConfigError {
+                at: Some("state.json".into()),
+                problem: ConfigProblem::NewerVersion {
+                    found: raw.version,
+                    supported: STATE_SCHEMA_VERSION,
+                },
+            })),
+            Ok(raw) => Ok(raw.into_state(&path)),
             Err(problem) => {
                 let kept = move_aside(&path);
                 tracing::warn!(

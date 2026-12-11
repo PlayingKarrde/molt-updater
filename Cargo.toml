@@ -42,6 +42,9 @@ tempfile = "3"
 # trust store); `system-proxy` reads the OS proxy settings on Windows and macOS (PLAN R2).
 # HTTP/2 is left off, and the client also calls `http1_only()`.
 reqwest = { version = "0.13", default-features = false, features = ["rustls", "system-proxy"] }
+# Also a direct dependency of molt-github, to recognise rustls' `UnknownIssuer` (R2 F13). Same
+# version reqwest already pulls in, so no new package.
+rustls = { version = "0.23", default-features = false, features = ["std"] }
 sha2 = "0.10"
 wiremock = "0.6"
 rcgen = { version = "0.14", default-features = false, features = ["aws_lc_rs"] }

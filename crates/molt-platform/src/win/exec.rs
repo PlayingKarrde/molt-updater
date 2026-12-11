@@ -23,8 +23,8 @@ pub(crate) fn spawn_needs_elevation(os_error: Option<i32>) -> bool {
     )
 }
 
-/// Programs that `run` and the installer openers refuse: PLAN §2 says no shell, and an
-/// installer is a program, not a script.
+/// Programs that `run` and the installer openers refuse (D8-F22): PLAN §2 says no shell, and
+/// an installer is a program, not a script.
 const REFUSED_PROGRAMS: [&str; 9] = [
     "cmd",
     "powershell",
@@ -37,14 +37,35 @@ const REFUSED_PROGRAMS: [&str; 9] = [
     "wsl",
 ];
 
-/// Is this program a shell or script host? Matched on the file stem, ASCII case-insensitive.
+/// Script and shortcut files that a program start or `ShellExecute("open")` would run
+/// through a script host (D8-F22, R2 F6). Rust's `Command` starts a `.bat` or `.cmd` through
+/// `cmd.exe`, and the shell's "open" runs the rest. An installer is a program, never one of
+/// these, so none is ever started, whatever it is called.
+const REFUSED_EXTENSIONS: [&str; 14] = [
+    "bat", "cmd", "ps1", "psm1", "vbs", "vbe", "js", "jse", "wsf", "wsh", "hta", "lnk", "scr",
+    "msc",
+];
+
+/// Is this program a shell or script host, or a script file? The file stem is matched
+/// against [`REFUSED_PROGRAMS`] and the extension against [`REFUSED_EXTENSIONS`], both ASCII
+/// case-insensitively. Windows ignores trailing dots and spaces in a file name
+/// (`setup.bat.` is `setup.bat`), so they are ignored here too.
 pub(crate) fn is_shell(program: &Path) -> bool {
-    let Some(stem) = program.file_stem().and_then(|s| s.to_str()) else {
+    let Some(name) = program.file_name().and_then(|n| n.to_str()) else {
         return false;
     };
-    REFUSED_PROGRAMS
-        .iter()
-        .any(|shell| stem.eq_ignore_ascii_case(shell))
+    let file = Path::new(name.trim_end_matches(['.', ' ']));
+    let stem = file.file_stem().and_then(|s| s.to_str());
+    let extension = file.extension().and_then(|e| e.to_str());
+    stem.is_some_and(|stem| {
+        REFUSED_PROGRAMS
+            .iter()
+            .any(|shell| stem.eq_ignore_ascii_case(shell))
+    }) || extension.is_some_and(|ext| {
+        REFUSED_EXTENSIONS
+            .iter()
+            .any(|refused| ext.eq_ignore_ascii_case(refused))
+    })
 }
 
 /// Is `path` inside `dir`? Compared component by component, ASCII case-insensitively (a
@@ -79,74 +100,47 @@ pub(crate) fn resolve_program(program: &str, system32: &Path) -> Result<PathBuf,
 }
 
 /// The processes that descend from `root` and should die with it, deepest first, from a
-/// `(pid, parent pid)` list (`taskkill /T`).
+/// `(pid, parent pid)` list (`taskkill /T`), each with the start time it was judged by.
 ///
 /// A parent pid can outlive its parent and be reused, so a child counts only when it
 /// started after the process it hangs from, which `created` (a start time, `None` when
 /// unreadable) must show; a process whose age can't be read is left alone. `protect` is
 /// never included, nor anything below it: the caller's own process.
+///
+/// The start time comes back with each pid so that the kill can check it again on the
+/// handle it terminates through (D8-F22): a child that exits and whose pid is reused between
+/// this list and the kill is then not touched.
 pub(crate) fn descendants(
     processes: &[(u32, u32)],
     root: u32,
     protect: u32,
     created: impl Fn(u32) -> Option<u64>,
-) -> Vec<u32> {
-    let mut found = vec![root];
+) -> Vec<(u32, u64)> {
+    let mut found = vec![(root, created(root))];
     let mut next = 0;
     while next < found.len() {
-        let parent = found[next];
+        let (parent, parent_started) = found[next];
         next += 1;
-        let Some(parent_started) = created(parent) else {
+        let Some(parent_started) = parent_started else {
             continue;
         };
         for &(pid, ppid) in processes {
             if ppid == parent
                 && pid != 0
                 && pid != protect
-                && !found.contains(&pid)
-                && created(pid).is_some_and(|started| started >= parent_started)
+                && !found.iter().any(|f| f.0 == pid)
+                && let Some(started) = created(pid).filter(|s| *s >= parent_started)
             {
-                found.push(pid);
+                found.push((pid, Some(started)));
             }
         }
     }
     found.remove(0);
     found.reverse();
     found
-}
-
-/// What `Platform::open` will hand to the shell.
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub enum OpenKind {
-    /// An `http` or `https` address.
-    Url,
-    /// A folder or file on disk (the caller checks it exists).
-    Path,
-    /// Anything else: another URL scheme, or nothing.
-    Refused,
-}
-
-/// Sort an `open` target. `open` is for release pages, folders and log files, never for
-/// `file:`, `ms-settings:`, `javascript:` or whatever else a string could name.
-pub fn classify_open_target(target: &str) -> OpenKind {
-    if target.trim().is_empty() || target.chars().any(char::is_control) {
-        return OpenKind::Refused;
-    }
-    // A scheme is two or more letters/digits/`+.-` then `:`; one letter is a drive.
-    if let Some((scheme, _)) = target.split_once(':')
-        && scheme.len() >= 2
-        && scheme.starts_with(|c: char| c.is_ascii_alphabetic())
-        && scheme
-            .chars()
-            .all(|c| c.is_ascii_alphanumeric() || matches!(c, '+' | '.' | '-'))
-    {
-        return if scheme.eq_ignore_ascii_case("http") || scheme.eq_ignore_ascii_case("https") {
-            OpenKind::Url
-        } else {
-            OpenKind::Refused
-        };
-    }
-    OpenKind::Path
+        .into_iter()
+        .filter_map(|(pid, started)| Some((pid, started?)))
+        .collect()
 }
 
 #[cfg(test)]
@@ -179,9 +173,38 @@ mod tests {
             "C:/Downloads/cmdline-tools-setup.exe",
             "C:/Downloads/shell.exe",
             "C:/Windows/System32/msiexec.exe",
+            "C:/Downloads/Setup.MSI",
+            // The extension is what is read, not a name that merely contains it.
+            "C:/Downloads/jsonview.exe",
+            "C:/Downloads/bat.exe",
+            "C:/Downloads/setup.bat.exe",
+            "C:/Downloads/setup",
         ] {
             assert!(!is_shell(Path::new(ok)), "{ok}");
         }
+    }
+
+    /// R2 F6 (D8-F22): script files are refused by extension, in any case, however the
+    /// name is padded (Windows drops trailing dots and spaces).
+    #[test]
+    fn script_files_are_refused_by_extension_in_any_case() {
+        assert!(is_shell(Path::new("C:/Downloads/setup.BAT")));
+        for ext in REFUSED_EXTENSIONS {
+            for name in [
+                format!("C:/Downloads/setup.{ext}"),
+                format!("C:/Downloads/setup.{}", ext.to_ascii_uppercase()),
+                format!(
+                    "C:\\Downloads\\Mixed.{}{}",
+                    ext[..1].to_ascii_uppercase(),
+                    &ext[1..]
+                ),
+                format!("C:/Downloads/setup.{ext}."),
+                format!("C:/Downloads/setup.{ext} "),
+            ] {
+                assert!(is_shell(Path::new(&name)), "{name}");
+            }
+        }
+        assert_eq!(REFUSED_EXTENSIONS.len(), 14);
     }
 
     #[test]
@@ -249,17 +272,26 @@ mod tests {
             30 => Some(10),
             _ => None,
         };
-        assert_eq!(descendants(&procs, 10, 999, started), vec![12, 13, 11]);
+        assert_eq!(
+            descendants(&procs, 10, 999, started),
+            vec![(12, 120), (13, 130), (11, 110)]
+        );
         // Nothing hangs from a process we can't date, or from a pid that isn't there.
-        assert_eq!(descendants(&procs, 14, 999, started), Vec::<u32>::new());
-        assert_eq!(descendants(&procs, 77, 999, started), Vec::<u32>::new());
+        assert_eq!(
+            descendants(&procs, 14, 999, started),
+            Vec::<(u32, u64)>::new()
+        );
+        assert_eq!(
+            descendants(&procs, 77, 999, started),
+            Vec::<(u32, u64)>::new()
+        );
     }
 
     #[test]
     fn a_tree_kill_never_includes_the_protected_pid_or_what_hangs_below_it() {
         let procs = [(11, 10), (12, 11), (13, 10)];
         let started = |pid: u32| Some(u64::from(pid));
-        assert_eq!(descendants(&procs, 10, 11, started), vec![13]);
+        assert_eq!(descendants(&procs, 10, 11, started), vec![(13, 13)]);
     }
 
     #[test]
@@ -267,29 +299,10 @@ mod tests {
         let procs = [(0, 0), (10, 11), (11, 10)];
         let started = |pid: u32| Some(u64::from(pid));
         // 10 is the root; 11 hangs from it; 10 hangs from 11 but is already in the tree.
-        assert_eq!(descendants(&procs, 10, 999, started), vec![11]);
-        assert_eq!(descendants(&procs, 0, 999, started), Vec::<u32>::new());
-    }
-
-    #[test]
-    fn open_takes_http_urls_and_paths_only() {
-        use OpenKind::*;
-        for (target, want) in [
-            ("https://github.com/o/r/releases/tag/v1", Url),
-            ("HTTP://example.invalid/x", Url),
-            ("C:\\Users\\Someone\\AppData\\Roaming\\Molt", Path),
-            ("c:/apps/Foo", Path),
-            ("\\\\server\\share\\logs", Path),
-            ("relative\\dir", Path),
-            ("file:///C:/Windows/System32/calc.exe", Refused),
-            ("ms-settings:privacy", Refused),
-            ("javascript:alert(1)", Refused),
-            ("ftp://example.invalid/x", Refused),
-            ("", Refused),
-            ("   ", Refused),
-            ("https://example.invalid/\nx", Refused),
-        ] {
-            assert_eq!(classify_open_target(target), want, "{target:?}");
-        }
+        assert_eq!(descendants(&procs, 10, 999, started), vec![(11, 11)]);
+        assert_eq!(
+            descendants(&procs, 0, 999, started),
+            Vec::<(u32, u64)>::new()
+        );
     }
 }

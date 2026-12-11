@@ -454,6 +454,13 @@ impl FsOps for FaultFs {
         }
         self.inner.modified(path)
     }
+
+    fn sync_file(&self, path: &Path) -> io::Result<()> {
+        if self.step("sync_file", path, false)?.is_some() {
+            self.die();
+        }
+        self.inner.sync_file(path)
+    }
 }
 
 /// Runs `f` against `fs`, turning an injected crash into `None`.

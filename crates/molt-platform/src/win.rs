@@ -37,7 +37,7 @@ mod ffi;
 #[cfg(windows)]
 mod platform;
 
-pub use exec::{OpenKind, classify_open_target};
+pub use crate::open_target::{OpenKind, classify_open_target};
 #[cfg(windows)]
 pub use platform::WindowsPlatform;
 

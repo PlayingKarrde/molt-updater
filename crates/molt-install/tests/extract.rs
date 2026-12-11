@@ -1443,6 +1443,17 @@ fn tar_a_link_through_a_nested_path_resolves_on_every_os() {
     assert_eq!(read(dest.path().join("c/dir/lib.txt")), "lib");
 }
 
+/// R2 F9: a runner that can't make symlinks fails the symlink tests on CI instead of
+/// letting them skip, and anywhere else they still skip.
+#[test]
+fn the_symlink_probe_fails_on_ci_instead_of_skipping() {
+    assert!(symlink_probe_verdict(true, true));
+    assert!(symlink_probe_verdict(true, false));
+    assert!(!symlink_probe_verdict(false, false));
+    let caught = std::panic::catch_unwind(|| symlink_probe_verdict(false, true));
+    assert!(caught.is_err(), "no symlinks on CI must fail");
+}
+
 /// R2: on Windows a drive-relative segment (`C:evil`) after the first makes `PathBuf::push`
 /// replace the whole path, so any `:` in an entry name is refused there.
 #[cfg(windows)]

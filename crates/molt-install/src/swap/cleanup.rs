@@ -78,26 +78,47 @@ pub fn prune<F: FsOps>(
     report
 }
 
-/// Every path a live swap journal in `journal_dir` refers to: never pruned.
-fn live_paths<F: FsOps>(fs: &F, journal_dir: &Path) -> HashSet<PathBuf> {
+/// Every path a live swap journal in `journal_dir` refers to (never pruned), and whether
+/// some swap journal couldn't be read (newer Molt, damaged, or an I/O error), in which
+/// case the stage it names is unknown.
+fn live_paths<F: FsOps>(fs: &F, journal_dir: &Path) -> (HashSet<PathBuf>, bool) {
     let mut live = HashSet::new();
-    for name in fs.read_dir(journal_dir).unwrap_or_default() {
-        if !name.starts_with(journal::SWAP_PREFIX) {
+    let mut unreadable = false;
+    let names = match fs.read_dir(journal_dir) {
+        Ok(names) => names,
+        // No journal folder yet: no journals.
+        Err(e) if e.kind() == std::io::ErrorKind::NotFound => Vec::new(),
+        // It is there but can't be listed, so what it holds is unknown.
+        Err(_) => {
+            unreadable = true;
+            Vec::new()
+        }
+    };
+    for name in names {
+        // `.json.tmp` is an interrupted write: the journal itself, if any, is whole.
+        if !name.starts_with(journal::SWAP_PREFIX) || !name.ends_with(".json") {
             continue;
         }
-        if let Read::Found(r) = journal::read::<F, SwapRecord>(fs, &journal_dir.join(name)) {
-            live.insert(r.stage);
-            live.insert(r.parked);
-            live.insert(r.target);
+        match journal::read::<F, SwapRecord>(fs, &journal_dir.join(name)) {
+            Read::Found(r) => {
+                live.insert(r.stage);
+                live.insert(r.parked);
+                live.insert(r.target);
+            }
+            Read::Missing => {}
+            Read::Unsupported(_) | Read::Corrupt(_) => unreadable = true,
         }
     }
-    live
+    (live, unreadable)
 }
 
 /// Prunes swap leftovers in `parent` (a folder that holds portable apps): `.molt-stage-*`
 /// folders and `<app>.molt-old-*` folders, except anything a live journal names. Run at
 /// startup, after recovery. `<app>.molt-old` itself is recovery's, never pruned: without
 /// `<app>` it is the only copy of the app.
+///
+/// While any swap journal can't be read (a newer Molt's, or a damaged one), no
+/// `.molt-stage-*` folder is pruned: the journal may name one of them.
 pub fn cleanup_leftovers<F: FsOps>(
     fs: &F,
     journal_dir: &Path,
@@ -105,14 +126,17 @@ pub fn cleanup_leftovers<F: FsOps>(
     now: SystemTime,
     policy: CleanupPolicy,
 ) -> PruneReport {
-    let live = live_paths(fs, journal_dir);
+    let (live, unreadable) = live_paths(fs, journal_dir);
     let orphan_marker = format!("{OLD_SUFFIX}-");
     prune(
         fs,
         parent,
         |name| {
-            (name.starts_with(STAGE_PREFIX) || name.contains(&orphan_marker))
-                && !live.contains(&parent.join(name))
+            // A journal that can't be read (R2 F4) may name any stage beside any app, and
+            // a stage can hold the only finished copy of an update. Keep them all until
+            // a Molt that understands the journal has dealt with it.
+            let stage = name.starts_with(STAGE_PREFIX) && !unreadable;
+            (stage || name.contains(&orphan_marker)) && !live.contains(&parent.join(name))
         },
         now,
         policy,

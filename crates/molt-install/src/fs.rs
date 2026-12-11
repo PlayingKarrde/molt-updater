@@ -7,7 +7,7 @@
 //!
 //! O3 extended the trait (inside this crate) with what the journal and the bounded cleanup
 //! need: [`FsOps::create_dir`], [`FsOps::remove_file`], [`FsOps::read_file`],
-//! [`FsOps::write_atomic`] and [`FsOps::modified`]. Journal writes go through the seam too,
+//! [`FsOps::write_atomic`], [`FsOps::modified`] and (R2, D8-F17) [`FsOps::sync_file`]. Journal writes go through the seam too,
 //! so a crash can be injected before and after each one.
 
 use std::io;
@@ -46,6 +46,10 @@ pub trait FsOps: Send + Sync {
     fn write_atomic(&self, path: &Path, bytes: &[u8]) -> io::Result<()>;
     /// Last modification time of the entry itself (symlinks not followed).
     fn modified(&self, path: &Path) -> io::Result<SystemTime>;
+    /// Flushes a file's contents to disk. A symlink has no contents of its own and is left
+    /// alone (never followed). Called on each carried-over user file before the swap is
+    /// journaled, so a power cut after the old version is deleted can't leave an empty file.
+    fn sync_file(&self, path: &Path) -> io::Result<()>;
 }
 
 /// A name fragment no other live process or call in this one will produce: pid, a
@@ -195,6 +199,26 @@ impl FsOps for StdFs {
 
     fn modified(&self, path: &Path) -> io::Result<SystemTime> {
         std::fs::symlink_metadata(path)?.modified()
+    }
+
+    fn sync_file(&self, path: &Path) -> io::Result<()> {
+        if std::fs::symlink_metadata(path)?.file_type().is_symlink() {
+            return Ok(());
+        }
+        #[cfg(windows)]
+        {
+            // FlushFileBuffers needs write access. A read-only file can't be opened that
+            // way; it is skipped rather than failing the update over it.
+            match std::fs::OpenOptions::new().write(true).open(path) {
+                Ok(f) => f.sync_all(),
+                Err(e) if e.kind() == io::ErrorKind::PermissionDenied => Ok(()),
+                Err(e) => Err(e),
+            }
+        }
+        #[cfg(not(windows))]
+        {
+            std::fs::File::open(path)?.sync_all()
+        }
     }
 }
 

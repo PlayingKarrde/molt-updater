@@ -289,6 +289,13 @@ pub fn recover_relocation<F: FsOps>(
             let _ = journal::clear(fs, &jp);
             return Ok(RelocationRecovery::Clean);
         }
+        Read::Unsupported(version) => {
+            return Err(journal::unsupported_err(
+                "reading the relocation journal",
+                &jp,
+                version,
+            ));
+        }
         Read::Corrupt(why) => {
             return Err(MoltError::Io {
                 op: "reading the relocation journal".to_owned(),

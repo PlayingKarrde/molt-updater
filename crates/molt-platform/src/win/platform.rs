@@ -11,7 +11,7 @@ use molt_core::assets::InstallerCommand;
 use molt_core::host::{HostInfo, Os};
 use molt_core::inventory::{InventoryRecord, LaunchTarget, ProcessRecord};
 
-use super::exec::{self, OpenKind};
+use super::exec;
 use super::{ffi, registry};
 use crate::{BundleCheck, Extracted, InventoryScope, Platform, ProcessExit};
 
@@ -79,6 +79,12 @@ impl Platform for WindowsPlatform {
                                 p.name
                             },
                             pid: p.pid,
+                            // D8-F22: compared again when the process is signalled.
+                            started_at: if p.pid == 0 {
+                                None
+                            } else {
+                                ffi::creation_time(p.pid)
+                            },
                         })
                         .collect()
                 })
@@ -91,8 +97,9 @@ impl Platform for WindowsPlatform {
         .await?
     }
 
-    async fn signal_process(&self, pid: u32, force: bool) -> Result<(), MoltError> {
-        blocking(move || signal(pid, force)).await?
+    async fn signal_process(&self, process: &ProcessRecord, force: bool) -> Result<(), MoltError> {
+        let process = process.clone();
+        blocking(move || signal(&process, force)).await?
     }
 
     /// Windows rows arrive launchable (`DisplayIcon`, `InstallLocation`), so there is
@@ -126,23 +133,9 @@ impl Platform for WindowsPlatform {
     async fn open(&self, target: &str) -> Result<(), MoltError> {
         let target = target.to_owned();
         blocking(move || {
-            match exec::classify_open_target(&target) {
-                OpenKind::Url => {}
-                OpenKind::Path if Path::new(&target).exists() => {}
-                OpenKind::Path => {
-                    return Err(io_error(
-                        "open",
-                        Path::new(&target),
-                        "no such file or folder",
-                    ));
-                }
-                OpenKind::Refused => {
-                    return Err(io_error(
-                        "open",
-                        Path::new(&target),
-                        "only web addresses, folders and files can be opened",
-                    ));
-                }
+            // D8-F22: http(s) addresses and existing paths only, as on every OS.
+            if let Err(why) = crate::open_target::check_open_target(&target) {
+                return Err(io_error("open", Path::new(&target), why));
             }
             ffi::shell_execute("open", OsStr::new(&target), None)
                 .map_err(|detail| io_error("open", Path::new(&target), &detail))
@@ -308,8 +301,9 @@ fn open_with(file: &Path, verb: &str) -> Result<(), MoltError> {
         .map_err(|detail| io_error("open installer", file, &detail))
 }
 
-/// `Platform::signal_process`.
-fn signal(pid: u32, force: bool) -> Result<(), MoltError> {
+/// `Platform::signal_process` (D8-F22: never pid 0 or 4 or ourselves, and never a reused pid).
+fn signal(process: &ProcessRecord, force: bool) -> Result<(), MoltError> {
+    let pid = process.pid;
     // 0 and 4 are the idle and system processes; our own pid is a bug in the caller, and
     // closing ourselves would end the run that asked.
     if pid == 0 || pid == 4 || pid == std::process::id() {
@@ -318,19 +312,35 @@ fn signal(pid: u32, force: bool) -> Result<(), MoltError> {
         });
     }
     if !force {
+        // D8-F22: a window of a stranger that was given this pid is not asked to close. The
+        // request is polite and harmless, so the check and the post are not one step.
+        if is_another_process(process) {
+            return Ok(());
+        }
         // A request, not an order: how many windows took it is the app's business, and a
         // console program has none (the caller waits, then forces).
         ffi::post_close(pid);
         return Ok(());
     }
-    // `taskkill /F /T`: the descendants first, best effort, then the process itself.
-    if let Ok(all) = ffi::snapshot() {
-        let pairs: Vec<(u32, u32)> = all.iter().map(|p| (p.pid, p.parent)).collect();
-        for child in exec::descendants(&pairs, pid, std::process::id(), ffi::creation_time) {
-            let _ = ffi::terminate(child);
-        }
+    // The process first, to learn that it is the one that was listed. A pid that now belongs
+    // to someone else is a process that is already gone, and its children are not ours.
+    // `taskkill /F /T` ends the descendants first, so they are found before the kill, but
+    // only ended once the root is known to be the listed one.
+    if is_another_process(process) {
+        return Ok(());
     }
-    match ffi::terminate(pid) {
+    let children = match ffi::snapshot() {
+        Ok(all) => {
+            let pairs: Vec<(u32, u32)> = all.iter().map(|p| (p.pid, p.parent)).collect();
+            exec::descendants(&pairs, pid, std::process::id(), ffi::creation_time)
+        }
+        Err(_) => Vec::new(),
+    };
+    for (child, started) in children {
+        // Best effort. Each is ended through the handle its start time was read from.
+        let _ = ffi::terminate(child, Some(started));
+    }
+    match ffi::terminate(pid, process.started_at) {
         Ok(_) => Ok(()),
         Err(ffi::TerminateError::Denied) => Err(MoltError::Io {
             op: "end process".to_owned(),
@@ -343,6 +353,16 @@ fn signal(pid: u32, force: bool) -> Result<(), MoltError> {
             detail,
         }),
     }
+}
+
+/// Does the live process under this pid start at a different time than the listed one? A
+/// process that can't be read (gone, or not ours to open) is not "another": the caller goes
+/// on, and the terminate call reports what it finds. The terminate itself checks again
+/// through its own handle (D8-F22).
+fn is_another_process(process: &ProcessRecord) -> bool {
+    process
+        .started_at
+        .is_some_and(|listed| ffi::creation_time(process.pid).is_some_and(|now| now != listed))
 }
 
 #[cfg(test)]
@@ -583,12 +603,58 @@ mod tests {
     #[tokio::test]
     async fn force_signal_ends_a_process() {
         let mut sleeper = Reaper(spawn_sleeper());
-        platform()
-            .signal_process(sleeper.0.id(), true)
-            .await
-            .unwrap();
+        let record = record_of(sleeper.0.id());
+        platform().signal_process(&record, true).await.unwrap();
         let status = wait_for_exit(&mut sleeper.0);
         assert_eq!(status.code(), Some(1), "TerminateProcess exit code");
+    }
+
+    /// What `running_processes` would list for `pid`: its start time is read now.
+    fn record_of(pid: u32) -> ProcessRecord {
+        ProcessRecord {
+            name: "test".to_owned(),
+            pid,
+            started_at: Some(ffi::creation_time(pid).expect("start time of our own child")),
+        }
+    }
+
+    /// R2 F5 (D8-F22): a record whose start time is not the live process's is a process
+    /// that is already gone (its pid was reused): nothing is sent, and the result is Ok.
+    #[tokio::test]
+    async fn a_record_with_the_wrong_start_time_is_not_signalled() {
+        let mut sleeper = Reaper(spawn_sleeper());
+        let real = record_of(sleeper.0.id());
+        for wrong in [real.started_at.unwrap() + 1, 1] {
+            let stale = ProcessRecord {
+                started_at: Some(wrong),
+                ..real.clone()
+            };
+            platform().signal_process(&stale, true).await.unwrap();
+            platform().signal_process(&stale, false).await.unwrap();
+        }
+        std::thread::sleep(Duration::from_millis(500));
+        assert!(
+            sleeper.0.try_wait().unwrap().is_none(),
+            "a process that started at another time was left alone"
+        );
+        // The record that matches is ended.
+        platform().signal_process(&real, true).await.unwrap();
+        wait_for_exit(&mut sleeper.0);
+    }
+
+    #[tokio::test]
+    async fn the_process_list_carries_start_times_that_match_the_live_process() {
+        let sleeper = Reaper(spawn_sleeper());
+        let pid = sleeper.0.id();
+        let listed = platform()
+            .running_processes()
+            .await
+            .unwrap()
+            .into_iter()
+            .find(|p| p.pid == pid)
+            .expect("the child is listed");
+        assert_eq!(listed.started_at, ffi::creation_time(pid));
+        assert!(listed.started_at.is_some_and(|t| t > 0));
     }
 
     #[tokio::test]
@@ -618,7 +684,10 @@ mod tests {
             std::thread::sleep(Duration::from_millis(50));
         };
 
-        platform().signal_process(parent_pid, true).await.unwrap();
+        platform()
+            .signal_process(&record_of(parent_pid), true)
+            .await
+            .unwrap();
         wait_for_exit(&mut parent.0);
         let deadline = Instant::now() + Duration::from_secs(10);
         while ffi::snapshot().unwrap().iter().any(|p| p.pid == ping_pid) {
@@ -635,14 +704,20 @@ mod tests {
         sleeper.wait().unwrap();
         // The pid is free (or soon reused by something we have no right to touch; either way
         // there is nothing of ours to end).
-        platform().signal_process(pid, false).await.unwrap();
+        let gone = ProcessRecord {
+            name: "test".to_owned(),
+            pid,
+            started_at: Some(1),
+        };
+        platform().signal_process(&gone, false).await.unwrap();
+        platform().signal_process(&gone, true).await.unwrap();
     }
 
     #[tokio::test]
     async fn a_polite_signal_leaves_a_windowless_process_alone() {
         let mut sleeper = Reaper(spawn_sleeper());
         platform()
-            .signal_process(sleeper.0.id(), false)
+            .signal_process(&record_of(sleeper.0.id()), false)
             .await
             .unwrap();
         std::thread::sleep(Duration::from_millis(500));
@@ -657,9 +732,14 @@ mod tests {
         let p = platform();
         for pid in [0, 4, std::process::id()] {
             for force in [false, true] {
+                let record = ProcessRecord {
+                    name: "test".to_owned(),
+                    pid,
+                    started_at: None,
+                };
                 assert!(
                     matches!(
-                        p.signal_process(pid, force).await,
+                        p.signal_process(&record, force).await,
                         Err(MoltError::Internal { .. })
                     ),
                     "pid {pid} force {force}"

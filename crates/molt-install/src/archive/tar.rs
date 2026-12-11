@@ -20,7 +20,8 @@ use super::path::{Containment, relative, safe_join, safe_link_target};
 use super::{EntryKind, MODE_MASK, Written, apply_mode, make_symlink, remove_link, write_file};
 
 const BLOCK: usize = 512;
-/// Longest GNU long name or pax header read into memory (git-updater has no limit).
+/// Longest GNU long name or pax header read into memory (D8-F16: git-updater has no limit;
+/// a longer one is truncated here).
 const MAX_META: u64 = 16 * 1024 * 1024;
 
 /// A NUL-terminated field, decoded as UTF-8 (lossily).

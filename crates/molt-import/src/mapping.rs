@@ -22,10 +22,11 @@
 //! `extra` they would be written twice next to the real field.
 
 use std::collections::HashSet;
+use std::path::PathBuf;
 
 use molt_core::config::{
-    AppDef, AssetPattern, Category, Config, InstallerKind, default_portable_dir, find_category,
-    norm_dir,
+    AppDef, AssetPattern, Category, Config, InstallerKind, default_portable_dir, effective_dir,
+    find_category, norm_dir,
 };
 use molt_core::host::Os;
 use molt_core::state::InstalledRecord;
@@ -189,6 +190,7 @@ fn read_install(obj: &Map<String, Value>, app_type: AppType) -> Result<Install, 
     };
     match inst.get("dir") {
         None => {}
+        // D8-F21: a falsy `install.dir` is no pin.
         Some(v) if !truthy(v) => {}
         Some(Value::String(s)) => out.dir = Some(s.clone()),
         Some(_) => return Err(wrong_type("install.dir")),
@@ -211,7 +213,7 @@ fn read_install(obj: &Map<String, Value>, app_type: AppType) -> Result<Install, 
             }
         }
     }
-    // git-updater never checked `args`. Molt holds a list of strings, nothing less.
+    // D8-F21: git-updater never checked `args`. Molt holds a list of strings, nothing less.
     if let Some(Value::Array(args)) = inst.get("args")
         && args.iter().all(Value::is_string)
     {
@@ -221,6 +223,7 @@ fn read_install(obj: &Map<String, Value>, app_type: AppType) -> Result<Install, 
             .map(str::to_owned)
             .collect();
     }
+    // D8-F21: only a non-negative integer is a `strip`.
     out.strip = inst
         .get("strip")
         .and_then(Value::as_u64)
@@ -246,7 +249,7 @@ fn map_app(entry: &Value, source_config: &Config) -> Result<Mapped, SkipReason> 
         _ => Err(wrong_type(k)),
     };
     let (owner, repo) = (name("owner")?, name("repo")?);
-    // `owner/repo#type` is the key everywhere, including state.json's map.
+    // D8-F19: `owner/repo#type` is the key everywhere, including state.json's map.
     if [&owner, &repo].iter().any(|n| n.contains(['/', '#'])) {
         return Err(SkipReason::InvalidOwnerOrRepo);
     }
@@ -297,6 +300,7 @@ fn map_app(entry: &Value, source_config: &Config) -> Result<Mapped, SkipReason> 
             .filter(|s| !s.is_empty())
             .map(str::to_owned)
     };
+    // D8-F21: an empty or non-string `detect`/`process` is dropped (the default applies).
     def.detect = text("detect");
     def.process = text("process");
 
@@ -463,7 +467,12 @@ pub fn map(raw: &RawSource, existing: &Config) -> ImportPreview {
         let installed = (key.app_type == AppType::Portable)
             .then(|| installed_record(&raw.state, &key))
             .flatten();
+        let source_dir = (key.app_type == AppType::Portable)
+            .then(|| effective_dir(&source_config, &mapped.def))
+            .flatten()
+            .map(PathBuf::from);
         apps.push(ImportedApp {
+            source_dir,
             already_present: existing.apps.iter().any(|a| a.key() == key),
             installed,
             def: mapped.def,

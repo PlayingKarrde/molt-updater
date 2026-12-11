@@ -21,8 +21,10 @@ commit point it is on and which stage folder belongs to the swap.
 One JSON file per operation in flight, in a folder the caller passes in (Molt's data dir;
 molt-store owns its location). Every write is `FsOps::write_atomic`: write `<file>.tmp`,
 fsync, rename over, fsync the folder. A journal is therefore always one whole phase, and a
-stale `.tmp` is ignored and removed. `version` is 1; a journal with another version is
-reported and left alone, never guessed at.
+stale `.tmp` is ignored and removed. `version` is 1. The `version` is read before the rest
+of the record, so a journal with another version (a newer Molt's, whose other fields may
+have changed) is told apart from a damaged one. It is `Read::Unsupported`: reported and left
+alone, never guessed at, never cleared (R2 F4, see "Unreadable journals" below).
 
 **Swap**: `swap-<fnv1a64(target path)>.json`, so parallel swaps of different folders never
 share one:
@@ -49,7 +51,7 @@ share one:
 | 0 | (none) | `recover()` runs: the target is clean, with no `.molt-old` beside it |
 | 1 | `prepare` (stage path chosen) | stage folder created (`create_dir`) |
 | 2 | | extraction into the stage, flattening, macOS "before" signature check |
-| 3 | | carry-over: user files are copied from the live old folder into the payload |
+| 3 | | carry-over: user files are copied from the live old folder into the payload, and each is flushed to disk (`FsOps::sync_file`) |
 | 4 | `swap` (payload, hadOld) | `target → target.molt-old` (if hadOld), then `payload → target` |
 | 5 | | macOS "after" signature check of the target |
 | 6 | `commit` (**the commit point**) | `.molt-old` removed, stage removed, journal removed |
@@ -59,6 +61,16 @@ swap, into the live folder). The finished folder is the same. The difference is 
 crash during carry-over now leaves the old version untouched and the stage disposable,
 where git-updater would leave a new version missing some user files, with the old one
 deleted by the next recovery.
+
+A user **symlink** is carried over as a link, pointing where it pointed (`copy_tree`).
+git-updater copied the bytes of its target, and silently dropped a link that pointed
+nowhere or to a folder. Following links would make a dangling one abort every update of
+that app, so Molt never follows them (D8-F17). A file whose name a case-insensitive file
+system folds onto a name the new version ships (`config.ini` against `Config.ini`) still
+replaces the shipped one, as it did before.
+
+Each carried file is `fsync`ed before the `swap` phase is journaled, so deleting the
+parked old version at commit can't lose it to a power cut (R2 F11).
 
 A user file that **fails** to copy aborts the update before the swap. The stage is
 removed, the old version stays live, and the error names the file. git-updater skipped
@@ -76,6 +88,20 @@ lost for good (D8-F17).
 
 The journal is removed last. The legacy rule then runs as well, so a stray `.molt-old`
 can't block the next swap.
+
+### Unreadable journals (R2 F4)
+
+| Journal | `recover` | `recover_all` | `recover_relocation` | `cleanup_leftovers` |
+|---|---|---|---|---|
+| Another `version` (a newer Molt's) | `Err`, journal kept; `begin` therefore refuses to start a swap of that app | reported `Err`, kept | `Err`, kept | no `.molt-stage-*` is pruned |
+| Not parsable at all, or unreadable | cleared, then the parked-folder rule decides | reported `Err`, kept | `Err`, kept | no `.molt-stage-*` is pruned |
+
+A newer Molt's journal may name the only copy of an app, so this Molt neither acts on it
+nor removes it, and the folders it might name stay. The update of that app waits until a
+Molt that understands the journal runs. The orphaned `<app>.molt-old-*` folders are still
+pruned: they are never a journal's. A damaged journal that `recover_all` reported is
+left for the user; `recover` for its own target clears it, because a journal is written
+atomically and a half-written one is outside damage.
 
 **Why each crash point recovers.** A rename is atomic. `.molt-old` only ever comes from
 renaming the old target, and `begin()` guarantees that none exists before the `swap`
@@ -134,7 +160,8 @@ clock. It is for swap leftovers: molt-store keeps its own rotation of 10 config 
 `cleanup_leftovers` applies `prune` to what a swap can leave beside an app folder:
 `.molt-stage-*` folders whose removal failed, and `<app>.molt-old-<unique>` folders that
 were renamed aside because they couldn't be deleted. It never touches anything a live
-journal names, and it never touches `<app>.molt-old` itself: without `<app>`, that is the
+journal names, and it prunes no `.molt-stage-*` at all while a swap journal exists that it
+can't read (above), and it never touches `<app>.molt-old` itself: without `<app>`, that is the
 only copy, and it belongs to recovery. Run it at startup, after recovery.
 
 ## Proof
@@ -160,16 +187,16 @@ These tests are in `crates/molt-install/tests/`:
 ## FsOps
 
 O3 extended `FsOps` in molt-install with `create_dir`, `remove_file`, `read_file`,
-`write_atomic` and `modified`, and implemented `StdFs::copy_tree` (symlinks copied as
+`write_atomic` and `modified`; R2 added `sync_file`. It also implemented `StdFs::copy_tree` (symlinks copied as
 links, refusing to overwrite) and `make_temp_dir`. The journal and the cleanup go through
 the seam, so faults are injected into them too.
 
 ## Not covered
 
-- **Power loss.** The journal is fsynced, but extracted files are not, so a power cut
-  just after the `swap` phase could leave a payload with short files. The `swap` phase
-  rolls back on recovery anyway. After `commit` the new files are assumed durable, as
-  in git-updater.
+- **Power loss.** The journal is fsynced, and so is each carried-over user file (R2 F11),
+  but extracted files are not, so a power cut just after the `swap` phase could leave a
+  payload with short files. The `swap` phase rolls back on recovery anyway. After
+  `commit` the new files are assumed durable, as in git-updater.
 - **The engine's state record.** The installed version and manifest are saved after
   `install_portable` returns. A crash in that gap leaves the new version on disk and the
   old record, so the next check offers the same update again. That is harmless.

@@ -25,6 +25,7 @@ use molt_core::inventory::{InventoryRecord, LaunchTarget, ProcessRecord};
 pub mod detect;
 #[cfg(target_os = "linux")]
 mod linux;
+pub mod open_target;
 pub mod parse;
 pub mod win;
 
@@ -119,9 +120,19 @@ pub trait Platform: Send + Sync + 'static {
     ) -> impl Future<Output = Result<Vec<ProcessRecord>, MoltError>> + Send;
 
     /// Ask a process to exit (WM_CLOSE / SIGTERM), or kill it when `force`. Best effort.
+    ///
+    /// `process` is a record from [`Platform::running_processes`]. A pid is only a name for
+    /// a process while it lives: once it exits the number can go to a stranger, and a force
+    /// kill must never reach that one (D8-F22). So when the record carries a start time
+    /// ([`ProcessRecord::started_at`]) it is compared with the live process under that pid,
+    /// and a process that started at another time counts as already gone: nothing is sent
+    /// and the result is `Ok`. Windows checks and terminates through one handle, and Linux
+    /// through one pidfd, so no reuse can slip in between. A record with no start time is
+    /// signalled by pid alone. Pids that are never signalled (0, 1, 4, Molt itself) are an
+    /// `Err`.
     fn signal_process(
         &self,
-        pid: u32,
+        process: &ProcessRecord,
         force: bool,
     ) -> impl Future<Output = Result<(), MoltError>> + Send;
 
@@ -203,7 +214,7 @@ impl Platform for Native {
         todo!()
     }
 
-    async fn signal_process(&self, pid: u32, force: bool) -> Result<(), MoltError> {
+    async fn signal_process(&self, process: &ProcessRecord, force: bool) -> Result<(), MoltError> {
         todo!()
     }
 

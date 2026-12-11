@@ -160,6 +160,7 @@ pub fn windows_tasklist(stdout: &str) -> Vec<ProcessRecord> {
             Some(ProcessRecord {
                 name: name.to_owned(),
                 pid: js_trim(pid).parse().ok()?,
+                started_at: None,
             })
         })
         .collect()

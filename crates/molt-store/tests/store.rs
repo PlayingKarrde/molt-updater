@@ -456,6 +456,40 @@ fn a_corrupt_state_file_is_moved_aside_and_state_starts_empty() {
 }
 
 #[test]
+fn one_unreadable_state_entry_is_dropped_and_the_rest_are_kept() {
+    // D8-F19: a key that can't be parsed (or a record of the wrong shape) costs only itself.
+    let (_root, store) = temp_store();
+    std::fs::create_dir_all(&store.paths().config_dir).unwrap();
+    let good = |tag: &str| json!({ "tag": tag, "version": tag.trim_start_matches('v') });
+    let text = json!({
+        "version": 1,
+        "apps": {
+            "acme/widget#portable": good("v1.2.0"),
+            "a/b/c#portable": good("v9.9.9"),
+            "no-type-at-all": good("v3.0.0"),
+            "acme/broken#portable": { "tag": 7 },
+            "acme/tool#installer": good("v2.0.0"),
+        },
+        "lastRun": { "ok": true }
+    });
+    std::fs::write(store.paths().state_file(), text.to_string()).unwrap();
+    let state = store.load_state().unwrap();
+    let keys: Vec<String> = state.apps.keys().map(ToString::to_string).collect();
+    assert_eq!(keys, ["acme/tool#installer", "acme/widget#portable"]);
+    assert_eq!(
+        state
+            .apps
+            .values()
+            .map(|r| r.tag.as_str())
+            .collect::<Vec<_>>(),
+        ["v2.0.0", "v1.2.0"]
+    );
+    assert_eq!(state.extra["lastRun"], json!({ "ok": true }));
+    // The file itself was not moved aside.
+    assert_eq!(names(&store.paths().config_dir), ["state.json"]);
+}
+
+#[test]
 fn a_state_file_from_a_newer_molt_is_refused_and_left_alone() {
     let (_root, store) = temp_store();
     std::fs::create_dir_all(&store.paths().config_dir).unwrap();

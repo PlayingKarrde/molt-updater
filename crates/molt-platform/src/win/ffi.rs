@@ -152,11 +152,29 @@ fn open(pid: u32) -> Result<Option<Owned<HANDLE>>, TerminateError> {
     }
 }
 
-/// `TerminateProcess` with exit code 1. `Ok(false)` when there was no such process.
-pub(super) fn terminate(pid: u32) -> Result<bool, TerminateError> {
+/// `TerminateProcess` with exit code 1. `Ok(false)` when nothing was terminated: there was
+/// no such process, or (when `started` is given) the process under this pid did not start at
+/// that time, so the pid was reused and the process asked about is already gone (D8-F22).
+///
+/// One handle does both jobs: the start time is read through the handle that is then
+/// terminated, so the pid can't be reused between the check and the kill (a handle names
+/// one process, whatever happens to its pid number).
+pub(super) fn terminate(pid: u32, started: Option<u64>) -> Result<bool, TerminateError> {
     let Some(handle) = open(pid)? else {
         return Ok(false);
     };
+    if let Some(expected) = started {
+        match handle_creation_time(&handle) {
+            Some(actual) if actual == expected => {}
+            Some(_) => return Ok(false),
+            // Can't tell who this is, so don't end it.
+            None => {
+                return Err(TerminateError::Other(
+                    "couldn't read the process's start time".to_owned(),
+                ));
+            }
+        }
+    }
     // SAFETY: `*handle` is an open process handle with PROCESS_TERMINATE access.
     match unsafe { TerminateProcess(*handle, 1) } {
         Ok(()) => Ok(true),
@@ -165,17 +183,23 @@ pub(super) fn terminate(pid: u32) -> Result<bool, TerminateError> {
     }
 }
 
-/// When the process started, as a Windows FILETIME, or `None` when it can't be read (gone,
-/// or not ours to ask). A tree kill uses it to tell a child from a stranger that inherited a
-/// reused pid.
-pub(super) fn creation_time(pid: u32) -> Option<u64> {
-    let handle = open(pid).ok().flatten()?;
+/// When the process behind `handle` started, as a Windows FILETIME.
+fn handle_creation_time(handle: &Owned<HANDLE>) -> Option<u64> {
     let mut created = FILETIME::default();
     let (mut exited, mut kernel, mut user) = (created, created, created);
-    // SAFETY: `*handle` is an open process handle with query access, and the four pointers
+    // SAFETY: `**handle` is an open process handle with query access, and the four pointers
     // are to distinct, valid FILETIMEs on this stack frame.
-    unsafe { GetProcessTimes(*handle, &mut created, &mut exited, &mut kernel, &mut user) }.ok()?;
+    unsafe { GetProcessTimes(**handle, &mut created, &mut exited, &mut kernel, &mut user) }.ok()?;
     Some(u64::from(created.dwHighDateTime) << 32 | u64::from(created.dwLowDateTime))
+}
+
+/// When the process started, as a Windows FILETIME, or `None` when it can't be read (gone,
+/// or not ours to ask). Listed with each process and compared again at signal time, to tell
+/// the process that was listed from a stranger that inherited its pid, and used by a tree
+/// kill to tell a child from one that inherited a reused parent pid.
+pub(super) fn creation_time(pid: u32) -> Option<u64> {
+    let handle = open(pid).ok().flatten()?;
+    handle_creation_time(&handle)
 }
 
 /// A COM apartment for the current thread, left again on drop. `ShellExecuteEx` may load
@@ -345,6 +369,7 @@ mod tests {
 
     #[test]
     fn terminating_a_pid_that_does_not_exist_is_ok_false() {
-        assert_eq!(terminate(u32::MAX - 3), Ok(false));
+        assert_eq!(terminate(u32::MAX - 3, None), Ok(false));
+        assert_eq!(terminate(u32::MAX - 3, Some(1)), Ok(false));
     }
 }

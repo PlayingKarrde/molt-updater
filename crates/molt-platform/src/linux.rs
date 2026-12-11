@@ -34,6 +34,13 @@
 //!
 //! [`Platform::signal_process`] sends one signal: `SIGTERM`, or `SIGKILL` when `force`.
 //! The wait between them is the engine's (see the trait's docs), on its clock.
+//!
+//! A listed process carries its start time, field 22 of `/proc/<pid>/stat` (D8-F22). Before
+//! signalling, Molt opens a pidfd for the pid, reads the start time of the process that has
+//! it, and signals through the pidfd only if it is the one that was listed. A pid reused by
+//! a stranger since then is treated as already gone, and the pidfd keeps the check and the
+//! signal on one process. Where `pidfd_open` isn't available (Linux before 5.3) the check is
+//! made just before `kill(2)`, which leaves a window of microseconds.
 
 mod exec;
 
@@ -313,26 +320,15 @@ impl Platform for LinuxPlatform {
                     &e.to_string(),
                 )
             })?;
-        Ok(unix_ps(&text))
+        let mut processes = unix_ps(&text);
+        for p in &mut processes {
+            p.started_at = proc_start_time(&self.cfg.proc_dir, p.pid);
+        }
+        Ok(processes)
     }
 
-    async fn signal_process(&self, pid: u32, force: bool) -> Result<(), MoltError> {
-        use rustix::io::Errno;
-        use rustix::process::{Signal, kill_process};
-        let Some(target) = signal_target(pid) else {
-            return Err(io_error(
-                "signal",
-                &pid.to_string(),
-                "not a process id Molt will signal",
-            ));
-        };
-        let signal = if force { Signal::KILL } else { Signal::TERM };
-        match kill_process(target, signal) {
-            Ok(()) => Ok(()),
-            // Already gone: that is what was asked for.
-            Err(Errno::SRCH) => Ok(()),
-            Err(e) => Err(io_error("signal", &pid.to_string(), &e.to_string())),
-        }
+    async fn signal_process(&self, process: &ProcessRecord, force: bool) -> Result<(), MoltError> {
+        send_signal(&self.cfg.proc_dir, process, force)
     }
 
     async fn launch_target_for(
@@ -419,7 +415,12 @@ impl Platform for LinuxPlatform {
             .map_err(|e| io_error("launch", &shown, &spawn_failure(program, &e)))
     }
 
+    /// D8-F22: an `http`/`https` address or a path that exists, the same rule as on every
+    /// OS. git-updater handed `xdg-open` any string, so `file:` and handler schemes ran.
     async fn open(&self, target: &str) -> Result<(), MoltError> {
+        if let Err(why) = crate::open_target::check_open_target(target) {
+            return Err(io_error("open", target, why));
+        }
         self.xdg_open("open", OsStr::new(target)).await
     }
 
@@ -504,7 +505,61 @@ pub(crate) fn host_info(arch: &str, os_release_text: Option<&str>) -> Result<Hos
     })
 }
 
-/// The process a signal may be sent to. `kill(2)` gives 0 and negative ids a different
+/// `Platform::signal_process`: one signal to the process that was listed, never to a
+/// stranger that has been given its pid since (D8-F22).
+fn send_signal(proc_dir: &Path, process: &ProcessRecord, force: bool) -> Result<(), MoltError> {
+    use rustix::io::Errno;
+    use rustix::process::{PidfdFlags, Signal, kill_process, pidfd_open, pidfd_send_signal};
+    let pid = process.pid;
+    let Some(target) = signal_target(pid) else {
+        return Err(io_error(
+            "signal",
+            &pid.to_string(),
+            "not a process id Molt will signal",
+        ));
+    };
+    let signal = if force { Signal::KILL } else { Signal::TERM };
+    let failed = |e: Errno| io_error("signal", &pid.to_string(), &e.to_string());
+    let Some(listed) = process.started_at else {
+        // No start time to compare (a hand-made record): by pid alone.
+        return match kill_process(target, signal) {
+            Ok(()) | Err(Errno::SRCH) => Ok(()), // gone is what was asked for
+            Err(e) => Err(failed(e)),
+        };
+    };
+    let same_process = || proc_start_time(proc_dir, pid) == Some(listed);
+    match pidfd_open(target, PidfdFlags::empty()) {
+        // The pidfd is bound to the process that has the pid right now. If that one started
+        // when the listed one did, it is the listed one; otherwise the pid was reused.
+        Ok(fd) if same_process() => match pidfd_send_signal(&fd, signal) {
+            Ok(()) | Err(Errno::SRCH) => Ok(()),
+            Err(e) => Err(failed(e)),
+        },
+        Ok(_) | Err(Errno::SRCH) => Ok(()),
+        Err(_) if !same_process() => Ok(()),
+        Err(_) => match kill_process(target, signal) {
+            Ok(()) | Err(Errno::SRCH) => Ok(()),
+            Err(e) => Err(failed(e)),
+        },
+    }
+}
+
+/// When a process started: field 22 of `/proc/<pid>/stat`, in clock ticks since boot.
+/// `None` when the process is gone (or the file can't be read or parsed).
+fn proc_start_time(proc_dir: &Path, pid: u32) -> Option<u64> {
+    let stat = std::fs::read(proc_dir.join(pid.to_string()).join("stat")).ok()?;
+    start_time_from_stat(&String::from_utf8_lossy(&stat))
+}
+
+/// `pid (comm) state ppid ...`: `comm` is the process's own choice of name and may hold
+/// spaces and parentheses, so the numbered fields start after the LAST `)`. `state` is
+/// field 3, so the start time (field 22) is the 20th word after it.
+fn start_time_from_stat(stat: &str) -> Option<u64> {
+    let after_comm = &stat[stat.rfind(')')? + 1..];
+    after_comm.split_ascii_whitespace().nth(19)?.parse().ok()
+}
+
+/// The process a signal may be sent to (D8-F22). `kill(2)` gives 0 and negative ids a different
 /// meaning (a whole group), and 1 is init; neither is ever an app Molt closes. Nor is Molt
 /// itself (as on Windows): closing ourselves would end the run that asked.
 fn signal_target(pid: u32) -> Option<rustix::process::Pid> {

@@ -145,7 +145,10 @@ git-updater does. It becomes a failure only when no window can be opened.
 
 - **`Platform`** (molt-platform): `host`, `installed_apps(scope)`, `probe_installed(needle)`
   (cheap single-app poll for P6, with a correct default), `running_processes`,
-  `signal_process`, `launch_target_for`, `launch`, `open`, `open_installer`, `run`
+  `signal_process(&ProcessRecord, force)` (the record's `started_at` is checked against the
+  live process, so a reused pid is never signalled: D8-F22), `launch_target_for`, `launch`,
+  `open` (http(s) and existing paths only, one rule for every OS in
+  `molt_platform::open_target`), `open_installer`, `run`
   (argv-only subprocess), `extract_bundle` (macOS dmg/zip), `verify_bundle` (differential
   codesign). Name matching and wait loops are not in the trait, so the rules stay pure and
   host-independent. Parsers are pure functions in `molt_platform::parse`.

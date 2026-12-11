@@ -193,7 +193,18 @@ pub fn can_symlink() -> bool {
     let ok = std::os::windows::fs::symlink_file(&target, &link).is_ok();
     #[cfg(not(any(unix, windows)))]
     let ok = false;
-    ok
+    symlink_probe_verdict(ok, std::env::var_os("CI").is_some())
+}
+
+/// R2 F9: where symlinks can't be made, the symlink tests skip. On CI that would make them
+/// pass without testing anything, so there it is a failure instead.
+pub fn symlink_probe_verdict(can: bool, on_ci: bool) -> bool {
+    assert!(
+        can || !on_ci,
+        "this CI runner can't create symlinks, so the symlink tests would pass without \
+         running; enable symlink creation on the runner"
+    );
+    can
 }
 
 #[cfg(unix)]
@@ -278,7 +289,7 @@ impl Platform for FakePlatform {
     async fn running_processes(&self) -> Result<Vec<ProcessRecord>, MoltError> {
         unreachable!()
     }
-    async fn signal_process(&self, _: u32, _: bool) -> Result<(), MoltError> {
+    async fn signal_process(&self, _: &ProcessRecord, _: bool) -> Result<(), MoltError> {
         unreachable!()
     }
     async fn launch_target_for(

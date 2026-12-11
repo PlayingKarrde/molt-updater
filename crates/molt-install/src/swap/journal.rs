@@ -13,8 +13,9 @@ use serde::{Deserialize, Serialize};
 
 use crate::fs::{FsOps, atomic_tmp_path};
 
-/// Bumped if a field's meaning changes. A journal from a newer Molt is refused rather than
-/// guessed at.
+/// Bumped if a field's meaning changes. A journal of any other version is refused rather
+/// than guessed at ([`Read::Unsupported`]): it is never cleared, and nothing it might name
+/// is pruned.
 pub const JOURNAL_VERSION: u32 = 1;
 
 /// File name prefix of a portable swap's journal (`swap-<hash>.json`).
@@ -123,8 +124,19 @@ pub fn relocate_journal_path(journal_dir: &Path) -> PathBuf {
 pub enum Read<T> {
     Missing,
     Found(T),
-    /// Unreadable, unparsable or from a newer Molt.
+    /// Valid JSON with a `version` this Molt doesn't read, almost always a journal written
+    /// by a newer Molt. Its other fields may mean anything, so it is neither recovered from
+    /// nor deleted (D9; R2 F4): the folders it names might be the only copy of an app.
+    Unsupported(u32),
+    /// Unreadable, or not a journal at all.
     Corrupt(String),
+}
+
+/// Just the `version` of a journal, read before the rest so that a newer Molt's record,
+/// whose other fields may have changed, is told apart from a damaged one.
+#[derive(Deserialize)]
+struct VersionOnly {
+    version: u32,
 }
 
 pub fn read<F: FsOps, T: DeserializeOwned + HasVersion>(fs: &F, path: &Path) -> Read<T> {
@@ -133,9 +145,14 @@ pub fn read<F: FsOps, T: DeserializeOwned + HasVersion>(fs: &F, path: &Path) -> 
         Err(e) if e.kind() == io::ErrorKind::NotFound => return Read::Missing,
         Err(e) => return Read::Corrupt(e.to_string()),
     };
+    match serde_json::from_slice::<VersionOnly>(&bytes) {
+        Ok(v) if v.version != JOURNAL_VERSION => return Read::Unsupported(v.version),
+        Ok(_) => {}
+        Err(e) => return Read::Corrupt(e.to_string()),
+    }
     match serde_json::from_slice::<T>(&bytes) {
         Ok(r) if r.version() == JOURNAL_VERSION => Read::Found(r),
-        Ok(r) => Read::Corrupt(format!("journal version {} is not supported", r.version())),
+        Ok(r) => Read::Unsupported(r.version()),
         Err(e) => Read::Corrupt(e.to_string()),
     }
 }
@@ -168,6 +185,18 @@ impl HasVersion for SwapRecord {
 impl HasVersion for RelocRecord {
     fn version(&self) -> u32 {
         self.version
+    }
+}
+
+/// The error for a journal this Molt can't read ([`Read::Unsupported`]).
+pub(crate) fn unsupported_err(op: &str, path: &Path, version: u32) -> MoltError {
+    MoltError::Io {
+        op: op.to_owned(),
+        path: path.display().to_string(),
+        detail: format!(
+            "the journal is version {version}, written by a different Molt; this one reads \
+             version {JOURNAL_VERSION}. It was left alone."
+        ),
     }
 }
 
