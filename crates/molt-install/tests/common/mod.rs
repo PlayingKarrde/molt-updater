@@ -278,10 +278,11 @@ impl FaultFs {
             path: path.to_path_buf(),
             infallible,
         });
-        if let Some((op, p)) = &self.fail_on {
-            if *op == name && p == path {
-                return Err(io::Error::from(io::ErrorKind::PermissionDenied));
-            }
+        if let Some((op, p)) = &self.fail_on
+            && *op == name
+            && p == path
+        {
+            return Err(io::Error::from(io::ErrorKind::PermissionDenied));
         }
         match self.fault {
             Fault::ErrorAt(n) if n == i && !infallible => {
@@ -356,13 +357,13 @@ impl FsOps for FaultFs {
         if self.locked.as_deref() == Some(from) {
             return Err(io::Error::from(io::ErrorKind::PermissionDenied));
         }
-        if let Some(vol) = &self.other_volume {
-            if to.starts_with(vol) != from.starts_with(vol) {
-                return Err(io::Error::new(
-                    io::ErrorKind::CrossesDevices,
-                    "cross-device link",
-                ));
-            }
+        if let Some(vol) = &self.other_volume
+            && to.starts_with(vol) != from.starts_with(vol)
+        {
+            return Err(io::Error::new(
+                io::ErrorKind::CrossesDevices,
+                "cross-device link",
+            ));
         }
         self.inner.rename(from, to)
     }

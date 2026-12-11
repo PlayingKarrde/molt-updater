@@ -138,11 +138,13 @@ impl Staged {
 
         // Carry-over happens in the stage, before the swap, so a crash during it leaves
         // the old version untouched and the stage disposable.
-        if had_old && opts.carry_over && !target_is_bundle(&target) {
-            if let Err(e) = carry_over(fs, &target, payload, files, opts.prev_manifest) {
-                let _ = self.abort(fs);
-                return Err(e);
-            }
+        if had_old
+            && opts.carry_over
+            && !target_is_bundle(&target)
+            && let Err(e) = carry_over(fs, &target, payload, files, opts.prev_manifest)
+        {
+            let _ = self.abort(fs);
+            return Err(e);
         }
 
         let record = SwapRecord {

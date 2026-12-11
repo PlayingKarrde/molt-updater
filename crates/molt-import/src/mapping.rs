@@ -212,14 +212,14 @@ fn read_install(obj: &Map<String, Value>, app_type: AppType) -> Result<Install, 
         }
     }
     // git-updater never checked `args`. Molt holds a list of strings, nothing less.
-    if let Some(Value::Array(args)) = inst.get("args") {
-        if args.iter().all(Value::is_string) {
-            out.args = args
-                .iter()
-                .filter_map(Value::as_str)
-                .map(str::to_owned)
-                .collect();
-        }
+    if let Some(Value::Array(args)) = inst.get("args")
+        && args.iter().all(Value::is_string)
+    {
+        out.args = args
+            .iter()
+            .filter_map(Value::as_str)
+            .map(str::to_owned)
+            .collect();
     }
     out.strip = inst
         .get("strip")
@@ -262,10 +262,10 @@ fn map_app(entry: &Value, source_config: &Config) -> Result<Mapped, SkipReason> 
     };
 
     let category = opt_string(obj, "category")?;
-    if let Some(name) = &category {
-        if find_category(source_config, name).is_none() {
-            return Err(SkipReason::UnknownCategory { name: name.clone() });
-        }
+    if let Some(name) = &category
+        && find_category(source_config, name).is_none()
+    {
+        return Err(SkipReason::UnknownCategory { name: name.clone() });
     }
 
     // D8-F2: an empty or whitespace-only prefix would match nothing useful.

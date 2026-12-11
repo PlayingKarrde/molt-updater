@@ -25,7 +25,9 @@ const REG_QWORD: u32 = 11;
 /// hex bytes.
 pub(crate) fn display_value(reg_type: u32, bytes: &[u8]) -> String {
     let utf16 = |b: &[u8]| -> Vec<u16> {
-        b.chunks_exact(2)
+        b.as_chunks::<2>()
+            .0
+            .iter()
             .map(|c| u16::from_le_bytes([c[0], c[1]]))
             .collect()
     };

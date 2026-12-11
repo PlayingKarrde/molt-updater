@@ -99,7 +99,7 @@ async fn latest_maps_the_release_json() {
         r.assets[0].digest.as_ref().map(ToString::to_string),
         Some(format!("sha256:{}", "ab".repeat(32)))
     );
-    // An unsupported algorithm reads as no digest.
+    // D8-F18: an unsupported algorithm reads as no digest (git-updater counts it as skipped).
     assert_eq!(r.assets[1].digest, None);
     assert_eq!(r.assets[2].digest, None);
 }

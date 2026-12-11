@@ -304,6 +304,6 @@ impl Platform for FakePlatform {
         (self.bundle)(archive, dest)
     }
     async fn verify_bundle(&self, _: &Path) -> Result<BundleCheck, MoltError> {
-        unreachable!()
+        Ok(BundleCheck::NoBundle)
     }
 }

@@ -252,10 +252,10 @@ pub fn apply(preview: &ImportPreview, config: &mut Config, state: &mut StateFile
         }
     }
 
-    if config.portable_root.as_deref().is_none_or(str::is_empty) {
-        if let Some(root) = &preview.portable_root {
-            config.portable_root = Some(root.clone());
-        }
+    if config.portable_root.as_deref().is_none_or(str::is_empty)
+        && let Some(root) = &preview.portable_root
+    {
+        config.portable_root = Some(root.clone());
     }
     if config.apps.is_empty() {
         config.check_on_open |= preview.check_on_open;

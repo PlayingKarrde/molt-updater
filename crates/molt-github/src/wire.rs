@@ -57,7 +57,8 @@ impl RawRelease {
                     name: a.name.unwrap_or_default(),
                     size: a.size.unwrap_or(0),
                     download_url: a.browser_download_url.unwrap_or_default(),
-                    // An unsupported algorithm (`sha1:`) reads as "no digest".
+                    // An unsupported algorithm (`sha1:`) reads as "no digest" (D8-F18), so a published
+                    // checksums file is used instead of skipping verification.
                     digest: a.digest.and_then(|d| d.parse::<Digest>().ok()),
                 })
                 .collect(),

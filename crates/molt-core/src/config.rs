@@ -425,13 +425,13 @@ pub fn validate_categories(config: &Config) -> Result<(), ConfigError> {
         }
     }
     for (i, app) in config.apps.iter().enumerate() {
-        if let Some(name) = &app.category {
-            if find_category(config, name).is_none() {
-                return Err(located(
-                    format!("apps[{i}]"),
-                    ConfigProblem::UnknownCategory { name: name.clone() },
-                ));
-            }
+        if let Some(name) = &app.category
+            && find_category(config, name).is_none()
+        {
+            return Err(located(
+                format!("apps[{i}]"),
+                ConfigProblem::UnknownCategory { name: name.clone() },
+            ));
         }
     }
     Ok(())

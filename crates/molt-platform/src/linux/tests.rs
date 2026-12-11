@@ -957,11 +957,8 @@ fn elevation_is_flagged_for_dpkg_and_rpm_failures_only() {
 }
 
 /// The argv the engine passes to `run` for a `.deb`/`.rpm` comes from S8's
-/// `installer_command`. It is `todo!()` on main until S8 merges, so this stays ignored until
-/// then (run it with `--ignored` once it lands). Nothing is executed: only the command it
-/// builds is checked.
+/// `installer_command`. Nothing is executed: only the command it builds is checked.
 #[test]
-#[ignore = "S8: molt_core::assets::installer_command is still todo!() on main"]
 fn installer_commands_for_deb_and_rpm_are_plain_dpkg_and_rpm_argv() {
     use molt_core::assets::installer_command;
     use molt_core::config::InstallerKind;

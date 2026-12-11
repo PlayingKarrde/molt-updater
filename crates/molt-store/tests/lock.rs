@@ -97,10 +97,10 @@ impl Helper {
         let (tx, lines) = channel();
         std::thread::spawn(move || {
             for line in BufReader::new(stdout).lines().map_while(Result::ok) {
-                if let Some(msg) = line.strip_prefix(MARK) {
-                    if tx.send(msg.to_string()).is_err() {
-                        break;
-                    }
+                if let Some(msg) = line.strip_prefix(MARK)
+                    && tx.send(msg.to_string()).is_err()
+                {
+                    break;
                 }
             }
         });

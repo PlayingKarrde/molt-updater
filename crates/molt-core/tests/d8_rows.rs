@@ -83,7 +83,7 @@ fn every_cited_d8_id_has_a_row() {
 fn the_d8_table_is_complete() {
     let doc = fs::read_to_string(workspace().join("docs/decisions/D8-parity-deviations.md"))
         .expect("D8 document");
-    let want: BTreeSet<String> = (1..=14)
+    let want: BTreeSet<String> = (1..=18)
         .map(|n| format!("D8-F{n}"))
         .chain((1..=5).map(|n| format!("D8-K{n}")))
         .collect();
