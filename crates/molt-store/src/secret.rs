@@ -80,10 +80,21 @@ pub(crate) fn clear_at(service: &str, account: &str) -> Result<(), MoltError> {
 
 /// A [`SecretStore`] that lives in memory: for tests of the engine and the apps, so they
 /// never touch the real credential store.
-#[derive(Debug, Default)]
+#[derive(Default)]
 pub struct MemorySecretStore {
     token: Mutex<Option<String>>,
     no_store: bool,
+}
+
+/// Never prints the token itself.
+impl std::fmt::Debug for MemorySecretStore {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        let held = self.token.lock().map(|t| t.is_some()).unwrap_or(false);
+        f.debug_struct("MemorySecretStore")
+            .field("token", &if held { "<redacted>" } else { "None" })
+            .field("no_store", &self.no_store)
+            .finish()
+    }
 }
 
 impl MemorySecretStore {

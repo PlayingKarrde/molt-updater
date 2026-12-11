@@ -368,6 +368,48 @@ fn restore_works_with_no_live_config() {
     );
 }
 
+/// R2: a save replaces the file (temp file, then rename) rather than rewriting it in place,
+/// so a crash mid-write can't leave a truncated config or state. A hard link to the old
+/// file still holds the old bytes only if the new ones went to a new file.
+#[cfg(unix)]
+#[test]
+fn saves_replace_the_file_rather_than_rewrite_it_in_place() {
+    let (_root, store) = temp_store();
+    let first = Config {
+        portable_root: Some("/one".into()),
+        ..Config::default()
+    };
+    store.save_config(&first).unwrap();
+    store.save_state(&StateFile::default()).unwrap();
+    let config_link = store.paths().config_dir.join("config-link");
+    let state_link = store.paths().config_dir.join("state-link");
+    std::fs::hard_link(&store.paths().config_file, &config_link).unwrap();
+    std::fs::hard_link(store.paths().state_file(), &state_link).unwrap();
+    let config_before = std::fs::read(&config_link).unwrap();
+    let state_before = std::fs::read(&state_link).unwrap();
+
+    store
+        .save_config(&Config {
+            portable_root: Some("/two".into()),
+            ..Config::default()
+        })
+        .unwrap();
+    let mut state = StateFile::default();
+    state.extra.insert("marker".into(), json!(true));
+    store.save_state(&state).unwrap();
+
+    assert_eq!(std::fs::read(&config_link).unwrap(), config_before);
+    assert_eq!(std::fs::read(&state_link).unwrap(), state_before);
+    assert_ne!(
+        std::fs::read(&store.paths().config_file).unwrap(),
+        config_before
+    );
+    assert_ne!(
+        std::fs::read(store.paths().state_file()).unwrap(),
+        state_before
+    );
+}
+
 // ---- state ----------------------------------------------------------------------------
 
 #[test]
@@ -503,6 +545,22 @@ fn activity_appends_in_order_and_is_a_ring_of_500() {
 }
 
 #[test]
+fn the_activity_file_never_holds_more_than_500_lines() {
+    // R2: every append past the limit trims, not only every other one.
+    let (_root, store) = temp_store();
+    for id in 0..=ACTIVITY_KEPT as u64 {
+        store.append_activity(&entry(id)).unwrap();
+        let lines = std::fs::read_to_string(store.paths().activity_file())
+            .unwrap()
+            .lines()
+            .count();
+        assert!(lines <= ACTIVITY_KEPT, "{lines} lines after entry {id}");
+    }
+    let all = store.load_activity().unwrap();
+    assert_eq!((all.first().unwrap().id, all.last().unwrap().id), (1, 500));
+}
+
+#[test]
 fn activity_skips_a_torn_line_and_recovers_on_the_next_append() {
     let (_root, store) = temp_store();
     store.append_activity(&entry(1)).unwrap();
@@ -549,4 +607,18 @@ fn window_state_round_trips_and_ignores_a_useless_file() {
     assert_eq!((loaded.width, loaded.height), (None, None));
     assert_eq!(loaded.x, Some(5));
     assert_eq!(loaded.collapsed_categories, ["A"]);
+}
+
+/// R2: the in-memory store is public, so its `Debug` must not print the token.
+#[test]
+fn the_memory_secret_store_never_prints_its_token() {
+    let held = molt_store::MemorySecretStore::with_token("ghp_r2secretvalue");
+    let shown = format!("{held:?}");
+    assert!(!shown.contains("r2secretvalue"), "{shown}");
+    assert!(shown.contains("<redacted>"), "{shown}");
+    let empty = format!("{:?}", molt_store::MemorySecretStore::new());
+    assert!(
+        empty.contains("None") && !empty.contains("<redacted>"),
+        "{empty}"
+    );
 }
