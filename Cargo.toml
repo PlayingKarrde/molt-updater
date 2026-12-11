@@ -46,6 +46,12 @@ sha2 = "0.10"
 wiremock = "0.6"
 rcgen = { version = "0.14", default-features = false, features = ["aws_lc_rs"] }
 tokio-rustls = { version = "0.26", default-features = false, features = ["aws-lc-rs"] }
+# molt-install (S8): archive readers. All pure Rust, so no C toolchain is needed on any CI OS.
+zip = { version = "7", default-features = false, features = ["deflate-flate2"] }
+flate2 = "1"
+bzip2 = "0.6"
+lzma-rust2 = { version = "0.26", default-features = false, features = ["std", "xz"] }
+sevenz-rust2 = { version = "0.20", default-features = false, features = ["bzip2"] }
 
 [workspace.lints.rust]
 unsafe_code = "deny"
