@@ -31,6 +31,8 @@ serde_json = "1"
 thiserror = "2"
 fancy-regex = "0.21"
 tokio = { version = "1", default-features = false }
+# molt-cli (S11): argument parsing. No colour/env/wrap features: the CLI's output is plain text.
+clap = { version = "4", default-features = false, features = ["std", "derive", "help", "usage", "error-context", "suggestions", "string"] }
 tokio-util = { version = "0.7", default-features = false }
 # molt-store (S6): advisory file locks, the OS credential store, logging facade, temp dirs for tests.
 # keyring 4 needs rustc 1.88; the pinned toolchain (rust-toolchain.toml) is newer.
