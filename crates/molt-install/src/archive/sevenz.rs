@@ -16,7 +16,7 @@ use std::path::{Path, PathBuf};
 use sevenz_rust2::{ArchiveReader, Password};
 
 use super::path::{Containment, relative, safe_join, safe_link_target};
-use super::{EntryKind, MODE_MASK, Written, apply_mode, make_symlink, write_file};
+use super::{EntryKind, MODE_MASK, Written, apply_mode, make_symlink, remove_link, write_file};
 
 /// 7-Zip's marker that the high 16 bits of the attribute word hold a Unix `st_mode`.
 const UNIX_EXTENSION: u32 = 0x8000;
@@ -78,7 +78,7 @@ pub fn extract_7z(archive: &Path, dest: &Path) -> io::Result<Vec<Written>> {
                     )));
                 }
                 if fs::symlink_metadata(&full).is_ok() {
-                    fs::remove_file(&full)?;
+                    remove_link(&full)?;
                 }
                 make_symlink(&text, &full)?;
                 contained.forget();

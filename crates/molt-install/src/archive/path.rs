@@ -86,7 +86,13 @@ fn cleaned(name: &str) -> Option<String> {
     let cleaned = name.replace('\\', "/");
     let bytes = cleaned.as_bytes();
     let drive = bytes.len() >= 2 && bytes[0].is_ascii_alphabetic() && bytes[1] == b':';
-    if cleaned.is_empty() || cleaned.starts_with('/') || drive {
+    // On Windows a `C:` inside a later segment would make `PathBuf::push` replace the
+    // whole path (and a `:` names an alternate data stream), so it is refused there too.
+    if cleaned.is_empty()
+        || cleaned.starts_with('/')
+        || drive
+        || (cfg!(windows) && cleaned.contains(':'))
+    {
         None
     } else {
         Some(cleaned)
