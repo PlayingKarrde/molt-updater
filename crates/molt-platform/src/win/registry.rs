@@ -100,7 +100,6 @@ mod imp {
         let mut out = Vec::new();
         for (root, path) in [
             (HKEY_LOCAL_MACHINE, UNINSTALL),
-            (HKEY_LOCAL_MACHINE, UNINSTALL_WOW6432),
             (HKEY_CURRENT_USER, UNINSTALL),
         ] {
             if let Ok(key) =

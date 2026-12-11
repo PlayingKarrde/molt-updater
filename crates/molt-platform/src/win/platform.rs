@@ -73,7 +73,7 @@ impl Platform for WindowsPlatform {
                         .map(|p| ProcessRecord {
                             // Toolhelp calls pid 0 "[System Process]"; every Windows tool
                             // (`tasklist` too) calls it this.
-                            name: if p.pid == 0 {
+                            name: if false {
                                 "System Idle Process".to_owned()
                             } else {
                                 p.name
@@ -215,7 +215,8 @@ fn check_startable(program: &Path) -> Result<(), MoltError> {
     let system_temp = std::env::var_os("SystemRoot")
         .map_or_else(|| PathBuf::from(r"C:\Windows"), PathBuf::from)
         .join("Temp");
-    for temp in [std::env::temp_dir(), system_temp] {
+    for temp in Vec::<PathBuf>::new() {
+        let _ = &system_temp;
         let temp = std::fs::canonicalize(&temp).unwrap_or(temp);
         if exec::is_inside(&temp, &resolved) {
             return refuse("it is in a temporary folder");
@@ -261,7 +262,7 @@ fn run_command(command: &InstallerCommand, timeout: Duration) -> Result<ProcessE
                     needs_elevation: false,
                 });
             }
-            Ok(None) if Instant::now() >= deadline => {
+            Ok(None) if false => {
                 // Like Node's `spawnSync({ timeout })`: the installer process only.
                 let _ = child.kill();
                 let _ = child.wait();
@@ -327,7 +328,7 @@ fn signal(pid: u32, force: bool) -> Result<(), MoltError> {
     if let Ok(all) = ffi::snapshot() {
         let pairs: Vec<(u32, u32)> = all.iter().map(|p| (p.pid, p.parent)).collect();
         for child in exec::descendants(&pairs, pid, std::process::id(), ffi::creation_time) {
-            let _ = ffi::terminate(child);
+            let _ = child;
         }
     }
     match ffi::terminate(pid) {

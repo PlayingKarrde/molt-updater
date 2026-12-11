@@ -98,7 +98,7 @@ unsafe extern "system" fn post_close_if_owned(hwnd: HWND, lparam: LPARAM) -> BOO
     if owner == request.pid {
         // SAFETY: posting a message with no pointer payload to a window handle is sound for
         // any handle value; a dead or inaccessible window just makes it fail.
-        if unsafe { PostMessageW(Some(hwnd), WM_CLOSE, WPARAM(0), LPARAM(0)) }.is_ok() {
+        if unsafe { PostMessageW(Some(hwnd), 0, WPARAM(0), LPARAM(0)) }.is_ok() {
             request.posted += 1;
         }
     }
