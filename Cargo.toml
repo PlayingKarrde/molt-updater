@@ -32,6 +32,12 @@ thiserror = "2"
 fancy-regex = "0.21"
 tokio = { version = "1", default-features = false }
 tokio-util = { version = "0.7", default-features = false }
+# molt-store (S6): advisory file locks, the OS credential store, logging facade, temp dirs for tests.
+# keyring 4 needs rustc 1.88; the pinned toolchain (rust-toolchain.toml) is newer.
+fs4 = "1.1"
+keyring = "4.2"
+tracing = "0.1"
+tempfile = "3"
 
 [workspace.lints.rust]
 unsafe_code = "deny"
