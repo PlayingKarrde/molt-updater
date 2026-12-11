@@ -115,6 +115,10 @@ impl MoltPaths {
     pub fn staging_dir(&self) -> PathBuf {
         self.data_dir.join("staging")
     }
+    /// The swap and relocation journals (D9), shared by the GUI and the CLI.
+    pub fn journal_dir(&self) -> PathBuf {
+        self.data_dir.join("journal")
+    }
     pub fn self_update_dir(&self) -> PathBuf {
         self.data_dir.join("self-update")
     }

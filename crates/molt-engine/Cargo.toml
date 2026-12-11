@@ -21,8 +21,23 @@ molt-install.workspace = true
 molt-catalog.workspace = true
 serde.workspace = true
 serde_json.workspace = true
-tokio = { workspace = true, features = ["sync", "rt", "time"] }
+tokio = { workspace = true, features = ["sync", "rt", "time", "macros"] }
 tokio-util.workspace = true
+fs4.workspace = true
+tracing.workspace = true
 
 [dev-dependencies]
-tokio = { workspace = true, features = ["sync", "rt", "macros"] }
+tokio = { workspace = true, features = ["sync", "rt", "rt-multi-thread", "macros", "test-util"] }
+proptest.workspace = true
+tempfile.workspace = true
+zip.workspace = true
+criterion.workspace = true
+
+# S12. `cargo bench -p molt-engine`; never part of `cargo test`. See benches/engine.rs.
+[[bench]]
+name = "engine"
+harness = false
+
+[[bench]]
+name = "inventory"
+harness = false
