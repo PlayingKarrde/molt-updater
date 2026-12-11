@@ -284,3 +284,22 @@ fn every_desktop_field_code_is_removed() {
         Some(vec!["app".into(), "%z".into(), "%".into()])
     );
 }
+
+/// R1 gate: `split(/^\[/m)` starts a group after ANY JavaScript line terminator, so a file
+/// with bare `\r` line ends still has its `[Desktop Entry]` group found.
+/// git-updater's `readDesktopExec` logic on this text gives "right".
+#[test]
+fn desktop_groups_start_after_any_line_terminator() {
+    let text = "[Other]\rExec=wrong\r[Desktop Entry]\rExec=right";
+    assert_eq!(linux_desktop_exec(text), Some(vec!["right".to_owned()]));
+}
+
+/// R1 gate: `Exec=` words are split on JavaScript white space, not only spaces.
+/// git-updater: `parseExec("foo\tbar　baz")` is `["foo","bar","baz"]`.
+#[test]
+fn exec_words_split_on_any_js_whitespace() {
+    assert_eq!(
+        linux_parse_exec("foo\tbar\u{3000}baz"),
+        Some(vec!["foo".to_owned(), "bar".to_owned(), "baz".to_owned()])
+    );
+}

@@ -178,3 +178,45 @@ fn pick_launch_file_edges_beyond_the_fixture() {
         assert_eq!(pick(&["", ""], "x", os), None);
     }
 }
+
+/// R1 gate: behaviour the 91 fixture cases do not pin, each checked against git-updater's
+/// `pickLaunchFile` at the pinned commit.
+#[test]
+fn pick_launch_file_terms_the_fixture_does_not_reach() {
+    // Windows: with no name match, depth outranks length (`-depth - length / 1000`).
+    // git-updater: "dddddddddd.exe".
+    assert_eq!(
+        pick(&["a/b/c.exe", "dddddddddd.exe"], "zzz", Os::Windows).as_deref(),
+        Some("dddddddddd.exe")
+    );
+    // macOS: bundles sort by depth first, length second. git-updater: "LongBundleName.app".
+    assert_eq!(
+        pick(&["a/b/X.app/c", "LongBundleName.app/x"], "zzz", Os::Macos).as_deref(),
+        Some("LongBundleName.app")
+    );
+    // Linux: every document name is excluded, matched case-insensitively. git-updater
+    // skips a top-level `Dockerfile` for the deeper binary.
+    for doc in [
+        "LICENSE",
+        "licence",
+        "README",
+        "changelog",
+        "CHANGES",
+        "authors",
+        "COPYING",
+        "notice",
+        "install",
+        "NEWS",
+        "todo",
+        "VERSION",
+        "manifest",
+        "Makefile",
+        "Dockerfile",
+    ] {
+        assert_eq!(
+            pick(&[doc, "x/tool"], "zzz", Os::Linux).as_deref(),
+            Some("x/tool"),
+            "{doc}"
+        );
+    }
+}

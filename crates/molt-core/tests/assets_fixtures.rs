@@ -204,8 +204,12 @@ fn pick_asset_flat() {
             }
         };
         let h = host(platform, arch_name, &i["host"]);
-        // One case passes a `type` that is neither "portable" nor "installer", which git-updater
-        // scores as portable. `AppType` is a closed enum, so that case runs as portable.
+        // One case passes a `type` that is neither "portable" nor "installer". git-updater
+        // does not score it purely as portable, despite the case name: `scoreAsset` takes the
+        // portable extensions but `typeScore` takes its installer branch, and the error path
+        // would name "weird". `AppType` is a closed enum and the importer refuses such an
+        // entry, so the case runs as portable; for this asset list both readings pick the
+        // same file (R1 review).
         let t = match i["type"].as_str().unwrap() {
             "weird" => {
                 assert!(id.contains("unknown type is scored as portable"), "{id}");
@@ -943,4 +947,47 @@ fn is_installed_app_path_cases() {
     }
     assert_count(rel, &f, n);
     assert_eq!((yes, non_string), (12, 1));
+}
+
+// ---------------------------------------------------------------------------------------
+// R1 gate: behaviour no fixture case reaches, checked against git-updater's JavaScript
+// ---------------------------------------------------------------------------------------
+
+/// A glob is case-insensitive the JavaScript way (`i` without `u`): a non-ASCII character
+/// whose upper case is ASCII does not fold to it. git-updater: `compilePattern("s")("\u017F")`
+/// and `compilePattern("I")("\u0131")` are false; `compilePattern("\u00e4")("\u00c4")` is true.
+#[test]
+fn glob_case_folding_never_maps_non_ascii_to_ascii() {
+    let m = |p: &str, name: &str| compile_pattern(&pat(p)).unwrap().is_match(name);
+    assert!(!m("s", "\u{17F}"));
+    assert!(!m("I", "\u{131}"));
+    assert!(!m("k", "\u{212A}"));
+    assert!(m("\u{e4}", "\u{c4}"));
+}
+
+/// Inside a class `\b` is a backspace, not a word boundary or a `b`.
+/// git-updater: `/[\b]/` matches "\b" (U+0008) and not "b".
+#[test]
+fn backspace_escape_inside_a_class() {
+    let m = compile_pattern(&pat(r"/[\b]/")).unwrap();
+    assert!(m.is_match("\u{8}"));
+    assert!(!m.is_match("b"));
+}
+
+/// The Linux portable `.zip` rule is `^(?=.*(?:linux|gnu|x11)).*\.zip$`: `.` never crosses
+/// a line terminator, so a name containing one is not a Linux zip.
+/// git-updater: "app-linux\n.zip" and "x\napp-linux.zip" false, "app-linux.zip" true.
+#[test]
+fn linux_zip_rule_does_not_cross_a_line_terminator() {
+    let t = tables::table(os("linux"));
+    assert!(t.portable_ext("app-linux.zip"));
+    for name in [
+        "app-linux\n.zip",
+        "x\napp-linux.zip",
+        "app-linux\r.zip",
+        "app-gnu\u{2028}.zip",
+        "app-x11\u{2029}.zip",
+    ] {
+        assert!(!t.portable_ext(name), "{name:?}");
+    }
 }

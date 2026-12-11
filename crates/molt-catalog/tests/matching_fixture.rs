@@ -8,6 +8,7 @@ use std::collections::BTreeSet;
 use common::{cases, entry, fixture, indexed_cases, os, records, repos, str_list};
 use molt_catalog::{find_installed, match_installed};
 use molt_core::AppType;
+use molt_core::host::Os;
 use serde_json::Value;
 
 #[test]
@@ -59,6 +60,7 @@ fn find_installed_fixture() {
 
 struct Counts {
     ran: usize,
+    /// Cases whose platform has no `Os`, run as macOS (they are also counted in `ran`).
     unrepresentable: usize,
 }
 
@@ -72,10 +74,15 @@ fn run_match_installed(rel: &str) -> Counts {
         let name = case["name"].as_str().unwrap();
         let input = &case["input"];
         let platform = input["platform"].as_str().unwrap();
-        let Some(o) = os(platform) else {
+        // A platform Molt has no `Os` for (FreeBSD) takes git-updater's non-Linux path:
+        // `onPlatform` admits every entry without `platforms` (the data has only
+        // `["windows"]` lists, which exclude it), and `findInstalled` uses the regex. That
+        // is exactly what macOS does, so these cases run as macOS rather than being skipped
+        // (R1 review).
+        let o = os(platform).unwrap_or_else(|| {
             counts.unrepresentable += 1;
-            continue;
-        };
+            Os::Macos
+        });
         let rows = records(&input["installed"]);
 
         // JS tracks a repo when the Set holds its LOWER-CASED name. Molt's `RepoRef` ignores
@@ -130,10 +137,17 @@ fn run_match_installed(rel: &str) -> Counts {
 fn match_installed_fixture() {
     let rel = "catalog/matchInstalled.json";
     let c = run_match_installed(rel);
-    // Two FreeBSD cases cannot be expressed with `Os`.
+    // Two FreeBSD cases have no `Os`; they ran as macOS (see `run_match_installed`). That
+    // stands in for FreeBSD only while no entry lists macOS in `platforms`.
+    assert!(
+        molt_catalog::entries()
+            .iter()
+            .all(|e| e.platforms.as_ref().is_none_or(|p| !p.contains(&Os::Macos))),
+        "an entry now names macOS; FreeBSD can no longer run as macOS"
+    );
     assert_eq!(c.unrepresentable, 2);
-    assert_eq!(c.ran + c.unrepresentable, indexed_cases(rel));
-    assert_eq!(c.ran + c.unrepresentable, 25);
+    assert_eq!(c.ran, indexed_cases(rel));
+    assert_eq!(c.ran, 25);
 }
 
 #[test]

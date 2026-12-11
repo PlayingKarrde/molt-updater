@@ -199,3 +199,13 @@ fn ps_lines_follow_the_pattern_they_were_recorded_with() {
         ("Isolated Web Co", 1234)
     );
 }
+
+/// R1 gate: the plist pattern is searched like a JavaScript `RegExp.exec`, so a first
+/// occurrence of the key that is not followed by a `<string>` does not stop the search.
+/// git-updater: `parseInfoPlistXml(...)` gives "2.5".
+#[test]
+fn info_plist_skips_a_key_occurrence_without_a_string_value() {
+    let xml = "<key>CFBundleShortVersionString</key><integer>1</integer>\
+               <key>CFBundleShortVersionString</key><string>2.5</string>";
+    assert_eq!(macos_info_plist_version(xml).as_deref(), Some("2.5"));
+}

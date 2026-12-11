@@ -317,3 +317,14 @@ fn numeric_tag_is_decided_after_norm_tag() {
         assert!(!is_numeric_tag(t), "{t}");
     }
 }
+
+// ---- R1 gate: gaps found by spot-reverting -----------------------------------------
+
+/// JavaScript's `trim` strips U+FEFF; Rust's `char::is_whitespace` does not. Only visible
+/// after the last digit or in a tag with no digits, because `normTag` drops everything
+/// before the first digit anyway. git-updater: `normTag("1.2﻿")` is `"1.2"`.
+#[test]
+fn norm_tag_trims_a_trailing_byte_order_mark_like_js() {
+    assert_eq!(norm_tag("1.2\u{FEFF}"), "1.2");
+    assert_eq!(norm_tag("\u{FEFF}abc\u{FEFF}"), "abc");
+}

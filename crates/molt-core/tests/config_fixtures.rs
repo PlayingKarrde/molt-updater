@@ -1315,3 +1315,90 @@ fn duplicate_apps_ignore_case_but_not_type() {
         }
     );
 }
+
+// ---------------------------------------------------------------------------------------
+// R1 gate: behaviour no fixture case reaches, checked against git-updater's JavaScript
+// ---------------------------------------------------------------------------------------
+
+fn pinned(owner: &str, repo: &str, dir: &str, category: Option<&str>) -> AppDef {
+    let mut app = portable(owner, repo);
+    app.dir = Some(dir.into());
+    app.category = category.map(str::to_owned);
+    app
+}
+
+/// A pin that CHANGED to the old default folder while a category is involved is a choice,
+/// and is kept: only an unchanged pin is dropped. git-updater moves `/x/r` to `/a/r` and
+/// leaves `install.dir` in the new config. No fixture has an old pin that differs.
+#[test]
+fn a_pin_changed_to_the_old_default_is_kept() {
+    let base = Config {
+        portable_root: Some("/a".into()),
+        categories: vec![Category {
+            name: "G".into(),
+            dir: "/g".into(),
+            extra: Default::default(),
+        }],
+        ..Config::default()
+    };
+    let old = Config {
+        apps: vec![pinned("o", "r", "/x/r", None)],
+        ..base.clone()
+    };
+    let new = Config {
+        apps: vec![pinned("o", "r", "/a/r", Some("G"))],
+        ..base
+    };
+    let plan = plan_relocations(&old, &new, Os::Linux);
+    assert_eq!(
+        plan.moves,
+        vec![Relocation {
+            key: "o/r#portable".parse().unwrap(),
+            from: "/x/r".into(),
+            to: "/a/r".into(),
+        }]
+    );
+    assert_eq!(plan.config, new);
+}
+
+/// Two old entries with the same key: the later one is the one compared, as with
+/// git-updater's `Map`. git-updater: from `/second`.
+#[test]
+fn a_duplicated_old_entry_resolves_to_the_last_one() {
+    let base = Config {
+        portable_root: Some("/a".into()),
+        ..Config::default()
+    };
+    let old = Config {
+        apps: vec![
+            pinned("o", "r", "/first", None),
+            pinned("o", "r", "/second", None),
+        ],
+        ..base.clone()
+    };
+    let new = Config {
+        apps: vec![pinned("o", "r", "/new", None)],
+        ..base
+    };
+    let plan = plan_relocations(&old, &new, Os::Linux);
+    assert_eq!(plan.moves.len(), 1);
+    assert_eq!(plan.moves[0].from, "/second");
+}
+
+/// An empty `from` prints the em dash, as git-updater's `r.from || '—'` does.
+#[test]
+fn an_empty_from_version_prints_a_dash() {
+    let r = AppResult {
+        key: "o/a#portable".parse().unwrap(),
+        outcome: Outcome::Updated,
+        from: Some(String::new()),
+        to: Some("2".into()),
+        asset: None,
+        verification: None,
+        retyped: None,
+    };
+    assert_eq!(
+        build_summary(&[r]).text,
+        "updated 1, current 0, failed 0\n  ✓ o/a  — → 2"
+    );
+}

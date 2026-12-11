@@ -198,3 +198,32 @@ fn retype_matrix() {
         "{rows} {to_portable} {to_installer} {kept}"
     );
 }
+
+/// R1 gate: an empty `dir` is no pin, so a switch to portable uses the portable root.
+/// git-updater: `(repo.install && repo.install.dir) || resolvePortableDir(root, repo)`, and
+/// `""` is falsy. No fixture case has an empty `install.dir` on an installer entry.
+#[test]
+fn an_empty_dir_is_not_a_pin_when_switching_to_portable() {
+    let mut a = AppDef::new(RepoRef::new("o", "tool"), AppType::Installer);
+    a.dir = Some(String::new());
+    let h = host_of("win32", "x64");
+    let notice = retype_decision(
+        &a,
+        &release(&["tool-1.0.0-win-x64.zip"]),
+        &h,
+        Some("C:/Apps/tool"),
+    );
+    assert_eq!(
+        notice,
+        Some(RetypeNotice {
+            from: AppType::Installer,
+            to: AppType::Portable,
+            dir: Some("C:/Apps/tool".to_owned()),
+        })
+    );
+    // And to installer, an empty `dir` is not carried over as a kept folder.
+    let mut p = AppDef::new(RepoRef::new("o", "tool"), AppType::Portable);
+    p.dir = Some(String::new());
+    let notice = retype_decision(&p, &release(&["tool-1.0.0-x64.msi"]), &h, None);
+    assert_eq!(notice.and_then(|n| n.dir), None);
+}

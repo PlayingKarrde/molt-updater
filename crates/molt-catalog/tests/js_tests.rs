@@ -266,3 +266,24 @@ fn every_entry_is_found_by_a_row_named_like_itself_where_the_pattern_allows() {
         entries().len()
     );
 }
+
+/// R1 gate: catalog `\D` and `\w` are ASCII, as in JavaScript without the `u` flag. A
+/// non-ASCII digit is a `\D` there. git-updater: `/(Temurin|AdoptOpenJDK)\D*8(?!\d)/i`
+/// matches "Eclipse Temurin ٣ 8" and does not match "Temurin 18".
+#[test]
+fn class_escapes_are_ascii_like_javascript() {
+    let entry = |src: &str| CatalogEntry {
+        name: "X".into(),
+        repo: "o/x".parse().unwrap(),
+        r#match: Some(src.into()),
+        linux: vec![],
+        platforms: None,
+    };
+    let temurin = entry(r"(Temurin|AdoptOpenJDK)\D*8(?!\d)");
+    assert!(find_installed(&temurin, &inv(&["Eclipse Temurin \u{663} 8"]), Os::Windows).is_some());
+    assert!(find_installed(&temurin, &inv(&["Temurin 18"]), Os::Windows).is_none());
+    // `\w` does not match a non-ASCII letter.
+    let word = entry(r"^a\wb$");
+    assert!(find_installed(&word, &inv(&["a_b"]), Os::Windows).is_some());
+    assert!(find_installed(&word, &inv(&["a\u{e9}b"]), Os::Windows).is_none());
+}
