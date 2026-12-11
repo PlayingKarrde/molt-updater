@@ -1,6 +1,7 @@
 # D9: The transactional portable swap and relocations
 
-> **Status: proposed 2026-12-11 (WP-O3).**
+> **Status: accepted 2026-12-11 (WP-O3).** The departures from git-updater described
+> here are recorded in D8 as **D8-F17**.
 
 A portable app's folder must end as the old version or the new version, never neither,
 whatever fails and wherever the process dies. The same holds for relocations: every app
@@ -59,6 +60,11 @@ crash during carry-over now leaves the old version untouched and the stage dispo
 where git-updater would leave a new version missing some user files, with the old one
 deleted by the next recovery.
 
+A user file that **fails** to copy aborts the update before the swap. The stage is
+removed, the old version stays live, and the error names the file. git-updater skipped
+such a file silently. Molt prunes parked copies after a day, so a skipped file would be
+lost for good (D8-F17).
+
 ## Recovery rules (`swap::recover`, `swap::recover_all`)
 
 | Journal phase | Rule | Result |
@@ -110,6 +116,11 @@ right whatever step a crash interrupted:
   happened. The destination is removed, but only if this move created it (`toExisted` is
   false).
 - **The original is gone:** the rename happened, and it is renamed back.
+
+A move's source folder that exists but can't be listed is an error. It fails the whole
+relocation, and every folder already moved goes back. git-updater's `dirHasFiles` read
+it as "not installed": it skipped the move and saved a config pointing at an empty
+folder (D8-F17).
 
 ## Bounded cleanup (`swap::prune`, `swap::cleanup_leftovers`)
 
