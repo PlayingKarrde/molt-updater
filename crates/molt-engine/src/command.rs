@@ -42,6 +42,9 @@ pub enum UpdateScope {
     InstallMissing,
     /// `--force`: reinstall the latest even when current (git-updater `force`).
     Force,
+    /// git-updater's `update` (the CLI's default): update installed apps that have a newer
+    /// release and install the ones that aren't installed yet. Added by O5.
+    UpdatesAndInstalls,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq)]
