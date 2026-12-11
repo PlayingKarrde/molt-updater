@@ -45,10 +45,7 @@ async fn a_check_persists_a_retype() {
     // The default folder isn't pinned, so the app keeps following portableRoot.
     assert_eq!(cfg.apps[0].dir, None);
     let row = e.row(&to).await;
-    assert!(
-        matches!(row.state, RowState::AvailableToInstall { .. }),
-        "{row:?}"
-    );
+    assert!(matches!(row.state, RowState::AvailableToInstall), "{row:?}");
     e.stop().await;
 }
 

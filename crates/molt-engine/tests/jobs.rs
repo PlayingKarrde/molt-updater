@@ -57,10 +57,7 @@ async fn check_then_update_a_portable_app_through_the_real_swap() {
     let summary = e.check(Selection::All).await;
     assert_eq!(summary.counts.available, 1, "{summary:?}");
     let row = e.row(&k).await;
-    assert!(
-        matches!(row.state, RowState::UpdateAvailable { .. }),
-        "{row:?}"
-    );
+    assert!(matches!(row.state, RowState::UpdateAvailable), "{row:?}");
     assert_eq!(row.asset.as_deref(), Some("tool-1.2.0-linux-x64.zip"));
 
     e.send(update(Selection::Apps(vec![k.clone()])))
