@@ -23,7 +23,12 @@ use molt_core::host::HostInfo;
 use molt_core::inventory::{InventoryRecord, LaunchTarget, ProcessRecord};
 
 pub mod detect;
+#[cfg(target_os = "linux")]
+mod linux;
 pub mod parse;
+
+#[cfg(target_os = "linux")]
+pub use linux::{LinuxConfig, LinuxPlatform, LinuxPlatform as Native, Tools};
 
 /// How thorough an inventory scan is.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -157,13 +162,16 @@ pub trait Platform: Send + Sync + 'static {
     ) -> impl Future<Output = Result<BundleCheck, MoltError>> + Send;
 }
 
-/// The platform this binary was built for. Implemented in WP-S9 (Windows), S10 (Linux)
-/// and O4 (macOS); other OSes get git-updater's no-op behaviour (empty inventory).
+/// The platform this binary was built for. Implemented in WP-S9 (Windows), S10 (Linux, in
+/// `linux.rs`, where `Native` is `LinuxPlatform`) and O4 (macOS); other OSes get
+/// git-updater's no-op behaviour (empty inventory).
+#[cfg(not(target_os = "linux"))]
 #[derive(Debug)]
 pub struct Native {
     host: HostInfo,
 }
 
+#[cfg(not(target_os = "linux"))]
 impl Native {
     /// Reads the host facts (arch, `/etc/os-release`) once.
     pub fn new() -> Result<Self, MoltError> {
@@ -172,6 +180,7 @@ impl Native {
 }
 
 // Signatures are the O1 contract; bodies are `todo!()` until WP-S9/S10/O4.
+#[cfg(not(target_os = "linux"))]
 #[allow(unused_variables)]
 impl Platform for Native {
     fn host(&self) -> &HostInfo {

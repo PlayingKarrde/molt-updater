@@ -32,6 +32,8 @@ thiserror = "2"
 fancy-regex = "0.21"
 tokio = { version = "1", default-features = false }
 tokio-util = { version = "0.7", default-features = false }
+# Safe wrappers over syscalls (signals) without libc or unsafe; molt-platform (Linux).
+rustix = { version = "1", default-features = false, features = ["std"] }
 
 [workspace.lints.rust]
 unsafe_code = "deny"
