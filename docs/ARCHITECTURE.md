@@ -155,7 +155,11 @@ git-updater does. It becomes a failure only when no window can be opened.
   functions. `GithubToken` redacts itself in `Debug`.
 - **`FsOps`** (molt-install): every filesystem step of the swap and relocations. `StdFs` is
   the real one; O3 wraps it to fail or "crash" after any step and then runs `recover`.
-  `install_portable`, `recover`, `relocate` → `RelocationTxn { commit, undo }`.
+  `install_portable`, `recover`, `relocate` → `RelocationTxn { commit, undo }`, all taking
+  the journal folder (in Molt's data dir). At startup the engine runs
+  `swap::recover_all`, `swap::recover_relocation` (answering from the saved config) and
+  `swap::cleanup_leftovers`. Journal, states and recovery rules:
+  [`D9`](decisions/D9-portable-swap.md).
 - **`SecretStore`** (molt-store): the token in the OS keyring, faked in tests.
 - **`Store`** (molt-store): also `restore_config_backup` (Q14) and `update_lock_holder`
   (B6) beside `acquire_update_lock`.
