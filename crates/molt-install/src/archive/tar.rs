@@ -6,6 +6,8 @@
 //! A Linux or macOS build that extracts without its executable bit does not fail during the
 //! update, it fails silently at first launch, so the modes are the whole point.
 //!
+//! Departures from git-updater are D8-F16 (archive hardening): see the comments marked so.
+//!
 //! Supports what real release tarballs use: regular files, directories, symlinks and
 //! hardlinks, GNU long names (`L`) and pax `path`. Everything else (`K` GNU long link names,
 //! pax `linkpath`, devices, FIFOs) is skipped, as git-updater does.
@@ -15,7 +17,7 @@ use std::io::{self, BufRead, BufReader, Read};
 use std::path::{Path, PathBuf};
 
 use super::path::{Containment, relative, safe_join, safe_link_target};
-use super::{EntryKind, Written, apply_mode, make_symlink, write_file};
+use super::{EntryKind, MODE_MASK, Written, apply_mode, make_symlink, write_file};
 
 const BLOCK: usize = 512;
 /// Longest GNU long name or pax header read into memory (git-updater has no limit).
@@ -61,6 +63,13 @@ fn pax_path(data: &[u8]) -> String {
     String::new()
 }
 
+fn truncated() -> io::Error {
+    io::Error::new(
+        io::ErrorKind::UnexpectedEof,
+        "the archive is cut short (it ends inside an entry)",
+    )
+}
+
 /// Read up to `buf.len()` bytes, stopping early only at end of input.
 fn read_full<R: Read>(r: &mut R, buf: &mut [u8]) -> io::Result<usize> {
     let mut filled = 0;
@@ -92,9 +101,12 @@ pub fn extract_tar<R: Read>(mut r: R, dest: &Path) -> io::Result<Vec<Written>> {
 
     loop {
         let mut head = [0u8; BLOCK];
-        // A trailing partial block ends the archive quietly.
-        if read_full(&mut r, &mut head)? < BLOCK {
-            break;
+        // Nothing left is a clean end (some writers omit the zero blocks); a partial block is
+        // a cut-off archive (D8-F16: git-updater accepts it silently).
+        match read_full(&mut r, &mut head)? {
+            0 => break,
+            BLOCK => {}
+            _ => return Err(truncated()),
         }
         // Two consecutive zero blocks terminate the archive; one is enough to stop on.
         if head.iter().all(|&b| b == 0) {
@@ -121,10 +133,9 @@ pub fn extract_tar<R: Read>(mut r: R, dest: &Path) -> io::Result<Vec<Written>> {
                 // Over the cap (or truncated): skip what is left. A truncated stream ends here.
                 skip(&mut r, rest)?;
             }
-            if (data.len() as u64) < size.min(MAX_META) {
-                break;
+            if (data.len() as u64) < size.min(MAX_META) || skip(&mut r, padding)? < padding {
+                return Err(truncated());
             }
-            skip(&mut r, padding)?;
             if kind == b'L' {
                 // GNU long name: this entry's data IS the next entry's path.
                 let text = String::from_utf8_lossy(&data);
@@ -139,8 +150,8 @@ pub fn extract_tar<R: Read>(mut r: R, dest: &Path) -> io::Result<Vec<Written>> {
         }
         if kind == b'g' {
             // Global pax header, not per-entry.
-            if skip(&mut r, size + padding)? < size {
-                break;
+            if skip(&mut r, size + padding)? < size + padding {
+                return Err(truncated());
             }
             continue;
         }
@@ -158,17 +169,17 @@ pub fn extract_tar<R: Read>(mut r: R, dest: &Path) -> io::Result<Vec<Written>> {
         };
         let ended = 'entry: {
             let Some(full) = full else {
-                break 'entry skip(&mut r, size + padding)? < size;
+                break 'entry skip(&mut r, size + padding)? < size + padding;
             };
             match kind {
                 b'5' => {
-                    let ended = skip(&mut r, size + padding)? < size;
+                    let ended = skip(&mut r, size + padding)? < size + padding;
                     if contained.allows(&full) {
                         fs::create_dir_all(&full)?;
                         // Directory modes are applied last: a read-only dir would block
                         // writing into it.
                         if mode != 0 {
-                            dir_modes.push((full, mode & 0o7777));
+                            dir_modes.push((full, mode & MODE_MASK));
                         }
                     }
                     ended
@@ -179,7 +190,7 @@ pub fn extract_tar<R: Read>(mut r: R, dest: &Path) -> io::Result<Vec<Written>> {
                     // rewritten. The target must stay inside `dest` but is free to point
                     // upward within it. A symlink's target is relative to its own directory;
                     // a tar hardlink's is relative to the archive root.
-                    let ended = skip(&mut r, size + padding)? < size;
+                    let ended = skip(&mut r, size + padding)? < size + padding;
                     let symlink = kind == b'2';
                     let base = if symlink {
                         full.parent().unwrap_or(dest)
@@ -200,11 +211,12 @@ pub fn extract_tar<R: Read>(mut r: R, dest: &Path) -> io::Result<Vec<Written>> {
                     }
                     if link_entry(&full, &target, &linkname, symlink).is_ok() {
                         if symlink {
+                            // D8-F16: a new link may make cached verdicts stale.
                             contained.forget();
                         }
                         written.push(Written {
                             path: relative(dest, &full),
-                            mode: mode & 0o7777,
+                            mode: mode & MODE_MASK,
                             kind: if symlink {
                                 EntryKind::Symlink
                             } else {
@@ -216,7 +228,7 @@ pub fn extract_tar<R: Read>(mut r: R, dest: &Path) -> io::Result<Vec<Written>> {
                 }
                 b'0' | 0 | b'7' => {
                     if !contained.allows(&full) {
-                        break 'entry skip(&mut r, size + padding)? < size;
+                        break 'entry skip(&mut r, size + padding)? < size + padding;
                     }
                     if let Some(parent) = full.parent() {
                         fs::create_dir_all(parent)?;
@@ -224,21 +236,21 @@ pub fn extract_tar<R: Read>(mut r: R, dest: &Path) -> io::Result<Vec<Written>> {
                     let copied = write_file(&full, &mut r.by_ref().take(size))?;
                     let ended = copied < size || skip(&mut r, padding)? < padding;
                     if mode != 0 {
-                        apply_mode(&full, mode & 0o7777);
+                        apply_mode(&full, mode & MODE_MASK);
                     }
                     written.push(Written {
                         path: relative(dest, &full),
-                        mode: mode & 0o7777,
+                        mode: mode & MODE_MASK,
                         kind: EntryKind::File,
                     });
                     ended
                 }
                 // char/block/fifo and anything unknown (GNU `K`, ...): not ours.
-                _ => skip(&mut r, size + padding)? < size,
+                _ => skip(&mut r, size + padding)? < size + padding,
             }
         };
         if ended {
-            break;
+            return Err(truncated());
         }
     }
 
@@ -247,7 +259,7 @@ pub fn extract_tar<R: Read>(mut r: R, dest: &Path) -> io::Result<Vec<Written>> {
     io::copy(&mut r, &mut io::sink())?;
 
     for (dir, mode) in dir_modes {
-        // Only a real directory: a symlink here would chmod whatever it points at.
+        // Only a real directory: a symlink here would chmod whatever it points at (D8-F16).
         if fs::symlink_metadata(&dir).is_ok_and(|m| m.is_dir()) {
             apply_mode(&dir, mode);
         }
@@ -255,7 +267,7 @@ pub fn extract_tar<R: Read>(mut r: R, dest: &Path) -> io::Result<Vec<Written>> {
     Ok(written)
 }
 
-/// A hardlink's source must be a real file inside the destination: not a symlink (whose
+/// D8-F16: a hardlink's source must be a real file inside the destination: not a symlink (whose
 /// real target could be anywhere) and not reached through a symlinked directory.
 fn hardlink_source_ok(contained: &mut Containment, target: &Path) -> bool {
     contained.allows(target)

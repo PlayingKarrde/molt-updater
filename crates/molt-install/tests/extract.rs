@@ -133,14 +133,27 @@ fn tar_a_file_with_mode_zero_keeps_the_default_mode() {
 }
 
 #[test]
-fn tar_setuid_setgid_and_sticky_bits_are_kept() {
-    // Reproduced from git-updater (`mode & 0o7777`), not narrowed to 0o777. Reported to the
-    // coordinator as suspicious; see the work package report.
+fn tar_setuid_setgid_and_sticky_bits_are_dropped() {
+    // D8-F16: git-updater applies `mode & 0o7777`; Molt keeps only the rwx bits.
     let dir = tmp();
-    let written = tar_into(&[TarEntry::file("tool", "x", 0o6755)], dir.path());
-    assert_eq!(modes(&written), [("tool".to_owned(), 0o6755)]);
+    let written = tar_into(
+        &[
+            TarEntry::file("tool", "x", 0o6755),
+            TarEntry::file("sticky", "x", 0o1644),
+            TarEntry::dir("shared/", 0o1777),
+        ],
+        dir.path(),
+    );
+    assert_eq!(
+        modes(&written),
+        [("sticky".to_owned(), 0o644), ("tool".to_owned(), 0o755)]
+    );
     #[cfg(unix)]
-    assert_eq!(mode_of(&dir.path().join("tool")), 0o6755);
+    {
+        assert_eq!(mode_of(&dir.path().join("tool")), 0o755);
+        assert_eq!(mode_of(&dir.path().join("sticky")), 0o644);
+        assert_eq!(mode_of(&dir.path().join("shared")), 0o777);
+    }
 }
 
 #[test]
@@ -285,21 +298,38 @@ fn tar_a_corrupt_gzip_is_an_error_even_when_only_the_trailer_is_damaged() {
 }
 
 #[test]
-fn tar_a_truncated_plain_tar_keeps_what_was_there() {
-    // Reproduced: git-updater slices the buffer, so a plain tar cut off inside a file writes
-    // the part that exists and stops. (Compressed streams fail instead: see the gzip test.)
-    let dir = tmp();
-    let mut bytes = make_tar(&[
+fn tar_a_truncated_plain_tar_is_an_extract_error() {
+    // D8-F16: git-updater slices the buffer and keeps the part that exists; compressed streams
+    // already failed, and now so does a plain tar.
+    let full = make_tar(&[
         TarEntry::file("whole.txt", "complete", 0o644),
         TarEntry::file("cut.txt", "0123456789", 0o644),
         TarEntry::file("never.txt", "x", 0o644),
     ]);
-    // header+block for whole, header for cut, then only 4 bytes of cut's data
-    bytes.truncate(512 * 2 + 512 + 4);
-    extract_tar(&bytes[..], dir.path()).unwrap();
+    // Cut inside a data block, inside a header, and just short of a padded block's end.
+    for keep in [512 * 3 + 4, 512 * 2 + 100, 512 * 4 - 1, 512 * 3] {
+        let dir = tmp();
+        let err = extract_tar(&full[..keep], dir.path()).unwrap_err();
+        assert_eq!(
+            err.kind(),
+            std::io::ErrorKind::UnexpectedEof,
+            "cut at {keep}"
+        );
+
+        // The same through the format dispatch: an `Extract` error naming the file.
+        let archive = dir.path().join("cut.tar");
+        fs::write(&archive, &full[..keep]).unwrap();
+        let out = dir.path().join("out");
+        fs::create_dir(&out).unwrap();
+        match extract_archive(&archive, &out) {
+            Err(MoltError::Extract { file, .. }) => assert_eq!(file, "cut.tar"),
+            other => panic!("cut at {keep}: {other:?}"),
+        }
+    }
+    // A tar that simply ends on a block boundary without its zero blocks is complete.
+    let dir = tmp();
+    extract_tar(&full[..512 * 2], dir.path()).unwrap();
     assert_eq!(read(dir.path().join("whole.txt")), "complete");
-    assert_eq!(read(dir.path().join("cut.txt")), "0123");
-    assert!(!dir.path().join("never.txt").exists());
 }
 
 #[test]
@@ -459,6 +489,7 @@ fn escape_via_planted_link_entries() -> Vec<TarEntry> {
 
 #[test]
 fn tar_a_link_that_resolves_outside_only_after_extraction_cannot_be_written_through() {
+    // D8-F16: the memo is cleared after a link, and a file entry replaces a link.
     if !can_symlink() {
         return;
     }
@@ -491,6 +522,7 @@ fn tar_a_link_that_resolves_outside_only_after_extraction_cannot_be_written_thro
 
 #[test]
 fn tar_a_hardlink_whose_source_really_lives_outside_the_root_is_refused() {
+    // D8-F16.
     if !can_symlink() {
         return;
     }
@@ -506,6 +538,7 @@ fn tar_a_hardlink_whose_source_really_lives_outside_the_root_is_refused() {
 
 #[test]
 fn tar_a_directory_entry_on_top_of_a_planted_link_never_chmods_its_target() {
+    // D8-F16: git-updater's `chmodSync` follows the link.
     if !can_symlink() {
         return;
     }
@@ -811,6 +844,40 @@ fn zip_entries_keep_the_executable_bit_recorded_in_the_archive() {
 }
 
 #[test]
+fn zip_setuid_setgid_and_sticky_bits_are_dropped() {
+    // D8-F16.
+    // The writer masks permissions to rwx, so the special bits are put in the raw field.
+    let mut bytes = stored(&[
+        Z::File("tool", b"x", 0o100_644),
+        Z::File("sticky", b"x", 0o100_644),
+        Z::File("sgid", b"x", 0o100_644),
+    ]);
+    patch_central(
+        &mut bytes,
+        &[
+            (0o104_755 << 16, 3),
+            (0o101_644 << 16, 3),
+            (0o102_750 << 16, 3),
+        ],
+    );
+    let (_dir, archive, out) = zip_into("setuid.zip", bytes);
+    let written = extract_archive(&archive, &out).unwrap();
+    assert_eq!(
+        modes(&written),
+        [
+            ("sgid".to_owned(), 0o750),
+            ("sticky".to_owned(), 0o644),
+            ("tool".to_owned(), 0o755)
+        ]
+    );
+    #[cfg(unix)]
+    {
+        assert_eq!(mode_of(&out.join("tool")), 0o755);
+        assert_eq!(mode_of(&out.join("sgid")), 0o750);
+    }
+}
+
+#[test]
 fn zip_deflated_entries_extract() {
     let body = "line of text\n".repeat(500);
     let bytes = make_zip(
@@ -1043,6 +1110,18 @@ fn sevenz_extracts_with_modes_and_symlinks() {
 }
 
 #[test]
+fn sevenz_setuid_bit_is_dropped() {
+    // D8-F16: `setuid.7z` holds one file stored as -rwsr-xr-x.
+    let dir = tmp();
+    let out = dir.path().join("out");
+    fs::create_dir(&out).unwrap();
+    let written = extract_archive(&data("setuid.7z"), &out).unwrap();
+    assert_eq!(modes(&written), [("tool".to_owned(), 0o755)]);
+    #[cfg(unix)]
+    assert_eq!(mode_of(&out.join("tool")), 0o755);
+}
+
+#[test]
 fn sevenz_a_link_pointing_out_of_the_destination_fails_the_whole_extraction() {
     // 7-Zip refuses the link and exits non-zero, which git-updater turns into a failed install.
     if !can_symlink() {
@@ -1118,15 +1197,37 @@ fn unpack_a_bare_appimage_is_placed_and_made_executable() {
 }
 
 #[test]
-fn unpack_a_bare_exe_and_the_extensions_git_updater_does_not_know_are_placed_as_is() {
-    // `.exe`: a single-file portable app. `.txz`, `.tbz2`, `.tar.zst` are not in git-updater's
-    // list either, so they land in the stage untouched (reproduced, reported as suspicious).
-    for name in ["tool.exe", "tool-1.0.txz", "tool-1.0.tar.zst"] {
+fn unpack_a_bare_exe_and_a_tar_zst_are_placed_as_is() {
+    // `.exe`: a single-file portable app. `.tar.zst` is not supported (no zstd dependency), so
+    // it lands in the stage untouched, as it does in git-updater.
+    for name in ["tool.exe", "tool-1.0.tar.zst"] {
         let dir = tmp();
         let src = dir.path().join(name);
         fs::write(&src, "payload").unwrap();
         let unpacked = unpack_plain(&src, &dir.path().join("stage")).unwrap();
         assert_eq!(unpacked.files, [name]);
+    }
+}
+
+#[test]
+fn txz_tbz2_and_tbz_are_tarballs() {
+    // D8-F16: git-updater only knows `.tar.xz` and `.tar.bz2`.
+    let tar = make_tar(&tarball_entries());
+    for (name, bytes) in [
+        ("tool-2.0.txz", xz(&tar)),
+        ("TOOL-2.0.TXZ", xz(&tar)),
+        ("tool-2.0.tbz2", bzip(&tar)),
+        ("tool-2.0.tbz", bzip(&tar)),
+    ] {
+        let dir = tmp();
+        let archive = dir.path().join(name);
+        fs::write(&archive, bytes).unwrap();
+        let stage = dir.path().join("stage");
+        let unpacked = unpack_plain(&archive, &stage).unwrap();
+        assert_eq!(unpacked.files, ["README", "tool"], "{name}");
+        assert_eq!(unpacked.root, stage.join("tool-2.0"), "{name}");
+        #[cfg(unix)]
+        assert_eq!(mode_of(&unpacked.root.join("tool")), 0o755, "{name}");
     }
 }
 

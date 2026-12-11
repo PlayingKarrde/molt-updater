@@ -176,7 +176,7 @@ pub(crate) fn relative(dest: &Path, full: &Path) -> String {
 /// inside, the rest is safe.
 ///
 /// Verdicts are memoised per directory (one `canonicalize` per directory instead of per
-/// entry). Call [`Containment::forget`] after creating a link: git-updater's argument that
+/// entry). Call [`Containment::forget`] after creating a link (D8-F16): git-updater's argument that
 /// "a directory known to be inside cannot later come to point outside" does not hold for a
 /// link whose target is lexically inside but whose real resolution leaves.
 #[derive(Debug)]

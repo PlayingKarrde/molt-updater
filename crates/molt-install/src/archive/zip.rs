@@ -10,7 +10,7 @@
 //! - an entry name is clamped at the destination root, never refused (`../x` becomes `x`);
 //! - a symlink entry becomes a regular file holding the link text, with the mode the
 //!   archive gave it (no zip symlink is ever recreated);
-//! - modes come from the raw attribute field, `(attr >> 16) & 0o7777`, whatever system
+//! - modes come from the raw attribute field, `(attr >> 16) & MODE_MASK`, whatever system
 //!   created the archive.
 
 use std::fs::{self, File};
@@ -18,7 +18,7 @@ use std::io::{self, BufReader, Read, Seek, SeekFrom};
 use std::path::{Path, PathBuf};
 
 use super::path::{Containment, clamped_join, relative, resolves_below};
-use super::{EntryKind, Written, apply_mode, write_file};
+use super::{EntryKind, MODE_MASK, Written, apply_mode, write_file};
 
 fn bad(e: impl std::fmt::Display) -> io::Error {
     io::Error::other(e.to_string())
@@ -66,7 +66,7 @@ pub fn extract_zip(archive: &Path, dest: &Path) -> io::Result<Vec<Written>> {
         write_file(&full, &mut entry)?;
 
         let attr = external_attrs(&mut raw, entry.central_header_start()).unwrap_or(0);
-        let mode = (attr >> 16) & 0o7777;
+        let mode = (attr >> 16) & MODE_MASK;
         if mode != 0 && resolves_below(dest, &name) {
             modes.push((full.clone(), mode));
         }

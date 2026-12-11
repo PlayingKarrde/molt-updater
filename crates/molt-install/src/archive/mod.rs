@@ -28,6 +28,11 @@ use crate::is_bundle_dir;
 pub use path::{Containment, safe_join, safe_link_target};
 pub use tar::{extract_tar, extract_tar_file};
 
+/// The permission bits Molt applies from an archive: `rwx` for user, group and other.
+/// setuid, setgid and sticky are dropped (D8-F16): git-updater applies `mode & 0o7777`, which
+/// would make Molt create setuid files if it ever ran elevated.
+pub(crate) const MODE_MASK: u32 = 0o777;
+
 /// What an extractor wrote: the path relative to the destination, `/`-separated, and the
 /// Unix mode the archive recorded (`0` when it recorded none). The mode is reported on every
 /// OS, even where applying it is a no-op, so the permission logic can be asserted anywhere.
@@ -57,7 +62,7 @@ pub(crate) fn apply_mode(path: &Path, mode: u32) {
 pub(crate) fn apply_mode(_path: &Path, _mode: u32) {}
 
 /// Create the file (replacing it) and copy `data` in. A symlink already at `path` is
-/// removed first, never written through: it could point anywhere.
+/// removed first, never written through: it could point anywhere (D8-F16).
 pub(crate) fn write_file(path: &Path, data: &mut (impl Read + ?Sized)) -> io::Result<u64> {
     if fs::symlink_metadata(path).is_ok_and(|m| m.file_type().is_symlink()) {
         fs::remove_file(path)?;
@@ -128,7 +133,7 @@ fn extract_error(archive: &Path, detail: impl std::fmt::Display) -> MoltError {
 }
 
 /// Extract (or place) `archive` into the existing folder `stage`, picking the format from the
-/// name: `.7z`, `.zip`, `.tar.gz`/`.tgz`/`.tar`, `.tar.xz`, `.tar.bz2`; anything else is a bare
+/// name: `.7z`, `.zip`, `.tar.gz`/`.tgz`/`.tar`, `.tar.xz`/`.txz`, `.tar.bz2`/`.tbz2`/`.tbz`; anything else is a bare
 /// portable file (an `.exe`, an `.AppImage`), copied in and made executable.
 pub fn extract_archive(archive: &Path, stage: &Path) -> Result<Vec<Written>, MoltError> {
     let lower = archive.to_string_lossy().to_ascii_lowercase();
@@ -140,13 +145,13 @@ pub fn extract_archive(archive: &Path, stage: &Path) -> Result<Vec<Written>, Mol
         zip::extract_zip(archive, stage).map_err(fail)
     } else if ends(&[".tar.gz", ".tgz", ".tar"]) {
         tar::extract_tar_file(archive, stage).map_err(fail)
-    } else if ends(&[".tar.xz"]) {
+    } else if ends(&[".tar.xz", ".txz"]) {
         // 7-Zip unwraps the outer compressor in git-updater and the tar reader takes it from
         // there (7-Zip itself would drop the mode bits); here the stream is chained.
         let input = io::BufReader::new(File::open(archive).map_err(fail)?);
         let xz = lzma_rust2::XzReader::new(input, true);
         tar::extract_tar(xz, stage).map_err(fail)
-    } else if ends(&[".tar.bz2"]) {
+    } else if ends(&[".tar.bz2", ".tbz2", ".tbz"]) {
         let input = io::BufReader::new(File::open(archive).map_err(fail)?);
         tar::extract_tar(bzip2::read::MultiBzDecoder::new(input), stage).map_err(fail)
     } else {
