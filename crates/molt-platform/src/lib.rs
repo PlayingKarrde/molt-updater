@@ -26,9 +26,15 @@ pub mod detect;
 #[cfg(target_os = "linux")]
 mod linux;
 pub mod parse;
+pub mod win;
 
 #[cfg(target_os = "linux")]
 pub use linux::{LinuxConfig, LinuxPlatform, LinuxPlatform as Native, Tools};
+
+/// The platform this binary was built for: S9's `WindowsPlatform` on Windows, S10's
+/// `LinuxPlatform` on Linux (re-exported above), and a stub until O4 on macOS.
+#[cfg(windows)]
+pub type Native = win::WindowsPlatform;
 
 /// How thorough an inventory scan is.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -162,25 +168,24 @@ pub trait Platform: Send + Sync + 'static {
     ) -> impl Future<Output = Result<BundleCheck, MoltError>> + Send;
 }
 
-/// The platform this binary was built for. Implemented in WP-S9 (Windows), S10 (Linux, in
-/// `linux.rs`, where `Native` is `LinuxPlatform`) and O4 (macOS); other OSes get
-/// git-updater's no-op behaviour (empty inventory).
-#[cfg(not(target_os = "linux"))]
+/// The macOS platform: a placeholder until O4. Windows (S9) and Linux (S10) have real
+/// implementations, wired to [`Native`] above.
+#[cfg(target_os = "macos")]
 #[derive(Debug)]
 pub struct Native {
     host: HostInfo,
 }
 
-#[cfg(not(target_os = "linux"))]
+#[cfg(target_os = "macos")]
 impl Native {
     /// Reads the host facts (arch, `/etc/os-release`) once.
     pub fn new() -> Result<Self, MoltError> {
-        todo!("WP-S9/S10/O4")
+        todo!("O4")
     }
 }
 
-// Signatures are the O1 contract; bodies are `todo!()` until WP-S9/S10/O4.
-#[cfg(not(target_os = "linux"))]
+// Signatures are the O1 contract; bodies are `todo!()` until O4.
+#[cfg(target_os = "macos")]
 #[allow(unused_variables)]
 impl Platform for Native {
     fn host(&self) -> &HostInfo {
