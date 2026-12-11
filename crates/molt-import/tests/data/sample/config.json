@@ -1,0 +1,217 @@
+{
+  "portableRoot": "C:/PortableApps",
+  "categories": [
+    {
+      "name": "Games",
+      "dir": "D:\\Games"
+    },
+    {
+      "name": "Media",
+      "dir": "D:/Media/"
+    },
+    {
+      "name": "Dev",
+      "dir": "C:/PortableApps/Dev"
+    }
+  ],
+  "repos": [
+    {
+      "owner": "lumenworks",
+      "repo": "quillnote",
+      "type": "portable"
+    },
+    {
+      "owner": "lumenworks",
+      "repo": "ripplebar",
+      "type": "portable",
+      "prerelease": true
+    },
+    {
+      "owner": "pixelhaus",
+      "repo": "mosaic-viewer",
+      "type": "portable",
+      "category": "Media",
+      "asset": "mosaic-viewer-*-portable.zip"
+    },
+    {
+      "owner": "pixelhaus",
+      "repo": "glowtone",
+      "type": "portable",
+      "category": "media",
+      "install": {
+        "dir": "D:/Media/glowtone"
+      }
+    },
+    {
+      "owner": "driftline",
+      "repo": "skyhopper",
+      "type": "portable",
+      "category": "Games",
+      "asset": "skyhopper-*-win64.zip"
+    },
+    {
+      "owner": "driftline",
+      "repo": "cobblestone-quest",
+      "type": "portable",
+      "category": "Games",
+      "install": {
+        "dir": "E:/Archive/cobblestone",
+        "strip": 1
+      }
+    },
+    {
+      "owner": "driftline",
+      "repo": "pocket-arcade",
+      "type": "portable",
+      "category": "Games",
+      "asset": "/^pocket-arcade-.*-x64\\.zip$/"
+    },
+    {
+      "owner": "orchard-labs",
+      "repo": "pebble-shell",
+      "type": "portable",
+      "category": "Dev",
+      "detect": "Pebble Shell",
+      "process": "pebble"
+    },
+    {
+      "owner": "orchard-labs",
+      "repo": "loglantern",
+      "type": "portable",
+      "category": "Dev",
+      "install": {
+        "dir": "D:\\Tools\\loglantern"
+      }
+    },
+    {
+      "owner": "orchard-labs",
+      "repo": "ratchet",
+      "type": "installer",
+      "prerelease": true,
+      "process": "ratchetd"
+    },
+    {
+      "owner": "tinkerbell-dev",
+      "repo": "gearbox",
+      "type": "installer",
+      "detect": "Gearbox Studio",
+      "install": {
+        "kind": "inno",
+        "args": [
+          "/VERYSILENT",
+          "/NORESTART"
+        ]
+      }
+    },
+    {
+      "owner": "tinkerbell-dev",
+      "repo": "gearbox",
+      "type": "portable",
+      "category": "Dev"
+    },
+    {
+      "owner": "tinkerbell-dev",
+      "repo": "nodepad",
+      "type": "portable",
+      "x-notes": "tracked since the beta"
+    },
+    {
+      "owner": "northgate",
+      "repo": "vaultkeeper",
+      "type": "installer",
+      "tagPrefix": "desktop-v",
+      "asset": "*-setup.exe"
+    },
+    {
+      "owner": "northgate",
+      "repo": "clipwhisper",
+      "type": "installer",
+      "install": {
+        "kind": "nsis"
+      }
+    },
+    {
+      "owner": "northgate",
+      "repo": "signalpost",
+      "type": "installer",
+      "install": {
+        "kind": "msi"
+      }
+    },
+    {
+      "owner": "northgate",
+      "repo": "hushdrop",
+      "type": "portable",
+      "install": {}
+    },
+    {
+      "owner": "northgate",
+      "repo": "pdfforge-lite",
+      "type": "installer",
+      "install": {
+        "kind": "wix"
+      }
+    },
+    {
+      "owner": "lumenworks",
+      "repo": "emberclock",
+      "type": "portable",
+      "category": "Tools"
+    },
+    {
+      "owner": "LumenWorks",
+      "repo": "QuillNote",
+      "type": "portable"
+    },
+    {
+      "owner": "pixelhaus",
+      "repo": "frametap",
+      "type": "zip"
+    },
+    {
+      "owner": "pixelhaus",
+      "repo": "palette-pop",
+      "type": "portable",
+      "asset": "/palette(/"
+    },
+    {
+      "owner": "lumenworks",
+      "repo": "stackwatch",
+      "type": "portable"
+    },
+    {
+      "owner": "driftline",
+      "repo": "mothership",
+      "type": "installer",
+      "x-pinned-by": "hand",
+      "x-tags": [
+        "fleet",
+        "big"
+      ]
+    },
+    null,
+    {
+      "owner": "pixelhaus",
+      "repo": "lightbox-lite",
+      "type": "portable",
+      "category": "Media",
+      "install": {
+        "dir": "D:/Media/lightbox-lite/"
+      }
+    },
+    {
+      "owner": "orchard-labs",
+      "repo": "tidybench",
+      "type": "portable",
+      "category": "Dev",
+      "tagPrefix": "bench-v"
+    },
+    {
+      "owner": "lumenworks",
+      "repo": "pennywhistle",
+      "type": "portable"
+    }
+  ],
+  "checkOnOpen": true,
+  "selfUpdatePrerelease": false
+}

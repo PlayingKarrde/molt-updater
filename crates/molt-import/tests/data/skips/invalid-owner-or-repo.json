@@ -1,0 +1,58 @@
+{
+  "about": "An owner or repo with a '/' or '#' can't be part of owner/repo#type, the key state.json is stored under.",
+  "config": {
+    "repos": [
+      {
+        "owner": "acme/inc",
+        "repo": "widget",
+        "type": "installer"
+      },
+      {
+        "owner": "acme",
+        "repo": "wid#get",
+        "type": "installer"
+      },
+      {
+        "owner": "acme",
+        "repo": "wid/get",
+        "type": "portable"
+      },
+      {
+        "owner": "acme",
+        "repo": "widget",
+        "type": "installer"
+      }
+    ]
+  },
+  "expect": {
+    "apps": [
+      "acme/widget#installer"
+    ],
+    "skipped": [
+      {
+        "at": "repos[0]",
+        "label": "acme/inc/widget",
+        "appType": "installer",
+        "reason": {
+          "kind": "invalidOwnerOrRepo"
+        }
+      },
+      {
+        "at": "repos[1]",
+        "label": "acme/wid#get",
+        "appType": "installer",
+        "reason": {
+          "kind": "invalidOwnerOrRepo"
+        }
+      },
+      {
+        "at": "repos[2]",
+        "label": "acme/wid/get",
+        "appType": "portable",
+        "reason": {
+          "kind": "invalidOwnerOrRepo"
+        }
+      }
+    ]
+  }
+}

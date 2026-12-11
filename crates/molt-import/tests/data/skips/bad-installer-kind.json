@@ -1,0 +1,138 @@
+{
+  "about": "D8-F1 and D8-F11: an installer's install.kind outside msi nsis inno pkg deb rpm, matched as plain text (toString, __proto__ and constructor crashed git-updater). A portable entry never reads kind, so it imports with the value dropped.",
+  "config": {
+    "repos": [
+      {
+        "owner": "acme",
+        "repo": "a",
+        "type": "installer",
+        "install": {
+          "kind": "wix"
+        }
+      },
+      {
+        "owner": "acme",
+        "repo": "b",
+        "type": "installer",
+        "install": {
+          "kind": "toString"
+        }
+      },
+      {
+        "owner": "acme",
+        "repo": "c",
+        "type": "installer",
+        "install": {
+          "kind": "__proto__"
+        }
+      },
+      {
+        "owner": "acme",
+        "repo": "d",
+        "type": "installer",
+        "install": {
+          "kind": "constructor"
+        }
+      },
+      {
+        "owner": "acme",
+        "repo": "e",
+        "type": "installer",
+        "install": {
+          "kind": 5
+        }
+      },
+      {
+        "owner": "acme",
+        "repo": "f",
+        "type": "installer",
+        "install": {
+          "kind": "NSIS"
+        }
+      },
+      {
+        "owner": "acme",
+        "repo": "g",
+        "type": "portable",
+        "install": {
+          "kind": "wix",
+          "dir": "/home/example/Apps/g"
+        }
+      },
+      {
+        "owner": "acme",
+        "repo": "h",
+        "type": "installer",
+        "install": {
+          "kind": ""
+        }
+      },
+      {
+        "owner": "acme",
+        "repo": "i",
+        "type": "installer",
+        "install": {
+          "kind": "nsis"
+        }
+      }
+    ]
+  },
+  "expect": {
+    "apps": [
+      "acme/g#portable",
+      "acme/h#installer",
+      "acme/i#installer"
+    ],
+    "skipped": [
+      {
+        "at": "repos[0]",
+        "label": "acme/a",
+        "appType": "installer",
+        "reason": {
+          "kind": "badInstallerKind",
+          "found": "wix"
+        }
+      },
+      {
+        "at": "repos[1]",
+        "label": "acme/b",
+        "reason": {
+          "kind": "badInstallerKind",
+          "found": "toString"
+        }
+      },
+      {
+        "at": "repos[2]",
+        "label": "acme/c",
+        "reason": {
+          "kind": "badInstallerKind",
+          "found": "__proto__"
+        }
+      },
+      {
+        "at": "repos[3]",
+        "label": "acme/d",
+        "reason": {
+          "kind": "badInstallerKind",
+          "found": "constructor"
+        }
+      },
+      {
+        "at": "repos[4]",
+        "label": "acme/e",
+        "reason": {
+          "kind": "badInstallerKind",
+          "found": "5"
+        }
+      },
+      {
+        "at": "repos[5]",
+        "label": "acme/f",
+        "reason": {
+          "kind": "badInstallerKind",
+          "found": "NSIS"
+        }
+      }
+    ]
+  }
+}

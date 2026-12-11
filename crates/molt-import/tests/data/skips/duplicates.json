@@ -1,0 +1,85 @@
+{
+  "about": "D8-F2 and D8-F9: the same owner/repo#type twice, ignoring case. The first stays. The same repo as the other type is a different app. A first entry that is itself skipped doesn't make the second a duplicate. The reported key is the duplicate's own, as written.",
+  "config": {
+    "portableRoot": "/home/example/Apps",
+    "repos": [
+      {
+        "owner": "acme",
+        "repo": "widget",
+        "type": "installer"
+      },
+      {
+        "owner": "acme",
+        "repo": "widget",
+        "type": "portable"
+      },
+      {
+        "owner": "Acme",
+        "repo": "Widget",
+        "type": "installer"
+      },
+      {
+        "owner": "acme",
+        "repo": "widget",
+        "type": "installer",
+        "prerelease": true
+      },
+      {
+        "owner": "acme",
+        "repo": "gadget",
+        "type": "weird"
+      },
+      {
+        "owner": "acme",
+        "repo": "gadget",
+        "type": "portable"
+      },
+      {
+        "owner": "ACME",
+        "repo": "GADGET",
+        "type": "portable"
+      }
+    ]
+  },
+  "expect": {
+    "apps": [
+      "acme/widget#installer",
+      "acme/widget#portable",
+      "acme/gadget#portable"
+    ],
+    "skipped": [
+      {
+        "at": "repos[2]",
+        "label": "Acme/Widget",
+        "reason": {
+          "kind": "duplicate",
+          "key": "Acme/Widget#installer"
+        }
+      },
+      {
+        "at": "repos[3]",
+        "label": "acme/widget",
+        "reason": {
+          "kind": "duplicate",
+          "key": "acme/widget#installer"
+        }
+      },
+      {
+        "at": "repos[4]",
+        "label": "acme/gadget",
+        "reason": {
+          "kind": "badType",
+          "found": "weird"
+        }
+      },
+      {
+        "at": "repos[6]",
+        "label": "ACME/GADGET",
+        "reason": {
+          "kind": "duplicate",
+          "key": "ACME/GADGET#portable"
+        }
+      }
+    ]
+  }
+}

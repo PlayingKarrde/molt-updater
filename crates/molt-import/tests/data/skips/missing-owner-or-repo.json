@@ -1,0 +1,101 @@
+{
+  "about": "import.skip.ownerRepo. A missing, empty, null, 0 or false owner/repo is JavaScript-falsy; a missing one wins over a wrong type.",
+  "config": {
+    "repos": [
+      {
+        "repo": "widget",
+        "type": "installer"
+      },
+      {
+        "owner": "acme",
+        "type": "installer"
+      },
+      {
+        "owner": "",
+        "repo": "widget",
+        "type": "installer"
+      },
+      {
+        "owner": "acme",
+        "repo": null,
+        "type": "installer"
+      },
+      {
+        "owner": 0,
+        "repo": "widget",
+        "type": "installer"
+      },
+      {
+        "owner": 1,
+        "repo": "",
+        "type": "installer"
+      },
+      {
+        "owner": false,
+        "repo": "widget",
+        "type": "installer"
+      },
+      {
+        "owner": "acme",
+        "repo": "gadget",
+        "type": "installer"
+      }
+    ]
+  },
+  "expect": {
+    "apps": [
+      "acme/gadget#installer"
+    ],
+    "skipped": [
+      {
+        "at": "repos[0]",
+        "label": null,
+        "reason": {
+          "kind": "missingOwnerOrRepo"
+        }
+      },
+      {
+        "at": "repos[1]",
+        "label": null,
+        "reason": {
+          "kind": "missingOwnerOrRepo"
+        }
+      },
+      {
+        "at": "repos[2]",
+        "label": null,
+        "reason": {
+          "kind": "missingOwnerOrRepo"
+        }
+      },
+      {
+        "at": "repos[3]",
+        "label": null,
+        "reason": {
+          "kind": "missingOwnerOrRepo"
+        }
+      },
+      {
+        "at": "repos[4]",
+        "label": null,
+        "reason": {
+          "kind": "missingOwnerOrRepo"
+        }
+      },
+      {
+        "at": "repos[5]",
+        "label": null,
+        "reason": {
+          "kind": "missingOwnerOrRepo"
+        }
+      },
+      {
+        "at": "repos[6]",
+        "label": null,
+        "reason": {
+          "kind": "missingOwnerOrRepo"
+        }
+      }
+    ]
+  }
+}

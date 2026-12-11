@@ -1,0 +1,52 @@
+{
+  "about": "D8-F1: a null (or any non-object) entry can't exist in a v1 file. The rest still imports.",
+  "config": {
+    "portableRoot": "/home/example/Apps",
+    "repos": [
+      null,
+      5,
+      "acme/widget",
+      [],
+      {
+        "owner": "acme",
+        "repo": "widget",
+        "type": "portable"
+      }
+    ]
+  },
+  "expect": {
+    "apps": [
+      "acme/widget#portable"
+    ],
+    "skipped": [
+      {
+        "at": "repos[0]",
+        "label": null,
+        "reason": {
+          "kind": "notAnObject"
+        }
+      },
+      {
+        "at": "repos[1]",
+        "label": null,
+        "reason": {
+          "kind": "notAnObject"
+        }
+      },
+      {
+        "at": "repos[2]",
+        "label": null,
+        "reason": {
+          "kind": "notAnObject"
+        }
+      },
+      {
+        "at": "repos[3]",
+        "label": null,
+        "reason": {
+          "kind": "notAnObject"
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,99 @@
+{
+  "about": "A category with no name, no folder, a wrong-typed name or folder, or defined twice (trimmed, case-folded) is skipped; the usable ones stay.",
+  "config": {
+    "categories": [
+      null,
+      {
+        "dir": "/home/example/a"
+      },
+      {
+        "name": 5,
+        "dir": "/home/example/b"
+      },
+      {
+        "name": "Games"
+      },
+      {
+        "name": "Tools",
+        "dir": "  "
+      },
+      {
+        "name": "Media",
+        "dir": "/home/example/Media"
+      },
+      {
+        "name": " media ",
+        "dir": "/home/example/Media2"
+      },
+      {
+        "name": "MEDIA",
+        "dir": "/home/example/Media3"
+      }
+    ],
+    "repos": []
+  },
+  "expect": {
+    "apps": [],
+    "categories": [
+      "Media"
+    ],
+    "skipped": [
+      {
+        "at": "categories[0]",
+        "label": null,
+        "reason": {
+          "kind": "badCategory",
+          "detail": "it has no name"
+        }
+      },
+      {
+        "at": "categories[1]",
+        "label": null,
+        "reason": {
+          "kind": "badCategory",
+          "detail": "it has no name"
+        }
+      },
+      {
+        "at": "categories[2]",
+        "label": null,
+        "reason": {
+          "kind": "badCategory",
+          "detail": "it has no name"
+        }
+      },
+      {
+        "at": "categories[3]",
+        "label": "Games",
+        "reason": {
+          "kind": "badCategory",
+          "detail": "it has no folder"
+        }
+      },
+      {
+        "at": "categories[4]",
+        "label": "Tools",
+        "reason": {
+          "kind": "badCategory",
+          "detail": "it has no folder"
+        }
+      },
+      {
+        "at": "categories[6]",
+        "label": " media ",
+        "reason": {
+          "kind": "badCategory",
+          "detail": "it is defined twice"
+        }
+      },
+      {
+        "at": "categories[7]",
+        "label": "MEDIA",
+        "reason": {
+          "kind": "badCategory",
+          "detail": "it is defined twice"
+        }
+      }
+    ]
+  }
+}
