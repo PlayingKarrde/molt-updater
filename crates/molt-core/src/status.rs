@@ -387,10 +387,8 @@ impl RowState {
         }
         match self {
             S::Installing { .. } => {
-                matches!(
-                    next,
-                    S::Updated | S::Installed | S::WaitingInstaller { .. }
-                ) || is_failure(next)
+                matches!(next, S::Updated | S::Installed | S::WaitingInstaller { .. })
+                    || is_failure(next)
             }
             _ if !next.is_working() => true,
             S::Checking => matches!(next, S::WaitingGithub { .. }),
