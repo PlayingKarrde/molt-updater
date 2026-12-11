@@ -277,6 +277,10 @@ pub enum ConfigProblem {
     UnsupportedVersion { found: u32, supported: u32 },
     #[error("\"owner\" and \"repo\" are required")]
     MissingOwnerOrRepo,
+    /// D8-F19. `owner/repo#type` is the key in `state.json` and in events, so a `/` or `#`
+    /// inside either name would make that key impossible to read back.
+    #[error("\"owner\" and \"repo\" can't contain \"/\" or \"#\"")]
+    InvalidOwnerOrRepo,
     #[error("category \"{name}\" is not defined in \"categories\"")]
     UnknownCategory { name: String },
     #[error("category name is required")]
@@ -369,6 +373,13 @@ pub fn validate_with(
         if app.owner.is_empty() || app.repo.is_empty() {
             return Err(located(at(), ConfigProblem::MissingOwnerOrRepo));
         }
+        // D8-F19: the key `owner/repo#type` would not parse back.
+        if [&app.owner, &app.repo]
+            .iter()
+            .any(|n| n.contains(['/', '#']))
+        {
+            return Err(located(at(), ConfigProblem::InvalidOwnerOrRepo));
+        }
         // D8-F2. `AppKey` compares owner/repo case-insensitively.
         if !seen.insert(app.key()) {
             return Err(located(
@@ -425,13 +436,13 @@ pub fn validate_categories(config: &Config) -> Result<(), ConfigError> {
         }
     }
     for (i, app) in config.apps.iter().enumerate() {
-        if let Some(name) = &app.category {
-            if find_category(config, name).is_none() {
-                return Err(located(
-                    format!("apps[{i}]"),
-                    ConfigProblem::UnknownCategory { name: name.clone() },
-                ));
-            }
+        if let Some(name) = &app.category
+            && find_category(config, name).is_none()
+        {
+            return Err(located(
+                format!("apps[{i}]"),
+                ConfigProblem::UnknownCategory { name: name.clone() },
+            ));
         }
     }
     Ok(())
@@ -793,6 +804,42 @@ mod tests {
             err.to_string(),
             "apps[0]: \"asset\" is not a valid pattern (Unterminated group)"
         );
+    }
+
+    #[test]
+    fn a_slash_or_hash_in_owner_or_repo_is_refused() {
+        // D8-F19: `a/b/c#portable` could never be read back from state.json.
+        for (owner, repo) in [
+            ("a/b", "c"),
+            ("a", "b/c"),
+            ("a#b", "c"),
+            ("a", "c#portable"),
+        ] {
+            let config = Config {
+                apps: vec![AppDef::new(RepoRef::new(owner, repo), AppType::Portable)],
+                portable_root: Some("/apps".into()),
+                ..Config::default()
+            };
+            let err = validate_with(&config, ok_pattern).unwrap_err();
+            assert_eq!(
+                err.problem,
+                ConfigProblem::InvalidOwnerOrRepo,
+                "{owner}/{repo}"
+            );
+            assert_eq!(
+                err.to_string(),
+                "apps[0]: \"owner\" and \"repo\" can't contain \"/\" or \"#\""
+            );
+        }
+        // A missing name is still reported as missing, and ordinary names pass.
+        let config = Config {
+            apps: vec![AppDef::new(
+                RepoRef::new("a-b", "c.d_e"),
+                AppType::Installer,
+            )],
+            ..Config::default()
+        };
+        assert_eq!(validate_with(&config, ok_pattern), Ok(()));
     }
 
     #[test]

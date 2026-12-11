@@ -23,7 +23,19 @@ use molt_core::host::HostInfo;
 use molt_core::inventory::{InventoryRecord, LaunchTarget, ProcessRecord};
 
 pub mod detect;
+#[cfg(target_os = "linux")]
+mod linux;
+pub mod open_target;
 pub mod parse;
+pub mod win;
+
+#[cfg(target_os = "linux")]
+pub use linux::{LinuxConfig, LinuxPlatform, LinuxPlatform as Native, Tools};
+
+/// The platform this binary was built for: S9's `WindowsPlatform` on Windows, S10's
+/// `LinuxPlatform` on Linux (re-exported above), and a stub until O4 on macOS.
+#[cfg(windows)]
+pub type Native = win::WindowsPlatform;
 
 /// How thorough an inventory scan is.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -108,9 +120,19 @@ pub trait Platform: Send + Sync + 'static {
     ) -> impl Future<Output = Result<Vec<ProcessRecord>, MoltError>> + Send;
 
     /// Ask a process to exit (WM_CLOSE / SIGTERM), or kill it when `force`. Best effort.
+    ///
+    /// `process` is a record from [`Platform::running_processes`]. A pid is only a name for
+    /// a process while it lives: once it exits the number can go to a stranger, and a force
+    /// kill must never reach that one (D8-F22). So when the record carries a start time
+    /// ([`ProcessRecord::started_at`]) it is compared with the live process under that pid,
+    /// and a process that started at another time counts as already gone: nothing is sent
+    /// and the result is `Ok`. Windows checks and terminates through one handle, and Linux
+    /// through one pidfd, so no reuse can slip in between. A record with no start time is
+    /// signalled by pid alone. Pids that are never signalled (0, 1, 4, Molt itself) are an
+    /// `Err`.
     fn signal_process(
         &self,
-        pid: u32,
+        process: &ProcessRecord,
         force: bool,
     ) -> impl Future<Output = Result<(), MoltError>> + Send;
 
@@ -157,21 +179,24 @@ pub trait Platform: Send + Sync + 'static {
     ) -> impl Future<Output = Result<BundleCheck, MoltError>> + Send;
 }
 
-/// The platform this binary was built for. Implemented in WP-S9 (Windows), S10 (Linux)
-/// and O4 (macOS); other OSes get git-updater's no-op behaviour (empty inventory).
+/// The macOS platform: a placeholder until O4. Windows (S9) and Linux (S10) have real
+/// implementations, wired to [`Native`] above.
+#[cfg(target_os = "macos")]
 #[derive(Debug)]
 pub struct Native {
     host: HostInfo,
 }
 
+#[cfg(target_os = "macos")]
 impl Native {
     /// Reads the host facts (arch, `/etc/os-release`) once.
     pub fn new() -> Result<Self, MoltError> {
-        todo!("WP-S9/S10/O4")
+        todo!("O4")
     }
 }
 
-// Signatures are the O1 contract; bodies are `todo!()` until WP-S9/S10/O4.
+// Signatures are the O1 contract; bodies are `todo!()` until O4.
+#[cfg(target_os = "macos")]
 #[allow(unused_variables)]
 impl Platform for Native {
     fn host(&self) -> &HostInfo {
@@ -189,7 +214,7 @@ impl Platform for Native {
         todo!()
     }
 
-    async fn signal_process(&self, pid: u32, force: bool) -> Result<(), MoltError> {
+    async fn signal_process(&self, process: &ProcessRecord, force: bool) -> Result<(), MoltError> {
         todo!()
     }
 

@@ -675,6 +675,7 @@ engine's technical text, shown in Activity's detail only.
 | activity.import | Imported {n} apps and {c} categories from git-updater |
 | activity.config.reloaded | Reloaded config.json |
 | activity.config.error | config.json has a mistake: {error} |
+| config.problem.invalidOwnerRepo | "owner" and "repo" can't contain "/" or "#". Shown as the {error} of activity.config.error, banner b1 and dialog d8, after the app's position (for example apps[2]). |
 | activity.detail.asset | Downloaded {file} ({size}) in {duration}. |
 | activity.detail.verify.digest | Verified with GitHub's {algo} digest. |
 | activity.detail.verify.file | Verified with the release's {file} file. |
@@ -703,10 +704,17 @@ engine's technical text, shown in Activity's detail only.
 | import.versions.missing | git-updater's install records weren't found, so portable apps will show their version as Unknown until they're next updated. |
 | import.skipped.heading | Won't be imported ({n}) |
 | import.skip.category | its category "{category}" isn't defined |
-| import.skip.pattern | its download pattern isn't valid ({error}) |
+| import.skip.pattern | its download pattern isn't valid ({error}), so Molt will pick the download itself |
 | import.skip.ownerRepo | it has no owner or repository |
 | import.skip.type | its type isn't portable or installer |
 | import.skip.duplicate | it's listed twice |
+| import.skip.notAnObject | the entry is empty or isn't an app |
+| import.skip.invalidOwnerRepo | its owner or repository name contains "/" or "#" |
+| import.skip.fieldType | its "{field}" setting has the wrong kind of value |
+| import.skip.installerKind | its installer kind "{kind}" isn't one Molt knows (msi, nsis, inno, pkg, deb, rpm) |
+| import.skip.tagPrefix | its tag prefix is empty |
+| import.skip.badCategory | category {category}: {detail} |
+| import.cleared.heading | Imported without their download pattern ({n}) |
 | import.already.heading | Already in Molt ({n}) |
 | import.carried | Also brings across: Check for updates when Molt opens ({on/off}). |
 | import.info.files | Molt only reads git-updater's files and doesn't move any app. Your apps stay where they are, and Molt manages them in place. |

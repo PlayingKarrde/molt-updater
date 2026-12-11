@@ -1,0 +1,53 @@
+{
+  "about": "A pattern is only reported cleared for an app that is imported; a skipped entry (here a duplicate and a bad type) reports its skip and nothing else.",
+  "config": {
+    "repos": [
+      {
+        "owner": "acme",
+        "repo": "a",
+        "type": "installer",
+        "asset": "/(/"
+      },
+      {
+        "owner": "acme",
+        "repo": "a",
+        "type": "installer",
+        "asset": "/(/"
+      },
+      {
+        "owner": "acme",
+        "repo": "b",
+        "type": "weird",
+        "asset": "/(/"
+      }
+    ]
+  },
+  "expect": {
+    "apps": [
+      "acme/a#installer"
+    ],
+    "skipped": [
+      {
+        "at": "repos[1]",
+        "reason": {
+          "kind": "duplicate",
+          "key": "acme/a#installer"
+        }
+      },
+      {
+        "at": "repos[2]",
+        "reason": {
+          "kind": "badType",
+          "found": "weird"
+        }
+      }
+    ],
+    "cleared": [
+      {
+        "at": "repos[0]",
+        "label": "acme/a",
+        "pattern": "/(/"
+      }
+    ]
+  }
+}

@@ -172,10 +172,9 @@ fn naive_hive(text: &str) -> Vec<RegistryValues> {
         } else if let Some(cur) = keys.last_mut() {
             let mut parts = line.trim().splitn(3, "    ");
             if let (Some(name), Some(ty), Some(value)) = (parts.next(), parts.next(), parts.next())
+                && ty.starts_with("REG_")
             {
-                if ty.starts_with("REG_") {
-                    cur.insert(name.to_owned(), value.trim().to_owned());
-                }
+                cur.insert(name.to_owned(), value.trim().to_owned());
             }
         }
     }

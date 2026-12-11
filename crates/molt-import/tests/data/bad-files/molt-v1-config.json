@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "portableRoot": "/home/example/Apps",
+  "apps": [
+    {
+      "owner": "acme",
+      "repo": "widget",
+      "type": "portable"
+    }
+  ]
+}

@@ -349,7 +349,7 @@ GUI thread ──Command──▶ Engine (tokio) ──Event──▶ GUI (appli
                          │                   invalidated per app after its install,
                          │                   not globally; scan runs at launch in the
                          │                   background
-                         ├─ ReleaseCache     ETag + body on disk; 304s are free (P8)
+                         ├─ ReleaseCache     ETag + body on disk; 304s are free with a token (P8)
                          ├─ Scheduler
                          │    net semaphore      8 concurrent API calls
                          │    download semaphore 3 concurrent downloads
@@ -563,6 +563,86 @@ Legend: **S** = Sonnet (high effort), **O** = Opus. "Needs" = packages that must
 | S10 | **S** | `molt-platform` Linux impl: dpkg status file, rpm/flatpak/snap subprocesses (argv only), processes, signals, xdg-open/launch. | S4, O1 | Runs on Ubuntu + Fedora CI runners |
 | O4 | **O** | `molt-platform` macOS impl: Info.plist scan (fast path) + system_profiler (Scan), hdiutil attach/detach including SLA dmgs, ditto, differential `codesign --verify --strict` + rollback, `.pkg`-in-dmg refusal, quarantine untouched. **Behaviour must be measured on a real Mac**, following INTERNALS' measured-vs-reasoned rule. | S4, S8, O3 | The macOS checks in INTERNALS reproduced with real vendor images |
 | R2 | **O** | Phase 2 gate review. | S6–S10, O3, O4 | |
+
+##### Carry-forward from R2
+
+The Phase 2 gate review (R2: PASS WITH FIXES) found items that belong to later work packages.
+The fixes that were in Phase 2's own crates (F1–F9, F11, F13) landed on `phase2-integration`
+with the review. What follows is for O4, O5 and later agents: read it before starting.
+
+**O4 (macOS) must pick up**
+
+*Process safety:*
+- Refuse pid 0, pid 1 and Molt's own pid, and guard against pid reuse (F5). The trait now
+  takes the listed `ProcessRecord`: `signal_process(&ProcessRecord, force)`, and
+  `ProcessRecord::started_at` is the start time to compare with the live process. Fill it
+  when listing, compare it before signalling, and treat a mismatch as "already gone" (D8-F22).
+
+*`open` and system tools:*
+- `open` accepts only http(s) and existing paths, and never an option-like target; put `--` before the target or refuse a leading `-`. The shared rule is `molt_platform::open_target::check_open_target`, which Windows and Linux already use.
+- Run `hdiutil`, `ditto`, `codesign`, `installer` and `open` by absolute path, as argv arrays.
+- Refuse to start anything under `$TMPDIR` (`/var/folders/...`) or `/tmp`, after canonicalizing.
+
+*Extraction and the swap:*
+- `extract_bundle` writes only into the stage it is given, beside the app, and detaches hdiutil on every path.
+- Every macOS zip goes through ditto, or bundle symlinks become files.
+- `verify_bundle` must not return `Err` for ordinary outcomes ("not signed", a timeout). An error from the "after" check now rolls the update back, so a spurious one would block every update of that app.
+- Confirm carry-over is skipped when the app folder is the `.app`.
+- macOS CI must prove:
+  - the case-only name collision in carry-over (`Config.ini` vs `config.ini`, now that F3 has landed: `copy_tree` refuses to overwrite, and `carry_over` falls back to `copy_file` so the user's file wins, as before);
+  - that `hard_link` follows symlinks (covered by the new test);
+  - that `copy_link` works.
+
+*Installers, arch and proxy:*
+- Any `installer -pkg` failure sets `needs_elevation`.
+- Use the build arch, so an x64 build under Rosetta keeps asking for x64 assets.
+- Check `system-proxy` on a real Mac.
+
+*Wiring:*
+- `Native` for macOS is still a stub in `crates/molt-platform/src/lib.rs`.
+
+**O5 (engine) must pick up**
+
+*Startup and locking:*
+- Add a journal folder to molt-store's paths (`<data>/journal`), shared by the GUI and the CLI.
+- **High if missed:** run `recover_all`, then `recover_relocation`, then `cleanup_leftovers` (once per distinct parent folder), all under the update lock. `begin()`'s `recover()` must also run under the lock, or the GUI starting up will roll back a swap the CLI has in flight.
+- A journal from a newer Molt makes `recover` (and so `begin`) return `Err` and is never cleared, and `cleanup_leftovers` prunes no `.molt-stage-*` while one exists (D9, R2 F4). Show that app as "needs a newer Molt" rather than retrying.
+- Remove `*.tmp-*` leftovers at startup (F12).
+
+*Config:*
+- Run `validate` after load and before every save, and report `NoPortableFolder` per app.
+- Never save over a config that failed to load.
+- Lock config saves between the GUI and the CLI, or use compare-and-swap.
+
+*Relocations:*
+- `saved_folder_of` must resolve folders exactly as `plan_relocations` built them.
+- Commit or undo a relocation straight after the config save, and start no swap while one is pending.
+
+*Releases and downloads:*
+- Wire D8-F18: use the checksums file when an asset has no usable digest.
+- Produce `OnlyPrereleases`, or remove it.
+- Download under Molt's data folder, never system temp.
+
+*Installers:*
+- Keep the `interactive(asset.name)` condition on 1603 and elevation.
+- Retry with `open_installer_elevated`.
+- Pass the 10-minute timeout.
+- `installer_command` uses bare program names, so `run` resolves them to system paths.
+- A dropped `run` future on Windows doesn't stop the installer.
+
+*Processes and state:*
+- Pass the `ProcessRecord` from `running_processes` to `signal_process` unchanged, so its `started_at` reaches the check (F5). A record you build yourself has no start time and is signalled by pid alone.
+- Save the state record after `install_portable` returns.
+- Use molt-store's own backup policy, not `prune`'s default.
+
+*Before the import ships, and in the Add sheet:*
+- F2 is fixed (`ImportedApp::source_dir`, pinned in `apply`); keep the import wizard calling `apply`, not its own merge.
+- Reject `/` and `#` in the Add sheet (the config now refuses them too, `ConfigProblem::InvalidOwnerOrRepo`).
+
+**F12 (LOW; the engine's job): atomic-write temp files are never cleaned up.**
+- **Where:** `crates/molt-store/src/fsutil.rs:35-63` names them `<file>.tmp-<pid>-<n>`.
+- **What happens:** after a crash they pile up in the config folder.
+- **Fix (O5 startup):** remove `*.tmp-*` siblings of Molt's own files in config_dir and data_dir.
 
 #### Phase 3: Engine and CLI
 

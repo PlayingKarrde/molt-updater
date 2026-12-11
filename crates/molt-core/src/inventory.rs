@@ -29,6 +29,15 @@ pub struct InventoryRecord {
 pub struct ProcessRecord {
     pub name: String,
     pub pid: u32,
+    /// When the process started, as an opaque number only the platform that produced it can
+    /// read: Linux `/proc/<pid>/stat` field 22 (clock ticks since boot), Windows
+    /// `GetProcessTimes` creation time (FILETIME). A pid can be reused once its process
+    /// exits, so `Platform::signal_process` (molt-platform) compares this with the live
+    /// process before it sends anything (D8-F22); a process whose start time no longer
+    /// matches is treated as already gone. `None` where the platform couldn't read it, and
+    /// in parsed `ps` or `tasklist` text: such a record is signalled by pid alone.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub started_at: Option<u64>,
 }
 
 /// Where to launch an installed app from.

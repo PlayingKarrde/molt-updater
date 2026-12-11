@@ -1,0 +1,88 @@
+{
+  "about": "import.skip.category. An app's category must be defined in the source's own categories (case and surrounding spaces ignored). An empty name is not defined; a category that was itself skipped is not defined either.",
+  "config": {
+    "portableRoot": "/home/example/Apps",
+    "categories": [
+      {
+        "name": "Games",
+        "dir": "/home/example/Games"
+      },
+      {
+        "name": "Broken"
+      }
+    ],
+    "repos": [
+      {
+        "owner": "acme",
+        "repo": "a",
+        "type": "portable",
+        "category": "Tools"
+      },
+      {
+        "owner": "acme",
+        "repo": "b",
+        "type": "portable",
+        "category": ""
+      },
+      {
+        "owner": "acme",
+        "repo": "c",
+        "type": "portable",
+        "category": "Broken"
+      },
+      {
+        "owner": "acme",
+        "repo": "d",
+        "type": "portable",
+        "category": " games "
+      },
+      {
+        "owner": "acme",
+        "repo": "e",
+        "type": "portable",
+        "category": "GAMES"
+      }
+    ]
+  },
+  "expect": {
+    "apps": [
+      "acme/d#portable",
+      "acme/e#portable"
+    ],
+    "skipped": [
+      {
+        "at": "categories[1]",
+        "label": "Broken",
+        "reason": {
+          "kind": "badCategory",
+          "detail": "it has no folder"
+        }
+      },
+      {
+        "at": "repos[0]",
+        "label": "acme/a",
+        "appType": "portable",
+        "reason": {
+          "kind": "unknownCategory",
+          "name": "Tools"
+        }
+      },
+      {
+        "at": "repos[1]",
+        "label": "acme/b",
+        "reason": {
+          "kind": "unknownCategory",
+          "name": ""
+        }
+      },
+      {
+        "at": "repos[2]",
+        "label": "acme/c",
+        "reason": {
+          "kind": "unknownCategory",
+          "name": "Broken"
+        }
+      }
+    ]
+  }
+}

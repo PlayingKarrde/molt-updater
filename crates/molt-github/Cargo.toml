@@ -15,3 +15,17 @@ workspace = true
 molt-core.workspace = true
 tokio-util.workspace = true
 serde.workspace = true
+reqwest.workspace = true
+rustls.workspace = true
+sha2.workspace = true
+serde_json.workspace = true
+regex.workspace = true
+tokio = { workspace = true, features = ["rt", "macros", "time", "fs", "io-util", "sync"] }
+
+[dev-dependencies]
+wiremock.workspace = true
+tempfile.workspace = true
+tokio = { workspace = true, features = ["rt-multi-thread", "macros", "time", "fs", "io-util", "sync", "net"] }
+rcgen.workspace = true
+tokio-rustls.workspace = true
+serde_json.workspace = true

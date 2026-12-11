@@ -13,9 +13,20 @@ use std::fmt;
 use std::future::Future;
 use std::path::{Path, PathBuf};
 
-use molt_core::release::{Asset, Digest, Release, ReleaseQuery, Verification};
+use molt_core::release::{Asset, Digest, Release, ReleaseQuery};
 use molt_core::{MoltError, RepoRef, Timestamp};
 use tokio_util::sync::CancellationToken;
+
+mod cache;
+mod checksums;
+mod client;
+mod verify;
+mod wire;
+
+pub use cache::{CachedBody, EtagCache, MemoryEtagCache};
+pub use checksums::{checksum_candidates, parse_checksums};
+pub use client::{ClientBuilder, GithubClient, NET_BASE_DELAY, NET_TRIES};
+pub use verify::{SKIPPED_NO_DIGEST, hash_file, verify_file};
 
 /// Download size cap (git-updater: 500 MB).
 pub const MAX_DOWNLOAD_BYTES: u64 = 500 * 1024 * 1024;
@@ -73,8 +84,8 @@ pub struct DownloadProgress {
 /// (3 tries, 400 ms then 800 ms; never for TLS trust failures) before they surface.
 pub trait ReleaseSource: Send + Sync + 'static {
     /// The release a query selects. A 404 is told apart: `RepoMissing` if the repo itself is
-    /// gone, else `NoReleases`. Unchanged releases are served from the ETag cache (a 304
-    /// costs no quota).
+    /// gone, else `NoReleases`. Unchanged releases are served from the ETag cache. A 304 saves the
+    /// download and, with a token, costs no quota (GitHub charges an anonymous 304 like any request).
     fn latest_release(
         &self,
         repo: &RepoRef,
@@ -138,92 +149,9 @@ pub struct ClientConfig {
     /// Sent as `User-Agent`.
     pub user_agent: String,
     pub token: Option<GithubToken>,
-    /// ETag + body cache folder under Molt's data dir.
+    /// Where Molt keeps its ETag cache. `GithubClient::new` does not read it: the disk cache is an
+    /// [`EtagCache`] the caller hands to `GithubClient::builder` (the store owns the files).
     pub cache_dir: PathBuf,
     /// API base, overridable for the mock server in tests.
     pub api_base: String,
-}
-
-/// The real client: `reqwest` + `rustls-platform-verifier`, `http1_only()` (PLAN §5.2).
-#[derive(Debug)]
-pub struct GithubClient {
-    config: ClientConfig,
-}
-
-impl GithubClient {
-    pub fn new(config: ClientConfig) -> Result<Self, MoltError> {
-        let _ = &config;
-        todo!("WP-S7")
-    }
-
-    pub fn config(&self) -> &ClientConfig {
-        &self.config
-    }
-}
-
-// Signatures are the O1 contract; bodies are `todo!()` until WP-S7.
-#[allow(unused_variables)]
-impl ReleaseSource for GithubClient {
-    async fn latest_release(
-        &self,
-        repo: &RepoRef,
-        query: &ReleaseQuery,
-    ) -> Result<Release, MoltError> {
-        todo!()
-    }
-
-    async fn releases_since(
-        &self,
-        repo: &RepoRef,
-        query: &ReleaseQuery,
-        installed_tag: &str,
-    ) -> Result<Vec<Release>, MoltError> {
-        todo!()
-    }
-
-    async fn quota(&self, token: Option<&GithubToken>) -> Result<Quota, MoltError> {
-        todo!()
-    }
-
-    fn last_quota(&self) -> Option<Quota> {
-        todo!()
-    }
-
-    fn set_token(&self, token: Option<GithubToken>) {
-        todo!()
-    }
-
-    async fn download(
-        &self,
-        asset: &Asset,
-        dest: &Path,
-        progress: &(dyn Fn(DownloadProgress) + Send + Sync),
-        cancel: &CancellationToken,
-    ) -> Result<u64, MoltError> {
-        todo!()
-    }
-
-    async fn checksum_from_release(
-        &self,
-        release: &Release,
-        asset_name: &str,
-    ) -> Result<Option<Expected>, MoltError> {
-        todo!()
-    }
-}
-
-/// Pure: find `asset_name`'s hash in a checksums file's text. Lines are `<hex>  <name>` or
-/// `<hex> *<name>`; a per-asset `.sha256` file may be a bare hex (git-updater
-/// `fetchChecksumFromRelease`).
-pub fn parse_checksums(text: &str, sums_file: &str, asset_name: &str) -> Option<Digest> {
-    let _ = (text, sums_file, asset_name);
-    todo!("WP-S7")
-}
-
-/// Hash a downloaded file and compare. `Ok(Verification)` records the method;
-/// a mismatch is `VerificationFailed`. With no digest it returns `Skipped` (logged as a
-/// warning, not a failure: git-updater parity).
-pub fn verify_file(path: &Path, expected: Option<&Expected>) -> Result<Verification, MoltError> {
-    let _ = (path, expected);
-    todo!("WP-S7: streaming sha256/sha512")
 }

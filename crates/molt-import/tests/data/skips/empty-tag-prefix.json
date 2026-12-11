@@ -1,0 +1,66 @@
+{
+  "about": "D8-F2: git-updater accepted a whitespace-only tagPrefix (and rejected an empty one); Molt's schema rejects both. JavaScript trim: a no-break space counts, U+0085 does not.",
+  "config": {
+    "repos": [
+      {
+        "owner": "acme",
+        "repo": "a",
+        "type": "installer",
+        "tagPrefix": ""
+      },
+      {
+        "owner": "acme",
+        "repo": "b",
+        "type": "installer",
+        "tagPrefix": " "
+      },
+      {
+        "owner": "acme",
+        "repo": "c",
+        "type": "installer",
+        "tagPrefix": " \t"
+      },
+      {
+        "owner": "acme",
+        "repo": "d",
+        "type": "installer",
+        "tagPrefix": ""
+      },
+      {
+        "owner": "acme",
+        "repo": "e",
+        "type": "installer",
+        "tagPrefix": "desktop-v"
+      }
+    ]
+  },
+  "expect": {
+    "apps": [
+      "acme/d#installer",
+      "acme/e#installer"
+    ],
+    "skipped": [
+      {
+        "at": "repos[0]",
+        "label": "acme/a",
+        "reason": {
+          "kind": "emptyTagPrefix"
+        }
+      },
+      {
+        "at": "repos[1]",
+        "label": "acme/b",
+        "reason": {
+          "kind": "emptyTagPrefix"
+        }
+      },
+      {
+        "at": "repos[2]",
+        "label": "acme/c",
+        "reason": {
+          "kind": "emptyTagPrefix"
+        }
+      }
+    ]
+  }
+}

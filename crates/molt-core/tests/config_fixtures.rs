@@ -222,10 +222,10 @@ fn map_app(js: &Value) -> Result<AppDef, Skip> {
             }
             // git-updater never validated `args`; a typed v1 entry holds only a list of
             // strings, so anything else is dropped.
-            if let Some(Value::Array(args)) = install.get("args") {
-                if args.iter().all(Value::is_string) {
-                    out.insert("installerArgs".into(), Value::Array(args.clone()));
-                }
+            if let Some(Value::Array(args)) = install.get("args")
+                && args.iter().all(Value::is_string)
+            {
+                out.insert("installerArgs".into(), Value::Array(args.clone()));
             }
             if let Some(n) = install.get("strip").and_then(Value::as_u64) {
                 out.insert("strip".into(), json!(n));
@@ -349,10 +349,10 @@ fn map_config(js: &Value, apps_required: bool) -> Result<Mapped, Reject> {
 
     let mut doc = Map::new();
     doc.insert("version".into(), json!(1));
-    if let Some(root) = obj.get("portableRoot").and_then(Value::as_str) {
-        if !root.is_empty() {
-            doc.insert("portableRoot".into(), json!(root));
-        }
+    if let Some(root) = obj.get("portableRoot").and_then(Value::as_str)
+        && !root.is_empty()
+    {
+        doc.insert("portableRoot".into(), json!(root));
     }
     if !categories.is_empty() {
         doc.insert("categories".into(), Value::Array(categories));

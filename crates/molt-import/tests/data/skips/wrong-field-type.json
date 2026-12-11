@@ -1,0 +1,229 @@
+{
+  "about": "D8-F2 (numeric owner/repo) and D8-F11: a value of the wrong JSON type that a typed v1 app can't hold. null is the same as absent.",
+  "config": {
+    "portableRoot": "/home/example/Apps",
+    "categories": [
+      {
+        "name": "Tools",
+        "dir": "/home/example/Tools"
+      }
+    ],
+    "repos": [
+      {
+        "owner": 1,
+        "repo": "widget",
+        "type": "installer"
+      },
+      {
+        "owner": "acme",
+        "repo": 2,
+        "type": "installer"
+      },
+      {
+        "owner": "acme",
+        "repo": "c1",
+        "type": "installer",
+        "category": 5
+      },
+      {
+        "owner": "acme",
+        "repo": "c2",
+        "type": "installer",
+        "category": true
+      },
+      {
+        "owner": "acme",
+        "repo": "c3",
+        "type": "installer",
+        "category": {}
+      },
+      {
+        "owner": "acme",
+        "repo": "t1",
+        "type": "installer",
+        "tagPrefix": 5
+      },
+      {
+        "owner": "acme",
+        "repo": "a1",
+        "type": "installer",
+        "asset": 5
+      },
+      {
+        "owner": "acme",
+        "repo": "a2",
+        "type": "installer",
+        "asset": [
+          "*.zip"
+        ]
+      },
+      {
+        "owner": "acme",
+        "repo": "i1",
+        "type": "installer",
+        "install": "setup"
+      },
+      {
+        "owner": "acme",
+        "repo": "i2",
+        "type": "portable",
+        "install": [
+          "x"
+        ]
+      },
+      {
+        "owner": "acme",
+        "repo": "i3",
+        "type": "portable",
+        "install": {
+          "dir": 5
+        }
+      },
+      {
+        "owner": "acme",
+        "repo": "i4",
+        "type": "portable",
+        "install": {
+          "dir": [
+            "/x"
+          ]
+        }
+      },
+      {
+        "owner": "acme",
+        "repo": "n1",
+        "type": "installer",
+        "category": null,
+        "tagPrefix": null,
+        "asset": null,
+        "install": null
+      },
+      {
+        "owner": "acme",
+        "repo": "n2",
+        "type": "installer",
+        "install": false
+      },
+      {
+        "owner": "acme",
+        "repo": "n3",
+        "type": "installer",
+        "install": 0
+      },
+      {
+        "owner": "acme",
+        "repo": "n4",
+        "type": "portable",
+        "install": {
+          "dir": null
+        }
+      }
+    ]
+  },
+  "expect": {
+    "apps": [
+      "acme/n1#installer",
+      "acme/n2#installer",
+      "acme/n3#installer",
+      "acme/n4#portable"
+    ],
+    "skipped": [
+      {
+        "at": "repos[0]",
+        "label": null,
+        "reason": {
+          "kind": "wrongFieldType",
+          "field": "owner"
+        }
+      },
+      {
+        "at": "repos[1]",
+        "label": null,
+        "reason": {
+          "kind": "wrongFieldType",
+          "field": "repo"
+        }
+      },
+      {
+        "at": "repos[2]",
+        "label": "acme/c1",
+        "reason": {
+          "kind": "wrongFieldType",
+          "field": "category"
+        }
+      },
+      {
+        "at": "repos[3]",
+        "label": "acme/c2",
+        "reason": {
+          "kind": "wrongFieldType",
+          "field": "category"
+        }
+      },
+      {
+        "at": "repos[4]",
+        "label": "acme/c3",
+        "reason": {
+          "kind": "wrongFieldType",
+          "field": "category"
+        }
+      },
+      {
+        "at": "repos[5]",
+        "label": "acme/t1",
+        "reason": {
+          "kind": "wrongFieldType",
+          "field": "tagPrefix"
+        }
+      },
+      {
+        "at": "repos[6]",
+        "label": "acme/a1",
+        "reason": {
+          "kind": "wrongFieldType",
+          "field": "asset"
+        }
+      },
+      {
+        "at": "repos[7]",
+        "label": "acme/a2",
+        "reason": {
+          "kind": "wrongFieldType",
+          "field": "asset"
+        }
+      },
+      {
+        "at": "repos[8]",
+        "label": "acme/i1",
+        "reason": {
+          "kind": "wrongFieldType",
+          "field": "install"
+        }
+      },
+      {
+        "at": "repos[9]",
+        "label": "acme/i2",
+        "reason": {
+          "kind": "wrongFieldType",
+          "field": "install"
+        }
+      },
+      {
+        "at": "repos[10]",
+        "label": "acme/i3",
+        "reason": {
+          "kind": "wrongFieldType",
+          "field": "install.dir"
+        }
+      },
+      {
+        "at": "repos[11]",
+        "label": "acme/i4",
+        "reason": {
+          "kind": "wrongFieldType",
+          "field": "install.dir"
+        }
+      }
+    ]
+  }
+}

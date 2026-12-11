@@ -486,9 +486,25 @@ pub fn asset_choices(
 
 /// Fallback installer kind from the file name when its bytes can't tell
 /// (git-updater `guessKind`). Byte sniffing itself is `molt-install`'s.
-#[allow(unused_variables)]
+///
+/// `.msi`, `.pkg`, `.deb` and `.rpm` by extension (ASCII case-insensitive, like the JS `/i`
+/// flag, which never folds a non-ASCII letter onto an ASCII one); anything else is `nsis`.
 pub fn guess_kind(asset_name: &str) -> InstallerKind {
-    todo!("not part of WP-S2: port core.guessKind with fixtures/installer")
+    let ends = |ext: &str| {
+        let (name, ext) = (asset_name.as_bytes(), ext.as_bytes());
+        name.len() >= ext.len() && name[name.len() - ext.len()..].eq_ignore_ascii_case(ext)
+    };
+    if ends(".msi") {
+        InstallerKind::Msi
+    } else if ends(".pkg") {
+        InstallerKind::Pkg
+    } else if ends(".deb") {
+        InstallerKind::Deb
+    } else if ends(".rpm") {
+        InstallerKind::Rpm
+    } else {
+        InstallerKind::Nsis
+    }
 }
 
 /// What to spawn for a silent install: an argv, never a shell string.
@@ -501,13 +517,78 @@ pub struct InstallerCommand {
 
 /// git-updater `installerCmd` / `INSTALLER_SWITCHES`. Non-empty `override_args` replace the
 /// default switches; kinds that hand the file to a system tool keep the file argument.
-#[allow(unused_variables)]
+///
+/// Kinds that run the downloaded file itself (`nsis`, `inno`) take the override as the whole
+/// switch list; `msi` and `pkg` keep the file argument in front of it; `deb` and `rpm` append
+/// the file after it. The result is an argv, never a shell string.
 pub fn installer_command(
     kind: InstallerKind,
     file: &str,
     override_args: &[String],
 ) -> InstallerCommand {
-    todo!("not part of WP-S2: port core.installerCmd with fixtures/installer")
+    let owned = |items: &[&str]| items.iter().map(|s| (*s).to_owned()).collect::<Vec<_>>();
+    let with_file_first = |lead: &[&str]| {
+        let mut args = owned(lead);
+        args.extend(override_args.iter().cloned());
+        args
+    };
+    let with_file_last = || {
+        let mut args = override_args.to_vec();
+        args.push(file.to_owned());
+        args
+    };
+    let overridden = !override_args.is_empty();
+    let (program, args) = match kind {
+        InstallerKind::Msi => (
+            "msiexec".to_owned(),
+            if overridden {
+                with_file_first(&["/i", file])
+            } else {
+                owned(&["/i", file, "/qn", "/norestart"])
+            },
+        ),
+        InstallerKind::Nsis => (
+            file.to_owned(),
+            if overridden {
+                override_args.to_vec()
+            } else {
+                owned(&["/S"])
+            },
+        ),
+        InstallerKind::Inno => (
+            file.to_owned(),
+            if overridden {
+                override_args.to_vec()
+            } else {
+                owned(&["/VERYSILENT", "/SUPPRESSMSGBOXES", "/NORESTART"])
+            },
+        ),
+        InstallerKind::Pkg => (
+            "installer".to_owned(),
+            if overridden {
+                with_file_first(&["-pkg", file])
+            } else {
+                owned(&["-pkg", file, "-target", "/"])
+            },
+        ),
+        InstallerKind::Deb => (
+            "dpkg".to_owned(),
+            if overridden {
+                with_file_last()
+            } else {
+                owned(&["-i", file])
+            },
+        ),
+        InstallerKind::Rpm => (
+            "rpm".to_owned(),
+            if overridden {
+                with_file_last()
+            } else {
+                owned(&["-U", "--quiet", file])
+            },
+        ),
+    };
+    InstallerCommand { program, args }
 }
 
 #[cfg(test)]
