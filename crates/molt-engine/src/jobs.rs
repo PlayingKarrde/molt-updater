@@ -503,6 +503,11 @@ impl<B: Bk> Inner<B> {
                 () = ctx.cancel.cancelled() => return Err(MoltError::Cancelled),
                 p = self.sched.net.acquire() => p.map_err(|_| MoltError::Cancelled)?,
             };
+            // A pause may have started while this job waited for its slot.
+            if self.sched.gate.current().is_some() {
+                drop(permit);
+                continue;
+            }
             let outcome = tokio::select! {
                 biased;
                 () = ctx.cancel.cancelled() => Err(MoltError::Cancelled),
@@ -1197,6 +1202,41 @@ impl<B: Bk> Inner<B> {
             }));
         }
 
+        // ---- what to verify against ----
+        // Looked up before the download, while the row is still queued, so a rate-limit
+        // pause shows as `waiting-github` and goes back to `queued` (row-states.md §7).
+        // GitHub's digest, else a checksums file in the release (D8-F18 makes an
+        // unsupported digest count as none), else a warning.
+        let expected = match &asset.digest {
+            Some(d) => Some(Expected {
+                digest: d.clone(),
+                checksums_file: None,
+            }),
+            None => {
+                let looked = self
+                    .api(ctx, &RowState::Downloading, || {
+                        self.releases
+                            .checksum_from_release(&eval.release, &asset.name)
+                    })
+                    .await;
+                match looked {
+                    Ok(found) => found,
+                    Err(MoltError::Cancelled) => {
+                        return Step::Done(Box::new(result(&key, Outcome::Cancelled)));
+                    }
+                    Err(e) => {
+                        ctx.api_done();
+                        return Step::Done(Box::new(AppResult {
+                            outcome: Outcome::Failed { error: e },
+                            ..base
+                        }));
+                    }
+                }
+            }
+        };
+        // No more API calls: a bad token elsewhere no longer stops this job.
+        ctx.api_done();
+
         // ---- download ----
         let permit = tokio::select! {
             biased;
@@ -1242,36 +1282,6 @@ impl<B: Bk> Inner<B> {
         }
 
         // ---- verify ----
-        // GitHub's digest, else a checksums file in the release (D8-F18 makes an
-        // unsupported digest count as none), else a warning.
-        let expected = match &asset.digest {
-            Some(d) => Some(Expected {
-                digest: d.clone(),
-                checksums_file: None,
-            }),
-            None => {
-                let looked = self
-                    .api(ctx, &RowState::Downloading, || {
-                        self.releases
-                            .checksum_from_release(&eval.release, &asset.name)
-                    })
-                    .await;
-                match looked {
-                    Ok(found) => found,
-                    Err(MoltError::Cancelled) => {
-                        return Step::Done(Box::new(result(&key, Outcome::Cancelled)));
-                    }
-                    Err(e) => {
-                        ctx.api_done();
-                        return Step::Done(Box::new(AppResult {
-                            outcome: Outcome::Failed { error: e },
-                            ..base
-                        }));
-                    }
-                }
-            }
-        };
-        ctx.api_done();
         self.set_row(
             &key,
             ctx.id,
@@ -1336,6 +1346,27 @@ impl<B: Bk> Inner<B> {
                 }
             },
         };
+        // An installer Molt can't identify opens in its own window: no silent switches
+        // are guessed, so it needs neither the update lock nor a lane.
+        if def.app_type == AppType::Installer && kind.is_none() {
+            let opened = self
+                .interactive(
+                    ctx,
+                    &key,
+                    &eval,
+                    &file,
+                    &asset.name,
+                    WindowReason::UnknownKind,
+                )
+                .await;
+            return Step::Done(Box::new(AppResult {
+                outcome: match opened {
+                    Ok(_) => Outcome::WaitingForInstaller,
+                    Err(e) => Outcome::Failed { error: e },
+                },
+                ..base
+            }));
+        }
         let share = match self.lock_share_waiting(ctx).await {
             Ok(s) => s,
             Err(e) => {
@@ -1922,6 +1953,10 @@ impl<B: Bk> Inner<B> {
     /// Check all also checks Molt's own release (banner B7a). Molt can't apply its own
     /// update yet (S18/O6), so the banner offers the release page.
     async fn self_update_check_banner(self: Arc<Self>) {
+        // Not while API calls are paused: the apps' checks come first.
+        if self.sched.gate.current().is_some() {
+            return;
+        }
         if let Ok(Some(info)) = self.self_update_info().await {
             self.banner(Banner::SelfUpdate {
                 version: info.version,
@@ -1946,6 +1981,13 @@ impl<B: Bk> Inner<B> {
                 .await
         };
         self.note_quota();
+        if let Err(MoltError::RateLimited {
+            limit,
+            authenticated,
+        }) = &release
+        {
+            self.pause_for(*limit, *authenticated);
+        }
         let release = release?;
         if cmp_version(&release.tag, &self.settings.molt_version).is_gt() {
             Ok(Some(crate::command::SelfUpdateInfo {

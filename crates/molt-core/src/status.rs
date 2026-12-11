@@ -398,7 +398,12 @@ impl RowState {
                 S::WaitingGithub { .. } | S::Downloading | S::Installing { .. }
             ),
             S::Downloading => matches!(next, S::Verifying { .. }),
-            S::Verifying { .. } => matches!(next, S::Installing { .. } | S::Queued { .. }),
+            // An installer Molt can't identify opens in its own window straight after it is
+            // verified: no silent install runs, so there is no `installing` step.
+            S::Verifying { .. } => matches!(
+                next,
+                S::Installing { .. } | S::Queued { .. } | S::WaitingInstaller { .. }
+            ),
             S::WaitingInstaller { .. } => matches!(next, S::Checking),
             S::ClosingApp => matches!(next, S::Queued { .. }),
             _ => false,
@@ -617,6 +622,20 @@ mod tests {
         }));
         assert!(installing.can_become(&RowState::Updated));
         assert!(installing.can_become(&failed));
+        // An installer in its own window: after a refused silent install, or straight
+        // after verification when Molt can't identify the installer.
+        let window = RowState::WaitingInstaller {
+            since: crate::Timestamp(0),
+            why: crate::error::WindowReason::UnknownKind,
+        };
+        assert!(installing.can_become(&window));
+        assert!(
+            RowState::Verifying {
+                method: crate::release::Verification::Skipped { why: "x".into() }
+            }
+            .can_become(&window)
+        );
+        assert!(!RowState::Downloading.can_become(&window));
         // Cancel returns to the previous result, except while installing.
         assert!(RowState::Downloading.can_become(&RowState::UpdateAvailable));
         assert!(!installing.can_become(&RowState::UpdateAvailable));
