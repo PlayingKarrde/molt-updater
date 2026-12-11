@@ -17,7 +17,9 @@
 // Remove this allow with the last `todo!()` in this crate.
 #![allow(unused_variables)]
 
+pub mod archive;
 pub mod fs;
+pub mod installer;
 
 use std::path::{Path, PathBuf};
 use std::time::Duration;
@@ -98,7 +100,7 @@ pub async fn unpack<P: Platform>(
     stage: &Path,
     strip: Option<u32>,
 ) -> Result<Unpacked, MoltError> {
-    todo!("WP-S8: port install.extractArchive + tar.js")
+    archive::unpack(platform, archive, stage, strip).await
 }
 
 /// Transactional portable install (git-updater `installPortable`): recover a crashed swap,
@@ -134,7 +136,7 @@ pub enum Recovery {
 /// lead, "Inno Setup", "Nullsoft"). `None` means unidentifiable: open its own window,
 /// never guess silent switches (git-updater `detectInstallerKind`).
 pub fn sniff_installer_kind(file_name: &str, bytes: &[u8]) -> Option<InstallerKind> {
-    todo!("WP-S8: port install.detectInstallerKind")
+    installer::sniff(file_name, bytes)
 }
 
 /// Run a silent install and map the result: Windows exit 3010 is success, 1602/1603/1618/
@@ -147,7 +149,7 @@ pub async fn install_silent<P: Platform>(
     override_args: &[String],
     timeout: Duration,
 ) -> Result<(), MoltError> {
-    todo!("WP-S8: port install.installInstaller")
+    installer::install_silent(platform, file, kind, override_args, timeout).await
 }
 
 /// Moves app folders all or nothing (git-updater `relocate()` in `electron/main.js`):
