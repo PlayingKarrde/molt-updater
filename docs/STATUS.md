@@ -10,12 +10,11 @@ of each phase. The plan is `docs/PLAN.md`; agent briefs follow `docs/AGENT_RULES
 | 0 | O0 repo, O1 contracts, O2 GUI toolkit (Slint, D1), U1 UX spec, F1 fixtures, U2 design system | main |
 | 1 | Pure core: molt-core, molt-catalog, molt-platform parsing and detection | main (#12) |
 | 2 | IO layers: molt-store, molt-import, molt-github, archives and installers, the D9 swap, Windows and Linux platforms | main (#21, `12f11c0`) |
-| 3 | O5 engine, S11 CLI, S12 benchmarks, wired together | **PR #25, open** (integrates #22, #23, #24) |
+| 3 | O5 engine, S11 CLI, S12 benchmarks, wired together | main (#25, `153ba1b`) |
 
 ## Next
 
-1. **Merge PR #25**, then close #22, #23 and #24 as superseded by it.
-2. **R3, the Phase 3 gate review (Opus)**, on main after the merge. It must include a live
+1. **R3, the Phase 3 gate review (Opus)**, on main. It must include a live
    run of `molt update` on throwaway portable apps on Windows, macOS and Linux. Inputs
    found while testing the CLI on a real 23-app config (Linux):
    - A dry run's header says `updated N`; it should say what would happen. Copied from
@@ -31,10 +30,10 @@ of each phase. The plan is `docs/PLAN.md`; agent briefs follow `docs/AGENT_RULES
      identify opens its own window). `docs/ux/row-states.md` §7 doesn't list it.
    - Not done in O5: retrying an installer elevated (`open_installer_elevated` isn't in
      the `Platform` trait), watching `config.json` for outside edits, `releases_behind`.
-3. **O4, the macOS platform (Opus)**, needs a real Mac and vendor dmgs. Its to-do list is
+2. **O4, the macOS platform (Opus)**, needs a real Mac and vendor dmgs. Its to-do list is
    in PLAN "Carry-forward from R2". Until then `Native::new()` panics on macOS. It also
    needs to confirm the macOS untrusted-certificate error code (R2 F13).
-4. **Phase 4, the GUI** (O7 first), after R3.
+3. **Phase 4, the GUI** (O7 first), after R3.
 
 ## Testing the CLI on your own apps
 
