@@ -1,0 +1,14 @@
+{"v":1,"seq":0,"at":1765360000000,"event":"hello","protocol":1,"moltVersion":"0.1.0"}
+{"v":1,"seq":1,"at":1765360000000,"event":"appState","app":{"key":"a/one#portable","state":{"state":"not-checked"},"flags":{"beta":false,"paused":false,"stale":false,"locked":false}}}
+{"v":1,"seq":2,"at":1765360000000,"event":"appState","app":{"key":"b/two#installer","state":{"state":"not-checked"},"flags":{"beta":false,"paused":false,"stale":false,"locked":false}}}
+{"v":1,"seq":3,"at":1765360000000,"event":"appState","app":{"key":"c/three#portable","state":{"state":"not-checked"},"flags":{"beta":false,"paused":false,"stale":false,"locked":false}}}
+{"v":1,"seq":4,"at":1765360000000,"event":"ready"}
+{"v":1,"seq":5,"at":1765360000000,"event":"batchStarted","batch":1,"op":"update","apps":3}
+{"v":1,"seq":6,"at":1765360000000,"event":"jobStarted","job":101,"batch":1,"app":"a/one#portable","op":"update"}
+{"v":1,"seq":7,"at":1765360000000,"event":"jobFinished","job":101,"result":{"key":"a/one#portable","outcome":"updated","from":"1","to":"2"}}
+{"v":1,"seq":8,"at":1765360000000,"event":"jobStarted","job":102,"batch":1,"app":"b/two#installer","op":"update"}
+{"v":1,"seq":9,"at":1765360000000,"event":"jobFinished","job":102,"result":{"key":"b/two#installer","outcome":"cancelled"}}
+{"v":1,"seq":10,"at":1765360000000,"event":"jobStarted","job":103,"batch":1,"app":"c/three#portable","op":"update"}
+{"v":1,"seq":11,"at":1765360000000,"event":"jobFinished","job":103,"result":{"key":"c/three#portable","outcome":"cancelled"}}
+{"v":1,"seq":12,"at":1765360000000,"event":"batchFinished","batch":1,"summary":{"counts":{"current":0,"available":0,"updated":1,"installed":0,"waiting":0,"skipped":0,"failed":0,"cancelled":2},"text":"updated 1, current 0, failed 0, cancelled 2\n  ✓ a/one  1 → 2\n  · b/two  cancelled\n  · c/three  cancelled"}}
+{"v":1,"seq":13,"at":1765360000000,"event":"stopped"}

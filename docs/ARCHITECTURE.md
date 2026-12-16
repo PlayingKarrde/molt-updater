@@ -183,7 +183,7 @@ tokio runtime. The GUI and the CLI use the same two halves:
   `channel()` gives a handle plus raw inbox, so GUI and CLI tests can stand in for the
   engine.
 - **`Command`**: `Check { apps }`, `Update { apps, scope: UpdatesOnly | InstallMissing |
-  Force, include_held, dry_run }`, `Cancel { Job | Batch | App | All }`, `CloseApp
+  Force | UpdatesAndInstalls, include_held, dry_run }`, `Cancel { Job | Batch | App | All }`, `CloseApp
   { force }`, `StopWaiting`, `ReopenInstaller`, `AddApp { install }`, `EditApp { patch }`,
   `RemoveApps`, `Undo { expect }`, `DismissNotice`, `ReorderApps`, `MoveToCategory`,
   `SkipVersion`, `SetPaused`, category add/edit/remove/reorder, `SetSettings`,

@@ -1,0 +1,8 @@
+{"v":1,"seq":0,"at":1765360000000,"event":"hello","protocol":1,"moltVersion":"0.1.0"}
+{"v":1,"seq":1,"at":1765360000000,"event":"appState","app":{"key":"a/one#portable","state":{"state":"not-checked"},"flags":{"beta":false,"paused":false,"stale":false,"locked":false}}}
+{"v":1,"seq":2,"at":1765360000000,"event":"ready"}
+{"v":1,"seq":3,"at":1765360000000,"event":"batchStarted","batch":1,"op":"update","apps":1}
+{"v":1,"seq":4,"at":1765360000000,"event":"jobStarted","job":101,"batch":1,"app":"a/one#portable","op":"update"}
+{"v":1,"seq":5,"at":1765360000000,"event":"jobFinished","job":101,"result":{"key":"a/one#portable","outcome":"updated","from":"1.0.0","to":"1.1.0"}}
+{"v":1,"seq":6,"at":1765360000000,"event":"batchFinished","batch":1,"summary":{"counts":{"current":0,"available":0,"updated":1,"installed":0,"waiting":0,"skipped":0,"failed":0,"cancelled":0},"text":"updated 1, current 0, failed 0\n  ✓ a/one  1.0.0 → 1.1.0"}}
+{"v":1,"seq":7,"at":1765360000000,"event":"stopped"}

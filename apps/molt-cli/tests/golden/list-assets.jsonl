@@ -1,0 +1,7 @@
+{"v":1,"seq":0,"at":1765360000000,"event":"hello","protocol":1,"moltVersion":"0.1.0"}
+{"v":1,"seq":1,"at":1765360000000,"event":"appState","app":{"key":"a/one#portable","state":{"state":"not-checked"},"flags":{"beta":false,"paused":false,"stale":false,"locked":false}}}
+{"v":1,"seq":2,"at":1765360000000,"event":"appState","app":{"key":"b/two#installer","state":{"state":"not-checked"},"flags":{"beta":false,"paused":false,"stale":false,"locked":false}}}
+{"v":1,"seq":3,"at":1765360000000,"event":"appState","app":{"key":"c/three#portable","state":{"state":"not-checked"},"flags":{"beta":false,"paused":false,"stale":false,"locked":false}}}
+{"v":1,"seq":4,"at":1765360000000,"event":"ready"}
+{"v":1,"seq":5,"at":1765360000000,"event":"assets","repo":"owner/repo","tag":"v1.2.3","assets":[{"name":"a.zip","size":10},{"name":"b.deb","size":20}]}
+{"v":1,"seq":6,"at":1765360000000,"event":"stopped"}

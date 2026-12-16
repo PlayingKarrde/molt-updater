@@ -1,0 +1,14 @@
+{"v":1,"seq":0,"at":1765360000000,"event":"hello","protocol":1,"moltVersion":"0.1.0"}
+{"v":1,"seq":1,"at":1765360000000,"event":"appState","app":{"key":"a/one#portable","state":{"state":"not-checked"},"flags":{"beta":false,"paused":false,"stale":false,"locked":false}}}
+{"v":1,"seq":2,"at":1765360000000,"event":"appState","app":{"key":"b/two#installer","state":{"state":"not-checked"},"flags":{"beta":false,"paused":false,"stale":false,"locked":false}}}
+{"v":1,"seq":3,"at":1765360000000,"event":"appState","app":{"key":"c/three#portable","state":{"state":"not-checked"},"flags":{"beta":false,"paused":false,"stale":false,"locked":false}}}
+{"v":1,"seq":4,"at":1765360000000,"event":"ready"}
+{"v":1,"seq":5,"at":1765360000000,"event":"batchStarted","batch":1,"op":"check","apps":3}
+{"v":1,"seq":6,"at":1765360000000,"event":"jobStarted","job":101,"batch":1,"app":"a/one#portable","op":"check"}
+{"v":1,"seq":7,"at":1765360000000,"event":"jobFinished","job":101,"result":{"key":"a/one#portable","outcome":"available","from":"1.0.0","to":"1.1.0"}}
+{"v":1,"seq":8,"at":1765360000000,"event":"jobStarted","job":102,"batch":1,"app":"b/two#installer","op":"check"}
+{"v":1,"seq":9,"at":1765360000000,"event":"jobFinished","job":102,"result":{"key":"b/two#installer","outcome":"current","to":"2.0.0"}}
+{"v":1,"seq":10,"at":1765360000000,"event":"jobStarted","job":103,"batch":1,"app":"c/three#portable","op":"check"}
+{"v":1,"seq":11,"at":1765360000000,"event":"jobFinished","job":103,"result":{"key":"c/three#portable","outcome":"failed","error":{"code":"repoMissing"}}}
+{"v":1,"seq":12,"at":1765360000000,"event":"batchFinished","batch":1,"summary":{"counts":{"current":1,"available":1,"updated":0,"installed":0,"waiting":0,"skipped":0,"failed":1,"cancelled":0},"text":"updated 0, current 1, failed 1, available 1\n  ✓ a/one  1.0.0 → 1.1.0\n  · b/two  2.0.0 (already current)\n  ✗ c/three  repository not found (deleted, renamed, or private)"}}
+{"v":1,"seq":13,"at":1765360000000,"event":"stopped"}

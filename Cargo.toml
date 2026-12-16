@@ -31,6 +31,8 @@ serde_json = "1"
 thiserror = "2"
 fancy-regex = "0.21"
 tokio = { version = "1", default-features = false }
+# molt-cli (S11): argument parsing. No colour/env/wrap features: the CLI's output is plain text.
+clap = { version = "4", default-features = false, features = ["std", "derive", "help", "usage", "error-context", "suggestions", "string"] }
 tokio-util = { version = "0.7", default-features = false }
 # molt-store (S6): advisory file locks, the OS credential store, logging facade, temp dirs for tests.
 # keyring 4 needs rustc 1.88; the pinned toolchain (rust-toolchain.toml) is newer.
@@ -38,6 +40,10 @@ fs4 = "1.1"
 keyring = "4.2"
 tracing = "0.1"
 tempfile = "3"
+# molt-engine (O5): property tests for the scheduler and cancellation.
+proptest = { version = "1", default-features = false, features = ["std"] }
+# molt-engine (S12): benchmarks. No plots or rayon: the numbers go to the terminal.
+criterion = { version = "0.8", default-features = false, features = ["cargo_bench_support"] }
 # molt-github (S7). reqwest 0.13's `rustls` feature uses rustls-platform-verifier (the OS
 # trust store); `system-proxy` reads the OS proxy settings on Windows and macOS (PLAN R2).
 # HTTP/2 is left off, and the client also calls `http1_only()`.
