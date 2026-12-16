@@ -309,6 +309,7 @@ impl World {
                 repo: "molt".into(),
             },
             check_on_open: true,
+            env_token: false,
         };
         let (handle, events) = molt_engine::spawn(deps, settings);
         Engine {

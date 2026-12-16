@@ -245,10 +245,9 @@ impl<B: Bk> Inner<B> {
             None => {
                 self.secrets.clear_token()?;
                 self.releases.set_token(None);
-                self.st().token = TokenStatus::None;
-                self.emit(Event::TokenChanged {
-                    status: TokenStatus::None,
-                });
+                let status = self.no_saved_token(TokenStatus::None);
+                self.st().token = status;
+                self.emit(Event::TokenChanged { status });
                 self.clear_banner(BannerKind::BadToken);
             }
         }

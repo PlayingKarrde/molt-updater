@@ -38,6 +38,9 @@ pub fn production_settings(molt_version: &str) -> EngineSettings {
             repo: SELF_REPO.1.to_owned(),
         },
         check_on_open: true,
+        env_token: std::env::var("GITHUB_TOKEN")
+            .ok()
+            .is_some_and(|v| molt_github::GithubToken::new(&v).is_some()),
     }
 }
 

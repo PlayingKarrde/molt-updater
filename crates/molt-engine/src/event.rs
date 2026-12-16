@@ -244,7 +244,8 @@ pub enum ToastAction {
 pub enum TokenStatus {
     None,
     Saved,
-    /// `GITHUB_TOKEN` is set (it wins over a saved token).
+    /// No saved token is in use and `GITHUB_TOKEN` is set, so that is used. A saved token
+    /// wins over the variable, as in git-updater.
     Env,
     /// A token is saved but the credential store can't return it (locked keyring, key
     /// changed): treated as no token, with a warning in Settings.

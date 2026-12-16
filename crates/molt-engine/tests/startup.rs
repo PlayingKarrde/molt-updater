@@ -529,3 +529,44 @@ async fn check_on_open_follows_the_engine_settings() {
         e.stop().await;
     }
 }
+
+/// With no saved token, `GITHUB_TOKEN` is the token in use, and the engine says so
+/// (git-updater's CLI falls back to the variable too). Clearing a saved token falls back
+/// to it again.
+#[tokio::test]
+async fn the_token_status_names_github_token_when_no_token_is_saved() {
+    for set in [true, false] {
+        let mut env = Env::new(linux());
+        env.env_token = set;
+        env.write_config(vec![]);
+        let want = if set {
+            molt_engine::event::TokenStatus::Env
+        } else {
+            molt_engine::event::TokenStatus::None
+        };
+
+        let mut e = env.start();
+        let ev = e
+            .until("tokenChanged at launch", |ev| {
+                matches!(ev, Event::TokenChanged { .. })
+            })
+            .await;
+        assert!(
+            matches!(ev, Event::TokenChanged { status } if status == want),
+            "env set: {set}: {ev:?}"
+        );
+        e.ready().await;
+
+        e.send(Command::SetToken { token: None }).await.unwrap();
+        let ev = e
+            .until("tokenChanged after clearing", |ev| {
+                matches!(ev, Event::TokenChanged { .. })
+            })
+            .await;
+        assert!(
+            matches!(ev, Event::TokenChanged { status } if status == want),
+            "env set: {set}, after clearing: {ev:?}"
+        );
+        e.stop().await;
+    }
+}

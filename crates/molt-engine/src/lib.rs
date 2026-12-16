@@ -69,6 +69,10 @@ pub struct EngineSettings {
     /// Run the config's "check on open" batch at startup. The window does; the CLI doesn't:
     /// a `molt update` must not find its apps already busy with a check it never asked for.
     pub check_on_open: bool,
+    /// `GITHUB_TOKEN` is set. The release source reads it itself (a saved token wins, as
+    /// in git-updater's `currentToken()`); this only lets the engine report
+    /// [`TokenStatus::Env`](crate::event::TokenStatus::Env) when no saved token is in use.
+    pub env_token: bool,
 }
 
 /// Start the engine on the current tokio runtime. Loads config, state and the check cache,

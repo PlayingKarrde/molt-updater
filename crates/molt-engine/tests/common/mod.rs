@@ -490,6 +490,7 @@ pub struct Env {
     pub clock: FakeClock,
     pub limits: Limits,
     pub check_on_open: bool,
+    pub env_token: bool,
 }
 
 impl Env {
@@ -506,6 +507,7 @@ impl Env {
             clock: FakeClock::default(),
             limits: Limits::default(),
             check_on_open: true,
+            env_token: false,
         }
     }
 
@@ -549,6 +551,7 @@ impl Env {
                 repo: "molt".into(),
             },
             check_on_open: self.check_on_open,
+            env_token: self.env_token,
         };
         let (handle, events) = molt_engine::spawn(deps, settings);
         Engine {

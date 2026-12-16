@@ -167,6 +167,16 @@ impl<B: Bk> Inner<B> {
         });
     }
 
+    /// The status when no saved token is in use: `GITHUB_TOKEN` if it is set (the
+    /// release source falls back to it), otherwise `otherwise`.
+    pub(crate) fn no_saved_token(&self, otherwise: TokenStatus) -> TokenStatus {
+        if self.settings.env_token {
+            TokenStatus::Env
+        } else {
+            otherwise
+        }
+    }
+
     /// Read the saved token and hand it to the release source.
     fn load_token(&self) {
         let status = match self.secrets.get_token() {
@@ -175,13 +185,13 @@ impl<B: Bk> Inner<B> {
                     self.releases.set_token(Some(token));
                     TokenStatus::Saved
                 }
-                None => TokenStatus::None,
+                None => self.no_saved_token(TokenStatus::None),
             },
-            Ok(None) => TokenStatus::None,
-            Err(MoltError::NoCredentialStore) => TokenStatus::NoStore,
+            Ok(None) => self.no_saved_token(TokenStatus::None),
+            Err(MoltError::NoCredentialStore) => self.no_saved_token(TokenStatus::NoStore),
             Err(e) => {
                 tracing::warn!("couldn't read the saved token: {e}");
-                TokenStatus::Unreadable
+                self.no_saved_token(TokenStatus::Unreadable)
             }
         };
         self.st().token = status;
