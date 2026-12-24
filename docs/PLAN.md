@@ -570,7 +570,7 @@ The Phase 2 gate review (R2: PASS WITH FIXES) found items that belong to later w
 The fixes that were in Phase 2's own crates (F1–F9, F11, F13) landed on `phase2-integration`
 with the review. What follows is for O4, O5 and later agents: read it before starting.
 
-**O4 (macOS) must pick up**
+**O4 (macOS) must pick up** (done, except the last check of `system-proxy`; see STATUS)
 
 *Process safety:*
 - Refuse pid 0, pid 1 and Molt's own pid, and guard against pid reuse (F5). The trait now
@@ -599,7 +599,7 @@ with the review. What follows is for O4, O5 and later agents: read it before sta
 - Check `system-proxy` on a real Mac.
 
 *Wiring:*
-- `Native` for macOS is still a stub in `crates/molt-platform/src/lib.rs`.
+- `Native` for macOS was a stub in `crates/molt-platform/src/lib.rs`; it is now `MacPlatform`.
 
 **O5 (engine) must pick up**
 

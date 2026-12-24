@@ -15,14 +15,16 @@ of each phase. The plan is `docs/PLAN.md`; agent briefs follow `docs/AGENT_RULES
 ## Next
 
 1. **R3, the Phase 3 gate review (Opus)**, on main. It must include a live
-   run of `molt update` on throwaway portable apps on Windows, macOS and Linux (the
-   macOS run needs O4 first). The CLI problems found on a real 23-app config are fixed
-   (D8-F23, D8-F24). Still open:
+   run of `molt update` on throwaway portable apps on Windows, macOS and Linux. The
+   CLI problems found on a real 23-app config are fixed (D8-F23, D8-F24). Still open:
    - Not done in O5: retrying an installer elevated (`open_installer_elevated` isn't in
      the `Platform` trait), watching `config.json` for outside edits, `releases_behind`.
-2. **O4, the macOS platform (Opus)**, needs a real Mac and vendor dmgs. Its to-do list is
-   in PLAN "Carry-forward from R2". Until then `Native::new()` panics on macOS. It also
-   needs to confirm the macOS untrusted-certificate error code (R2 F13).
+2. **O4, the macOS platform**, is done, measured on macOS 27.0.1 (Apple silicon). The
+   untrusted-certificate error code (R2 F13) is confirmed there too. Two real vendor images
+   (Rectangle 2.0.7, IINA 1.5.2) were unpacked, their signatures still valid, and
+   unmounted. The licence and `.pkg`-only cases were checked on images the tests build, not
+   on a vendor's. To try more images, put them in a folder and run
+   `MOLT_VENDOR_DIR=<folder> cargo test -p molt-platform --lib live_vendor -- --ignored`.
 3. **Phase 4, the GUI** (O7 first), after R3.
 
 ## Testing the CLI on your own apps
@@ -38,4 +40,9 @@ check of 23 apps uses about 24. Use `--dry-run` until R3 has passed.
 ## Open caveats
 
 - `system-proxy` is untested on Windows and macOS; PAC isn't supported.
+- macOS, same as git-updater: a portable app must be a `.dmg` or `.zip`, so a command-line
+  tool that ships only `.tar.gz` for macOS (ripgrep) fails with "no macOS portable asset".
+- macOS, same as git-updater: a disk image is refused for holding a `.pkg` only when it
+  holds nothing else. A `.pkg` beside a readme is copied out as if it were a portable app.
+- `hdiutil` is deprecated in macOS 27 in favour of `diskutil image`. It still works.
 - The live keyring test (`molt-store`, ignored `live:`) has never run.

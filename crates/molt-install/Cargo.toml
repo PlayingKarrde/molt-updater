@@ -22,6 +22,10 @@ sevenz-rust2.workspace = true
 serde.workspace = true
 serde_json.workspace = true
 
+# The macOS end-to-end test runs Apple's tools, which needs a real runtime.
+[target.'cfg(target_os = "macos")'.dev-dependencies]
+tokio = { workspace = true, features = ["net", "process", "rt", "time"] }
+
 [dev-dependencies]
 tempfile.workspace = true
 # Writers for the test archives (the runtime dependency is decode-only).

@@ -23,6 +23,18 @@ rustix = { workspace = true, features = ["process"] }
 [target.'cfg(target_os = "linux")'.dev-dependencies]
 tokio = { workspace = true, features = ["fs", "io-util", "macros", "process", "rt", "rt-multi-thread", "time"] }
 
+# The macOS implementation (WP-O4): Apple's tools as subprocesses, binary plists, signals, and
+# process start times (libc, one call in `mac/ffi.rs`).
+[target.'cfg(target_os = "macos")'.dependencies]
+tokio = { workspace = true, features = ["io-util", "macros", "process", "rt", "time"] }
+rustix = { workspace = true, features = ["process"] }
+libc.workspace = true
+plist.workspace = true
+tempfile.workspace = true
+
+[target.'cfg(target_os = "macos")'.dev-dependencies]
+tokio = { workspace = true, features = ["io-util", "macros", "process", "rt", "rt-multi-thread", "time"] }
+
 # The Windows implementation (WP-S9). Nothing here is built on other hosts.
 [target.'cfg(windows)'.dependencies]
 tokio = { workspace = true, features = ["rt"] }

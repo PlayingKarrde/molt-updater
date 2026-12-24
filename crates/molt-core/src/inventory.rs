@@ -31,7 +31,8 @@ pub struct ProcessRecord {
     pub pid: u32,
     /// When the process started, as an opaque number only the platform that produced it can
     /// read: Linux `/proc/<pid>/stat` field 22 (clock ticks since boot), Windows
-    /// `GetProcessTimes` creation time (FILETIME). A pid can be reused once its process
+    /// `GetProcessTimes` creation time (FILETIME), macOS `proc_pidinfo` start time
+    /// (microseconds since 1970). A pid can be reused once its process
     /// exits, so `Platform::signal_process` (molt-platform) compares this with the live
     /// process before it sends anything (D8-F22); a process whose start time no longer
     /// matches is treated as already gone. `None` where the platform couldn't read it, and
