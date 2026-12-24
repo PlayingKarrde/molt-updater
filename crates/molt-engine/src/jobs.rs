@@ -20,7 +20,7 @@ use molt_core::config::{AppDef, default_portable_dir, effective_dir};
 use molt_core::error::{NoReleasesReason, RateLimitKind, RunningCheck, WindowReason};
 use molt_core::host::Flavor;
 use molt_core::inventory::InventoryRecord;
-use molt_core::outcome::{AppResult, Outcome, RetypeNotice, SkipReason, build_summary};
+use molt_core::outcome::{AppResult, Outcome, RetypeNotice, SkipReason, Summary, build_summary};
 use molt_core::release::{Asset, Release, ReleaseQuery, Verification};
 use molt_core::state::{CheckCacheEntry, InstalledRecord, LatestRelease};
 use molt_core::status::{
@@ -142,6 +142,19 @@ pub(crate) fn latest_of(release: &Release) -> LatestRelease {
         published_at: release.published_at,
         notes: release.notes.clone(),
         html_url: release.html_url.clone(),
+    }
+}
+
+/// How a finished batch's toast looks. Only a batch that ran to its end without a failure
+/// is a success: one that failed or was stopped early is a warning, and one the user cut
+/// short is neither.
+fn batch_level(summary: &Summary) -> ToastLevel {
+    if summary.counts.failed > 0 || summary.stopped_by.is_some() {
+        ToastLevel::Warning
+    } else if summary.counts.cancelled > 0 {
+        ToastLevel::Info
+    } else {
+        ToastLevel::Success
     }
 }
 
@@ -466,13 +479,8 @@ impl<B: Bk> Inner<B> {
                 None,
             );
         }
-        let level = if summary.counts.failed > 0 {
-            ToastLevel::Warning
-        } else {
-            ToastLevel::Success
-        };
         self.toast(
-            level,
+            batch_level(&summary),
             ToastKind::BatchFinished {
                 op: batch.op,
                 counts: summary.counts.clone(),
@@ -1190,7 +1198,10 @@ impl<B: Bk> Inner<B> {
                 ),
             };
             return Step::Done(Box::new(AppResult {
-                outcome: Outcome::DryRun { plan },
+                outcome: Outcome::DryRun {
+                    plan,
+                    install: !eval.present,
+                },
                 ..base
             }));
         }

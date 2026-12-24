@@ -243,6 +243,9 @@ envelope:
   banners by `kind`, offers by `offer`.
 - The stream starts with `hello` and ends with `stopped`. A run's result is its
   `batchFinished` (`summary.counts`, `summary.text`).
+- `appState` lines leave out `latest.notes` (one project's can be 100 KB, and a row is sent
+  whole on every change); `latest.htmlUrl` links to them. In-process consumers (the GUI)
+  still get the notes.
 - **Compatibility**: adding events, fields, codes or variants does not change `v`, and
   consumers must ignore what they don't know. Removing or renaming anything, or changing a
   meaning, bumps `v`. `protocol_shape_is_stable` pins one exact line.

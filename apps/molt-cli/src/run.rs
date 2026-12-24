@@ -9,6 +9,7 @@ use std::collections::HashSet;
 
 use molt_core::config::ConfigError;
 use molt_core::outcome::{AppResult, Outcome, Summary, build_summary};
+use molt_core::release::ReleaseQuery;
 use molt_core::{AppKey, MoltError, RepoRef, Timestamp};
 use molt_engine::command::{CancelTarget, Command, Query, Reply, Selection, UpdateScope};
 use molt_engine::event::{Banner, Event};
@@ -307,7 +308,7 @@ impl Session<'_, '_> {
             return Exit::Usage;
         };
 
-        // A config that can't be read doesn't matter here: the query needs no config.
+        // A config that can't be read doesn't matter here: the repo then counts as untracked.
         if !self.until_ready().await {
             return self.leave(Kind::Check).await;
         }
@@ -315,9 +316,31 @@ impl Session<'_, '_> {
         if self.findings.interrupted {
             return self.wind_down(Kind::Check).await;
         }
+        // D8-F24: the release `check` would look at. watch.js always read the latest stable
+        // one, which for an app tracked with pre-releases can be older than the installed
+        // version. An app tracked as both types uses its first entry in config order.
+        let mut release = match self.wait(self.handle.ask(Query::Snapshot)).await {
+            Waited::Abandoned => return self.abandon(),
+            Waited::Done(Ok(Reply::Snapshot(snapshot))) => snapshot
+                .config
+                .apps
+                .iter()
+                .find(|app| app.repo_ref() == repo_ref)
+                .map(|app| ReleaseQuery {
+                    prerelease: app.prerelease,
+                    tag_prefix: app.tag_prefix.clone(),
+                })
+                .unwrap_or_default(),
+            // Not worth failing for: read the repo as an untracked one.
+            Waited::Done(_) => ReleaseQuery::default(),
+        };
+        release.prerelease |= args.beta;
+        if self.findings.interrupted {
+            return self.wind_down(Kind::Check).await;
+        }
         let query = Query::Validate {
             repo: repo_ref.clone(),
-            query: Default::default(),
+            query: release,
         };
         match self.wait(self.handle.ask(query)).await {
             Waited::Abandoned => return self.abandon(),

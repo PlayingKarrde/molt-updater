@@ -109,6 +109,9 @@ pub enum Outcome {
     /// `--dry-run`: what would happen ("extract X -> dir", "install X silently").
     DryRun {
         plan: String,
+        /// The app isn't present, so this would be an install rather than an update.
+        #[serde(default)]
+        install: bool,
     },
     /// The installer's own window was opened; the row refreshes when it finishes.
     WaitingForInstaller,
@@ -151,6 +154,16 @@ pub struct SummaryCounts {
     pub skipped: u32,
     pub failed: u32,
     pub cancelled: u32,
+    /// Dry run: apps a real run would update or install. They are not in `updated` or
+    /// `installed`, because nothing changed (D8-F23). Left out of the JSON when zero.
+    #[serde(default, skip_serializing_if = "is_zero")]
+    pub would_update: u32,
+    #[serde(default, skip_serializing_if = "is_zero")]
+    pub would_install: u32,
+}
+
+fn is_zero(n: &u32) -> bool {
+    *n == 0
 }
 
 /// A batch result: counts for the toast, text for the CLI.
@@ -179,9 +192,10 @@ pub struct Summary {
 ///
 /// The header always has `updated`, `current` and `failed`, in that order, as
 /// git-updater's did; `available`, `installed`, `waiting`, `skipped` and `cancelled` follow
-/// only when not zero. A dry run counts as `updated`, as it did in git-updater. A missing
-/// version prints `—`, never `undefined` (D8-F3), and a failure prints its
-/// [`MoltError`]'s text.
+/// only when not zero. When a dry run planned something the header starts with
+/// `would update N` instead, and `would install N` follows when not zero: git-updater said
+/// `updated N` for changes it hadn't made (D8-F23). A missing version prints `—`, never
+/// `undefined` (D8-F3), and a failure prints its [`MoltError`]'s text.
 pub fn build_summary(results: &[AppResult]) -> Summary {
     let mut counts = SummaryCounts::default();
     let mut stopped_by = None;
@@ -212,11 +226,13 @@ pub fn build_summary(results: &[AppResult]) -> Summary {
         let line = match &r.outcome {
             Outcome::Updated | Outcome::Installed | Outcome::Available | Outcome::DryRun { .. } => {
                 let plan = match &r.outcome {
-                    Outcome::DryRun { plan } => Some(plan.as_str()),
+                    Outcome::DryRun { plan, .. } => Some(plan.as_str()),
                     _ => None,
                 };
                 match &r.outcome {
-                    Outcome::Updated | Outcome::DryRun { .. } => counts.updated += 1,
+                    Outcome::Updated => counts.updated += 1,
+                    Outcome::DryRun { install: true, .. } => counts.would_install += 1,
+                    Outcome::DryRun { install: false, .. } => counts.would_update += 1,
                     Outcome::Installed => counts.installed += 1,
                     _ => counts.available += 1,
                 }
@@ -262,11 +278,18 @@ pub fn build_summary(results: &[AppResult]) -> Summary {
         };
         lines.push(line);
     }
+    // D8-F23: a dry run says what would happen.
+    let updated = if counts.would_update + counts.would_install > 0 {
+        format!("would update {}", counts.would_update)
+    } else {
+        format!("updated {}", counts.updated)
+    };
     let mut header = format!(
-        "updated {}, current {}, failed {}",
-        counts.updated, counts.current, counts.failed
+        "{updated}, current {}, failed {}",
+        counts.current, counts.failed
     );
     for (label, n) in [
+        ("would install", counts.would_install),
         ("available", counts.available),
         ("installed", counts.installed),
         ("waiting", counts.waiting),
@@ -328,41 +351,63 @@ mod tests {
             },
         );
         skipped.to = Some("v5".into());
-        let dry = AppResult {
-            from: Some("1".into()),
-            to: Some("2".into()),
-            ..result(
-                "o/e",
-                Outcome::DryRun {
-                    plan: "extract x.zip -> /apps/e".into(),
-                },
-            )
-        };
         let s = build_summary(&[
             available,
             installed,
             paused,
             skipped,
-            dry,
             result("o/f", Outcome::WaitingForInstaller),
             result("o/g", Outcome::Cancelled),
         ]);
         assert_eq!(
             s.text,
-            "updated 1, current 0, failed 0, available 1, installed 1, waiting 1, skipped 2, cancelled 1\n\
+            "updated 0, current 0, failed 0, available 1, installed 1, waiting 1, skipped 2, cancelled 1\n\
              \x20 ✓ o/a  1 → 2\n\
              \x20 ✓ o/b  — → 3\n\
              \x20 · o/c  update paused\n\
              \x20 · o/d  skipped v5\n\
-             \x20 ✓ o/e  1 → 2  (extract x.zip -> /apps/e)\n\
              \x20 … o/f  waiting for the installer to finish\n\
              \x20 · o/g  cancelled"
         );
-        assert_eq!(
-            s.counts.updated, 1,
-            "a dry run counts as updated, as before"
-        );
         assert_eq!(s.counts.skipped, 2);
+    }
+
+    /// D8-F23: git-updater's header said "updated 2" here.
+    #[test]
+    fn a_dry_run_says_what_would_happen() {
+        let dry = |repo: &str, from: Option<&str>, install| AppResult {
+            from: from.map(Into::into),
+            to: Some("2".into()),
+            ..result(
+                repo,
+                Outcome::DryRun {
+                    plan: "extract x.zip -> /apps/x".into(),
+                    install,
+                },
+            )
+        };
+        let update = dry("o/a", Some("1"), false);
+        let install = dry("o/b", None, true);
+
+        let both = build_summary(&[update.clone(), install.clone()]);
+        assert_eq!(
+            both.text,
+            "would update 1, current 0, failed 0, would install 1\n\
+             \x20 ✓ o/a  1 → 2  (extract x.zip -> /apps/x)\n\
+             \x20 ✓ o/b  — → 2  (extract x.zip -> /apps/x)"
+        );
+        assert_eq!((both.counts.updated, both.counts.installed), (0, 0));
+        assert_eq!(
+            (both.counts.would_update, both.counts.would_install),
+            (1, 1)
+        );
+
+        let header = |r| build_summary(&[r]).text.lines().next().unwrap().to_owned();
+        assert_eq!(header(update), "would update 1, current 0, failed 0");
+        assert_eq!(
+            header(install),
+            "would update 0, current 0, failed 0, would install 1"
+        );
     }
 
     #[test]

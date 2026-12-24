@@ -7,10 +7,11 @@ mod common;
 
 use common::*;
 use molt_cli::exit::Exit;
+use molt_core::config::AppDef;
 use molt_core::error::{RateLimitKind, TokenSource};
 use molt_core::outcome::{Outcome, SkipReason};
-use molt_core::status::Operation;
-use molt_core::{MoltError, RepoRef};
+use molt_core::status::{Operation, RowState};
+use molt_core::{AppType, MoltError, RepoRef};
 use molt_engine::Ack;
 use molt_engine::command::{
     AssetSummary, CancelTarget, Command, Query, Reply, Selection, TypeOffer, UpdateScope,
@@ -116,6 +117,30 @@ fn check_json_is_one_protocol_line_per_event() {
         |l| matches!(&l.event, Event::BatchFinished { summary, .. } if summary.counts.failed == 1)
     ));
     golden("check.jsonl", &ran.stdout);
+}
+
+#[test]
+fn json_rows_leave_out_the_release_notes() {
+    let mut script = Script::new(APPS).finishing(Operation::Check, mixed_check());
+    let mut app = snapshot("a/one#portable", RowState::UpdateAvailable);
+    app.latest = Some(molt_core::state::LatestRelease {
+        tag: "v1.1.0".into(),
+        version: "1.1.0".into(),
+        name: None,
+        published_at: None,
+        notes: Some("NOTES ".repeat(20_000)),
+        html_url: Some("https://github.com/a/one/releases/tag/v1.1.0".into()),
+    });
+    script.start.insert(1, Event::AppState { app });
+    let ran = run_cli(&["check", "--json"], script);
+    assert!(!ran.stdout.contains("NOTES"));
+    // The rest of the release is still there.
+    assert!(ran.lines().iter().any(|l| matches!(
+        &l.event,
+        Event::AppState { app } if app.latest.as_ref().is_some_and(|r| r.tag == "v1.1.0"
+            && r.notes.is_none()
+            && r.html_url.is_some())
+    )));
 }
 
 #[test]
@@ -281,6 +306,7 @@ fn update_dry_run_sends_dry_run_and_prints_the_plan() {
             "a/one#portable",
             Outcome::DryRun {
                 plan: "extract one-1.1.0.zip -> /apps/one".into(),
+                install: false,
             },
             Some("1.0.0"),
             Some("1.1.0"),
@@ -289,6 +315,7 @@ fn update_dry_run_sends_dry_run_and_prints_the_plan() {
             "b/two#installer",
             Outcome::DryRun {
                 plan: "install two.deb silently".into(),
+                install: true,
             },
             None,
             Some("2.1.0"),
@@ -301,7 +328,7 @@ fn update_dry_run_sends_dry_run_and_prints_the_plan() {
     assert_eq!(ran.exit, Exit::Ok);
     assert_eq!(
         ran.stdout,
-        "updated 2, current 0, failed 0\n\
+        "would update 1, current 0, failed 0, would install 1\n\
          \x20 ✓ a/one  1.0.0 → 1.1.0  (extract one-1.1.0.zip -> /apps/one)\n\
          \x20 ✓ b/two  — → 2.1.0  (install two.deb silently)\n"
     );
@@ -482,6 +509,59 @@ fn list_assets_prints_the_tag_and_the_names() {
     );
     assert_eq!(ran.stderr, "");
     assert!(ran.commands().len() == 1 && ran.shut_down_last());
+}
+
+/// D8-F24: watch.js read the latest stable release whatever the app tracks.
+#[test]
+fn list_assets_reads_the_release_check_would_use() {
+    let tracked = |prerelease: bool, prefix: Option<&str>| {
+        let mut app = AppDef::new(RepoRef::new("Owner", "Repo"), AppType::Portable);
+        app.prerelease = prerelease;
+        app.tag_prefix = prefix.map(Into::into);
+        vec![app]
+    };
+    for (apps, args, prerelease, prefix) in [
+        (vec![], &["list-assets", "owner/repo"][..], false, None),
+        (vec![], &["list-assets", "owner/repo", "--beta"], true, None),
+        (
+            tracked(true, None),
+            &["list-assets", "owner/repo"],
+            true,
+            None,
+        ),
+        (
+            tracked(false, Some("desktop-")),
+            &["list-assets", "owner/repo"],
+            false,
+            Some("desktop-"),
+        ),
+        (
+            tracked(false, Some("desktop-")),
+            &["list-assets", "owner/repo", "--beta"],
+            true,
+            Some("desktop-"),
+        ),
+        // Another repo's settings don't apply.
+        (tracked(true, None), &["list-assets", "o/r"], false, None),
+    ] {
+        let mut script = Script::new(&[]).query(|_| Ok(validate("1", &[])));
+        script.config.apps = apps;
+        let ran = run_cli(args, script);
+        assert_eq!(ran.exit, Exit::Ok);
+        let sent = ran
+            .seen
+            .iter()
+            .find_map(|s| match s {
+                Seen::Query(Query::Validate { query, .. }) => Some(query.clone()),
+                _ => None,
+            })
+            .expect("a Validate query");
+        assert_eq!(
+            (sent.prerelease, sent.tag_prefix.as_deref()),
+            (prerelease, prefix),
+            "{args:?}"
+        );
+    }
 }
 
 #[test]

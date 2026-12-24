@@ -79,7 +79,8 @@ pub enum Verb {
     Check(CheckArgs),
     /// Update the apps that have a newer release, and install the ones that aren't installed.
     Update(UpdateArgs),
-    /// List the files in an app's latest release.
+    /// List the files in a project's latest release. For an app you track, that is the
+    /// release `molt check` looks at.
     #[command(name = "list-assets")]
     ListAssets(ListAssetsArgs),
 }
@@ -126,6 +127,10 @@ pub struct ListAssetsArgs {
     /// The project, as owner/repo.
     #[arg(value_name = "OWNER/REPO")]
     pub repo: String,
+
+    /// Include pre-releases. Already on for an app you track with pre-releases.
+    #[arg(long)]
+    pub beta: bool,
 }
 
 /// What parsing the command line led to.
@@ -217,6 +222,7 @@ mod tests {
             panic!()
         };
         assert_eq!(list.repo, "o/r");
+        assert!(!list.beta);
     }
 
     #[test]
