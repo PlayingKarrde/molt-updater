@@ -126,7 +126,7 @@ jobs:
   # S12. The perf guard (crates/molt-engine/tests/perf_guard.rs) is an ordinary test, so the
   # jobs above already run it. This job only shows the benchmarks still build and run, once
   # each (`-- --test`): no timing is read or compared. The inventory bench scans the runner's
-  # own installed apps (macOS skips it with a message: the macOS platform is an O4 stub).
+  # own installed apps.
   bench-smoke:
     name: bench smoke (${{ matrix.os }})
     needs: changes

@@ -22,8 +22,8 @@ pub use linux::{
 };
 pub use mac::{
     LICENCE_AGREEMENT, MountFailure, PKG_IN_DMG, STORE_MANAGED, ToolResult,
-    macos_info_plist_version, macos_mount_failure, macos_stderr_reason, macos_system_profiler,
-    unix_ps,
+    macos_info_plist_identifier, macos_info_plist_version, macos_mount_failure,
+    macos_stderr_reason, macos_system_profiler, unix_ps,
 };
 pub use win::{
     RegistryValues, windows_clean_icon_path, windows_reg_query, windows_tasklist,
