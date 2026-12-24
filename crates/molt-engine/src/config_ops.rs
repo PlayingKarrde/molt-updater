@@ -23,6 +23,7 @@ use molt_core::outcome::RetypeNotice;
 use molt_core::status::{Notice, RowState};
 use molt_core::{AppKey, AppType, MoltError};
 use molt_install::RelocationNote;
+use tokio::sync::RwLockWriteGuard;
 
 use crate::Ack;
 use crate::command::{Command, PortableRootChange, Selection, UpdateScope};
@@ -259,11 +260,15 @@ impl<B: Bk> Inner<B> {
         moves.retain(|m| self.dir_has_files(&m.from));
 
         let mut changed = Changed::default();
+        // Held until the new config is in use: a job that waited for the move must see it.
+        let mut _gate = None;
         if moves.is_empty() {
             self.save_config_blocking(next.clone()).await?;
         } else {
             changed.moved = moves.clone();
-            changed.notes = self.relocate_and_save(&moves, &mut next).await?;
+            let (notes, gate) = self.relocate_and_save(&moves, &mut next).await?;
+            changed.notes = notes;
+            _gate = Some(gate);
         }
         self.adopt(fresh, next, unset, &edit.rekeys);
         Ok(changed)
@@ -279,12 +284,12 @@ impl<B: Bk> Inner<B> {
     }
 
     /// Move folders, save, then commit (or undo when the save fails). Locked rows refuse;
-    /// the rows show `moving` meanwhile.
-    async fn relocate_and_save(
-        self: &Arc<Self>,
+    /// the rows show `moving` meanwhile. Swaps stay out until the returned guard is dropped.
+    async fn relocate_and_save<'a>(
+        self: &'a Arc<Self>,
         moves: &[Relocation],
         next: &mut Config,
-    ) -> Result<Vec<RelocationNote>, MoltError> {
+    ) -> Result<(Vec<RelocationNote>, RwLockWriteGuard<'a, ()>), MoltError> {
         {
             let st = self.st();
             for m in moves {
@@ -298,7 +303,7 @@ impl<B: Bk> Inner<B> {
             }
         }
         // No swap runs while folders move, and no move starts while one runs.
-        let _gate = self.swap_gate.write().await;
+        let gate = self.swap_gate.write().await;
         let _share = self.lock_share().await?;
         let restore: Vec<(AppKey, RowState)> = {
             let mut st = self.st();
@@ -363,7 +368,7 @@ impl<B: Bk> Inner<B> {
                 self.activity(ActivityKind::Relocated {
                     moves: moves.to_vec(),
                 });
-                Ok(notes)
+                Ok((notes, gate))
             }
             Err(e) => Err(e),
         }
@@ -491,6 +496,7 @@ impl<B: Bk> Inner<B> {
         keys: Vec<AppKey>,
         generation: Option<u64>,
     ) {
+        self.reload_state();
         let records = match generation {
             Some(g) => self.inv.all(&self.platform, g).await.ok(),
             None => match self.inv.last().await {
@@ -502,7 +508,11 @@ impl<B: Bk> Inner<B> {
             let Some(def) = self.def_of(&key) else {
                 continue;
             };
-            let info = self.installed_info(&def, records.as_deref().map(Vec::as_slice));
+            let own = self.inv.own(&key, generation.unwrap_or(0)).await;
+            let info = self.installed_info(
+                &def,
+                own.as_ref().or(records.as_ref()).map(|r| r.as_slice()),
+            );
             let mut st = self.st();
             let record_tag = st.state.apps.get(&key).map(|r| r.tag.clone());
             let Some(row) = st.rows.get_mut(&key) else {
@@ -1373,7 +1383,6 @@ impl<B: Bk> Inner<B> {
         // order is the same everywhere (update lock, then config lock).
         let _share = self.lock_share().await?;
         let state = self.store.load_state()?;
-        let mut state_out = state.clone();
         let report = std::sync::Mutex::new(None);
         let mut edit = |cfg: &mut Config| -> Result<(), MoltError> {
             let mut st = state.clone();
@@ -1390,9 +1399,14 @@ impl<B: Bk> Inner<B> {
             .ok_or(MoltError::Internal {
                 detail: "the import produced no report".into(),
             })?;
-        state_out.apps = new_state.apps;
-        self.store.save_state(&state_out)?;
-        self.st().state = state_out;
+        // Only what the import added: installs may have saved records since it was read.
+        self.change_state(|disk| {
+            for (key, record) in new_state.apps {
+                if state.apps.get(&key) != Some(&record) {
+                    disk.apps.insert(key, record);
+                }
+            }
+        })?;
         self.toast(
             ToastLevel::Success,
             ToastKind::Imported {

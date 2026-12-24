@@ -53,6 +53,8 @@ struct Findings {
     /// The engine failed the command, or went away.
     engine_error: Option<String>,
     interrupted: bool,
+    /// GitHub's rate limit ended the run early.
+    rate_limited: bool,
 }
 
 struct Session<'a, 'o> {
@@ -293,7 +295,13 @@ impl Session<'_, '_> {
             Exit::Locked
         } else if f.interrupted {
             Exit::Interrupted
-        } else if kind == Kind::Update && summary.is_some_and(|s| s.counts.failed > 0) {
+        } else if kind == Kind::Update
+            && summary.is_some_and(|s| {
+                // The engine cancels what a rate limit left waiting. watch.js counted the
+                // run as failed, and a script must not read it as "all up to date".
+                s.counts.failed > 0 || (f.rate_limited && s.counts.cancelled > 0)
+            })
+        {
             Exit::Failed
         } else {
             Exit::Ok
@@ -545,6 +553,7 @@ impl Session<'_, '_> {
                 // mean an hour at a terminal. Say so, and stop what is waiting.
                 let text = rate_limit_text(reset, throttled, self.out.now());
                 self.out.note(&text);
+                self.findings.rate_limited = true;
                 self.cancel_all();
             }
             Event::JobFinished { job, result } => {
