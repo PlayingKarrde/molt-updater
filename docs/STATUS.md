@@ -15,19 +15,9 @@ of each phase. The plan is `docs/PLAN.md`; agent briefs follow `docs/AGENT_RULES
 ## Next
 
 1. **R3, the Phase 3 gate review (Opus)**, on main. It must include a live
-   run of `molt update` on throwaway portable apps on Windows, macOS and Linux. Inputs
-   found while testing the CLI on a real 23-app config (Linux):
-   - A dry run's header says `updated N`; it should say what would happen. Copied from
-     `watch.js`, so the change needs a D8 row.
-   - `list-assets` reads the latest *stable* release, so for an app tracked with
-     pre-releases it lists files older than the installed version. Also copied from
-     `watch.js`: use the release `check` would use for a tracked app, and add `--beta`.
-     Needs a D8 row.
-   - Every `appState` event carries the full release notes (one line reached 120 KB).
-     Send them on request, or cut them in the CLI stream.
-   - The batch-finished toast is `success` even when apps were cancelled or failed.
-   - O5 added a `verifying → waiting-installer` row transition (an installer Molt can't
-     identify opens its own window). `docs/ux/row-states.md` §7 doesn't list it.
+   run of `molt update` on throwaway portable apps on Windows, macOS and Linux (the
+   macOS run needs O4 first). The CLI problems found on a real 23-app config are fixed
+   (D8-F23, D8-F24). Still open:
    - Not done in O5: retrying an installer elevated (`open_installer_elevated` isn't in
      the `Platform` trait), watching `config.json` for outside edits, `releases_behind`.
 2. **O4, the macOS platform (Opus)**, needs a real Mac and vendor dmgs. Its to-do list is

@@ -321,11 +321,12 @@ reason as a tooltip at the drop target.
 | `downloading` | Complete | `verifying` |
 | `downloading` | Network error after automatic retries | `failed` ("Download failed") |
 | `verifying` | Verified, or no checksum available (warning noted) | `installing` |
+| `verifying` | Verified, but Molt can't identify the installer, so its own window opens (no silent install runs, so no `installing`) | `waiting-installer` |
 | `verifying` | Mismatch | `failed` ("Download didn't match its checksum") |
 | `installing` | Portable: app started during the download (second running check) | `app-running` |
 | `installing` | Success, was present | `updated` |
 | `installing` | Success, was not present | `installed` |
-| `installing` | Installer needs its own window (elevation, unknown kind) | `waiting-installer` |
+| `installing` | Silent install refused; the installer needs its own window to ask for authorization | `waiting-installer` |
 | `installing` | macOS licence dmg | `finish-by-hand` |
 | `installing` | Failure (rolled back) | `failed` |
 | `waiting-installer` | Watcher sees the installed version change | `checking` → result |

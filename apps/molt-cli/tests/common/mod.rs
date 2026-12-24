@@ -141,6 +141,8 @@ pub struct Script {
     pub start: Vec<Event>,
     /// The tracked apps, for `Query::Snapshot`.
     pub apps: Vec<&'static str>,
+    /// The config, for `Query::Snapshot`.
+    pub config: Config,
     pub on_command: OnCommand,
     pub on_query: OnQuery,
     /// Emitted when `Shutdown` arrives, before `Stopped`.
@@ -163,6 +165,7 @@ impl Script {
         Script {
             start,
             apps: apps.to_vec(),
+            config: Config::default(),
             on_command: Box::new(|command, _| match command {
                 Command::Cancel { .. } => Ok(Ack::Done),
                 other => panic!("unexpected command {other:?}"),
@@ -339,7 +342,7 @@ pub fn run_cli_with(args: &[&str], script: impl FnOnce(Presses) -> Script) -> Ra
                                     let answer = match &query {
                                         Query::Snapshot => {
                                             Ok(Reply::Snapshot(Box::new(EngineSnapshot {
-                                                config: Config::default(),
+                                                config: script.config.clone(),
                                                 config_error: None,
                                                 apps: apps
                                                     .iter()

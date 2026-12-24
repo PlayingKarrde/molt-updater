@@ -52,12 +52,20 @@ impl<'a> Output<'a> {
         self.clock.now()
     }
 
-    /// One engine event as a protocol line (only with `--json`).
+    /// One engine event as a protocol line (only with `--json`). Rows go out without their
+    /// release notes: a row is sent whole on every change, and one project's notes can be
+    /// 100 KB. `latest.htmlUrl` links to them.
     pub fn event(&mut self, event: &Event) {
         if !self.json {
             return;
         }
-        let line = Line::new(self.next_seq(), self.clock.now(), event.clone());
+        let mut event = event.clone();
+        if let Event::AppState { app } = &mut event
+            && let Some(latest) = &mut app.latest
+        {
+            latest.notes = None;
+        }
+        let line = Line::new(self.next_seq(), self.clock.now(), event);
         self.write_out(&encode(&line));
     }
 

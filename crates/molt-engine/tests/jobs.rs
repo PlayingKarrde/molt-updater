@@ -10,7 +10,7 @@ use molt_core::outcome::{Outcome, SkipReason};
 use molt_core::status::RowState;
 use molt_core::{AppType, MoltError};
 use molt_engine::command::{CancelTarget, Selection, UpdateScope};
-use molt_engine::event::Event;
+use molt_engine::event::{Event, ToastKind, ToastLevel};
 use molt_engine::{Command, JobId};
 
 fn update(apps: Selection) -> Command {
@@ -373,7 +373,8 @@ async fn dry_run_says_what_it_would_do_and_changes_nothing() {
     assert_eq!(
         r.outcome,
         Outcome::DryRun {
-            plan: format!("extract tool-1.0.0-linux-x64.zip -> {}", dir.display())
+            plan: format!("extract tool-1.0.0-linux-x64.zip -> {}", dir.display()),
+            install: true,
         }
     );
     assert!(!dir.exists());
@@ -390,6 +391,39 @@ async fn dry_run_says_what_it_would_do_and_changes_nothing() {
         RowState::Updated | RowState::Installed
     ));
     e.stop().await;
+}
+
+fn batch_toast_level(seen: &[Event]) -> ToastLevel {
+    seen.iter()
+        .find_map(|ev| match ev {
+            Event::Toast { toast } if matches!(toast.kind, ToastKind::BatchFinished { .. }) => {
+                Some(toast.level)
+            }
+            _ => None,
+        })
+        .expect("a batch-finished toast")
+}
+
+#[tokio::test(flavor = "multi_thread", worker_threads = 4)]
+async fn the_batch_toast_is_a_success_only_when_nothing_failed() {
+    for (error, want) in [
+        (None, ToastLevel::Success),
+        (Some(MoltError::RepoMissing), ToastLevel::Warning),
+    ] {
+        let env = Env::new(linux());
+        let dir = env.apps_dir().join("tool");
+        env.write_config(vec![portable("tool", &dir)]);
+        env.releases
+            .set("tool", release("v1.0.0", &["tool-1.0.0-linux-x64.zip"]));
+        if let Some(error) = error {
+            env.releases.fail("tool", error);
+        }
+        let mut e = env.start();
+        e.ready().await;
+        e.check(Selection::All).await;
+        assert_eq!(batch_toast_level(&e.seen), want);
+        e.stop().await;
+    }
 }
 
 #[tokio::test(flavor = "multi_thread", worker_threads = 4)]
@@ -440,6 +474,7 @@ async fn cancelling_a_download_leaves_nothing_behind() {
         })
         .unwrap();
     assert_eq!(r.outcome, Outcome::Cancelled);
+    assert_eq!(batch_toast_level(&e.seen), ToastLevel::Info);
     assert_eq!(std::fs::read_to_string(dir.join("tool")).unwrap(), "old");
     let staging = env.paths.staging_dir();
     assert!(!staging.exists() || std::fs::read_dir(&staging).unwrap().next().is_none());
