@@ -22,7 +22,7 @@ use molt_engine::protocol::PROTOCOL_VERSION;
 const AFTER_HELP: &str = "\
 Exit codes:
   0    done (a check that found failures still exits 0, as git-updater's did)
-  1    update: at least one app failed
+  1    update: at least one app failed, or GitHub's rate limit cut the run short
   2    usage error: unknown flag, missing argument
   3    Molt couldn't run: config.json unreadable, the engine stopped, GitHub refused list-assets
   4    another Molt (the window or another molt command) is already updating

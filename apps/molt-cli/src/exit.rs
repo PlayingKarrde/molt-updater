@@ -9,7 +9,8 @@
 pub enum Exit {
     /// Done. A `check` that found failures is still `Ok`: `watch.js check` always exited 0.
     Ok,
-    /// `update` ran and at least one app failed (`watch.js`: 1).
+    /// `update` ran and at least one app failed, or a rate limit cut it short
+    /// (`watch.js`: 1).
     Failed,
     /// Unknown flag or missing argument (`watch.js`: 2).
     Usage,

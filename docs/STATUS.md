@@ -14,11 +14,28 @@ of each phase. The plan is `docs/PLAN.md`; agent briefs follow `docs/AGENT_RULES
 
 ## Next
 
-1. **R3, the Phase 3 gate review (Opus)**, on main. It must include a live
-   run of `molt update` on throwaway portable apps on Windows, macOS and Linux. The
-   CLI problems found on a real 23-app config are fixed (D8-F23, D8-F24). Still open:
+1. **R3, the Phase 3 gate review: PASS WITH FIXES**, one check left. The bugs it found are
+   fixed, each with a test in `crates/molt-engine/tests/review_r3.rs` (the exit code: in
+   `apps/molt-cli/tests/cli.rs`):
+   - parallel portable updates overwrote each other's `state.json` records (HIGH);
+   - a second job could start its swap while startup recovery was still undoing journals
+     (HIGH);
+   - an update queued while its category's folder changed went into the old folder;
+   - a running Molt never saw what another Molt installed, and installed it again;
+   - an app updated outside Molt kept showing the version Molt last installed;
+   - the installer watcher gave up at once for apps whose listed version has extra parts;
+   - two installers with the same file name replaced each other;
+   - `molt update` exited 0 when a rate limit stopped it (git-updater: 1);
+   - a rate-limit pause before a download showed the row as downloading; a release file's
+     name wasn't checked before it was used as a file name (D8-F26).
+
+   Live on macOS: install, update with user files kept, a run killed while downloading and
+   run again, and a check, on two throwaway apps (a `.dmg` and a `.zip`). **Left: the same
+   live run on Windows and Linux.** Also open:
    - Not done in O5: retrying an installer elevated (`open_installer_elevated` isn't in
      the `Platform` trait), watching `config.json` for outside edits, `releases_behind`.
+   - Reproduced from git-updater: when the process list can't be read, an app counts as
+     not running, so its folder can be swapped under it.
 2. **O4, the macOS platform**, is done, measured on macOS 27.0.1 (Apple silicon). The
    untrusted-certificate error code (R2 F13) is confirmed there too. Two real vendor images
    (Rectangle 2.0.7, IINA 1.5.2) were unpacked, their signatures still valid, and
@@ -35,7 +52,7 @@ real git-updater setup, build a scratch importer with `molt_import::source_from_
 own. Point `molt` at that folder with `MOLT_CONFIG_DIR` and `MOLT_DATA_DIR`. Keep that
 folder out of the repo: it holds personal paths. Set `GITHUB_TOKEN` (for example
 `export GITHUB_TOKEN=$(gh auth token)`), or GitHub allows only 60 requests an hour and a
-check of 23 apps uses about 24. Use `--dry-run` until R3 has passed.
+check of 23 apps uses about 24. Use `--dry-run` until the live run has passed on that OS.
 
 ## Open caveats
 

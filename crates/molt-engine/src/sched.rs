@@ -180,23 +180,19 @@ impl Drop for LockShare {
 
 impl LockHolder {
     /// A share of the lock if this process holds it or can take it now; else `Err` from
-    /// `take` (`UpdateLocked { pid }` when another process holds it). `fresh` is told
-    /// whether this call took the OS lock (startup recovery that was put off runs then).
+    /// `take` (`UpdateLocked { pid }` when another process holds it).
     pub async fn try_share(
         &self,
         take: impl FnOnce() -> Result<UpdateLock, molt_core::MoltError> + Send + 'static,
-    ) -> Result<(LockShare, bool), molt_core::MoltError> {
+    ) -> Result<LockShare, molt_core::MoltError> {
         let _taking = self.taking.lock().await;
         {
             let mut held = self.inner.lock().unwrap_or_else(PoisonError::into_inner);
             if held.lock.is_some() {
                 held.shares += 1;
-                return Ok((
-                    LockShare {
-                        inner: self.inner.clone(),
-                    },
-                    false,
-                ));
+                return Ok(LockShare {
+                    inner: self.inner.clone(),
+                });
             }
         }
         let lock = tokio::task::spawn_blocking(take).await.map_err(|e| {
@@ -207,12 +203,9 @@ impl LockHolder {
         let mut held = self.inner.lock().unwrap_or_else(PoisonError::into_inner);
         held.lock = Some(lock);
         held.shares += 1;
-        Ok((
-            LockShare {
-                inner: self.inner.clone(),
-            },
-            true,
-        ))
+        Ok(LockShare {
+            inner: self.inner.clone(),
+        })
     }
 }
 

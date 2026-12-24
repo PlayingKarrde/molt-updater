@@ -1094,6 +1094,41 @@ fn a_rate_limit_stops_the_run_like_watch_js_did() {
     )));
 }
 
+/// The engine doesn't fail the apps a rate limit leaves waiting: the CLI cancels them. The
+/// update still didn't happen, and watch.js exited 1.
+#[test]
+fn an_update_cut_short_by_a_rate_limit_exits_1() {
+    for (verb, op, exit) in [
+        ("update", Operation::Update, Exit::Failed),
+        ("check", Operation::Check, Exit::Ok),
+    ] {
+        let ran = run_cli(
+            &[verb],
+            Script::new(APPS).command(move |command, events| match command {
+                Command::Check { .. } | Command::Update { .. } => {
+                    events.emit(Event::RateLimitPaused {
+                        reset: None,
+                        throttled: false,
+                    });
+                    Ok(Ack::Started {
+                        batch: Some(BatchId(1)),
+                        jobs: jobs_of(1, 1),
+                    })
+                }
+                Command::Cancel { .. } => {
+                    let results = [result("a/one#portable", Outcome::Cancelled, None, None)];
+                    for event in batch_events(1, op, &results) {
+                        events.emit(event);
+                    }
+                    Ok(Ack::Done)
+                }
+                other => panic!("{other:?}"),
+            }),
+        );
+        assert_eq!(ran.exit, exit, "{verb}: {}", ran.stdout);
+    }
+}
+
 #[test]
 fn a_rejected_token_is_a_failed_app_and_update_exits_1() {
     let ran = run_cli(

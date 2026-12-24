@@ -114,7 +114,8 @@ struct Eval {
     def: AppDef,
     release: Release,
     retyped: Option<RetypeNotice>,
-    installed: Option<String>,
+    /// What the inventory lists, before it is aligned with the project's tags.
+    listed: Option<String>,
     externally: bool,
     present: bool,
     source: Option<InstalledSource>,
@@ -198,6 +199,8 @@ impl<B: Bk> Inner<B> {
         selection: Selection,
         kind: Kind,
     ) -> Result<Ack, MoltError> {
+        // The CLI may have installed something since this process last looked.
+        self.reload_state();
         let mut planned: Vec<(AppKey, Operation)> = Vec::new();
         let all = matches!(selection, Selection::All);
         {
@@ -822,6 +825,7 @@ impl<B: Bk> Inner<B> {
             }
         };
         let mut externally = false;
+        let mut listed = None;
         let mut source = None;
         let installed = match def.app_type {
             AppType::Installer => {
@@ -829,6 +833,7 @@ impl<B: Bk> Inner<B> {
                     .await
                     .and_then(|r| installed_version(&r, &needle, os).map(str::to_owned));
                 source = found.as_ref().map(|_| InstalledSource::Inventory);
+                listed = found.clone();
                 found.map(align)
             }
             AppType::Portable => match record.as_ref().map(|r| r.version.clone()) {
@@ -889,7 +894,7 @@ impl<B: Bk> Inner<B> {
             def,
             release,
             retyped,
-            installed,
+            listed,
             externally,
             present,
             source,
@@ -1206,6 +1211,20 @@ impl<B: Bk> Inner<B> {
             }));
         }
 
+        // The name becomes a file name in Molt's own folders: it must be only that.
+        if !is_plain_file_name(&asset.name) {
+            ctx.api_done();
+            return Step::Done(Box::new(AppResult {
+                outcome: Outcome::Failed {
+                    error: MoltError::DownloadFailed {
+                        status: None,
+                        detail: "the release gives it an unusable file name".into(),
+                    },
+                },
+                ..base
+            }));
+        }
+
         // A running app blocks installers and portable swaps: say so before downloading.
         if self.app_running(def).await {
             ctx.api_done();
@@ -1232,7 +1251,7 @@ impl<B: Bk> Inner<B> {
             }),
             None => {
                 let looked = self
-                    .api(ctx, &RowState::Downloading, || {
+                    .api(ctx, &queued, || {
                         self.releases
                             .checksum_from_release(&eval.release, &asset.name)
                     })
@@ -1265,7 +1284,7 @@ impl<B: Bk> Inner<B> {
             },
         };
         // The job takes its config now: edits made while it was queued apply.
-        if !same_install_fields(self.def_of(&key).as_ref(), Some(def)) {
+        if !self.still_applies(def, dir.as_deref()) {
             return Step::Restart;
         }
         self.set_row(&key, ctx.id, RowState::Downloading);
@@ -1427,7 +1446,29 @@ impl<B: Bk> Inner<B> {
                 }
             },
         };
-        if !same_install_fields(self.def_of(&key).as_ref(), Some(def)) {
+        // No swap while a relocation moves folders (D9: one pending at a time). Taken before
+        // the last look at the config, so the folder can't move after it.
+        let gate = match def.app_type {
+            AppType::Installer => None,
+            AppType::Portable => Some(tokio::select! {
+                biased;
+                () = ctx.cancel.cancelled() => return Step::Done(Box::new(result(&key, Outcome::Cancelled))),
+                g = self.swap_gate.read() => g,
+            }),
+        };
+        if !self.still_applies(def, dir.as_deref()) {
+            return Step::Restart;
+        }
+        // Another Molt may have held the lock to install this very app: look again, or it
+        // would be installed twice, with the wrong list of files to replace.
+        self.reload_state();
+        if self.st().state.apps.get(&key) != eval.record.as_ref() {
+            if def.app_type == AppType::Installer {
+                let _ = self
+                    .inv
+                    .refresh_app(&self.platform, &key, def.detect_name())
+                    .await;
+            }
             return Step::Restart;
         }
         if ctx.cancel.is_cancelled() {
@@ -1445,6 +1486,7 @@ impl<B: Bk> Inner<B> {
                     .await
             }
         };
+        drop(gate);
         drop(share);
         let outcome = match outcome {
             Ok(Installed::Done) => {
@@ -1464,6 +1506,16 @@ impl<B: Bk> Inner<B> {
             Err(e) => Outcome::Failed { error: e },
         };
         Step::Done(Box::new(AppResult { outcome, ..base }))
+    }
+
+    /// Is the app still defined as the job took it, and does it still live in `dir`? Its
+    /// category or the portable root can move it without its own entry changing.
+    fn still_applies(&self, def: &AppDef, dir: Option<&str>) -> bool {
+        let st = self.st();
+        let now = st.config.apps.iter().find(|a| a.key() == def.key());
+        same_install_fields(now, Some(def))
+            && (def.app_type == AppType::Installer
+                || now.and_then(|a| effective_dir(&st.config, a)).as_deref() == dir)
     }
 
     async fn app_running(&self, def: &AppDef) -> bool {
@@ -1516,13 +1568,11 @@ impl<B: Bk> Inner<B> {
     /// startup recovery that had to wait for it.
     pub(crate) async fn lock_share(self: &Arc<Self>) -> Result<LockShare, MoltError> {
         let store = self.store.clone();
-        let (share, fresh) = self
+        let share = self
             .lock
             .try_share(move || store.acquire_update_lock())
             .await?;
-        if fresh {
-            self.recover_if_pending().await;
-        }
+        self.recover_if_pending().await;
         Ok(share)
     }
 
@@ -1589,8 +1639,6 @@ impl<B: Bk> Inner<B> {
         let journal = self.store.paths().journal_dir();
         let me = self.clone();
         let archive = file.to_path_buf();
-        // No swap while a relocation moves folders (D9: one pending at a time).
-        let gate = self.swap_gate.read().await;
         let handle = tokio::runtime::Handle::current();
         let swapped = tokio::task::spawn_blocking(move || {
             handle.block_on(molt_install::install_portable(
@@ -1609,7 +1657,6 @@ impl<B: Bk> Inner<B> {
                 detail: format!("the install task failed: {e}"),
             })
         });
-        drop(gate);
         let files = match swapped {
             Ok(files) => files,
             Err(MoltError::InstallerNeedsWindow {
@@ -1730,16 +1777,23 @@ impl<B: Bk> Inner<B> {
             file: kept,
             why,
             installer: true,
-            before: eval.installed.clone(),
+            before: eval.listed.clone(),
         };
         self.start_watching(key, Some(ctx.id), kept);
         Ok(Installed::Waiting)
     }
 
-    /// Copy a download out of its staging folder so it outlives the job.
+    /// Copy a download out of its staging folder so it outlives the job. Each gets a folder
+    /// of its own: many projects call their installer `setup.exe`.
     fn keep_file(&self, file: &Path, name: &str) -> Result<PathBuf, MoltError> {
-        let keep = self.store.paths().staging_dir().join(name);
-        std::fs::copy(file, &keep)
+        let dir = self
+            .store
+            .paths()
+            .staging_dir()
+            .join(format!("keep-{}", molt_install::fs::unique_suffix()));
+        let keep = dir.join(name);
+        std::fs::create_dir_all(&dir)
+            .and_then(|()| std::fs::copy(file, &keep))
             .map(|_| keep.clone())
             .map_err(|e| io_error("keep the installer", &keep, &e))
     }
@@ -1753,21 +1807,17 @@ impl<B: Bk> Inner<B> {
         asset: &str,
         files: Vec<String>,
     ) -> Result<(), MoltError> {
-        let mut disk = self.store.load_state()?;
-        disk.apps.insert(
-            key.clone(),
-            InstalledRecord {
-                tag: release.tag.clone(),
-                version: norm_tag(&release.tag).to_owned(),
-                asset_name: Some(asset.to_owned()),
-                installed_at: Some(self.now()),
-                files,
-                extra: Default::default(),
-            },
-        );
-        self.store.save_state(&disk)?;
-        self.st().state = disk;
-        Ok(())
+        let record = InstalledRecord {
+            tag: release.tag.clone(),
+            version: norm_tag(&release.tag).to_owned(),
+            asset_name: Some(asset.to_owned()),
+            installed_at: Some(self.now()),
+            files,
+            extra: Default::default(),
+        };
+        self.change_state(|disk| {
+            disk.apps.insert(key.clone(), record);
+        })
     }
 
     /// After an install: that app's inventory entry is re-read (not the whole inventory)
@@ -1862,7 +1912,9 @@ impl<B: Bk> Inner<B> {
             if let Ok(records) = self.platform.probe_installed(&needle).await {
                 let now = installed_version(&records, &needle, os).map(str::to_owned);
                 if now.is_some() && now != kept.before {
-                    self.inv.set_app(&key, Arc::new(records)).await;
+                    self.inv
+                        .set_app_for_next_batch(&key, Arc::new(records))
+                        .await;
                     if !self.stop_watch(&key, id) {
                         return;
                     }
@@ -2017,6 +2069,11 @@ impl<B: Bk> Inner<B> {
             Ok(None)
         }
     }
+}
+
+/// A name that stays inside the folder it is joined to, on every OS.
+fn is_plain_file_name(name: &str) -> bool {
+    !matches!(name, "" | "." | "..") && !name.contains(['/', '\\', '\0'])
 }
 
 enum Step {

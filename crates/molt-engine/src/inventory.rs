@@ -24,8 +24,9 @@ struct InvState {
     generation: u64,
     all: Option<Arc<Vec<InventoryRecord>>>,
     /// One app's entries, probed after its install (or seen by an installer watcher);
-    /// they win over the full scan until the next one.
-    per_app: HashMap<AppKey, Arc<Vec<InventoryRecord>>>,
+    /// they win over the full scan, for the generation they were read in: a later batch
+    /// looks again.
+    per_app: HashMap<AppKey, (u64, Arc<Vec<InventoryRecord>>)>,
 }
 
 impl InventoryCache {
@@ -69,13 +70,20 @@ impl InventoryCache {
         key: &AppKey,
         generation: u64,
     ) -> Result<Arc<Vec<InventoryRecord>>, MoltError> {
-        {
-            let state = self.state.lock().await;
-            if let Some(own) = state.per_app.get(key) {
-                return Ok(own.clone());
-            }
+        if let Some(own) = self.own(key, generation).await {
+            return Ok(own);
         }
         self.all(platform, generation).await
+    }
+
+    /// One app's own probe, if it is recent enough for `generation`.
+    pub async fn own(&self, key: &AppKey, generation: u64) -> Option<Arc<Vec<InventoryRecord>>> {
+        let state = self.state.lock().await;
+        state
+            .per_app
+            .get(key)
+            .filter(|(g, _)| *g >= generation)
+            .map(|(_, records)| records.clone())
     }
 
     /// Re-read one app's entries (after its install), without a full scan.
@@ -86,12 +94,23 @@ impl InventoryCache {
         needle: &str,
     ) -> Result<Arc<Vec<InventoryRecord>>, MoltError> {
         let records = Arc::new(platform.probe_installed(needle).await?);
-        self.set_app(key, records.clone()).await;
+        let generation = self.wanted.load(Ordering::Acquire);
+        self.set_app(key, generation, records.clone()).await;
         Ok(records)
     }
 
-    pub async fn set_app(&self, key: &AppKey, records: Arc<Vec<InventoryRecord>>) {
-        self.state.lock().await.per_app.insert(key.clone(), records);
+    /// The installer watcher's probe, for the check it starts next: that batch needs no scan.
+    pub async fn set_app_for_next_batch(&self, key: &AppKey, records: Arc<Vec<InventoryRecord>>) {
+        let next = self.wanted.load(Ordering::Acquire) + 1;
+        self.set_app(key, next, records).await;
+    }
+
+    async fn set_app(&self, key: &AppKey, generation: u64, records: Arc<Vec<InventoryRecord>>) {
+        self.state
+            .lock()
+            .await
+            .per_app
+            .insert(key.clone(), (generation, records));
     }
 
     /// The last full scan, without scanning.
