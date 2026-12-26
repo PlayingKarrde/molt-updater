@@ -22,10 +22,12 @@ fn main() -> ExitCode {
     let version = env!("CARGO_PKG_VERSION");
     let result = shell::run(|| {
         let store = Store::new(MoltPaths::resolve(&Env::from_process())?);
-        Ok(spawn(
+        let paths = store.paths().clone();
+        let (engine, events) = spawn(
             production_deps(store, version)?,
             production_settings(version),
-        ))
+        );
+        Ok((engine, events, paths))
     });
     match result {
         Ok(()) => ExitCode::SUCCESS,

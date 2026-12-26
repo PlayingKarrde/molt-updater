@@ -8,7 +8,7 @@ use molt_core::config::{AppDef, Config, ConfigError, find_category};
 use molt_core::status::{AppSnapshot, Operation, RowState};
 use molt_engine::Command;
 use molt_engine::command::{EngineSnapshot, Selection, UpdateScope};
-use molt_engine::event::{Banner, Event};
+use molt_engine::event::{Banner, Event, TokenStatus};
 use molt_github::Quota;
 
 use crate::text::Progress;
@@ -102,6 +102,16 @@ pub enum Line {
     App(AppKey),
 }
 
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
+pub struct Jobs {
+    pub checking: usize,
+    /// For GitHub.
+    pub waiting: usize,
+    pub updating: usize,
+    pub moving: usize,
+    pub queued: usize,
+}
+
 #[derive(Debug, Default)]
 pub struct Model {
     pub config: Config,
@@ -113,6 +123,8 @@ pub struct Model {
     last_op: HashMap<AppKey, Operation>,
     pub quota: Option<Quota>,
     pub banners: Vec<Banner>,
+    /// Known from the first snapshot on.
+    pub token: Option<TokenStatus>,
 
     pub chip: Chip,
     pub scope: Scope,
@@ -131,6 +143,7 @@ impl Model {
         self.apps = s.apps.into_iter().map(|a| (a.key.clone(), a)).collect();
         self.quota = s.quota;
         self.banners = s.banners;
+        self.token = Some(s.token);
         self.ready = true;
     }
 
@@ -195,6 +208,7 @@ impl Model {
                 self.banners.push(banner.clone());
             }
             Event::BannerCleared { kind } => self.banners.retain(|b| b.kind() != *kind),
+            Event::TokenChanged { status } => self.token = Some(*status),
             Event::Quota { quota } => self.quota = Some(*quota),
             _ => {}
         }
@@ -434,16 +448,17 @@ impl Model {
         }
     }
 
-    /// Working rows: (checking, waiting for GitHub, updating, waiting in a queue).
-    pub fn jobs(&self) -> (usize, usize, usize, usize) {
-        let mut n = (0, 0, 0, 0);
+    /// Working rows, by what they are doing.
+    pub fn jobs(&self) -> Jobs {
+        let mut n = Jobs::default();
         for app in self.apps.values() {
             match app.state {
-                RowState::Checking => n.0 += 1,
-                RowState::WaitingGithub { .. } => n.1 += 1,
-                RowState::Queued { .. } => n.3 += 1,
+                RowState::Checking => n.checking += 1,
+                RowState::WaitingGithub { .. } => n.waiting += 1,
+                RowState::Queued { .. } => n.queued += 1,
+                RowState::Moving { .. } => n.moving += 1,
                 RowState::WaitingInstaller { .. } => {}
-                ref s if s.is_working() => n.2 += 1,
+                ref s if s.is_working() => n.updating += 1,
                 _ => {}
             }
         }

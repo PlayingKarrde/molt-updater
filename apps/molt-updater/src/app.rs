@@ -3,6 +3,9 @@
 //! After every batch of events the rows are worked out again and compared with what the
 //! table shows; only the rows that differ are replaced, so nothing flickers or scrolls.
 
+#[path = "settings.rs"]
+mod settings;
+
 use std::cell::RefCell;
 use std::rc::Rc;
 use std::time::{Duration, Instant};
@@ -12,12 +15,12 @@ use molt_core::config::{AppDef, AppPatch, AssetPattern, effective_dir, find_cate
 use molt_core::status::{AppSnapshot, PrimaryAction, RowState};
 use molt_core::{AppKey, AppType, MoltError, RepoRef, Timestamp};
 use molt_engine::command::{
-    CancelTarget, EngineSnapshot, PortableRootChange, QuitImpact, Selection, TypeOffer, UpdateScope,
+    CancelTarget, EngineSnapshot, QuitImpact, Selection, TypeOffer, UpdateScope,
 };
 use molt_engine::event::{Banner, ToastAction, ToastKind, ToastLevel};
 use molt_engine::{Ack, Clock, Command, EngineHandle, Event, Query, Reply, SystemClock};
-use molt_github::GithubToken;
-use molt_import::ImportPreview;
+use molt_import::{ImportPreview, ImportSource};
+use molt_store::MoltPaths;
 use slint::{ComponentHandle, Model as _, ModelRc, SharedString, VecModel};
 
 use crate::markdown;
@@ -40,8 +43,9 @@ pub enum Message {
 #[derive(Debug)]
 enum Pending {
     AddApp,
-    Token,
-    PortableFolder,
+    RemoveToken,
+    /// The new portable folder, while installed apps are in the old one.
+    MoveRoot(String),
     Import(Box<ImportPreview>),
     CloseApp(AppKey),
     RestoreConfig,
@@ -61,6 +65,7 @@ pub struct App {
     toast_until: Option<Instant>,
     /// Which release the notes on show belong to.
     notes: Option<(AppKey, String)>,
+    settings: settings::State,
     quitting: bool,
     ticks: u32,
 }
@@ -78,7 +83,13 @@ pub fn with<R: Default>(f: impl FnOnce(&mut App) -> R) -> R {
     })
 }
 
-pub fn install(window: &MainWindow, engine: EngineHandle, runtime: tokio::runtime::Handle) {
+pub fn install(
+    window: &MainWindow,
+    engine: EngineHandle,
+    runtime: tokio::runtime::Handle,
+    paths: MoltPaths,
+) {
+    settings::install(window);
     let rows = Rc::new(VecModel::default());
     let ui = window.global::<Ui>();
     ui.set_rows(ModelRc::from(rows.clone()));
@@ -94,6 +105,7 @@ pub fn install(window: &MainWindow, engine: EngineHandle, runtime: tokio::runtim
             toast_action: None,
             toast_until: None,
             notes: None,
+            settings: settings::State::new(paths),
             quitting: false,
             ticks: 0,
         });
@@ -167,7 +179,7 @@ pub fn install(window: &MainWindow, engine: EngineHandle, runtime: tokio::runtim
     ui.on_toast_closed(|| with(App::close_toast));
     ui.on_add_app(|| with(App::ask_add_app));
     ui.on_import(|| with(App::ask_import));
-    ui.on_token(|| with(App::ask_token));
+    ui.on_token(|| with(|a| a.open_settings(settings::GITHUB)));
     ui.on_reload_config(|| with(|a| a.send(Command::ReloadConfig)));
     ui.on_restore_config(|| {
         with(|a| {
@@ -182,6 +194,7 @@ pub fn install(window: &MainWindow, engine: EngineHandle, runtime: tokio::runtim
         });
     });
     ui.on_dialog_accept(|text, portable| with(|a| a.accept(&text, portable)));
+    ui.on_dialog_alt(|| with(App::accept_alt));
     ui.on_dialog_cancel(|| with(App::close_dialog));
     ui.on_choose(|i| with(|a| a.choose(i as usize)));
     ui.on_about(|| {
@@ -232,7 +245,7 @@ pub fn tick() {
             a.close_toast();
         }
         a.ticks += 1;
-        if a.model.jobs().1 > 0 || a.ticks.is_multiple_of(30) {
+        if a.model.jobs().waiting > 0 || a.ticks.is_multiple_of(30) {
             a.render();
         }
     });
@@ -445,7 +458,7 @@ impl App {
                 );
             }
             Some(PrimaryAction::Choose) => self.ask_choose(key.clone()),
-            Some(PrimaryAction::FixToken) => self.ask_token(),
+            Some(PrimaryAction::FixToken) => self.open_settings(settings::GITHUB),
             Some(PrimaryAction::SwitchType { to }) => self.edit(
                 key,
                 AppPatch {
@@ -503,18 +516,10 @@ impl App {
 
     fn banner_clicked(&mut self) {
         match self.model.banners.first() {
-            Some(Banner::RateLimited { .. } | Banner::BadToken { .. }) => self.ask_token(),
-            Some(Banner::PortableFolderUnset { .. }) => self.ask(
-                Pending::PortableFolder,
-                Dialog {
-                    kind: DialogKind::Prompt,
-                    title: "Folder for portable apps".into(),
-                    body: "Each portable app gets its own folder inside this one.".into(),
-                    placeholder: "~/Applications/Portable".into(),
-                    ok: "Use this folder".into(),
-                    ..Dialog::default()
-                },
-            ),
+            Some(Banner::RateLimited { .. } | Banner::BadToken { .. }) => {
+                self.open_settings(settings::GITHUB)
+            }
+            Some(Banner::PortableFolderUnset { .. }) => self.pick_root(),
             Some(Banner::CheckSuggested { .. }) => self.send(Command::Check {
                 apps: Selection::All,
             }),
@@ -573,35 +578,24 @@ impl App {
         );
     }
 
-    fn ask_token(&mut self) {
-        self.ask(
-            Pending::Token,
-            Dialog {
-                kind: DialogKind::Prompt,
-                title: "GitHub token".into(),
-                body: "A token raises GitHub's limit from 60 to 5,000 requests an hour. It needs no permissions. Molt keeps it in your system's password store.".into(),
-                placeholder: "github_pat_…".into(),
-                password: true,
-                ok: "Save".into(),
-                ..Dialog::default()
-            },
-        );
-    }
-
     fn ask_import(&mut self) {
         self.query(Query::FindImportSources, |a, r| match r {
             Ok(Reply::ImportSources(sources)) => match sources.into_iter().next() {
-                Some(source) => a.query(Query::ImportPreview { source }, |a, r| match r {
-                    Ok(Reply::ImportPreview(p)) => a.confirm_import(p),
-                    Ok(_) => {}
-                    Err(e) => a.toast(&text::long(&e), ToastLevel::Error, None),
-                }),
+                Some(source) => a.preview_import(source),
                 None => a.toast(
                     "No git-updater settings were found on this computer.",
                     ToastLevel::Info,
                     None,
                 ),
             },
+            Ok(_) => {}
+            Err(e) => a.toast(&text::long(&e), ToastLevel::Error, None),
+        });
+    }
+
+    fn preview_import(&mut self, source: ImportSource) {
+        self.query(Query::ImportPreview { source }, |a, r| match r {
+            Ok(Reply::ImportPreview(p)) => a.confirm_import(p),
             Ok(_) => {}
             Err(e) => a.toast(&text::long(&e), ToastLevel::Error, None),
         });
@@ -708,29 +702,13 @@ impl App {
                 self.pending = Some(Pending::AddApp);
                 self.add_app(&typed, portable);
             }
-            Some(Pending::Token) => {
-                self.pending = Some(Pending::Token);
-                let Some(token) = GithubToken::new(&typed) else {
-                    return self.dialog_error("Paste a token first.");
-                };
-                self.ui(|ui| ui.set_dialog_busy(true));
-                let reply = self.engine.submit(Command::SetToken { token: Some(token) });
-                self.finish_dialog(reply);
+            Some(Pending::RemoveToken) => {
+                self.close_dialog();
+                self.remove_token();
             }
-            Some(Pending::PortableFolder) => {
-                self.pending = Some(Pending::PortableFolder);
-                let root = match (typed.strip_prefix("~/"), std::env::home_dir()) {
-                    (Some(rest), Some(home)) => home.join(rest),
-                    _ => typed.into(),
-                };
-                if !root.is_absolute() {
-                    return self.dialog_error("Type the whole path, starting from the top folder.");
-                }
-                let reply = self.engine.submit(Command::SetPortableRoot {
-                    root: Some(root.to_string_lossy().into_owned()),
-                    apps: PortableRootChange::Leave,
-                });
-                self.finish_dialog(reply);
+            Some(Pending::MoveRoot(root)) => {
+                self.close_dialog();
+                self.set_root(root, true);
             }
             Some(Pending::Import(preview)) => {
                 self.close_dialog();
@@ -757,6 +735,14 @@ impl App {
             Some(Pending::Quit) => self.quit(),
             None => self.close_dialog(),
         }
+    }
+
+    /// The dialog's second answer.
+    fn accept_alt(&mut self) {
+        if let Some(Pending::MoveRoot(root)) = self.pending.take() {
+            self.set_root(root, false);
+        }
+        self.close_dialog();
     }
 
     /// Close the dialog when the command is accepted, or show in it why it wasn't.
@@ -912,7 +898,7 @@ impl App {
         match self.toast_action.take() {
             Some(ToastAction::Undo { undo }) => self.send(Command::Undo { expect: Some(undo) }),
             Some(ToastAction::Retry { app }) => self.send(self.model.retry_command(&app)),
-            Some(ToastAction::AddToken) => self.ask_token(),
+            Some(ToastAction::AddToken) => self.open_settings(settings::GITHUB),
             Some(ToastAction::Show { app }) => {
                 self.model.cursor = Some(app);
                 self.render();
@@ -1049,6 +1035,7 @@ impl App {
         self.render_banner(&ui, now);
         self.render_status(&ui, now);
         self.render_detail(&ui, now);
+        self.render_settings(&window, now);
     }
 
     fn render_toolbar(&self, ui: &Ui<'_>) {
@@ -1219,20 +1206,18 @@ impl App {
     }
 
     fn render_status(&self, ui: &Ui<'_>, now: Timestamp) {
-        let (checking, waiting, updating, queued) = self.model.jobs();
-        let mut parts = Vec::new();
-        if checking > 0 {
-            parts.push(format!("Checking {checking}"));
-        }
-        if waiting > 0 {
-            parts.push(format!("{waiting} waiting for GitHub"));
-        }
-        if updating > 0 {
-            parts.push(format!("Updating {updating}"));
-        }
-        if queued > 0 {
-            parts.push(format!("{queued} queued"));
-        }
+        let n = self.model.jobs();
+        let parts: Vec<String> = [
+            (n.checking, "Checking {n}"),
+            (n.waiting, "{n} waiting for GitHub"),
+            (n.updating, "Updating {n}"),
+            (n.moving, "Moving {n}"),
+            (n.queued, "{n} queued"),
+        ]
+        .into_iter()
+        .filter(|(n, _)| *n > 0)
+        .map(|(n, words)| words.replace("{n}", &n.to_string()))
+        .collect();
         ui.set_can_cancel(self.model.apps.values().any(|a| a.state.is_cancellable()));
         ui.set_jobs(parts.join(" · ").into());
         ui.set_quota(

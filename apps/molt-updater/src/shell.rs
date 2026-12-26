@@ -4,6 +4,7 @@ use std::time::Duration;
 
 use molt_core::MoltError;
 use molt_engine::{EngineHandle, Event, EventStream, Query, Reply};
+use molt_store::MoltPaths;
 use slint::ComponentHandle;
 
 use crate::app::{self, Message};
@@ -12,17 +13,17 @@ use crate::ui::MainWindow;
 /// Show the window and run until the engine has stopped. `start` spawns the engine; it is
 /// called inside the runtime.
 pub fn run(
-    start: impl FnOnce() -> Result<(EngineHandle, EventStream), MoltError>,
+    start: impl FnOnce() -> Result<(EngineHandle, EventStream, MoltPaths), MoltError>,
 ) -> Result<(), Box<dyn std::error::Error>> {
     let runtime = tokio::runtime::Builder::new_multi_thread()
         .enable_all()
         .build()?;
     let window = MainWindow::new()?;
-    let (engine, events) = {
+    let (engine, events, paths) = {
         let _inside = runtime.enter();
         start()?
     };
-    app::install(&window, engine.clone(), runtime.handle().clone());
+    app::install(&window, engine.clone(), runtime.handle().clone(), paths);
     runtime.spawn(pump(engine, events));
     let clock = slint::Timer::default();
     clock.start(

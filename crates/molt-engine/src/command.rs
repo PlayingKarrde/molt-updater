@@ -64,6 +64,17 @@ pub struct SettingsPatch {
     pub self_update_prerelease: Option<bool>,
 }
 
+/// What Settings can open besides an app's own folder.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Place {
+    /// `PortableFolderUnset` when there is none.
+    PortableRoot,
+    /// config.json, in whatever edits it.
+    ConfigFile,
+    ConfigFolder,
+    DataFolder,
+}
+
 /// D6's answer when a new portable apps folder would change the folder of installed apps.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
@@ -213,6 +224,10 @@ pub enum Command {
         key: AppKey,
     },
     OpenLog,
+    /// Settings: open one of Molt's own places.
+    OpenPlace {
+        place: Place,
+    },
     /// Settings: clear the Activity history (undoable).
     ClearActivity,
 

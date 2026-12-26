@@ -13,7 +13,7 @@ use molt_platform::detect::{LaunchLookup, launch_lookup};
 use molt_store::SecretStore;
 
 use crate::Ack;
-use crate::command::{CancelTarget, Command, Selection, UpdateScope};
+use crate::command::{CancelTarget, Command, Place, Selection, UpdateScope};
 use crate::engine::{Bk, Inner};
 use crate::event::{BannerKind, Event, ToastKind, ToastLevel, TokenStatus};
 use crate::jobs::Kind;
@@ -190,6 +190,22 @@ impl<B: Bk> Inner<B> {
                 let dir = self.store.paths().logs_dir();
                 let _ = std::fs::create_dir_all(&dir);
                 self.platform.open(&dir.to_string_lossy()).await?;
+                Ok(Ack::Done)
+            }
+            Command::OpenPlace { place } => {
+                let paths = self.store.paths();
+                let target = match place {
+                    Place::PortableRoot => self
+                        .st()
+                        .config
+                        .portable_root
+                        .clone()
+                        .ok_or(MoltError::PortableFolderUnset)?,
+                    Place::ConfigFile => paths.config_file.to_string_lossy().into_owned(),
+                    Place::ConfigFolder => paths.config_dir.to_string_lossy().into_owned(),
+                    Place::DataFolder => paths.data_dir.to_string_lossy().into_owned(),
+                };
+                self.platform.open(&target).await?;
                 Ok(Ack::Done)
             }
             Command::SelfUpdate => Err(MoltError::SelfUpdate {

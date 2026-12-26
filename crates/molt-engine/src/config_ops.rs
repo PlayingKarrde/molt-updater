@@ -961,7 +961,13 @@ impl<B: Bk> Inner<B> {
                         activity: None,
                     },
                 );
-                let _ = undo;
+                self.toast(
+                    ToastLevel::Success,
+                    ToastKind::Relocated {
+                        apps: changed.moved.iter().map(|m| m.key.clone()).collect(),
+                    },
+                    Some(ToastAction::Undo { undo }),
+                );
                 Ok(Ack::Relocated {
                     moves: changed.moved,
                 })

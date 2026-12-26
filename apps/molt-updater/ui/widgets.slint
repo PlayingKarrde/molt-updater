@@ -183,7 +183,7 @@ export component NavItem inherits Rectangle {
     border-radius: Theme.radius-md;
     background: active ? Theme.accent-subtle : touch.has-hover ? Theme.row-hover : transparent;
     accessible-role: button;
-    accessible-label: label + ", " + count + (count == 1 ? " app" : " apps") + (updates > 0 ? ", " + updates + " with updates" : "");
+    accessible-label: label + (count < 0 ? "" : ", " + count + (count == 1 ? " app" : " apps")) + (updates > 0 ? ", " + updates + " with updates" : "");
     accessible-checkable: true;
     accessible-checked: active;
     accessible-action-default => { root.clicked(); }

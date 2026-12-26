@@ -3,8 +3,9 @@ import { LineEdit, ListView, ScrollView, AboutSlint } from "std-widgets.slint";
 import { Theme, ThemeMode, StatusRole } from "theme.slint";
 import { MoltIcons, IconFamily } from "icons.slint";
 import { Icon, StatusIcon, Btn, Chip, Badge, Tick, ProgressBar, NavItem, GroupLabel, HeaderCell, SectionHeading } from "widgets.slint";
+import { Prefs, SettingsView } from "settings.slint";
 
-export { Theme, ThemeMode, StatusRole, IconFamily }
+export { Prefs, Theme, ThemeMode, StatusRole, IconFamily }
 
 export struct Row {
     header: bool,
@@ -83,7 +84,8 @@ export struct Dialog {
     ok: string,
     danger: bool,
     placeholder: string,
-    password: bool,
+    // A second answer beside `ok`; empty for none.
+    alt: string,
     // The Add dialog also asks for the package type.
     ask-type: bool,
 }
@@ -156,6 +158,7 @@ export global Ui {
     callback reload-config();
     callback restore-config();
     callback dialog-accept(string, bool);
+    callback dialog-alt();
     callback dialog-cancel();
     callback choose(int);
     callback about();
@@ -477,7 +480,6 @@ component Sheet inherits Rectangle {
                 if Ui.dialog.body != "": Text { text: Ui.dialog.body; color: Theme.text; wrap: word-wrap; }
                 if prompt: LineEdit {
                     placeholder-text: Ui.dialog.placeholder;
-                    input-type: Ui.dialog.password ? InputType.password : InputType.text;
                     enabled: !Ui.dialog-busy;
                     accessible-label: Ui.dialog.title;
                     edited(t) => { root.typed = t; }
@@ -519,6 +521,7 @@ component Sheet inherits Rectangle {
                     alignment: end;
                     spacing: 8px;
                     Btn { text: Ui.dialog.kind == DialogKind.about ? "Close" : "Cancel"; h: Theme.toolbar-button-height; clicked => { Ui.dialog-cancel(); } }
+                    if Ui.dialog.alt != "": Btn { text: Ui.dialog.alt; h: Theme.toolbar-button-height; clicked => { Ui.dialog-alt(); } }
                     if Ui.dialog.ok != "": Btn {
                         text: Ui.dialog-busy ? "Checking…" : Ui.dialog.ok;
                         kind: "primary";
@@ -545,13 +548,16 @@ export component MainWindow inherits Window {
     property <bool> docked: details-open && Ui.detail.valid && Cols.window >= 1200px;
     changed width => { Cols.window = self.width; }
     changed docked => { Cols.docked = docked; }
+    property <bool> settings-open: Prefs.open;
+    changed settings-open => { if !settings-open { table.focus(); } }
     property <bool> dialog-open: Ui.dialog.kind != DialogKind.none;
-    changed dialog-open => { if !dialog-open { table.focus(); } }
+    changed dialog-open => { if !dialog-open && !settings-open { table.focus(); } }
 
     if Platform.os == OperatingSystemType.macos: MenuBar {
         Menu {
             title: "Molt Updater";
             MenuItem { title: "About Molt Updater"; role: MenuItemRole.about; activated => { Ui.about(); } }
+            MenuItem { title: "Settings…"; activated => { Prefs.open = true; } }
             MenuItem { title: "Quit Molt Updater"; role: MenuItemRole.quit; activated => { Ui.quit(); } }
         }
         Menu {
@@ -570,6 +576,8 @@ export component MainWindow inherits Window {
     FocusScope {
         capture-key-pressed(e) => {
             if dialog-open { return reject; }
+            if e.modifiers.control && e.text == "," { Prefs.open = !Prefs.open; return accept; }
+            if Prefs.open { return reject; }
             if e.modifiers.control {
                 if e.text == "f" { search.focus(); search.select-all(); return accept; }
                 if e.text == "r" { Ui.check(); return accept; }
@@ -583,6 +591,7 @@ export component MainWindow inherits Window {
         VerticalLayout {
             // ---- toolbar
             Rectangle {
+                visible: !settings-open;
                 height: Theme.toolbar-height;
                 background: Theme.surface;
                 HorizontalLayout {
@@ -610,6 +619,7 @@ export component MainWindow inherits Window {
                     Btn { text: Ui.check-label; has-icon: true; icon: MoltIcons.refresh; h: Theme.toolbar-button-height; enabled: Ui.check-enabled; clicked => { Ui.check(); } }
                     Btn { text: Ui.update-label; kind: "primary"; has-icon: true; icon: MoltIcons.update; h: Theme.toolbar-button-height; enabled: Ui.update-enabled; clicked => { Ui.update(); } }
                     if Ui.install-label != "": Btn { text: Ui.install-label; h: Theme.toolbar-button-height; clicked => { Ui.install(); } }
+                    Btn { has-icon: true; icon: MoltIcons.settings; kind: "ghost"; label: "Settings"; h: Theme.toolbar-button-height; clicked => { Prefs.open = true; } }
                 }
             }
             Rectangle { height: 1px; background: Theme.border; }
@@ -629,8 +639,7 @@ export component MainWindow inherits Window {
                 }
             }
 
-            HorizontalLayout {
-                vertical-stretch: 1;
+            Rectangle { vertical-stretch: 1; visible: !settings-open; HorizontalLayout {
                 // ---- sidebar
                 Rectangle {
                     width: Theme.sidebar-width;
@@ -724,38 +733,13 @@ export component MainWindow inherits Window {
                                 if Ui.config-broken: Btn { text: "Restore last backup…"; h: Theme.toolbar-button-height; clicked => { Ui.restore-config(); } }
                             }
                         }
-                        // ---- toast
-                        if Ui.toast != "": Rectangle {
-                            x: parent.width - self.width - 16px;
-                            y: parent.height - self.height - 16px;
-                            width: Theme.toast-width;
-                            height: toast-layout.preferred-height;
-                            border-radius: Theme.radius-lg;
-                            background: Theme.surface-raised;
-                            border-width: 1px;
-                            border-color: Theme.border;
-                            drop-shadow-blur: Theme.shadow-toast-blur;
-                            drop-shadow-offset-y: Theme.shadow-toast-y;
-                            drop-shadow-color: Theme.shadow;
-                            accessible-role: text;
-                            accessible-label: Ui.toast;
-                            accessible-live-region: AccessibleLiveness.polite;
-                            TouchArea { }
-                            toast-layout := HorizontalLayout {
-                                padding: 12px;
-                                padding-right: 8px;
-                                spacing: 10px;
-                                StatusIcon { family: Ui.toast-family; tint: Theme.role-color(Ui.toast-role); width: Theme.icon-md; height: Theme.icon-md; y: (parent.height - self.height) / 2; }
-                                Text { text: Ui.toast; color: Theme.text; wrap: word-wrap; vertical-alignment: center; horizontal-stretch: 1; }
-                                if Ui.toast-action != "": Btn { text: Ui.toast-action; y: (parent.height - self.height) / 2; clicked => { Ui.toast-clicked(); } }
-                                Btn { has-icon: true; icon: MoltIcons.close; kind: "ghost"; label: "Dismiss"; y: (parent.height - self.height) / 2; clicked => { Ui.toast-closed(); } }
-                            }
-                        }
                     }
                 }
 
                 if docked: Rectangle { width: 1px; background: Theme.border; }
                 if docked: Details { width: Theme.details-width; close => { details-open = false; table.focus(); } }
+            }
+
             }
 
             // ---- status bar
@@ -781,7 +765,7 @@ export component MainWindow inherits Window {
     }
 
     // Too narrow for both: the details lie over the table.
-    if details-open && Ui.detail.valid && !docked: Rectangle {
+    if details-open && Ui.detail.valid && !docked && !settings-open: Rectangle {
         x: parent.width - self.width;
         y: Theme.toolbar-height + 1px;
         width: Theme.details-width + 1px;
@@ -791,6 +775,42 @@ export component MainWindow inherits Window {
         drop-shadow-color: Theme.shadow;
         TouchArea { }
         Details { x: 1px; width: Theme.details-width; close => { details-open = false; table.focus(); } }
+    }
+
+    if settings-open: SettingsView {
+        width: parent.width;
+        height: parent.height - Theme.statusbar-height - 1px;
+        y: 0;
+        covered: dialog-open;
+        import => { Ui.import(); }
+    }
+
+    // ---- toast: over Settings too, clear of the docked details pane
+    if Ui.toast != "": Rectangle {
+        x: parent.width - self.width - 16px - (docked && !settings-open ? Theme.details-width : 0px);
+        y: parent.height - self.height - Theme.statusbar-height - 17px;
+        width: Theme.toast-width;
+        height: toast-layout.preferred-height;
+        border-radius: Theme.radius-lg;
+        background: Theme.surface-raised;
+        border-width: 1px;
+        border-color: Theme.border;
+        drop-shadow-blur: Theme.shadow-toast-blur;
+        drop-shadow-offset-y: Theme.shadow-toast-y;
+        drop-shadow-color: Theme.shadow;
+        accessible-role: text;
+        accessible-label: Ui.toast;
+        accessible-live-region: AccessibleLiveness.polite;
+        TouchArea { }
+        toast-layout := HorizontalLayout {
+            padding: 12px;
+            padding-right: 8px;
+            spacing: 10px;
+            StatusIcon { family: Ui.toast-family; tint: Theme.role-color(Ui.toast-role); width: Theme.icon-md; height: Theme.icon-md; y: (parent.height - self.height) / 2; }
+            Text { text: Ui.toast; color: Theme.text; wrap: word-wrap; vertical-alignment: center; horizontal-stretch: 1; }
+            if Ui.toast-action != "": Btn { text: Ui.toast-action; y: (parent.height - self.height) / 2; clicked => { Ui.toast-clicked(); } }
+            Btn { has-icon: true; icon: MoltIcons.close; kind: "ghost"; label: "Dismiss"; y: (parent.height - self.height) / 2; clicked => { Ui.toast-closed(); } }
+        }
     }
 
     if dialog-open: Sheet { }

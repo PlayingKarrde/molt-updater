@@ -22,7 +22,9 @@ molt-github.workspace = true
 molt-import.workspace = true
 molt-store.workspace = true
 # The toolkit (D1). Pinned: Slint's look and accessibility change between releases.
-slint = "=1.19.1"
+slint = { version = "=1.19.1", features = ["raw-window-handle-06"] }
+# The system's own folder and file pickers.
+rfd = "0.18"
 # Release notes: Markdown into blocks the details pane can lay out.
 pulldown-cmark = { version = "0.13", default-features = false }
 tokio = { workspace = true, features = ["rt-multi-thread", "time", "sync"] }

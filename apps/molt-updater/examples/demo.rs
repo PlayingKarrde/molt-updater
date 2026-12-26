@@ -68,8 +68,10 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     let filler: Vec<String> = (1..=40).map(|n| format!("App-{n:02}")).collect();
     portables.extend(filler.iter().map(|n| (n.as_str(), "", Some("2.0.0"))));
     for (name, category, installed) in portables {
-        let dir = apps.join(name);
+        // Where Molt itself would put it: no folder of its own.
+        let dir = apps.join(category).join(name);
         let mut def = portable(name, &dir);
+        def.dir = None;
         def.category = (!category.is_empty()).then(|| category.into());
         config.apps.push(def);
         if let Some(version) = installed {
@@ -128,11 +130,13 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
                 .push(record(name, v));
         }
     }
+    // A second folder, to try changing the portable apps folder.
+    std::fs::create_dir_all(env.dir.path().join("apps/New folder"))?;
     env.store().save_config(&config)?;
     env.store().save_state(&state)?;
 
     shell::run(|| {
         let engine = env.start();
-        Ok((engine.handle, engine.events))
+        Ok((engine.handle, engine.events, env.paths.clone()))
     })
 }

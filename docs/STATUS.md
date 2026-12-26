@@ -45,10 +45,13 @@ of each phase. The plan is `docs/PLAN.md`; agent briefs follow `docs/AGENT_RULES
 3. **Phase 4, the GUI: a first rough window works** (branch `window`), run on macOS only so
    far. It has the grouped list, search, filters, categories, details with release notes,
    check, update, install, cancel, skip, pause, the download chooser, add app, import from
-   git-updater, a token prompt, and a quit that lets installs finish. Seth tries it and it
+   git-updater, settings, and a quit that lets installs finish. Seth tries it and it
    is adjusted from there (PLAN §7).
-   - Not built yet: settings, the activity log, editing categories or an app's repository,
-     sorting, drag and drop, remembering the window size, a folder picker, stopping a second
+   - Settings has General, Folders, GitHub access, Updates, Import and Advanced. Changing the
+     portable apps folder can move the installed apps, with undo (tests:
+     `crates/molt-engine/tests/settings.rs`).
+   - Not built yet: the activity log, editing categories or an app's repository,
+     sorting, drag and drop, remembering the window size, stopping a second
      copy from starting, self-update.
    - Slint's royalty-free licence needs its badge shown: it is in the About dialog.
 
