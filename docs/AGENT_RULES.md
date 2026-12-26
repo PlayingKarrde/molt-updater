@@ -2,6 +2,9 @@
 
 Every work-package brief points the agent at this file (it expands PLAN §8.2). Replace `<scratch>` with a private scratch folder per package and `<git-updater clone>` with a read-only clone of the spec.
 
+From Phase 4 on, these rules apply in full to code that installs, replaces or deletes things.
+Window work follows the lighter process in PLAN §7; rules 7 to 9 and 12 still apply to it.
+
 ## Rules
 1. **The spec is git-updater @ `e91c02d232be844b01e99edc4f7f6cd07c21c01e` plus the golden fixtures in `fixtures/`.** Port the behaviour, not the code structure. If the JavaScript and the fixtures disagree, stop and report. A clone of the JS is at `<git-updater clone>`. It is read-only: never modify it.
 2. **The only allowed departures are in `docs/decisions/D8-parity-deviations.md`.** Override a deviating fixture case inside the Rust test, with a comment citing the D8 ID. Never edit a fixture file.

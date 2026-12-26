@@ -42,7 +42,21 @@ of each phase. The plan is `docs/PLAN.md`; agent briefs follow `docs/AGENT_RULES
    unmounted. The licence and `.pkg`-only cases were checked on images the tests build, not
    on a vendor's. To try more images, put them in a folder and run
    `MOLT_VENDOR_DIR=<folder> cargo test -p molt-platform --lib live_vendor -- --ignored`.
-3. **Phase 4, the GUI** (O7 first), after R3.
+3. **Phase 4, the GUI: a first rough window works** (branch `window`), run on macOS only so
+   far. It has the grouped list, search, filters, categories, details with release notes,
+   check, update, install, cancel, skip, pause, the download chooser, add app, import from
+   git-updater, a token prompt, and a quit that lets installs finish. Seth tries it and it
+   is adjusted from there (PLAN §7).
+   - Not built yet: settings, the activity log, editing categories or an app's repository,
+     sorting, drag and drop, remembering the window size, a folder picker, stopping a second
+     copy from starting, self-update.
+   - Slint's royalty-free licence needs its badge shown: it is in the About dialog.
+
+## Running the window
+
+- `cargo run --release -p molt-updater` runs the real thing, with Molt's own config.
+- `cargo run -p molt-updater --example demo` runs it on made-up apps: nothing is downloaded,
+  installed or saved, and every state and button can be tried.
 
 ## Testing the CLI on your own apps
 

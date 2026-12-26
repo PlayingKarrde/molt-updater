@@ -1,16 +1,37 @@
-//! Molt Updater GUI.
-//!
-//! Placeholder until the toolkit decision (`docs/PLAN.md` D1, WP-O2) and the GUI
-//! shell (WP-O7).
-#![forbid(unsafe_code)]
+//! Molt Updater's window. The engine runs on its own threads; `app` holds the window's
+//! state on the UI thread, and events cross over in batches.
+#![deny(unsafe_code)]
+#![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
-// The GUI drives the engine through `molt_engine::EngineHandle` and `EventStream` (WP-O7).
-// Linked now so the dependency edge is real from the start.
-use molt_engine as _;
+mod app;
+mod markdown;
+mod model;
+mod shell;
+mod text;
+#[allow(unsafe_code, missing_debug_implementations, clippy::all)]
+mod ui {
+    slint::include_modules!();
+}
 
-fn main() {
-    println!(
-        "Molt Updater {}: the interface is not built yet.",
-        env!("CARGO_PKG_VERSION")
-    );
+use std::process::ExitCode;
+
+use molt_engine::{production_deps, production_settings, spawn};
+use molt_store::{Env, MoltPaths, Store};
+
+fn main() -> ExitCode {
+    let version = env!("CARGO_PKG_VERSION");
+    let result = shell::run(|| {
+        let store = Store::new(MoltPaths::resolve(&Env::from_process())?);
+        Ok(spawn(
+            production_deps(store, version)?,
+            production_settings(version),
+        ))
+    });
+    match result {
+        Ok(()) => ExitCode::SUCCESS,
+        Err(e) => {
+            eprintln!("Molt couldn't start: {e}");
+            ExitCode::FAILURE
+        }
+    }
 }

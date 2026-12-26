@@ -1,0 +1,581 @@
+//! The window's own copy of the library, kept current by engine events, and what the
+//! user has filtered and selected. No toolkit code: `main.rs` turns it into Slint models.
+
+use std::collections::{HashMap, HashSet};
+
+use molt_core::AppKey;
+use molt_core::config::{AppDef, Config, ConfigError, find_category};
+use molt_core::status::{AppSnapshot, Operation, RowState};
+use molt_engine::Command;
+use molt_engine::command::{EngineSnapshot, Selection, UpdateScope};
+use molt_engine::event::{Banner, Event};
+use molt_github::Quota;
+
+use crate::text::Progress;
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
+pub enum Chip {
+    #[default]
+    All,
+    Updates,
+    Failed,
+    NotInstalled,
+    Held,
+}
+
+impl Chip {
+    pub const ALL: [Chip; 5] = [
+        Chip::All,
+        Chip::Updates,
+        Chip::Failed,
+        Chip::NotInstalled,
+        Chip::Held,
+    ];
+
+    pub fn label(self) -> &'static str {
+        match self {
+            Chip::All => "All",
+            Chip::Updates => "Updates",
+            Chip::Failed => "Failed",
+            Chip::NotInstalled => "Not installed",
+            Chip::Held => "Paused & skipped",
+        }
+    }
+
+    fn holds(self, app: &AppSnapshot) -> bool {
+        use RowState as S;
+        match self {
+            Chip::All => true,
+            // Apps being updated stay in view until they are done.
+            Chip::Updates => matches!(
+                app.state,
+                S::UpdateAvailable
+                    | S::Queued { .. }
+                    | S::ClosingApp
+                    | S::Downloading
+                    | S::Verifying { .. }
+                    | S::Installing { .. }
+                    | S::WaitingInstaller { .. }
+            ),
+            Chip::Failed => failed(&app.state),
+            Chip::NotInstalled => !app.present() && app.state != S::Loading,
+            Chip::Held => app.flags.paused || app.state == S::Skipped,
+        }
+    }
+}
+
+/// row-states.md §2.4: failures and states needing the user.
+pub fn failed(s: &RowState) -> bool {
+    use RowState as S;
+    matches!(
+        s,
+        S::Failed { .. }
+            | S::AppRunning { .. }
+            | S::ChooseDownload { .. }
+            | S::RateLimited { .. }
+            | S::BadToken { .. }
+            | S::RepoMissing
+            | S::NoReleases { .. }
+            | S::TypeUnavailable { .. }
+            | S::InstallerUnfinished
+            | S::FinishByHand
+    )
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Default)]
+pub enum Scope {
+    #[default]
+    All,
+    Uncategorised,
+    Category(String),
+}
+
+/// One line of the table.
+#[derive(Debug, Clone, PartialEq)]
+pub enum Line {
+    Group {
+        scope: Scope,
+        apps: usize,
+        updates: usize,
+        collapsed: bool,
+    },
+    App(AppKey),
+}
+
+#[derive(Debug, Default)]
+pub struct Model {
+    pub config: Config,
+    pub config_error: Option<ConfigError>,
+    pub ready: bool,
+    pub apps: HashMap<AppKey, AppSnapshot>,
+    pub progress: HashMap<AppKey, Progress>,
+    /// What each app's last job was, so Retry repeats it.
+    last_op: HashMap<AppKey, Operation>,
+    pub quota: Option<Quota>,
+    pub banners: Vec<Banner>,
+
+    pub chip: Chip,
+    pub scope: Scope,
+    pub query: String,
+    pub collapsed: HashSet<String>,
+    /// The highlighted row, shown in the details pane.
+    pub cursor: Option<AppKey>,
+    /// Ticked rows: with 2 or more, the toolbar acts on them.
+    pub ticked: HashSet<AppKey>,
+}
+
+impl Model {
+    pub fn load(&mut self, s: EngineSnapshot) {
+        self.config = s.config;
+        self.config_error = s.config_error;
+        self.apps = s.apps.into_iter().map(|a| (a.key.clone(), a)).collect();
+        self.quota = s.quota;
+        self.banners = s.banners;
+        self.ready = true;
+    }
+
+    /// Apply one engine event. Toasts and shutdown are the caller's.
+    pub fn apply(&mut self, event: &Event) {
+        match event {
+            Event::AppState { app } => {
+                if app.state != RowState::Downloading {
+                    self.progress.remove(&app.key);
+                }
+                self.apps.insert(app.key.clone(), app.clone());
+            }
+            Event::AppRemoved { key } => {
+                self.apps.remove(key);
+                self.ticked.remove(key);
+                if self.cursor.as_ref() == Some(key) {
+                    self.cursor = None;
+                }
+            }
+            Event::AppRekeyed { from, to, .. } => {
+                if let Some(mut app) = self.apps.remove(from) {
+                    app.key = to.clone();
+                    self.apps.entry(to.clone()).or_insert(app);
+                }
+                if let Some(op) = self.last_op.remove(from) {
+                    self.last_op.insert(to.clone(), op);
+                }
+                if self.ticked.remove(from) {
+                    self.ticked.insert(to.clone());
+                }
+                if self.cursor.as_ref() == Some(from) {
+                    self.cursor = Some(to.clone());
+                }
+            }
+            Event::ConfigChanged { config } => {
+                self.config = (**config).clone();
+                self.config_error = None;
+                if let Scope::Category(c) = &self.scope
+                    && find_category(&self.config, c).is_none()
+                {
+                    self.scope = Scope::All;
+                }
+            }
+            Event::ConfigUnreadable { error, at_launch } if *at_launch => {
+                self.config_error = Some(error.clone());
+            }
+            Event::JobStarted {
+                app: Some(key), op, ..
+            } => {
+                self.last_op.insert(key.clone(), *op);
+            }
+            Event::Progress {
+                app: Some(key),
+                bytes,
+                total,
+                ..
+            } => {
+                self.progress.insert(key.clone(), (*bytes, *total));
+            }
+            Event::Banner { banner } => {
+                self.banners.retain(|b| b.kind() != banner.kind());
+                self.banners.push(banner.clone());
+            }
+            Event::BannerCleared { kind } => self.banners.retain(|b| b.kind() != *kind),
+            Event::Quota { quota } => self.quota = Some(*quota),
+            _ => {}
+        }
+    }
+
+    fn category_of(&self, def: &AppDef) -> Scope {
+        def.category
+            .as_deref()
+            .and_then(|c| find_category(&self.config, c))
+            .map_or(Scope::Uncategorised, |c| Scope::Category(c.name.clone()))
+    }
+
+    fn in_scope(&self, def: &AppDef) -> bool {
+        self.scope == Scope::All || self.category_of(def) == self.scope
+    }
+
+    fn matches(&self, def: &AppDef) -> bool {
+        let q = self.query.trim().to_lowercase();
+        q.is_empty()
+            || format!("{}/{}", def.owner, def.repo)
+                .to_lowercase()
+                .contains(&q)
+            || def
+                .category
+                .as_deref()
+                .is_some_and(|c| c.to_lowercase().contains(&q))
+    }
+
+    /// Tracked apps in config order, with their rows.
+    fn tracked(&self) -> impl Iterator<Item = (&AppDef, &AppSnapshot)> {
+        self.config
+            .apps
+            .iter()
+            .filter_map(|d| self.apps.get(&d.key()).map(|a| (d, a)))
+    }
+
+    /// The visible set: scope, chip, then search (main-window.md §1). Collapsed groups
+    /// still count: collapsing hides rows, it doesn't filter them.
+    pub fn visible(&self) -> Vec<&AppSnapshot> {
+        let mut out: Vec<(usize, &AppSnapshot)> = self
+            .tracked()
+            .filter(|(d, a)| self.in_scope(d) && self.chip.holds(a) && self.matches(d))
+            .map(|(d, a)| {
+                // Apps with no category come last, as in the sidebar.
+                let group = match self.category_of(d) {
+                    Scope::Category(c) => self.config.categories.iter().position(|x| x.name == c),
+                    _ => None,
+                }
+                .unwrap_or(usize::MAX);
+                (group, a)
+            })
+            .collect();
+        out.sort_by_key(|(group, _)| *group);
+        out.into_iter().map(|(_, a)| a).collect()
+    }
+
+    pub fn def(&self, key: &AppKey) -> Option<&AppDef> {
+        self.config.apps.iter().find(|d| d.key() == *key)
+    }
+
+    /// The table: grouped by category when all apps are shown and categories exist.
+    pub fn lines(&self) -> Vec<Line> {
+        let visible = self.visible();
+        if self.scope != Scope::All || self.config.categories.is_empty() {
+            return visible.iter().map(|a| Line::App(a.key.clone())).collect();
+        }
+        let mut out: Vec<Line> = Vec::new();
+        for app in visible {
+            let scope = self
+                .def(&app.key)
+                .map_or(Scope::Uncategorised, |d| self.category_of(d));
+            let same = out.iter().rev().find_map(|l| match l {
+                Line::Group { scope, .. } => Some(scope),
+                Line::App(_) => None,
+            }) == Some(&scope);
+            if !same {
+                out.push(Line::Group {
+                    collapsed: self.collapsed.contains(scope_id(&scope)),
+                    scope,
+                    apps: 0,
+                    updates: 0,
+                });
+            }
+            let mut hidden = false;
+            if let Some(Line::Group {
+                apps,
+                updates,
+                collapsed,
+                ..
+            }) = out
+                .iter_mut()
+                .rev()
+                .find(|l| matches!(l, Line::Group { .. }))
+            {
+                *apps += 1;
+                *updates += usize::from(app.state == RowState::UpdateAvailable);
+                hidden = *collapsed;
+            }
+            if !hidden {
+                out.push(Line::App(app.key.clone()));
+            }
+        }
+        out
+    }
+
+    /// Chip labels with how many apps each holds in the current scope.
+    pub fn chips(&self) -> Vec<(Chip, usize)> {
+        Chip::ALL
+            .into_iter()
+            .map(|c| {
+                let n = self
+                    .tracked()
+                    .filter(|(d, a)| self.in_scope(d) && c.holds(a))
+                    .count();
+                (c, n)
+            })
+            .filter(|(c, n)| *c != Chip::Held || *n > 0 || self.chip == Chip::Held)
+            .collect()
+    }
+
+    /// The sidebar: (scope, apps, updates).
+    pub fn scopes(&self) -> Vec<(Scope, usize, usize)> {
+        let mut scopes = vec![Scope::All];
+        if !self.config.categories.is_empty() {
+            scopes.extend(
+                self.config
+                    .categories
+                    .iter()
+                    .map(|c| Scope::Category(c.name.clone())),
+            );
+            scopes.push(Scope::Uncategorised);
+        }
+        scopes
+            .into_iter()
+            .map(|s| {
+                let (mut n, mut updates) = (0, 0);
+                for (d, a) in self.tracked() {
+                    if s == Scope::All || self.category_of(d) == s {
+                        n += 1;
+                        updates += usize::from(a.state == RowState::UpdateAvailable);
+                    }
+                }
+                (s, n, updates)
+            })
+            .filter(|(s, n, _)| *s != Scope::Uncategorised || *n > 0 || self.scope == *s)
+            .collect()
+    }
+
+    /// The apps the toolbar acts on: the ticked ones when there are 2 or more, else the
+    /// visible set.
+    fn targets(&self) -> (Vec<&AppSnapshot>, bool) {
+        let visible = self.visible();
+        let ticked: Vec<_> = visible
+            .iter()
+            .copied()
+            .filter(|a| self.ticked.contains(&a.key))
+            .collect();
+        if ticked.len() >= 2 {
+            (ticked, true)
+        } else {
+            (visible, false)
+        }
+    }
+
+    pub fn has_selection(&self) -> bool {
+        self.targets().1
+    }
+
+    pub fn filtered(&self) -> bool {
+        self.scope != Scope::All || self.chip != Chip::All || !self.query.trim().is_empty()
+    }
+
+    pub fn check_targets(&self) -> Vec<AppKey> {
+        keys(self.targets().0, |a| !a.state.is_working())
+    }
+
+    /// Update never installs something that isn't installed. Paused and skipped apps are
+    /// left out unless they were ticked.
+    pub fn update_targets(&self) -> Vec<AppKey> {
+        let (apps, chosen) = self.targets();
+        keys(apps, |a| {
+            a.present()
+                && (a.state == RowState::UpdateAvailable
+                    || chosen && matches!(a.state, RowState::Paused | RowState::Skipped))
+        })
+    }
+
+    pub fn install_targets(&self) -> Vec<AppKey> {
+        let (apps, chosen) = self.targets();
+        keys(apps, |a| {
+            matches!(
+                a.state,
+                RowState::NotInstalled | RowState::AvailableToInstall
+            ) && !a.present()
+                && (chosen || !a.flags.paused)
+        })
+    }
+
+    pub fn check_command(&self) -> Command {
+        Command::Check {
+            apps: if self.filtered() || self.has_selection() {
+                Selection::Apps(self.check_targets())
+            } else {
+                Selection::All
+            },
+        }
+    }
+
+    pub fn update_command(&self) -> Command {
+        Command::Update {
+            apps: Selection::Apps(self.update_targets()),
+            scope: UpdateScope::UpdatesOnly,
+            include_held: self.has_selection(),
+            dry_run: false,
+        }
+    }
+
+    pub fn install_command(&self) -> Command {
+        Command::Update {
+            apps: Selection::Apps(self.install_targets()),
+            scope: UpdateScope::InstallMissing,
+            include_held: self.has_selection(),
+            dry_run: false,
+        }
+    }
+
+    /// Retry repeats the job that failed. When Molt doesn't know which it was (it was
+    /// before a restart), it only checks.
+    pub fn retry_command(&self, key: &AppKey) -> Command {
+        match self.last_op.get(key) {
+            Some(Operation::Update | Operation::Install) => {
+                one(key, UpdateScope::UpdatesAndInstalls)
+            }
+            _ => Command::Check {
+                apps: Selection::Apps(vec![key.clone()]),
+            },
+        }
+    }
+
+    /// Working rows: (checking, waiting for GitHub, updating, waiting in a queue).
+    pub fn jobs(&self) -> (usize, usize, usize, usize) {
+        let mut n = (0, 0, 0, 0);
+        for app in self.apps.values() {
+            match app.state {
+                RowState::Checking => n.0 += 1,
+                RowState::WaitingGithub { .. } => n.1 += 1,
+                RowState::Queued { .. } => n.3 += 1,
+                RowState::WaitingInstaller { .. } => {}
+                ref s if s.is_working() => n.2 += 1,
+                _ => {}
+            }
+        }
+        n
+    }
+}
+
+/// Update or install one app because the user asked for that app.
+pub fn one(key: &AppKey, scope: UpdateScope) -> Command {
+    Command::Update {
+        apps: Selection::Apps(vec![key.clone()]),
+        scope,
+        include_held: true,
+        dry_run: false,
+    }
+}
+
+/// How a group is remembered as collapsed.
+pub fn scope_id(s: &Scope) -> &str {
+    match s {
+        Scope::Category(c) => c,
+        _ => "",
+    }
+}
+
+fn keys(apps: Vec<&AppSnapshot>, want: impl Fn(&AppSnapshot) -> bool) -> Vec<AppKey> {
+    apps.into_iter()
+        .filter(|a| want(a))
+        .map(|a| a.key.clone())
+        .collect()
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use molt_core::config::Category;
+    use molt_core::status::{InstalledInfo, InstalledSource, RowFlags};
+    use molt_core::{AppType, RepoRef};
+
+    fn key(name: &str) -> AppKey {
+        AppKey::new(RepoRef::new("acme", name), AppType::Portable)
+    }
+
+    fn model(apps: &[(&str, RowState, bool)]) -> Model {
+        let mut m = Model::default();
+        for (name, state, present) in apps {
+            m.config
+                .apps
+                .push(AppDef::new(RepoRef::new("acme", *name), AppType::Portable));
+            m.apps.insert(
+                key(name),
+                AppSnapshot {
+                    key: key(name),
+                    state: state.clone(),
+                    flags: RowFlags::default(),
+                    installed: present.then_some(InstalledInfo {
+                        version: None,
+                        source: InstalledSource::Record,
+                        flavor: None,
+                    }),
+                    latest: None,
+                    releases_behind: None,
+                    asset: None,
+                    skip_version: None,
+                    checked_at: None,
+                    notice: None,
+                },
+            );
+        }
+        m
+    }
+
+    #[test]
+    fn update_takes_only_installed_apps_with_an_update() {
+        let mut m = model(&[
+            ("a", RowState::UpdateAvailable, true),
+            ("b", RowState::AvailableToInstall, false),
+            ("c", RowState::Paused, true),
+            ("d", RowState::Skipped, true),
+            ("e", RowState::Downloading, true),
+        ]);
+        assert_eq!(m.update_targets(), [key("a")]);
+        assert_eq!(m.install_targets(), [key("b")]);
+        // Ticking rows includes held ones, and leaves the others alone.
+        m.ticked = [key("b"), key("c")].into();
+        assert_eq!(m.update_targets(), [key("c")]);
+        // A ticked row that is filtered out isn't acted on.
+        m.ticked = [key("c"), key("d")].into();
+        m.query = "acme/a".into();
+        assert_eq!(m.update_targets(), [key("a")]);
+    }
+
+    #[test]
+    fn retry_installs_only_when_the_failed_job_was_an_install() {
+        let mut m = model(&[("a", RowState::RepoMissing, true)]);
+        assert!(matches!(m.retry_command(&key("a")), Command::Check { .. }));
+        m.last_op.insert(key("a"), Operation::Update);
+        assert!(matches!(m.retry_command(&key("a")), Command::Update { .. }));
+    }
+
+    #[test]
+    fn groups_follow_category_order_and_collapse() {
+        let mut m = model(&[
+            ("a", RowState::Current, true),
+            ("b", RowState::UpdateAvailable, true),
+            ("c", RowState::Current, true),
+        ]);
+        m.config.categories = vec![Category {
+            name: "Games".into(),
+            dir: "/games".into(),
+            extra: Default::default(),
+        }];
+        m.config.apps[0].category = Some("games".into());
+        m.config.apps[1].category = Some("Games".into());
+        m.collapsed.insert("Games".into());
+        assert_eq!(
+            m.lines(),
+            [
+                Line::Group {
+                    scope: Scope::Category("Games".into()),
+                    apps: 2,
+                    updates: 1,
+                    collapsed: true
+                },
+                Line::Group {
+                    scope: Scope::Uncategorised,
+                    apps: 1,
+                    updates: 0,
+                    collapsed: false
+                },
+                Line::App(key("c")),
+            ]
+        );
+    }
+}

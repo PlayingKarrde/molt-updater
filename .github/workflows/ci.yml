@@ -86,6 +86,10 @@ jobs:
         run: rustup toolchain install && rustc --version
       - uses: Swatinem/rust-cache@v2
         if: needs.changes.outputs.code == 'true'
+      # The window (Slint) links the system's font library on Linux.
+      - name: Install fontconfig headers
+        if: needs.changes.outputs.code == 'true' && runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y libfontconfig1-dev
       - if: needs.changes.outputs.code == 'true'
         run: cargo fmt --all --check
       - if: needs.changes.outputs.code == 'true'
@@ -105,7 +109,7 @@ jobs:
         run: echo "Only documentation changed, so nothing is built."
       - name: Install build tools
         if: needs.changes.outputs.code == 'true'
-        run: dnf install -y --setopt=install_weak_deps=False gcc git rustup
+        run: dnf install -y --setopt=install_weak_deps=False gcc git rustup fontconfig-devel
       - uses: actions/checkout@v5
         if: needs.changes.outputs.code == 'true'
       - name: Install toolchain from rust-toolchain.toml

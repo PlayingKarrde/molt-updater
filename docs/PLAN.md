@@ -479,6 +479,12 @@ be added later without engine changes.
 | **5. Self-update, import, packaging** | Signed, notarized builds; self-update on all 3 OSes; git-updater import | Molt 0.x → 0.y self-update tested on each OS; import of the real 23-repo config shows correct current versions without touching any files |
 | **6. Beta and 1.0** | Public beta from Molt's own releases; docs written | Two weeks of beta with no data-loss bugs |
 
+**A lighter process from Phase 4 on** (agreed 2026-12-24). The window is built roughly, tried
+by Seth, then adjusted. The Phase 4 work packages below are a checklist, not separate briefs
+with gates, and UI code gets tests only where they earn their place. Code that installs,
+replaces or deletes things, including self-update, keeps the strict approach: failing test
+first, crash cases, review.
+
 **Retiring git-updater** happens once Molt 1.0 is out, outside this plan's work packages:
 a final README note on the fork pointing to Molt, then archive the repo. git-updater
 gets no bridge release and no further fixes, because Molt is installed fresh and imports

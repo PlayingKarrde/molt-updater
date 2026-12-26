@@ -16,4 +16,24 @@ path = "src/main.rs"
 workspace = true
 
 [dependencies]
+molt-core.workspace = true
 molt-engine.workspace = true
+molt-github.workspace = true
+molt-import.workspace = true
+molt-store.workspace = true
+# The toolkit (D1). Pinned: Slint's look and accessibility change between releases.
+slint = "=1.19.1"
+# Release notes: Markdown into blocks the details pane can lay out.
+pulldown-cmark = { version = "0.13", default-features = false }
+tokio = { workspace = true, features = ["rt-multi-thread", "time", "sync"] }
+
+[build-dependencies]
+slint-build = "=1.19.1"
+
+# For examples/demo.rs, which borrows the engine tests' fakes.
+[dev-dependencies]
+molt-install.workspace = true
+molt-platform.workspace = true
+tempfile.workspace = true
+tokio-util.workspace = true
+zip.workspace = true
