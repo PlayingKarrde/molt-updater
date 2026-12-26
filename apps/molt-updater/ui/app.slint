@@ -3,9 +3,9 @@ import { LineEdit, ListView, ScrollView, AboutSlint } from "std-widgets.slint";
 import { Theme, ThemeMode, StatusRole } from "theme.slint";
 import { MoltIcons, IconFamily } from "icons.slint";
 import { Icon, StatusIcon, Btn, Chip, Badge, Tick, ProgressBar, NavItem, GroupLabel, HeaderCell, SectionHeading } from "widgets.slint";
-import { Prefs, SettingsView } from "settings.slint";
+import { Prefs, CategoryRow, SettingsView } from "settings.slint";
 
-export { Prefs, Theme, ThemeMode, StatusRole, IconFamily }
+export { Prefs, CategoryRow, Theme, ThemeMode, StatusRole, IconFamily }
 
 export struct Row {
     header: bool,
@@ -38,7 +38,13 @@ export struct Row {
     label: string,
 }
 
-export struct Count { label: string, count: int, updates: int }
+// `category`: its place in the list of categories, -1 for "No category", -2 for neither.
+export struct Count { label: string, count: int, updates: int, category: int }
+
+// `here`: the apps are already in it.
+export struct MoveItem { title: string, here: bool }
+
+export struct CategoryMenu { can-up: bool, can-down: bool, can-remove: bool, remove: string }
 
 export struct Detail {
     valid: bool,
@@ -86,8 +92,12 @@ export struct Dialog {
     placeholder: string,
     // A second answer beside `ok`; empty for none.
     alt: string,
+    // What a prompt starts with.
+    text: string,
     // The Add dialog also asks for the package type.
     ask-type: bool,
+    // The New category dialog also asks for a folder.
+    ask-folder: bool,
 }
 
 export struct Choice { name: string, note: string, current: bool }
@@ -133,6 +143,15 @@ export global Ui {
     in property <string> dialog-error;
     in property <bool> dialog-busy;
     in property <[Choice]> choices;
+    in-out property <string> dialog-folder;
+
+    in property <string> move-title;
+    in property <[MoveItem]> move-items;
+    // The move menu is about rows of the table, so it offers Move up and Move down too.
+    in property <bool> move-order;
+    in property <bool> move-can-up;
+    in property <bool> move-can-down;
+    in property <CategoryMenu> category-menu;
 
     callback search(string);
     callback select-chip(int);
@@ -161,6 +180,24 @@ export global Ui {
     callback dialog-alt();
     callback dialog-cancel();
     callback choose(int);
+    callback dialog-pick-folder(string);
+    // These two fill the move menu, and say whether there is anything to move.
+    callback row-menu(int) -> bool;
+    callback move-menu(bool) -> bool;
+    // Its place in the move menu, or -1 for a new category.
+    callback move-pick(int);
+    callback category-menu-for(int) -> bool;
+    // rename, folder, open, up, down, remove
+    callback category-action(string);
+    callback new-category();
+    callback drag-started(int);
+    // Where rows dropped before this row would go: the row to draw the line above, -1 when
+    // that changes nothing, -2 when they can't be dropped there.
+    callback drag-over(int) -> int;
+    // The category, and the row to drop above.
+    callback drag-ended(int, int);
+    // One place up or down; the row the app ends up on, or -1.
+    callback nudge(int) -> int;
     callback about();
     callback quit();
 }
@@ -178,11 +215,62 @@ global Cols {
     out property <length> action: 116px;
 }
 
+// Rows being dragged, to the sidebar or to another place in the table, in window coordinates.
+export global Drag {
+    in-out property <bool> active;
+    in-out property <length> x;
+    in-out property <length> y;
+    // The category under the pointer, as in `Count.category`; -2 for none.
+    in-out property <int> target: -2;
+    // The table row under the pointer, and what `Ui.drag-over` said about it.
+    in-out property <int> row: -1;
+    in-out property <int> line: -2;
+    in property <string> label;
+}
+
+component ScopeItem inherits Rectangle {
+    in property <Count> scope;
+    in property <bool> active;
+    callback clicked();
+    callback menu(length, length);
+    height: Theme.nav-item-height;
+    property <bool> over: Drag.active && scope.category >= -1
+        && Drag.x >= self.absolute-position.x && Drag.x < self.absolute-position.x + self.width
+        && Drag.y >= self.absolute-position.y && Drag.y < self.absolute-position.y + self.height;
+    changed over => {
+        if over { Drag.target = scope.category; } else if Drag.target == scope.category { Drag.target = -2; }
+    }
+    nav := NavItem {
+        label: scope.label;
+        count: scope.count;
+        updates: scope.updates;
+        active: root.active;
+        dropping: root.over;
+        covered: more.opacity > 0;
+        clicked => { root.clicked(); }
+        menu(x, y) => { if scope.category >= 0 { root.menu(x, y); } }
+    }
+    more := Btn {
+        x: parent.width - self.width - 2px;
+        width: self.h;
+        visible: scope.category >= 0;
+        opacity: scope.category >= 0 && !Drag.active && (nav.has-hover || self.has-hover || self.focused) ? 1 : 0;
+        has-icon: true;
+        icon: MoltIcons.more;
+        kind: "ghost";
+        label: "Edit category " + scope.label;
+        clicked => { root.menu(self.absolute-position.x, self.absolute-position.y + self.height); }
+    }
+}
+
 component RowView inherits Rectangle {
     in property <Row> app;
     callback clicked(bool);
     callback ticked();
     callback action();
+    // A right-click, in window coordinates.
+    callback menu(length, length);
+    callback drag-started();
     height: Theme.row-height;
     background: app.selected ? (touch.has-hover ? Theme.row-selected-hover : Theme.row-selected)
         : touch.has-hover ? Theme.row-hover : transparent;
@@ -192,10 +280,51 @@ component RowView inherits Rectangle {
     accessible-item-selected: app.selected;
     accessible-action-default => { root.clicked(false); }
     touch := TouchArea {
+        property <bool> dragging;
+        // Pressing a ticked row may be the start of dragging all of them, so it waits.
+        property <bool> pending;
+        mouse-cursor: !self.dragging || !Drag.active ? MouseCursor.default
+            : Drag.target == -2 && Drag.line == -2 ? MouseCursor.no-drop : MouseCursor.grabbing;
         pointer-event(e) => {
             if e.kind == PointerEventKind.down && e.button == PointerEventButton.left {
-                root.clicked(e.modifiers.control);
+                self.dragging = false;
+                self.pending = app.ticked && !e.modifiers.control;
+                if !self.pending { root.clicked(e.modifiers.control); }
             }
+            if e.kind == PointerEventKind.down && e.button == PointerEventButton.right {
+                root.menu(self.absolute-position.x + self.mouse-x, self.absolute-position.y + self.mouse-y);
+            }
+            if e.kind == PointerEventKind.up && e.button == PointerEventButton.left {
+                if self.dragging {
+                    // Not active any more: cancelled with Esc.
+                    let to = Drag.active ? Drag.target : -2;
+                    let line = Drag.active ? Drag.line : -2;
+                    Drag.active = false;
+                    Ui.drag-ended(to, line);
+                } else if self.pending {
+                    root.clicked(false);
+                }
+                self.dragging = false;
+                self.pending = false;
+            }
+            if e.kind == PointerEventKind.cancel && self.dragging {
+                self.dragging = false;
+                Drag.active = false;
+                Ui.drag-ended(-2, -2);
+            }
+        }
+        moved => {
+            if self.pressed && !self.dragging
+                && (abs(self.mouse-x - self.pressed-x) > 4px || abs(self.mouse-y - self.pressed-y) > 4px) {
+                self.dragging = true;
+                Drag.target = -2;
+                Drag.row = -1;
+                Drag.line = -2;
+                Drag.active = true;
+                root.drag-started();
+            }
+            Drag.x = self.absolute-position.x + self.mouse-x;
+            Drag.y = self.absolute-position.y + self.mouse-y;
         }
     }
     if app.selected: Rectangle { x: 0; width: Theme.selection-bar-width; background: Theme.accent; }
@@ -332,6 +461,7 @@ component KeyValue inherits HorizontalLayout {
 
 component Details inherits Rectangle {
     callback close();
+    callback move-menu(length, length);
     background: Theme.surface;
     accessible-role: groupbox;
     accessible-label: "Details of " + Ui.detail.name;
@@ -398,7 +528,17 @@ component Details inherits Rectangle {
             }
 
             SectionHeading { text: "SETTINGS"; }
-            KeyValue { key: "Category"; value: Ui.detail.category; }
+            HorizontalLayout {
+                spacing: 12px;
+                Text { text: "Category"; width: 76px; color: Theme.text-secondary; vertical-alignment: center; }
+                Text { text: Ui.detail.category; color: Theme.text; vertical-alignment: center; overflow: elide; horizontal-stretch: 1; }
+                change := Btn {
+                    text: "Change…";
+                    label: "Change category";
+                    enabled: Ui.detail.editable;
+                    clicked => { root.move-menu(change.absolute-position.x, change.absolute-position.y + change.height); }
+                }
+            }
             if Ui.detail.folder != "": KeyValue { key: "Folder"; value: Ui.detail.folder; }
             if Ui.detail.folder != "" && Ui.detail.installed: HorizontalLayout { alignment: end; Btn { text: "Open folder"; clicked => { Ui.detail-action("folder"); } } }
             HorizontalLayout {
@@ -445,12 +585,14 @@ component Sheet inherits Rectangle {
     background: Theme.scrim;
     property <bool> portable: true;
     property <bool> prompt: Ui.dialog.kind == DialogKind.prompt;
-    property <string> typed;
+    property <string> typed: Ui.dialog.text;
     function submit() {
         if !Ui.dialog-busy && (!prompt || typed != "") { Ui.dialog-accept(typed, portable); }
     }
     init => { if !prompt { keys.focus(); } }
     TouchArea { }
+    // Tab goes round inside the dialog: one of these on either side sends it back in.
+    FocusScope { width: 1px; height: 1px; focus-gained => { keys.focus(); } }
     keys := FocusScope {
         capture-key-pressed(e) => {
             if e.text == Key.Escape && Ui.dialog.kind != DialogKind.busy { Ui.dialog-cancel(); return accept; }
@@ -458,7 +600,8 @@ component Sheet inherits Rectangle {
         }
         key-pressed(e) => {
             if e.text == Key.Return && Ui.dialog.kind == DialogKind.confirm { root.submit(); return accept; }
-            // Keys never reach the window behind the dialog.
+            if e.text == Key.Tab || e.text == Key.Backtab { return reject; }
+            // Other keys never reach the window behind the dialog.
             accept
         }
         Rectangle {
@@ -479,12 +622,24 @@ component Sheet inherits Rectangle {
                 Text { text: Ui.dialog.title; color: Theme.text; font-size: Theme.font-subtitle; font-weight: Theme.weight-semibold; wrap: word-wrap; }
                 if Ui.dialog.body != "": Text { text: Ui.dialog.body; color: Theme.text; wrap: word-wrap; }
                 if prompt: LineEdit {
+                    text: Ui.dialog.text;
                     placeholder-text: Ui.dialog.placeholder;
                     enabled: !Ui.dialog-busy;
-                    accessible-label: Ui.dialog.title;
+                    accessible-label: Ui.dialog.title + ", " + Ui.dialog.placeholder;
                     edited(t) => { root.typed = t; }
                     accepted => { root.submit(); }
-                    init => { self.focus(); }
+                    init => { self.focus(); self.select-all(); }
+                }
+                if Ui.dialog.ask-folder: HorizontalLayout {
+                    spacing: 8px;
+                    LineEdit {
+                        horizontal-stretch: 1;
+                        placeholder-text: "Folder";
+                        accessible-label: "Folder";
+                        text <=> Ui.dialog-folder;
+                        accepted => { root.submit(); }
+                    }
+                    Btn { text: "Choose…"; label: "Choose a folder"; h: Theme.toolbar-button-height; y: (parent.height - self.height) / 2; clicked => { Ui.dialog-pick-folder(root.typed); } }
                 }
                 if Ui.dialog.ask-type: HorizontalLayout {
                     spacing: 8px;
@@ -533,6 +688,7 @@ component Sheet inherits Rectangle {
             }
         }
     }
+    FocusScope { width: 1px; height: 1px; focus-gained => { keys.focus(); } }
 }
 
 export component MainWindow inherits Window {
@@ -566,6 +722,7 @@ export component MainWindow inherits Window {
             MenuItem { title: "Update"; activated => { Ui.update(); } }
             MenuSeparator { }
             MenuItem { title: "Add App…"; activated => { Ui.add-app(); } }
+            MenuItem { title: "New Category…"; activated => { Ui.new-category(); } }
             MenuItem { title: "Import from git-updater…"; activated => { Ui.import(); } }
             MenuItem { title: "GitHub Token…"; activated => { Ui.token(); } }
         }
@@ -573,12 +730,57 @@ export component MainWindow inherits Window {
 
     init => { Cols.window = self.width; table.focus(); }
 
+    // The menus are opened from several places, always at a point in the window.
+    move-area := ContextMenuArea {
+        x: 0;
+        y: 0;
+        width: 0px;
+        height: 0px;
+        Menu {
+            MenuItem { title: Ui.move-title; enabled: false; }
+            for m[i] in Ui.move-items: MenuItem { title: m.title; checkable: true; checked: m.here; activated => { Ui.move-pick(i); } }
+            MenuSeparator { }
+            MenuItem { title: "New category…"; activated => { Ui.move-pick(-1); } }
+            if Ui.move-order: MenuSeparator { }
+            if Ui.move-order: MenuItem { title: "Move up"; enabled: Ui.move-can-up; activated => { Ui.nudge(-1); } }
+            if Ui.move-order: MenuItem { title: "Move down"; enabled: Ui.move-can-down; activated => { Ui.nudge(1); } }
+        }
+    }
+    category-area := ContextMenuArea {
+        x: 0;
+        y: 0;
+        width: 0px;
+        height: 0px;
+        Menu {
+            MenuItem { title: "Rename…"; activated => { Ui.category-action("rename"); } }
+            MenuItem { title: "Change folder…"; activated => { Ui.category-action("folder"); } }
+            MenuItem { title: "Open folder"; activated => { Ui.category-action("open"); } }
+            MenuSeparator { }
+            MenuItem { title: "Move up"; enabled: Ui.category-menu.can-up; activated => { Ui.category-action("up"); } }
+            MenuItem { title: "Move down"; enabled: Ui.category-menu.can-down; activated => { Ui.category-action("down"); } }
+            MenuSeparator { }
+            MenuItem { title: Ui.category-menu.remove; enabled: Ui.category-menu.can-remove; activated => { Ui.category-action("remove"); } }
+        }
+    }
+    function show-category-menu(i: int, x: length, y: length) {
+        // Clear of the right edge, where a menu would be cut off.
+        if Ui.category-menu-for(i) { category-area.show({ x: min(x, root.width - 320px), y: y }); }
+    }
+    function open-move-menu(x: length, y: length) {
+        move-area.show({ x: min(x, root.width - 260px), y: y });
+    }
+
     FocusScope {
         capture-key-pressed(e) => {
+            if Drag.active && e.text == Key.Escape { Drag.active = false; return accept; }
             if dialog-open { return reject; }
             if e.modifiers.control && e.text == "," { Prefs.open = !Prefs.open; return accept; }
             if Prefs.open { return reject; }
             if e.modifiers.control {
+                if e.modifiers.shift && (e.text == "m" || e.text == "M") {
+                    if Ui.move-menu(false) { open-move-menu(Theme.sidebar-width + 60px, Theme.toolbar-height + 60px); }
+                    return accept;
+                }
                 if e.text == "f" { search.focus(); search.select-all(); return accept; }
                 if e.text == "r" { Ui.check(); return accept; }
                 if e.text == "u" { Ui.update(); return accept; }
@@ -660,7 +862,16 @@ export component MainWindow inherits Window {
                                         padding-left: 12px;
                                         GroupLabel { text: "CATEGORIES"; }
                                     }
-                                    NavItem { label: s.label; count: s.count; updates: s.updates; active: Ui.scope == i; clicked => { Ui.select-scope(i); } }
+                                    ScopeItem {
+                                        scope: s;
+                                        active: Ui.scope == i;
+                                        clicked => { Ui.select-scope(i); }
+                                        menu(x, y) => { show-category-menu(s.category, x, y); }
+                                    }
+                                }
+                                HorizontalLayout {
+                                    alignment: start;
+                                    Btn { text: "New category"; has-icon: true; icon: MoltIcons.plus; kind: "ghost"; clicked => { Ui.new-category(); } }
                                 }
                             }
                         }
@@ -694,6 +905,11 @@ export component MainWindow inherits Window {
                             if row >= 0 { app-list.ensure-row-visible(row, ScrollBehavior.instant); }
                         }
                         key-pressed(e) => {
+                            if e.modifiers.alt && (e.text == Key.UpArrow || e.text == Key.DownArrow) {
+                                let row = Ui.nudge(e.text == Key.UpArrow ? -1 : 1);
+                                if row >= 0 { app-list.ensure-row-visible(row, ScrollBehavior.instant); }
+                                return accept;
+                            }
                             if e.text == Key.UpArrow { self.go(-1); return accept; }
                             if e.text == Key.DownArrow { self.go(1); return accept; }
                             if e.text == Key.PageUp { self.go(-12); return accept; }
@@ -709,12 +925,34 @@ export component MainWindow inherits Window {
                         app-list := ListView {
                             for r[i] in Ui.rows: Rectangle {
                                 height: r.header ? Theme.group-header-height : Theme.row-height;
+                                property <length> below: Drag.y - self.absolute-position.y;
+                                property <bool> over: Drag.active && below >= 0 && below < self.height
+                                    && Drag.x >= app-list.absolute-position.x && Drag.x < app-list.absolute-position.x + app-list.width
+                                    && Drag.y >= app-list.absolute-position.y && Drag.y < app-list.absolute-position.y + app-list.height;
+                                // The nearer edge: above this row, or above the next one.
+                                property <int> gap: !over ? -1 : below < self.height / 2 ? i : i + 1;
+                                changed gap => {
+                                    if gap >= 0 {
+                                        Drag.row = i;
+                                        Drag.line = Ui.drag-over(gap);
+                                    } else if Drag.row == i {
+                                        Drag.row = -1;
+                                        Drag.line = -2;
+                                    }
+                                }
                                 if r.header: GroupView { group: r; clicked => { Ui.row-clicked(i, false); } }
                                 if !r.header: RowView {
                                     app: r;
                                     clicked(toggle) => { table.focus(); Ui.row-clicked(i, toggle); }
                                     ticked => { Ui.row-ticked(i); }
                                     action => { Ui.row-action(i); }
+                                    menu(x, y) => { if Ui.row-menu(i) { open-move-menu(x, y); } }
+                                    drag-started => { table.focus(); Ui.drag-started(i); }
+                                }
+                                if Drag.active && (Drag.line == i + 1 || (i == 0 && Drag.line == 0)): Rectangle {
+                                    y: Drag.line == i ? 0 : parent.height - 2px;
+                                    height: 2px;
+                                    background: Theme.accent;
                                 }
                             }
                         }
@@ -737,7 +975,7 @@ export component MainWindow inherits Window {
                 }
 
                 if docked: Rectangle { width: 1px; background: Theme.border; }
-                if docked: Details { width: Theme.details-width; close => { details-open = false; table.focus(); } }
+                if docked: Details { width: Theme.details-width; close => { details-open = false; table.focus(); } move-menu(x, y) => { if Ui.move-menu(true) { open-move-menu(x, y); } } }
             }
 
             }
@@ -774,7 +1012,7 @@ export component MainWindow inherits Window {
         drop-shadow-blur: Theme.shadow-sheet-blur;
         drop-shadow-color: Theme.shadow;
         TouchArea { }
-        Details { x: 1px; width: Theme.details-width; close => { details-open = false; table.focus(); } }
+        Details { x: 1px; width: Theme.details-width; close => { details-open = false; table.focus(); } move-menu(x, y) => { if Ui.move-menu(true) { open-move-menu(x, y); } } }
     }
 
     if settings-open: SettingsView {
@@ -783,6 +1021,8 @@ export component MainWindow inherits Window {
         y: 0;
         covered: dialog-open;
         import => { Ui.import(); }
+        new-category => { Ui.new-category(); }
+        category-menu(i, x, y) => { show-category-menu(i, x, y); }
     }
 
     // ---- toast: over Settings too, clear of the docked details pane
@@ -807,10 +1047,20 @@ export component MainWindow inherits Window {
             padding-right: 8px;
             spacing: 10px;
             StatusIcon { family: Ui.toast-family; tint: Theme.role-color(Ui.toast-role); width: Theme.icon-md; height: Theme.icon-md; y: (parent.height - self.height) / 2; }
-            Text { text: Ui.toast; color: Theme.text; wrap: word-wrap; vertical-alignment: center; horizontal-stretch: 1; }
+            Text { min-width: 0px; text: Ui.toast; color: Theme.text; wrap: word-wrap; vertical-alignment: center; horizontal-stretch: 1; }
             if Ui.toast-action != "": Btn { text: Ui.toast-action; y: (parent.height - self.height) / 2; clicked => { Ui.toast-clicked(); } }
             Btn { has-icon: true; icon: MoltIcons.close; kind: "ghost"; label: "Dismiss"; y: (parent.height - self.height) / 2; clicked => { Ui.toast-closed(); } }
         }
+    }
+
+    if Drag.active: Rectangle {
+        x: Drag.x + 12px;
+        y: Drag.y + 8px;
+        width: drag-text.preferred-width + 20px;
+        height: 26px;
+        border-radius: Theme.radius-md;
+        background: Theme.accent;
+        drag-text := Text { text: Drag.label; color: Theme.text-on-accent; }
     }
 
     if dialog-open: Sheet { }

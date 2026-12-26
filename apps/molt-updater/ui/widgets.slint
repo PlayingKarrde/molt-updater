@@ -35,6 +35,8 @@ export component Btn inherits Rectangle {
     // Needed when the button is only an icon.
     in property <string> label: text;
     callback clicked();
+    out property <bool> has-hover: touch.has-hover;
+    out property <bool> focused: scope.has-focus;
     height: h;
     min-width: max(h, layout.preferred-width);
     horizontal-stretch: 0;
@@ -178,7 +180,16 @@ export component NavItem inherits Rectangle {
     in property <int> count: -1;
     in property <int> updates: 0;
     in property <bool> active;
+    // Something is dragged over it.
+    in property <bool> dropping;
+    // Something else is shown where the numbers go.
+    in property <bool> covered;
     callback clicked();
+    // A right-click, in window coordinates.
+    callback menu(length, length);
+    out property <bool> has-hover: touch.has-hover;
+    border-width: dropping ? 2px : 0px;
+    border-color: Theme.accent;
     height: Theme.nav-item-height;
     border-radius: Theme.radius-md;
     background: active ? Theme.accent-subtle : touch.has-hover ? Theme.row-hover : transparent;
@@ -187,7 +198,14 @@ export component NavItem inherits Rectangle {
     accessible-checkable: true;
     accessible-checked: active;
     accessible-action-default => { root.clicked(); }
-    touch := TouchArea { clicked => { root.clicked(); } }
+    touch := TouchArea {
+        clicked => { root.clicked(); }
+        pointer-event(e) => {
+            if e.kind == PointerEventKind.down && e.button == PointerEventButton.right {
+                root.menu(self.absolute-position.x + self.mouse-x, self.absolute-position.y + self.mouse-y);
+            }
+        }
+    }
     if active: Rectangle {
         x: 0;
         width: Theme.selection-bar-width;
@@ -207,8 +225,9 @@ export component NavItem inherits Rectangle {
             horizontal-stretch: 1;
             font-weight: active ? Theme.weight-semibold : Theme.weight-regular;
         }
-        if count >= 0: Text { text: count; color: Theme.text-tertiary; vertical-alignment: center; }
+        if count >= 0: Text { opacity: covered ? 0 : 1; text: count; color: Theme.text-tertiary; vertical-alignment: center; }
         if updates > 0: HorizontalLayout {
+            opacity: covered ? 0 : 1;
             spacing: 2px;
             Icon { source: MoltIcons.update; tint: Theme.info; width: 12px; height: 12px; y: (parent.height - self.height) / 2; }
             Text { text: updates; color: Theme.info; vertical-alignment: center; font-weight: Theme.weight-semibold; }

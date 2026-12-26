@@ -5,7 +5,10 @@ import { Theme, StatusRole } from "theme.slint";
 import { MoltIcons } from "icons.slint";
 import { Icon, Btn, Tick, NavItem, GroupLabel } from "widgets.slint";
 
+export struct CategoryRow { name: string, folder: string, apps: string }
+
 export global Prefs {
+    in property <[CategoryRow]> categories;
     in-out property <bool> open;
     // 0 General, 1 Folders, 2 GitHub access, 3 Updates, 4 Import, 5 Advanced
     in-out property <int> section;
@@ -93,10 +96,13 @@ component PathRow inherits VerticalLayout {
 
 export component SettingsView inherits Rectangle {
     callback import();
+    callback new-category();
+    // A category's place in the list, then where to open its menu.
+    callback category-menu(int, length, length);
     // A dialog over Settings takes the keyboard; it comes back here when the dialog closes.
     in property <bool> covered;
     changed covered => { if !covered { keys.focus(); } }
-    property <[string]> sections: ["General", "Folders", "GitHub access", "Updates", "Import", "Advanced"];
+    property <[string]> sections: ["General", "Folders & categories", "GitHub access", "Updates", "Import", "Advanced"];
     property <int> section: Prefs.section;
     changed section => { Prefs.shown(section); }
     background: Theme.surface;
@@ -183,6 +189,37 @@ export component SettingsView inherits Rectangle {
                                     ? "Choose a folder before adding portable apps without a category."
                                     : "Each portable app gets its own folder inside this one, unless its category has a folder.";
                             }
+                            Rectangle { height: 12px; }
+                            GroupLabel { text: "CATEGORIES"; }
+                            if Prefs.categories.length == 0: Body { text: "No categories yet. Categories group apps and give them their own folder."; }
+                            for c[i] in Prefs.categories: Rectangle {
+                                border-radius: Theme.radius-md;
+                                border-width: 1px;
+                                border-color: Theme.border;
+                                HorizontalLayout {
+                                    padding: 8px;
+                                    padding-left: 12px;
+                                    spacing: 12px;
+                                    VerticalLayout {
+                                        horizontal-stretch: 1;
+                                        Text { text: c.name; color: Theme.text; overflow: elide; }
+                                        Text { text: c.folder; color: Theme.text-secondary; font-size: Theme.font-caption; wrap: char-wrap; }
+                                    }
+                                    Text { text: c.apps; color: Theme.text-secondary; vertical-alignment: center; }
+                                    VerticalLayout {
+                                        alignment: center;
+                                        more := Btn {
+                                            has-icon: true;
+                                            icon: MoltIcons.more;
+                                            kind: "ghost";
+                                            label: "Edit category " + c.name;
+                                            clicked => { root.category-menu(i, more.absolute-position.x, more.absolute-position.y + more.height); }
+                                        }
+                                    }
+                                }
+                            }
+                            Buttons { Btn { text: "New category…"; h: Theme.toolbar-button-height; clicked => { root.new-category(); } } }
+                            Help { text: "Each category has its own folder. Moving an app to another category, or changing a category's folder, moves the app's files too."; }
                         }
 
                         if Prefs.section == 2: VerticalLayout {

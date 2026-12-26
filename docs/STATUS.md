@@ -47,11 +47,17 @@ of each phase. The plan is `docs/PLAN.md`; agent briefs follow `docs/AGENT_RULES
    check, update, install, cancel, skip, pause, the download chooser, add app, import from
    git-updater, settings, and a quit that lets installs finish. Seth tries it and it
    is adjusted from there (PLAN §7).
-   - Settings has General, Folders, GitHub access, Updates, Import and Advanced. Changing the
+   - Settings has General, Folders & categories, GitHub access, Updates, Import and Advanced. Changing the
      portable apps folder can move the installed apps, with undo (tests:
      `crates/molt-engine/tests/settings.rs`).
-   - Not built yet: the activity log, editing categories or an app's repository,
-     sorting, drag and drop, remembering the window size, stopping a second
+   - Categories can be created, renamed, given another folder, reordered and removed, from the
+     sidebar or Settings. Apps move between them by dragging to the sidebar, by right-click, with
+     Ctrl/Cmd+Shift+M or from the details; portable apps' files move too, with undo (tests:
+     `crates/molt-engine/tests/categories.rs`).
+   - Apps are put in order by dragging within their category, with Alt+↑/↓ or by right-click.
+     Dropping on another category's rows does nothing, so a near miss never moves files.
+   - Not built yet: the activity log, editing an app's repository or folder,
+     sorting, dragging categories to reorder them, scrolling the list while dragging, remembering the window size, stopping a second
      copy from starting, self-update.
    - Slint's royalty-free licence needs its badge shown: it is in the About dialog.
 

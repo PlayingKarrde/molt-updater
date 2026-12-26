@@ -14,7 +14,7 @@ use slint::{ComponentHandle, SharedString};
 
 use super::{App, Pending, confirm, with};
 use crate::text;
-use crate::ui::{Dialog, MainWindow, Prefs, StatusRole};
+use crate::ui::{CategoryRow, Dialog, MainWindow, Prefs, StatusRole};
 
 /// The GitHub access section; the order is the list in `settings.slint`.
 pub const GITHUB: i32 = 2;
@@ -50,7 +50,7 @@ pub fn install(window: &MainWindow) {
 }
 
 /// Ask for a folder or file with the system's picker. `done` runs only if one was chosen.
-fn pick(
+pub(super) fn pick(
     window: &slint::Weak<MainWindow>,
     title: &str,
     folder: bool,
@@ -305,6 +305,19 @@ impl App {
         let (m, s) = (&self.model, &self.settings);
         p.set_check_on_open(m.config.check_on_open);
         p.set_self_beta(m.config.self_update_prerelease);
+        super::replace(
+            p.get_categories(),
+            m.config
+                .categories
+                .iter()
+                .map(|c| CategoryRow {
+                    name: c.name.as_str().into(),
+                    folder: c.dir.as_str().into(),
+                    apps: text::plural(m.members(&c.name), "app", "apps").into(),
+                })
+                .collect(),
+            |rows| p.set_categories(rows),
+        );
         p.set_root(m.config.portable_root.clone().unwrap_or_default().into());
         p.set_about(
             format!(

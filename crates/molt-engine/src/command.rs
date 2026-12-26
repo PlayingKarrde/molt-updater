@@ -64,11 +64,13 @@ pub struct SettingsPatch {
     pub self_update_prerelease: Option<bool>,
 }
 
-/// What Settings can open besides an app's own folder.
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+/// What the window can open besides an app's own folder.
+#[derive(Debug, Clone, PartialEq, Eq)]
 pub enum Place {
     /// `PortableFolderUnset` when there is none.
     PortableRoot,
+    /// A category's folder, by its name.
+    Category(String),
     /// config.json, in whatever edits it.
     ConfigFile,
     ConfigFolder,
@@ -224,7 +226,7 @@ pub enum Command {
         key: AppKey,
     },
     OpenLog,
-    /// Settings: open one of Molt's own places.
+    /// Open a folder or file Molt uses.
     OpenPlace {
         place: Place,
     },

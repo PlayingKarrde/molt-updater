@@ -3,6 +3,8 @@
 //! After every batch of events the rows are worked out again and compared with what the
 //! table shows; only the rows that differ are replaced, so nothing flickers or scrolls.
 
+#[path = "categories.rs"]
+mod categories;
 #[path = "settings.rs"]
 mod settings;
 
@@ -30,6 +32,9 @@ use crate::ui::{
     Choice, Count, Detail, Dialog, DialogKind, IconFamily, MainWindow, Row, StatusRole, Ui,
 };
 
+/// `Count.category` of an entry that isn't one; -1 is "No category".
+const NOT_A_CATEGORY: i32 = -2;
+
 /// What crosses from the engine's threads to the window.
 #[derive(Debug)]
 pub enum Message {
@@ -51,6 +56,9 @@ enum Pending {
     RestoreConfig,
     Quit,
     Choose(AppKey, Vec<AssetPattern>),
+    /// With the apps to move into it.
+    NewCategory(Vec<AppKey>),
+    RenameCategory(String),
 }
 
 pub struct App {
@@ -66,6 +74,7 @@ pub struct App {
     /// Which release the notes on show belong to.
     notes: Option<(AppKey, String)>,
     settings: settings::State,
+    categories: categories::State,
     quitting: bool,
     ticks: u32,
 }
@@ -90,6 +99,7 @@ pub fn install(
     paths: MoltPaths,
 ) {
     settings::install(window);
+    categories::install(window);
     let rows = Rc::new(VecModel::default());
     let ui = window.global::<Ui>();
     ui.set_rows(ModelRc::from(rows.clone()));
@@ -106,6 +116,7 @@ pub fn install(
             toast_until: None,
             notes: None,
             settings: settings::State::new(paths),
+            categories: categories::State::default(),
             quitting: false,
             ticks: 0,
         });
@@ -569,7 +580,15 @@ impl App {
             Dialog {
                 kind: DialogKind::Prompt,
                 title: "Add app".into(),
-                body: "Paste the app's GitHub address, or type owner/repo.".into(),
+                body: match &self.model.scope {
+                    Scope::Category(c) => {
+                        format!(
+                            "Paste the app's GitHub address, or type owner/repo. It goes in {c}."
+                        )
+                    }
+                    _ => "Paste the app's GitHub address, or type owner/repo.".into(),
+                }
+                .into(),
                 placeholder: "owner/repo".into(),
                 ok: "Add".into(),
                 ask_type: true,
@@ -732,6 +751,8 @@ impl App {
                     },
                 );
             }
+            Some(Pending::NewCategory(apps)) => self.create_category(typed, apps),
+            Some(Pending::RenameCategory(old)) => self.rename_category(old, typed),
             Some(Pending::Quit) => self.quit(),
             None => self.close_dialog(),
         }
@@ -799,7 +820,11 @@ impl App {
                     )
                 });
             }
-            let def = AppDef::new(p.repo.clone(), want);
+            let mut def = AppDef::new(p.repo.clone(), want);
+            // Added while looking at a category: it goes there.
+            if let Scope::Category(c) = &a.model.scope {
+                def.category = Some(c.clone());
+            }
             let key = def.key();
             a.model.cursor = Some(key);
             let reply = a.engine.submit(Command::AddApp {
@@ -955,7 +980,19 @@ impl App {
                 format!("{}: choose which download to use.", names(apps))
             }
             ToastKind::RunStopped { error } | ToastKind::Refused { error } => text::long(error),
-            ToastKind::Relocated { apps } => format!("Moved {}.", names(apps)),
+            ToastKind::Relocated { apps } => {
+                // Said only when they all went to one place.
+                let mut to = apps.iter().map(|k| {
+                    let dir = effective_dir(&self.model.config, self.model.def(k)?)?;
+                    Some(std::path::Path::new(&dir).parent()?.to_owned())
+                });
+                match to.next().flatten() {
+                    Some(dir) if to.all(|d| d.as_ref() == Some(&dir)) => {
+                        format!("Moved {} to {}.", names(apps), dir.display())
+                    }
+                    _ => format!("Moved {}.", names(apps)),
+                }
+            }
             ToastKind::Imported { apps, skipped } => {
                 let mut s = format!("Imported {}.", text::plural(*apps as usize, "app", "apps"));
                 if *skipped > 0 {
@@ -988,6 +1025,9 @@ impl App {
                 }
             }
         } else {
+            if self.model.dragging {
+                self.drop_drag(&window);
+            }
             self.rows.set_vec(rows);
         }
 
@@ -1006,6 +1046,7 @@ impl App {
                     label: c.label().into(),
                     count: *n as i32,
                     updates: 0,
+                    category: NOT_A_CATEGORY,
                 })
                 .collect(),
             |m| ui.set_chips(m),
@@ -1025,10 +1066,20 @@ impl App {
                     label: scope_name(s).into(),
                     count: *n as i32,
                     updates: *u as i32,
+                    category: match s {
+                        Scope::All => NOT_A_CATEGORY,
+                        Scope::Uncategorised => -1,
+                        Scope::Category(c) => {
+                            let mut all = self.model.config.categories.iter();
+                            all.position(|x| x.name == *c)
+                                .map_or(NOT_A_CATEGORY, |i| i as i32)
+                        }
+                    },
                 })
                 .collect(),
             |m| ui.set_scopes(m),
         );
+        ui.set_has_categories(!self.model.config.categories.is_empty());
 
         self.render_toolbar(&ui);
         self.render_empty(&ui);

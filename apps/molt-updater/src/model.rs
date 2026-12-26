@@ -134,6 +134,8 @@ pub struct Model {
     pub cursor: Option<AppKey>,
     /// Ticked rows: with 2 or more, the toolbar acts on them.
     pub ticked: HashSet<AppKey>,
+    /// Rows are being dragged, so "No category" is a place to drop them.
+    pub dragging: bool,
 }
 
 impl Model {
@@ -179,6 +181,7 @@ impl Model {
                 }
             }
             Event::ConfigChanged { config } => {
+                self.follow_rename(config);
                 self.config = (**config).clone();
                 self.config_error = None;
                 if let Scope::Category(c) = &self.scope
@@ -212,6 +215,119 @@ impl Model {
             Event::Quota { quota } => self.quota = Some(*quota),
             _ => {}
         }
+    }
+
+    /// A category with a new name in the same place was renamed (or a rename was undone):
+    /// it stays selected, and stays collapsed.
+    fn follow_rename(&mut self, new: &Config) {
+        let old = &self.config.categories;
+        if old.len() != new.categories.len() {
+            return;
+        }
+        for (was, is) in old.iter().zip(&new.categories) {
+            let gone = !new.categories.iter().any(|c| c.name == was.name);
+            let fresh = !old.iter().any(|c| c.name == is.name);
+            if gone && fresh {
+                if self.scope == Scope::Category(was.name.clone()) {
+                    self.scope = Scope::Category(is.name.clone());
+                }
+                if self.collapsed.remove(&was.name) {
+                    self.collapsed.insert(is.name.clone());
+                }
+            }
+        }
+    }
+
+    /// The apps a move applies to: every ticked app on show when the highlighted one is
+    /// among them, else only the highlighted one.
+    pub fn move_targets(&self) -> Vec<AppKey> {
+        let Some(cursor) = &self.cursor else {
+            return Vec::new();
+        };
+        if self.ticked.contains(cursor) {
+            return keys(self.visible(), |a| self.ticked.contains(&a.key));
+        }
+        vec![cursor.clone()]
+    }
+
+    /// Those of `apps` that aren't in the category yet (`None`: in any category).
+    pub fn not_in(&self, apps: &[AppKey], category: Option<&str>) -> Vec<AppKey> {
+        let to = category.map_or(Scope::Uncategorised, |c| Scope::Category(c.into()));
+        apps.iter()
+            .filter(|k| self.def(k).is_some_and(|d| self.category_of(d) != to))
+            .cloned()
+            .collect()
+    }
+
+    /// Every app in its new order once `moving` is dropped just above line `gap`. They go
+    /// between apps of their own group only, so that a drop a little off never moves files:
+    /// `None` anywhere else.
+    pub fn reordered(&self, moving: &[AppKey], gap: usize) -> Option<Vec<AppKey>> {
+        let group = |k: &AppKey| self.def(k).map(|d| self.category_of(d));
+        let home = group(moving.first()?)?;
+        if moving.iter().any(|k| group(k).as_ref() != Some(&home)) {
+            return None;
+        }
+        let lines = self.lines();
+        let (above, below) = lines.split_at_checked(gap)?;
+        let near = |l: &Line| match l {
+            Line::App(k) if group(k).as_ref() == Some(&home) => Some(k.clone()),
+            _ => None,
+        };
+        // The nearest app that stays put says where the others go.
+        let stays = |k: &AppKey| !moving.contains(k);
+        let after = above.iter().rev().map_while(near).find(stays);
+        let before = below.iter().map_while(near).find(stays);
+        let beside_own = above.last().and_then(near).or(below.first().and_then(near));
+        beside_own?;
+        let mut order: Vec<AppKey> = self.config.apps.iter().map(AppDef::key).collect();
+        order.retain(stays);
+        let at = match (after, before) {
+            (Some(k), _) => order.iter().position(|o| *o == k)? + 1,
+            (None, Some(k)) => order.iter().position(|o| *o == k)?,
+            (None, None) => return Some(self.config.apps.iter().map(AppDef::key).collect()),
+        };
+        order.splice(at..at, moving.iter().cloned());
+        // Back where they were, as the group shows it.
+        let now = self.config.apps.iter().map(AppDef::key);
+        let shown = |k: &AppKey| group(k).as_ref() == Some(&home);
+        if now
+            .clone()
+            .filter(shown)
+            .eq(order.iter().filter(|k| shown(k)).cloned())
+        {
+            return Some(now.collect());
+        }
+        Some(order)
+    }
+
+    /// Whether `order` is the order the apps are in now.
+    pub fn in_order(&self, order: &[AppKey]) -> bool {
+        self.config
+            .apps
+            .iter()
+            .map(AppDef::key)
+            .eq(order.iter().cloned())
+    }
+
+    /// The new order with the highlighted app, or the ticked ones, one place up or down.
+    pub fn nudged(&self, by: i32) -> Option<Vec<AppKey>> {
+        let moving = self.move_targets();
+        let lines = self.lines();
+        let is_moving = |l: &Line| matches!(l, Line::App(k) if moving.contains(k));
+        let gap = if by < 0 {
+            lines.iter().position(is_moving)?.checked_sub(1)?
+        } else {
+            lines.iter().rposition(is_moving)? + 2
+        };
+        self.reordered(&moving, gap).filter(|o| !self.in_order(o))
+    }
+
+    /// How many apps are in a category.
+    pub fn members(&self, category: &str) -> usize {
+        let scope = Scope::Category(category.into());
+        let apps = self.config.apps.iter();
+        apps.filter(|d| self.category_of(d) == scope).count()
     }
 
     fn category_of(&self, def: &AppDef) -> Scope {
@@ -353,7 +469,9 @@ impl Model {
                 }
                 (s, n, updates)
             })
-            .filter(|(s, n, _)| *s != Scope::Uncategorised || *n > 0 || self.scope == *s)
+            .filter(|(s, n, _)| {
+                *s != Scope::Uncategorised || *n > 0 || self.scope == *s || self.dragging
+            })
             .collect()
     }
 
@@ -557,6 +675,99 @@ mod tests {
         assert!(matches!(m.retry_command(&key("a")), Command::Check { .. }));
         m.last_op.insert(key("a"), Operation::Update);
         assert!(matches!(m.retry_command(&key("a")), Command::Update { .. }));
+    }
+
+    #[test]
+    fn a_renamed_category_stays_selected_and_collapsed() {
+        let mut m = model(&[("a", RowState::Current, true)]);
+        let named = |names: &[&str]| Config {
+            categories: names
+                .iter()
+                .map(|n| Category {
+                    name: (*n).into(),
+                    dir: "/x".into(),
+                    extra: Default::default(),
+                })
+                .collect(),
+            ..Config::default()
+        };
+        let becomes = |m: &mut Model, names: &[&str]| {
+            let config = Box::new(named(names));
+            m.apply(&Event::ConfigChanged { config });
+        };
+        becomes(&mut m, &["Games", "Tools"]);
+        m.scope = Scope::Category("Games".into());
+        m.collapsed.insert("Games".into());
+        becomes(&mut m, &["Play", "Tools"]);
+        assert_eq!(m.scope, Scope::Category("Play".into()));
+        assert!(m.collapsed.contains("Play") && !m.collapsed.contains("Games"));
+        // Changing places is not a rename.
+        becomes(&mut m, &["Tools", "Play"]);
+        assert_eq!(m.scope, Scope::Category("Play".into()));
+        // Nor is going away.
+        becomes(&mut m, &["Tools"]);
+        assert_eq!(m.scope, Scope::All);
+    }
+
+    #[test]
+    fn a_move_takes_all_ticked_apps_or_just_the_highlighted_one() {
+        let apps = [
+            ("a", RowState::Current, true),
+            ("b", RowState::Current, true),
+            ("c", RowState::Current, true),
+        ];
+        let mut m = model(&apps);
+        assert!(m.move_targets().is_empty());
+        m.ticked = [key("a"), key("b")].into();
+        m.cursor = Some(key("c"));
+        assert_eq!(m.move_targets(), [key("c")]);
+        m.cursor = Some(key("a"));
+        assert_eq!(m.move_targets(), [key("a"), key("b")]);
+        // A ticked app the search hides stays where it is.
+        m.query = "acme/a".into();
+        assert_eq!(m.move_targets(), [key("a")]);
+    }
+
+    #[test]
+    fn apps_are_reordered_within_their_group_only() {
+        let names = ["a", "b", "c", "d", "e"];
+        let mut m = model(&names.map(|n| (n, RowState::Current, true)));
+        m.config.categories.push(Category {
+            name: "Games".into(),
+            dir: "/games".into(),
+            extra: Default::default(),
+        });
+        for i in [1, 3] {
+            m.config.apps[i].category = Some("Games".into());
+        }
+        // Lines: 0 Games, 1 b, 2 d, 3 No category, 4 a, 5 c, 6 e.
+        let order = |o: Option<Vec<AppKey>>| {
+            o.map(|o| o.iter().map(|k| k.repo.repo.clone()).collect::<String>())
+        };
+        let drop = |m: &Model, apps: &[&str], gap| {
+            let apps: Vec<_> = apps.iter().map(|a| key(a)).collect();
+            order(m.reordered(&apps, gap))
+        };
+        assert_eq!(drop(&m, &["e"], 4).as_deref(), Some("eabcd"));
+        assert_eq!(drop(&m, &["a"], 7).as_deref(), Some("bcdea"));
+        assert_eq!(drop(&m, &["a", "e"], 6).as_deref(), Some("bcaed"));
+        assert_eq!(drop(&m, &["b"], 3).as_deref(), Some("acdbe"));
+        // Beside itself: no change. In another group, or from two groups: refused.
+        assert_eq!(drop(&m, &["c"], 5).as_deref(), Some("abcde"));
+        assert_eq!(drop(&m, &["c"], 6).as_deref(), Some("abcde"));
+        assert_eq!(drop(&m, &["a"], 1), None);
+        assert_eq!(drop(&m, &["a", "b"], 5), None);
+        assert_eq!(drop(&m, &["a"], 8), None);
+
+        m.cursor = Some(key("c"));
+        assert_eq!(order(m.nudged(-1)).as_deref(), Some("cabde"));
+        assert_eq!(order(m.nudged(1)).as_deref(), Some("abdec"));
+        m.cursor = Some(key("a"));
+        assert_eq!(m.nudged(-1), None);
+        m.cursor = Some(key("d"));
+        assert_eq!(m.nudged(1), None);
+        m.cursor = Some(key("e"));
+        assert_eq!(m.nudged(1), None);
     }
 
     #[test]
