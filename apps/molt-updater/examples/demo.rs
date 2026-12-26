@@ -91,7 +91,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         }
         let file = format!("{name}-win-x64.zip");
         let mut r = release("v2.0.0", &[&file]);
-        r.published_at = Some(Timestamp(now.0 - 5 * 86_400_000));
+        r.published_at = Some(Timestamp(now.0 - 3 * name.len() as i64 * 86_400_000));
         r.notes = Some(NOTES.into());
         env.releases.set(name, r);
         env.releases.file(
@@ -135,8 +135,18 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     env.store().save_config(&config)?;
     env.store().save_state(&state)?;
 
+    // To try how the window comes back: MOLT_DEMO_WINDOW names a file that outlives the demo.
+    let window = env.paths.window_state_file();
+    let kept = std::env::var_os("MOLT_DEMO_WINDOW");
+    if let Some(kept) = &kept {
+        let _ = std::fs::copy(kept, &window);
+    }
     shell::run(|| {
         let engine = env.start();
         Ok((engine.handle, engine.events, env.paths.clone()))
-    })
+    })?;
+    if let Some(kept) = &kept {
+        std::fs::copy(&window, kept)?;
+    }
+    Ok(())
 }

@@ -34,6 +34,7 @@ pub fn run(
     window.show()?;
     // Ends when the engine has stopped (`app::App::event`), not when the window closes.
     slint::run_event_loop_until_quit()?;
+    app::save_view();
     runtime.shutdown_timeout(Duration::from_secs(2));
     Ok(())
 }

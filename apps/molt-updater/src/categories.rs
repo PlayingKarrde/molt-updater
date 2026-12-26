@@ -183,6 +183,14 @@ impl App {
 
     /// One place up or down. Says which row the highlighted app will be on.
     fn nudge(&mut self, by: i32) -> i32 {
+        if self.model.sort.is_some() {
+            self.toast(
+                "The list is sorted. Click the sorted heading until its arrow goes to get your own order back.",
+                ToastLevel::Info,
+                None,
+            );
+            return -1;
+        }
         let Some(order) = self.model.nudged(by) else {
             return -1;
         };

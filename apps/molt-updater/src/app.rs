@@ -7,6 +7,8 @@
 mod categories;
 #[path = "settings.rs"]
 mod settings;
+#[path = "view.rs"]
+mod view;
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -26,11 +28,12 @@ use molt_store::MoltPaths;
 use slint::{ComponentHandle, Model as _, ModelRc, SharedString, VecModel};
 
 use crate::markdown;
-use crate::model::{Chip, Line, Model, Scope, one, scope_id};
+use crate::model::{Chip, Column, Line, Model, Scope, one, scope_id};
 use crate::text;
 use crate::ui::{
     Choice, Count, Detail, Dialog, DialogKind, IconFamily, MainWindow, Row, StatusRole, Ui,
 };
+pub use view::save as save_view;
 
 /// `Count.category` of an entry that isn't one; -1 is "No category".
 const NOT_A_CATEGORY: i32 = -2;
@@ -75,6 +78,7 @@ pub struct App {
     notes: Option<(AppKey, String)>,
     settings: settings::State,
     categories: categories::State,
+    view: view::State,
     quitting: bool,
     ticks: u32,
 }
@@ -103,12 +107,15 @@ pub fn install(
     let rows = Rc::new(VecModel::default());
     let ui = window.global::<Ui>();
     ui.set_rows(ModelRc::from(rows.clone()));
+    let view = view::State::load(paths.clone());
+    let mut model = Model::default();
+    view::restore(window, &view, &mut model);
     APP.with(|a| {
         *a.borrow_mut() = Some(App {
             window: window.as_weak(),
             engine,
             runtime,
-            model: Model::default(),
+            model,
             rows,
             lines: Vec::new(),
             pending: None,
@@ -117,6 +124,7 @@ pub fn install(
             notes: None,
             settings: settings::State::new(paths),
             categories: categories::State::default(),
+            view,
             quitting: false,
             ticks: 0,
         });
@@ -141,6 +149,12 @@ pub fn install(
             if let Some((scope, ..)) = a.model.scopes().into_iter().nth(i as usize) {
                 a.model.scope = scope;
             }
+            a.render();
+        });
+    });
+    ui.on_sort_by(|i| {
+        with(|a| {
+            a.model.sort_by(column(i));
             a.render();
         });
     });
@@ -255,11 +269,24 @@ pub fn tick() {
         if a.toast_until.is_some_and(|t| t <= Instant::now()) {
             a.close_toast();
         }
+        a.keep_view();
         a.ticks += 1;
         if a.model.jobs().waiting > 0 || a.ticks.is_multiple_of(30) {
             a.render();
         }
     });
+}
+
+/// As `Ui.sort-column` numbers them.
+const SORT_COLUMNS: [Column; 4] = [
+    Column::Name,
+    Column::Owner,
+    Column::Status,
+    Column::Released,
+];
+
+fn column(i: i32) -> Option<Column> {
+    SORT_COLUMNS.get(usize::try_from(i).ok()?).copied()
 }
 
 fn now() -> Timestamp {
@@ -1016,6 +1043,14 @@ impl App {
         };
         let ui = window.global::<Ui>();
         let now = now();
+        self.model.settle();
+        let sort = self.model.sort;
+        ui.set_sort_column(sort.map_or(-1, |s| {
+            let at = SORT_COLUMNS.iter().position(|c| *c == s.column);
+            at.map_or(-1, |i| i as i32)
+        }));
+        ui.set_sort_reversed(sort.is_some_and(|s| s.reversed));
+        ui.set_sort_outdated(self.model.sort_outdated());
         self.lines = self.model.lines();
         let rows: Vec<Row> = self.lines.iter().map(|l| self.row(l, now)).collect();
         if rows.len() == self.rows.row_count() {

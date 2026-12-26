@@ -2,7 +2,7 @@
 import { LineEdit, ListView, ScrollView, AboutSlint } from "std-widgets.slint";
 import { Theme, ThemeMode, StatusRole } from "theme.slint";
 import { MoltIcons, IconFamily } from "icons.slint";
-import { Icon, StatusIcon, Btn, Chip, Badge, Tick, ProgressBar, NavItem, GroupLabel, HeaderCell, SectionHeading } from "widgets.slint";
+import { Icon, StatusIcon, Btn, Chip, Badge, Tick, ProgressBar, NavItem, GroupLabel, HeaderCell, SortCell, SectionHeading } from "widgets.slint";
 import { Prefs, CategoryRow, SettingsView } from "settings.slint";
 
 export { Prefs, CategoryRow, Theme, ThemeMode, StatusRole, IconFamily }
@@ -109,6 +109,10 @@ export global Ui {
     in property <[Count]> scopes;
     in property <int> scope;
     in property <bool> has-categories;
+    // 0 name, 1 owner, 2 status, 3 released; -1 for the user's own order.
+    in property <int> sort-column: -1;
+    in property <bool> sort-reversed;
+    in property <bool> sort-outdated;
 
     in property <string> check-label: "Check all";
     in property <bool> check-enabled;
@@ -156,6 +160,7 @@ export global Ui {
     callback search(string);
     callback select-chip(int);
     callback select-scope(int);
+    callback sort-by(int);
     callback row-clicked(int, bool);
     callback row-ticked(int);
     callback row-action(int);
@@ -700,7 +705,7 @@ export component MainWindow inherits Window {
     min-height: 480px;
     background: Theme.surface;
 
-    property <bool> details-open: true;
+    in-out property <bool> details-open: true;
     property <bool> docked: details-open && Ui.detail.valid && Cols.window >= 1200px;
     changed width => { Cols.window = self.width; }
     changed docked => { Cols.docked = docked; }
@@ -726,6 +731,19 @@ export component MainWindow inherits Window {
             MenuItem { title: "Import from git-updater…"; activated => { Ui.import(); } }
             MenuItem { title: "GitHub Token…"; activated => { Ui.token(); } }
         }
+        Menu {
+            title: "View";
+            MenuItem { title: "Show Details"; checkable: true; checked: details-open; activated => { details-open = !details-open; } }
+            Menu {
+                title: "Sort By";
+                MenuItem { title: "Manual Order"; checkable: true; checked: Ui.sort-column == -1; activated => { Ui.sort-by(-1); } }
+                MenuSeparator { }
+                MenuItem { title: "Name"; checkable: true; checked: Ui.sort-column == 0; activated => { Ui.sort-by(0); } }
+                MenuItem { title: "Owner"; checkable: true; checked: Ui.sort-column == 1; activated => { Ui.sort-by(1); } }
+                MenuItem { title: "Status"; checkable: true; checked: Ui.sort-column == 2; activated => { Ui.sort-by(2); } }
+                MenuItem { title: "Release Date"; checkable: true; checked: Ui.sort-column == 3; activated => { Ui.sort-by(3); } }
+            }
+        }
     }
 
     init => { Cols.window = self.width; table.focus(); }
@@ -742,6 +760,7 @@ export component MainWindow inherits Window {
             MenuSeparator { }
             MenuItem { title: "New category…"; activated => { Ui.move-pick(-1); } }
             if Ui.move-order: MenuSeparator { }
+            if Ui.move-order && Ui.sort-column >= 0: MenuItem { title: "Sort by Manual order to reorder"; enabled: false; }
             if Ui.move-order: MenuItem { title: "Move up"; enabled: Ui.move-can-up; activated => { Ui.nudge(-1); } }
             if Ui.move-order: MenuItem { title: "Move down"; enabled: Ui.move-can-down; activated => { Ui.nudge(1); } }
         }
@@ -887,12 +906,12 @@ export component MainWindow inherits Window {
                         height: Theme.header-height;
                         padding-left: 44px;
                         padding-right: 12px;
-                        HeaderCell { text: "App"; horizontal-stretch: 1; min-width: 120px; }
-                        if Cols.owner > 0: HeaderCell { text: "Owner"; width: Cols.owner; }
+                        SortCell { text: "App"; horizontal-stretch: 1; min-width: 120px; sorted: Ui.sort-column == 0; reversed: Ui.sort-reversed; clicked => { Ui.sort-by(0); table.focus(); } }
+                        if Cols.owner > 0: SortCell { text: "Owner"; width: Cols.owner; sorted: Ui.sort-column == 1; reversed: Ui.sort-reversed; clicked => { Ui.sort-by(1); table.focus(); } }
                         HeaderCell { text: "Current"; width: Cols.version; }
                         HeaderCell { text: "Available"; width: Cols.version; }
-                        if Cols.released > 0: HeaderCell { text: "Released"; width: Cols.released; }
-                        HeaderCell { text: "Status"; width: Cols.status; }
+                        if Cols.released > 0: SortCell { text: "Released"; width: Cols.released; sorted: Ui.sort-column == 3; reversed: Ui.sort-reversed; outdated: Ui.sort-outdated; clicked => { Ui.sort-by(3); table.focus(); } }
+                        SortCell { text: "Status"; width: Cols.status; sorted: Ui.sort-column == 2; reversed: Ui.sort-reversed; outdated: Ui.sort-outdated; outdated-text: "Sort outdated · Re-sort"; clicked => { Ui.sort-by(2); table.focus(); } }
                         Rectangle { width: Cols.action; }
                     }
                     if Ui.rows.length > 0: Rectangle { height: 1px; background: Theme.border; }
@@ -1060,7 +1079,7 @@ export component MainWindow inherits Window {
         height: 26px;
         border-radius: Theme.radius-md;
         background: Theme.accent;
-        drag-text := Text { text: Drag.label; color: Theme.text-on-accent; }
+        drag-text := Text { text: Ui.sort-column >= 0 && Drag.row >= 0 ? "Sort by Manual order to reorder" : Drag.label; color: Theme.text-on-accent; }
     }
 
     if dialog-open: Sheet { }

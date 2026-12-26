@@ -73,6 +73,13 @@ pub struct WindowState {
     /// Collapsed sidebar categories, by name (git-updater kept this in localStorage).
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub collapsed_categories: Vec<String>,
+    /// The column the table is sorted by; none for the user's own order.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub sort: Option<String>,
+    #[serde(default)]
+    pub sort_reversed: bool,
+    #[serde(default)]
+    pub details_hidden: bool,
     #[serde(flatten)]
     pub extra: Extra,
 }

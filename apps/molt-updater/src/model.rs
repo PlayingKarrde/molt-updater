@@ -1,11 +1,12 @@
 //! The window's own copy of the library, kept current by engine events, and what the
 //! user has filtered and selected. No toolkit code: `main.rs` turns it into Slint models.
 
+use std::cmp::Ordering;
 use std::collections::{HashMap, HashSet};
 
-use molt_core::AppKey;
 use molt_core::config::{AppDef, Config, ConfigError, find_category};
 use molt_core::status::{AppSnapshot, Operation, RowState};
+use molt_core::{AppKey, Timestamp};
 use molt_engine::Command;
 use molt_engine::command::{EngineSnapshot, Selection, UpdateScope};
 use molt_engine::event::{Banner, Event, TokenStatus};
@@ -90,6 +91,37 @@ pub enum Scope {
     Category(String),
 }
 
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Column {
+    Name,
+    Owner,
+    /// Newest first.
+    Released,
+    /// What needs attention first.
+    Status,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct Sort {
+    pub column: Column,
+    pub reversed: bool,
+}
+
+/// What a sort goes by that changes while jobs run: the status, and the release date.
+type Standing = (u8, Option<Timestamp>);
+
+fn standing(app: &AppSnapshot) -> Standing {
+    use RowState as S;
+    let rank = match &app.state {
+        s if failed(s) => 0,
+        S::UpdateAvailable | S::AvailableToInstall => 1,
+        s if s.is_working() => 2,
+        S::Current | S::Updated | S::Installed => 3,
+        _ => 4,
+    };
+    (rank, app.latest.as_ref().and_then(|l| l.published_at))
+}
+
 /// One line of the table.
 #[derive(Debug, Clone, PartialEq)]
 pub enum Line {
@@ -130,6 +162,11 @@ pub struct Model {
     pub scope: Scope,
     pub query: String,
     pub collapsed: HashSet<String>,
+    /// `None`: the user's own order.
+    pub sort: Option<Sort>,
+    /// What the table is sorted by. It stands still while jobs run, so that rows don't jump
+    /// about under the pointer.
+    standings: HashMap<AppKey, Standing>,
     /// The highlighted row, shown in the details pane.
     pub cursor: Option<AppKey>,
     /// Ticked rows: with 2 or more, the toolbar acts on them.
@@ -261,8 +298,11 @@ impl Model {
 
     /// Every app in its new order once `moving` is dropped just above line `gap`. They go
     /// between apps of their own group only, so that a drop a little off never moves files:
-    /// `None` anywhere else.
+    /// `None` anywhere else, and while the table is sorted by a column.
     pub fn reordered(&self, moving: &[AppKey], gap: usize) -> Option<Vec<AppKey>> {
+        if self.sort.is_some() {
+            return None;
+        }
         let group = |k: &AppKey| self.def(k).map(|d| self.category_of(d));
         let home = group(moving.first()?)?;
         if moving.iter().any(|k| group(k).as_ref() != Some(&home)) {
@@ -361,9 +401,58 @@ impl Model {
             .filter_map(|d| self.apps.get(&d.key()).map(|a| (d, a)))
     }
 
+    /// A click on a heading: sort by it, then the other way round, then not at all. When
+    /// the order is out of date, the click brings it up to date. `None`: not at all.
+    pub fn sort_by(&mut self, column: Option<Column>) {
+        let now = self.sort.filter(|s| Some(s.column) == column);
+        let outdated = now.is_some() && self.sort_outdated();
+        self.take_standings();
+        if outdated {
+            return;
+        }
+        self.sort = match (now, column) {
+            (Some(s), _) if s.reversed => None,
+            (Some(s), _) => Some(Sort {
+                reversed: true,
+                ..s
+            }),
+            (None, column) => column.map(|column| Sort {
+                column,
+                reversed: false,
+            }),
+        };
+    }
+
+    /// Bring the order up to date, unless jobs are running.
+    pub fn settle(&mut self) {
+        if !self.apps.values().any(|a| a.state.is_working()) {
+            self.take_standings();
+        }
+    }
+
+    fn take_standings(&mut self) {
+        let apps = self.apps.iter();
+        self.standings = apps.map(|(k, a)| (k.clone(), standing(a))).collect();
+    }
+
+    /// Whether the apps would be in another order if they were sorted now.
+    pub fn sort_outdated(&self) -> bool {
+        let keys = |v: Vec<&AppSnapshot>| v.into_iter().map(|a| a.key.clone()).collect::<Vec<_>>();
+        self.sort
+            .is_some_and(|s| matches!(s.column, Column::Released | Column::Status))
+            && keys(self.visible()) != keys(self.visible_by(standing))
+    }
+
     /// The visible set: scope, chip, then search (main-window.md §1). Collapsed groups
     /// still count: collapsing hides rows, it doesn't filter them.
     pub fn visible(&self) -> Vec<&AppSnapshot> {
+        self.visible_by(|a| {
+            let known = self.standings.get(&a.key).copied();
+            known.unwrap_or_else(|| standing(a))
+        })
+    }
+
+    fn visible_by(&self, standing: impl Fn(&AppSnapshot) -> Standing) -> Vec<&AppSnapshot> {
         let mut out: Vec<(usize, &AppSnapshot)> = self
             .tracked()
             .filter(|(d, a)| self.in_scope(d) && self.chip.holds(a) && self.matches(d))
@@ -377,6 +466,28 @@ impl Model {
                 (group, a)
             })
             .collect();
+        if let Some(sort) = self.sort {
+            let name = |a: &AppSnapshot| a.key.repo.repo.to_lowercase();
+            out.sort_by_cached_key(|(_, a)| name(a));
+            let turned = |o: Ordering| if sort.reversed { o.reverse() } else { o };
+            match sort.column {
+                Column::Name => out.sort_by(|(_, a), (_, b)| turned(name(a).cmp(&name(b)))),
+                Column::Owner => {
+                    let owner = |a: &AppSnapshot| a.key.repo.owner.to_lowercase();
+                    out.sort_by(|(_, a), (_, b)| turned(owner(a).cmp(&owner(b))));
+                }
+                Column::Status => {
+                    out.sort_by(|(_, a), (_, b)| turned(standing(a).0.cmp(&standing(b).0)));
+                }
+                // Unknown dates come last either way.
+                Column::Released => {
+                    out.sort_by(|(_, a), (_, b)| match (standing(a).1, standing(b).1) {
+                        (Some(a), Some(b)) => turned(b.cmp(&a)),
+                        (a, b) => b.is_some().cmp(&a.is_some()),
+                    })
+                }
+            }
+        }
         out.sort_by_key(|(group, _)| *group);
         out.into_iter().map(|(_, a)| a).collect()
     }
@@ -613,6 +724,7 @@ fn keys(apps: Vec<&AppSnapshot>, want: impl Fn(&AppSnapshot) -> bool) -> Vec<App
 mod tests {
     use super::*;
     use molt_core::config::Category;
+    use molt_core::state::LatestRelease;
     use molt_core::status::{InstalledInfo, InstalledSource, RowFlags};
     use molt_core::{AppType, RepoRef};
 
@@ -728,6 +840,76 @@ mod tests {
         assert_eq!(m.move_targets(), [key("a")]);
     }
 
+    fn shown(m: &Model) -> String {
+        m.visible()
+            .iter()
+            .map(|a| a.key.repo.repo.as_str())
+            .collect()
+    }
+
+    #[test]
+    fn a_heading_sorts_then_reverses_then_gives_the_own_order_back() {
+        let mut m = model(&["b", "C", "a", "d"].map(|n| (n, RowState::Current, true)));
+        for (name, days) in [("b", 1), ("a", 3), ("d", 2)] {
+            m.apps.get_mut(&key(name)).unwrap().latest = Some(LatestRelease {
+                tag: "v1".into(),
+                version: "1".into(),
+                name: None,
+                published_at: Some(Timestamp(days)),
+                notes: None,
+                html_url: None,
+            });
+        }
+        m.settle();
+        let mut click = |c| {
+            m.sort_by(Some(c));
+            shown(&m)
+        };
+        assert_eq!(click(Column::Name), "abCd");
+        assert_eq!(click(Column::Name), "dCba");
+        assert_eq!(click(Column::Name), "bCad");
+        // Newest first. The one with no date stays last.
+        assert_eq!(click(Column::Released), "adbC");
+        assert_eq!(click(Column::Released), "bdaC");
+        // Another heading starts afresh; equal ones go by name.
+        assert_eq!(click(Column::Owner), "abCd");
+        // Within each group.
+        m.config.categories.push(Category {
+            name: "Games".into(),
+            dir: "/games".into(),
+            extra: Default::default(),
+        });
+        m.config.apps[3].category = Some("Games".into());
+        assert_eq!(shown(&m), "dabC");
+    }
+
+    #[test]
+    fn sorting_by_status_waits_for_the_jobs() {
+        let mut m = model(&[
+            ("a", RowState::Current, true),
+            ("b", RowState::UpdateAvailable, true),
+            ("c", RowState::RepoMissing, true),
+        ]);
+        m.sort_by(Some(Column::Status));
+        assert_eq!(shown(&m), "cba");
+        let to = |m: &mut Model, name: &str, state| {
+            m.apps.get_mut(&key(name)).unwrap().state = state;
+            m.settle();
+        };
+        to(&mut m, "b", RowState::Downloading);
+        to(&mut m, "a", RowState::UpdateAvailable);
+        assert_eq!(shown(&m), "cba");
+        assert!(m.sort_outdated());
+        // A click brings it up to date rather than turning it round.
+        m.sort_by(Some(Column::Status));
+        assert_eq!(shown(&m), "cab");
+        assert!(!m.sort_outdated());
+        to(&mut m, "c", RowState::Current);
+        assert_eq!(shown(&m), "cab");
+        to(&mut m, "b", RowState::Updated);
+        assert_eq!(shown(&m), "abc");
+    }
+
     #[test]
     fn apps_are_reordered_within_their_group_only() {
         let names = ["a", "b", "c", "d", "e"];
@@ -758,6 +940,10 @@ mod tests {
         assert_eq!(drop(&m, &["a"], 1), None);
         assert_eq!(drop(&m, &["a", "b"], 5), None);
         assert_eq!(drop(&m, &["a"], 8), None);
+
+        m.sort_by(Some(Column::Name));
+        assert_eq!(drop(&m, &["e"], 4), None);
+        m.sort_by(None);
 
         m.cursor = Some(key("c"));
         assert_eq!(order(m.nudged(-1)).as_deref(), Some("cabde"));

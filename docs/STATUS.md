@@ -56,8 +56,12 @@ of each phase. The plan is `docs/PLAN.md`; agent briefs follow `docs/AGENT_RULES
      `crates/molt-engine/tests/categories.rs`).
    - Apps are put in order by dragging within their category, with Alt+↑/↓ or by right-click.
      Dropping on another category's rows does nothing, so a near miss never moves files.
+   - Clicking a heading sorts by it (App, Owner, Released, Status), within each category; a third
+     click gives the user's own order back. The order stands still while jobs run.
+   - The window comes back as it was left: size, place, sort, collapsed categories and whether the
+     details show (`src/view.rs`, `window-state.json`).
    - Not built yet: the activity log, editing an app's repository or folder,
-     sorting, dragging categories to reorder them, scrolling the list while dragging, remembering the window size, stopping a second
+     dragging categories to reorder them, scrolling the list while dragging, stopping a second
      copy from starting, self-update.
    - Slint's royalty-free licence needs its badge shown: it is in the About dialog.
 

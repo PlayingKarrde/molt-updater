@@ -243,6 +243,38 @@ export component GroupLabel inherits Text {
     vertical-alignment: center;
 }
 
+// A heading that sorts its column.
+export component SortCell inherits Rectangle {
+    in property <string> text;
+    in property <bool> sorted;
+    in property <bool> reversed;
+    // Rows have changed since they were sorted.
+    in property <bool> outdated;
+    in property <string> outdated-text: "Re-sort";
+    callback clicked();
+    accessible-role: button;
+    accessible-label: "Sort by " + text + (!sorted ? "" : outdated ? ", out of date" : reversed ? ", sorted in reverse" : ", sorted");
+    accessible-action-default => { root.clicked(); }
+    touch := TouchArea { clicked => { root.clicked(); } }
+    HorizontalLayout {
+        alignment: start;
+        spacing: 4px;
+        Text {
+            text: root.sorted && root.outdated ? root.outdated-text : root.text;
+            color: root.sorted || touch.has-hover ? Theme.text : Theme.text-secondary;
+            font-size: Theme.font-caption;
+            font-weight: Theme.weight-semibold;
+            vertical-alignment: center;
+        }
+        if root.sorted: Icon {
+            source: MoltIcons.chevron-down;
+            width: 12px;
+            height: 12px;
+            y: (parent.height - self.height) / 2;
+            transform-rotation: root.reversed ? 0deg : 180deg;
+        }
+    }
+}
 export component HeaderCell inherits Text {
     color: Theme.text-secondary;
     font-size: Theme.font-caption;
