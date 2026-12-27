@@ -363,6 +363,20 @@ impl Model {
         self.reordered(&moving, gap).filter(|o| !self.in_order(o))
     }
 
+    /// Highlight an app, and drop whatever filter or collapsed group hides it.
+    pub fn reveal(&mut self, key: &AppKey) {
+        self.cursor = Some(key.clone());
+        self.ticked.clear();
+        if !self.visible().iter().any(|a| a.key == *key) {
+            self.scope = Scope::All;
+            self.chip = Chip::All;
+            self.query.clear();
+        }
+        if let Some(scope) = self.def(key).map(|d| self.category_of(d)) {
+            self.collapsed.remove(scope_id(&scope));
+        }
+    }
+
     /// How many apps are in a category.
     pub fn members(&self, category: &str) -> usize {
         let scope = Scope::Category(category.into());

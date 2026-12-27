@@ -3484,6 +3484,7 @@ dependencies = [
 name = "molt-updater"
 version = "0.0.0"
 dependencies = [
+ "chrono",
  "molt-core",
  "molt-engine",
  "molt-github",

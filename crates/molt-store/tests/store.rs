@@ -624,6 +624,7 @@ fn window_state_round_trips_and_ignores_a_useless_file() {
         sort: Some("status".into()),
         sort_reversed: true,
         details_hidden: true,
+        activity_seen: Some(1_700_000_000_000),
         ..WindowState::default()
     };
     state.extra.insert("sidebarWidth".into(), json!(240));

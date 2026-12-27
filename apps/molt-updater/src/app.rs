@@ -3,6 +3,8 @@
 //! After every batch of events the rows are worked out again and compared with what the
 //! table shows; only the rows that differ are replaced, so nothing flickers or scrolls.
 
+#[path = "activity.rs"]
+mod activity;
 #[path = "categories.rs"]
 mod categories;
 #[path = "settings.rs"]
@@ -31,7 +33,8 @@ use crate::markdown;
 use crate::model::{Chip, Column, Line, Model, Scope, one, scope_id};
 use crate::text;
 use crate::ui::{
-    Choice, Count, Detail, Dialog, DialogKind, IconFamily, MainWindow, Row, StatusRole, Ui,
+    Activity, ActivityRow, Choice, Count, Detail, Dialog, DialogKind, IconFamily, MainWindow, Row,
+    StatusRole, Ui,
 };
 pub use view::save as save_view;
 
@@ -78,6 +81,8 @@ pub struct App {
     notes: Option<(AppKey, String)>,
     settings: settings::State,
     categories: categories::State,
+    activity: activity::State,
+    activity_rows: Rc<VecModel<ActivityRow>>,
     view: view::State,
     quitting: bool,
     ticks: u32,
@@ -104,12 +109,18 @@ pub fn install(
 ) {
     settings::install(window);
     categories::install(window);
+    activity::install(window);
     let rows = Rc::new(VecModel::default());
     let ui = window.global::<Ui>();
     ui.set_rows(ModelRc::from(rows.clone()));
+    let activity_rows = Rc::new(VecModel::default());
+    window
+        .global::<Activity>()
+        .set_rows(ModelRc::from(activity_rows.clone()));
     let view = view::State::load(paths.clone());
     let mut model = Model::default();
-    view::restore(window, &view, &mut model);
+    let mut activity = activity::State::default();
+    activity.seen = view::restore(window, &view, &mut model);
     APP.with(|a| {
         *a.borrow_mut() = Some(App {
             window: window.as_weak(),
@@ -124,6 +135,8 @@ pub fn install(
             notes: None,
             settings: settings::State::new(paths),
             categories: categories::State::default(),
+            activity,
+            activity_rows,
             view,
             quitting: false,
             ticks: 0,
@@ -149,6 +162,7 @@ pub fn install(
             if let Some((scope, ..)) = a.model.scopes().into_iter().nth(i as usize) {
                 a.model.scope = scope;
             }
+            a.set_activity_open(false);
             a.render();
         });
     });
@@ -244,7 +258,10 @@ pub fn receive(batch: Vec<Message>) {
     with(|a| {
         for m in batch {
             match m {
-                Message::Snapshot(s) => a.model.load(*s),
+                Message::Snapshot(s) => {
+                    a.model.load(*s);
+                    a.load_activity();
+                }
                 Message::Event(e) => a.event(*e),
                 Message::Gone => {
                     if !a.quitting {
@@ -275,6 +292,18 @@ pub fn tick() {
             a.render();
         }
     });
+}
+
+/// Replace only the rows that differ, so that the list neither flickers nor scrolls.
+fn update_rows<T: Clone + PartialEq + 'static>(model: &VecModel<T>, rows: Vec<T>) {
+    if rows.len() != model.row_count() {
+        return model.set_vec(rows);
+    }
+    for (i, row) in rows.into_iter().enumerate() {
+        if model.row_data(i).as_ref() != Some(&row) {
+            model.set_row_data(i, row);
+        }
+    }
 }
 
 /// As `Ui.sort-column` numbers them.
@@ -393,6 +422,7 @@ impl App {
                     None,
                 );
             }
+            Event::Activity { entry } => self.new_activity(entry),
             Event::ShuttingDown { installs } if *installs > 0 => {
                 self.show_dialog(Dialog {
                     kind: DialogKind::Busy,
@@ -546,6 +576,7 @@ impl App {
             "folder" => self.send(Command::OpenFolder { key }),
             "page" => self.send(Command::OpenReleasePage { key }),
             "choose" => self.ask_choose(key),
+            "activity" => self.show_activity_of(key),
             "dismiss" => self.send(Command::DismissNotice { key }),
             "stop-tracking" => self.send(Command::RemoveApps { keys: vec![key] }),
             _ => {}
@@ -915,8 +946,8 @@ impl App {
             Some(ToastAction::AddToken) => "Add a token…",
             Some(ToastAction::Show { .. }) => "Show",
             Some(ToastAction::OpenFolder { .. }) => "Open folder",
-            // There is no Activity view yet.
-            Some(ToastAction::ViewActivity { .. }) | None => "",
+            Some(ToastAction::ViewActivity { .. }) => "View",
+            None => "",
         };
         let (family, role) = match level {
             ToastLevel::Info => (IconFamily::Check, StatusRole::Info),
@@ -948,7 +979,12 @@ impl App {
 
     fn toast_clicked(&mut self) {
         match self.toast_action.take() {
-            Some(ToastAction::Undo { undo }) => self.send(Command::Undo { expect: Some(undo) }),
+            Some(ToastAction::Undo { undo }) => {
+                // It may be the clearing of Activity.
+                self.send_then(Command::Undo { expect: Some(undo) }, |a, _| {
+                    a.load_activity();
+                });
+            }
             Some(ToastAction::Retry { app }) => self.send(self.model.retry_command(&app)),
             Some(ToastAction::AddToken) => self.open_settings(settings::GITHUB),
             Some(ToastAction::Show { app }) => {
@@ -956,7 +992,8 @@ impl App {
                 self.render();
             }
             Some(ToastAction::OpenFolder { app }) => self.send(Command::OpenFolder { key: app }),
-            Some(ToastAction::ViewActivity { .. }) | None => {}
+            Some(ToastAction::ViewActivity { .. }) => self.show_latest_activity(),
+            None => {}
         }
         self.close_toast();
     }
@@ -1054,11 +1091,7 @@ impl App {
         self.lines = self.model.lines();
         let rows: Vec<Row> = self.lines.iter().map(|l| self.row(l, now)).collect();
         if rows.len() == self.rows.row_count() {
-            for (i, row) in rows.into_iter().enumerate() {
-                if self.rows.row_data(i).as_ref() != Some(&row) {
-                    self.rows.set_row_data(i, row);
-                }
-            }
+            update_rows(&self.rows, rows);
         } else {
             if self.model.dragging {
                 self.drop_drag(&window);
@@ -1116,6 +1149,7 @@ impl App {
         );
         ui.set_has_categories(!self.model.config.categories.is_empty());
 
+        self.render_activity();
         self.render_toolbar(&ui);
         self.render_empty(&ui);
         self.render_banner(&ui, now);
@@ -1125,6 +1159,7 @@ impl App {
     }
 
     fn render_toolbar(&self, ui: &Ui<'_>) {
+        ui.set_query(self.model.query.as_str().into());
         let suffix = if self.model.has_selection() {
             " selected"
         } else {
@@ -1511,6 +1546,7 @@ impl App {
             installed: app.present(),
             editable: !app.state.locks_install_fields(),
         };
+        let history = self.history(&app.key);
         // Parsing the notes is the only costly part: only when the release changes.
         let release = app
             .latest
@@ -1526,6 +1562,9 @@ impl App {
             blocks.truncate(80);
             ui.set_notes(ModelRc::new(VecModel::from(blocks)));
             self.notes = release;
+        }
+        if ui.get_history().iter().ne(history.iter().cloned()) {
+            ui.set_history(ModelRc::new(VecModel::from(history)));
         }
         if ui.get_detail() != detail {
             ui.set_detail(detail);

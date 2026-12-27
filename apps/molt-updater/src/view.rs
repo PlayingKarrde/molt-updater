@@ -52,8 +52,9 @@ const COLUMNS: [(Column, &str); 4] = [
     (Column::Status, "status"),
 ];
 
-/// Put things back as they were. Before the window is shown.
-pub fn restore(window: &MainWindow, state: &State, model: &mut Model) {
+/// Put things back as they were. Before the window is shown. Returns when Activity was last
+/// looked at.
+pub fn restore(window: &MainWindow, state: &State, model: &mut Model) -> Option<i64> {
     let was = &state.saved;
     model.collapsed = was.collapsed_categories.iter().cloned().collect();
     model.sort = COLUMNS
@@ -75,7 +76,7 @@ pub fn restore(window: &MainWindow, state: &State, model: &mut Model) {
     }
     w.set_maximized(was.maximized);
     let (Some((x, y)), false) = (place, was.maximized) else {
-        return;
+        return was.activity_seen;
     };
     // The displays are only known once the window exists. It is placed again then, because
     // a new window's position leaves out its title bar on macOS.
@@ -90,6 +91,7 @@ pub fn restore(window: &MainWindow, state: &State, model: &mut Model) {
         let (x, y) = on_a_display(&native, x, y);
         window.window().set_position(position(x, y));
     });
+    was.activity_seen
 }
 
 fn position(x: i32, y: i32) -> WindowPosition {
@@ -175,6 +177,7 @@ impl App {
                 now.y = Some(place(at.y));
             }
         }
+        now.activity_seen = self.activity.seen;
         now.details_hidden = !window.get_details_open();
         now.collapsed_categories = self.model.collapsed.iter().cloned().collect();
         now.collapsed_categories.sort();

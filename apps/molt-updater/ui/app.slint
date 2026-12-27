@@ -4,8 +4,9 @@ import { Theme, ThemeMode, StatusRole } from "theme.slint";
 import { MoltIcons, IconFamily } from "icons.slint";
 import { Icon, StatusIcon, Btn, Chip, Badge, Tick, ProgressBar, NavItem, GroupLabel, HeaderCell, SortCell, SectionHeading } from "widgets.slint";
 import { Prefs, CategoryRow, SettingsView } from "settings.slint";
+import { Activity, ActivityRow, ActivityChip, ActivityBar, ActivityView } from "activity.slint";
 
-export { Prefs, CategoryRow, Theme, ThemeMode, StatusRole, IconFamily }
+export { Prefs, CategoryRow, Activity, ActivityRow, ActivityChip, Theme, ThemeMode, StatusRole, IconFamily }
 
 export struct Row {
     header: bool,
@@ -122,6 +123,8 @@ export global Ui {
 
     in property <Detail> detail;
     in property <[MdBlock]> notes;
+    // Its last few entries in Activity: `time`, `summary`, `family` and `role`.
+    in property <[ActivityRow]> history;
 
     in property <string> empty-title;
     in property <string> empty-body;
@@ -157,6 +160,7 @@ export global Ui {
     in property <bool> move-can-down;
     in property <CategoryMenu> category-menu;
 
+    in property <string> query;
     callback search(string);
     callback select-chip(int);
     callback select-scope(int);
@@ -170,7 +174,7 @@ export global Ui {
     callback update();
     callback install();
     callback cancel-all();
-    // primary, skip, pause, beta, open, folder, page, choose, stop-tracking, dismiss
+    // primary, skip, pause, beta, open, folder, page, choose, stop-tracking, dismiss, activity
     callback detail-action(string);
     callback web-link(string) -> bool;
     callback banner-clicked();
@@ -561,6 +565,21 @@ component Details inherits Rectangle {
                 Btn { kind: "danger"; text: "Stop tracking"; label: "Stop tracking " + Ui.detail.name; enabled: Ui.detail.editable; clicked => { Ui.detail-action("stop-tracking"); } }
             }
 
+            if Ui.history.length > 0: SectionHeading { text: "HISTORY"; }
+            for h in Ui.history: HorizontalLayout {
+                spacing: 8px;
+                StatusIcon { family: h.family; tint: Theme.role-color(h.role); y: 2px; }
+                VerticalLayout {
+                    horizontal-stretch: 1;
+                    Text { text: h.summary; color: Theme.text; wrap: word-wrap; }
+                    Text { text: h.time; color: Theme.text-tertiary; font-size: Theme.font-caption; }
+                }
+            }
+            if Ui.history.length > 0: HorizontalLayout {
+                alignment: start;
+                Btn { kind: "link"; text: "Show all in Activity"; h: 22px; clicked => { Ui.detail-action("activity"); } }
+            }
+
             if Ui.detail.notes-title != "": SectionHeading { text: Ui.detail.notes-title; }
             for b in Ui.notes: NoteBlock { block: b; link(url) => { if Ui.web-link(url) { Platform.open-url(url); } } }
         }
@@ -710,9 +729,22 @@ export component MainWindow inherits Window {
     changed width => { Cols.window = self.width; }
     changed docked => { Cols.docked = docked; }
     property <bool> settings-open: Prefs.open;
-    changed settings-open => { if !settings-open { table.focus(); } }
+    changed settings-open => { if !settings-open && !activity-open { table.focus(); } }
+    property <bool> activity-open: Activity.open;
+    // Typing in the field ends any binding of its text.
+    property <string> query: Ui.query;
+    changed query => { if search.text != query { search.text = query; } }
+    changed activity-open => { if !activity-open && !settings-open { table.focus(); } }
+    // The only way to the clipboard is through a text field.
+    public function copy-text(t: string) {
+        clip.text = t;
+        clip.select-all();
+        clip.copy();
+        clip.text = "";
+    }
+    clip := TextInput { x: 0; y: 0; width: 0px; height: 0px; opacity: 0; single-line: false; read-only: true; accessible-role: none; }
     property <bool> dialog-open: Ui.dialog.kind != DialogKind.none;
-    changed dialog-open => { if !dialog-open && !settings-open { table.focus(); } }
+    changed dialog-open => { if !dialog-open && !settings-open && !activity-open { table.focus(); } }
 
     if Platform.os == OperatingSystemType.macos: MenuBar {
         Menu {
@@ -733,6 +765,7 @@ export component MainWindow inherits Window {
         }
         Menu {
             title: "View";
+            MenuItem { title: "Activity"; checkable: true; checked: Activity.open; activated => { if Activity.open { Activity.open = false; } else { Activity.show(); } } }
             MenuItem { title: "Show Details"; checkable: true; checked: details-open; activated => { details-open = !details-open; } }
             Menu {
                 title: "Sort By";
@@ -794,7 +827,11 @@ export component MainWindow inherits Window {
             if Drag.active && e.text == Key.Escape { Drag.active = false; return accept; }
             if dialog-open { return reject; }
             if e.modifiers.control && e.text == "," { Prefs.open = !Prefs.open; return accept; }
+            if e.modifiers.control && e.text == "l" { if Activity.open && !Prefs.open { Activity.open = false; } else { Activity.show(); } return accept; }
             if Prefs.open { return reject; }
+            if Activity.open && e.text == Key.Escape { Activity.open = false; return accept; }
+            if Activity.open && e.modifiers.control && e.text == "f" { Activity.find += 1; return accept; }
+            if Activity.open && e.modifiers.control && (e.text == "i" || e.modifiers.shift) { return reject; }
             if e.modifiers.control {
                 if e.modifiers.shift && (e.text == "m" || e.text == "M") {
                     if Ui.move-menu(false) { open-move-menu(Theme.sidebar-width + 60px, Theme.toolbar-height + 60px); }
@@ -812,7 +849,7 @@ export component MainWindow inherits Window {
         VerticalLayout {
             // ---- toolbar
             Rectangle {
-                visible: !settings-open;
+                visible: !settings-open && !activity-open;
                 height: Theme.toolbar-height;
                 background: Theme.surface;
                 HorizontalLayout {
@@ -860,7 +897,13 @@ export component MainWindow inherits Window {
                 }
             }
 
-            Rectangle { vertical-stretch: 1; visible: !settings-open; HorizontalLayout {
+            Rectangle { vertical-stretch: 1; visible: !settings-open; if activity-open: ActivityView {
+                x: Theme.sidebar-width + 1px;
+                z: 1;
+                width: parent.width - self.x;
+                covered: dialog-open || settings-open;
+            }
+            HorizontalLayout {
                 // ---- sidebar
                 Rectangle {
                     width: Theme.sidebar-width;
@@ -883,7 +926,7 @@ export component MainWindow inherits Window {
                                     }
                                     ScopeItem {
                                         scope: s;
-                                        active: Ui.scope == i;
+                                        active: Ui.scope == i && !activity-open;
                                         clicked => { Ui.select-scope(i); }
                                         menu(x, y) => { show-category-menu(s.category, x, y); }
                                     }
@@ -894,6 +937,8 @@ export component MainWindow inherits Window {
                                 }
                             }
                         }
+                        NavItem { label: "Activity"; problems: Activity.problems; active: activity-open; clicked => { Activity.show(); } }
+                        Rectangle { height: 4px; }
                         Btn { text: "Add app"; has-icon: true; icon: MoltIcons.plus; h: Theme.toolbar-button-height; clicked => { Ui.add-app(); } }
                     }
                 }
@@ -901,6 +946,7 @@ export component MainWindow inherits Window {
 
                 // ---- table
                 VerticalLayout {
+                    visible: !activity-open;
                     horizontal-stretch: 1;
                     if Ui.rows.length > 0: HorizontalLayout {
                         height: Theme.header-height;
@@ -994,7 +1040,7 @@ export component MainWindow inherits Window {
                 }
 
                 if docked: Rectangle { width: 1px; background: Theme.border; }
-                if docked: Details { width: Theme.details-width; close => { details-open = false; table.focus(); } move-menu(x, y) => { if Ui.move-menu(true) { open-move-menu(x, y); } } }
+                if docked: Details { visible: !activity-open; width: Theme.details-width; close => { details-open = false; table.focus(); } move-menu(x, y) => { if Ui.move-menu(true) { open-move-menu(x, y); } } }
             }
 
             }
@@ -1021,8 +1067,10 @@ export component MainWindow inherits Window {
         }
     }
 
+    if activity-open && !settings-open: ActivityBar { x: 0; y: 0; width: parent.width; height: Theme.toolbar-height; }
+
     // Too narrow for both: the details lie over the table.
-    if details-open && Ui.detail.valid && !docked && !settings-open: Rectangle {
+    if details-open && Ui.detail.valid && !docked && !settings-open && !activity-open: Rectangle {
         x: parent.width - self.width;
         y: Theme.toolbar-height + 1px;
         width: Theme.details-width + 1px;
@@ -1046,7 +1094,7 @@ export component MainWindow inherits Window {
 
     // ---- toast: over Settings too, clear of the docked details pane
     if Ui.toast != "": Rectangle {
-        x: parent.width - self.width - 16px - (docked && !settings-open ? Theme.details-width : 0px);
+        x: parent.width - self.width - 16px - (docked && !settings-open && !activity-open ? Theme.details-width : 0px);
         y: parent.height - self.height - Theme.statusbar-height - 17px;
         width: Theme.toast-width;
         height: toast-layout.preferred-height;

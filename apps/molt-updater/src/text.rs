@@ -147,6 +147,32 @@ pub fn short(e: &MoltError) -> String {
     }
 }
 
+/// A failure as the app's row would put it, and whether it waits for the user rather than
+/// being an error.
+pub fn failure(e: &MoltError) -> (String, bool) {
+    let state = match RowState::for_failure(e) {
+        None | Some(RowState::Failed { .. }) => return (short(e), false),
+        Some(state) => state,
+    };
+    let words = match &state {
+        RowState::AppRunning { .. } => "The app is running".into(),
+        RowState::ChooseDownload { .. } => "Choose a download".into(),
+        RowState::RateLimited { .. } => "Rate limited".into(),
+        RowState::BadToken { .. } => "GitHub token rejected".into(),
+        RowState::RepoMissing => "Repository not found".into(),
+        RowState::NoReleases { .. } => "No releases".into(),
+        RowState::TypeUnavailable { ships } => format!("Only {} builds", ships.as_str()),
+        RowState::InstallerUnfinished => "Installer not finished".into(),
+        RowState::FinishByHand => "Finish in the disk image".into(),
+        _ => short(e),
+    };
+    let error = matches!(
+        state,
+        RowState::BadToken { .. } | RowState::RepoMissing | RowState::NoReleases { .. }
+    );
+    (words, !error)
+}
+
 /// The details pane's sentence about the state: what happened and what to do.
 pub fn reason(app: &AppSnapshot, now: Timestamp) -> String {
     let repo = &app.key.repo;

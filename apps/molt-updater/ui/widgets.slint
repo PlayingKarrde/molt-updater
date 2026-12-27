@@ -91,6 +91,9 @@ export component Btn inherits Rectangle {
 export component Chip inherits Rectangle {
     in property <string> label;
     in property <int> count;
+    // What it counts.
+    in property <string> unit: "app";
+    in property <string> units: "apps";
     in property <bool> active;
     callback clicked();
     height: Theme.chip-height;
@@ -101,7 +104,7 @@ export component Chip inherits Rectangle {
     border-color: active ? Theme.accent : Theme.border-strong;
     background: active ? Theme.accent-subtle : touch.has-hover ? Theme.row-hover : transparent;
     accessible-role: button;
-    accessible-label: label + ", " + count + (count == 1 ? " app" : " apps");
+    accessible-label: label + ", " + count + " " + (count == 1 ? unit : units);
     accessible-checkable: true;
     accessible-checked: active;
     accessible-action-default => { root.clicked(); }
@@ -179,6 +182,7 @@ export component NavItem inherits Rectangle {
     in property <string> label;
     in property <int> count: -1;
     in property <int> updates: 0;
+    in property <int> problems: 0;
     in property <bool> active;
     // Something is dragged over it.
     in property <bool> dropping;
@@ -194,7 +198,7 @@ export component NavItem inherits Rectangle {
     border-radius: Theme.radius-md;
     background: active ? Theme.accent-subtle : touch.has-hover ? Theme.row-hover : transparent;
     accessible-role: button;
-    accessible-label: label + (count < 0 ? "" : ", " + count + (count == 1 ? " app" : " apps")) + (updates > 0 ? ", " + updates + " with updates" : "");
+    accessible-label: label + (count < 0 ? "" : ", " + count + (count == 1 ? " app" : " apps")) + (updates > 0 ? ", " + updates + " with updates" : "") + (problems > 0 ? ", " + problems + (problems == 1 ? " new problem" : " new problems") : "");
     accessible-checkable: true;
     accessible-checked: active;
     accessible-action-default => { root.clicked(); }
@@ -226,6 +230,11 @@ export component NavItem inherits Rectangle {
             font-weight: active ? Theme.weight-semibold : Theme.weight-regular;
         }
         if count >= 0: Text { opacity: covered ? 0 : 1; text: count; color: Theme.text-tertiary; vertical-alignment: center; }
+        if problems > 0: HorizontalLayout {
+            spacing: 4px;
+            Icon { source: MoltIcons.attention; tint: Theme.warning; width: 12px; height: 12px; y: (parent.height - self.height) / 2; }
+            Text { text: problems; color: Theme.warning; vertical-alignment: center; font-weight: Theme.weight-semibold; }
+        }
         if updates > 0: HorizontalLayout {
             opacity: covered ? 0 : 1;
             spacing: 2px;

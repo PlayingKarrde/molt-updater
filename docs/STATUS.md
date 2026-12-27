@@ -60,7 +60,13 @@ of each phase. The plan is `docs/PLAN.md`; agent briefs follow `docs/AGENT_RULES
      click gives the user's own order back. The order stands still while jobs run.
    - The window comes back as it was left: size, place, sort, collapsed categories and whether the
      details show (`src/view.rs`, `window-state.json`).
-   - Not built yet: the activity log, editing an app's repository or folder,
+   - Activity lists what Molt did, newest first, with search, filters, copying and clearing (with
+     undo); an app's details show its last five entries. A check of several apps is one entry, and
+     a check that finds one app up to date isn't logged (tests: `crates/molt-engine/tests/activity.rs`).
+     Of the design (`docs/ux/screens/activity.md`), these aren't logged yet: changed settings, the
+     token, rate limits, how an installer window ended, and hand edits of the config. "This batch"
+     isn't a filter: a message's View opens the newest entry instead.
+   - Not built yet: editing an app's repository or folder,
      dragging categories to reorder them, scrolling the list while dragging, stopping a second
      copy from starting, self-update.
    - Slint's royalty-free licence needs its badge shown: it is in the About dialog.

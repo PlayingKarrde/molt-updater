@@ -80,6 +80,9 @@ pub struct WindowState {
     pub sort_reversed: bool,
     #[serde(default)]
     pub details_hidden: bool,
+    /// When Activity was last looked at, in Unix milliseconds: failures after it are new.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub activity_seen: Option<i64>,
     #[serde(flatten)]
     pub extra: Extra,
 }
