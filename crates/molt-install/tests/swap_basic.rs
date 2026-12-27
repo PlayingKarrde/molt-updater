@@ -451,6 +451,26 @@ fn a_folder_that_cannot_move_puts_back_the_ones_already_moved() {
     assert!(!tmp.path().join("cat/a").exists());
 }
 
+/// Windows would replace the file with the folder; elsewhere the rename fails by itself.
+#[test]
+fn a_file_where_the_folder_would_go_is_never_renamed_over() {
+    let tmp = TempDir::new("occupied");
+    let a = tmp.path().join("apps/a");
+    let to = tmp.path().join("cat/a");
+    write_tree(&a, &[("a.exe", "A")]);
+    write_tree(&tmp.path().join("cat"), &[("a", "someone else's")]);
+    let fs = FaultFs::new(Fault::None);
+    let err = relocate(&fs, &tmp.path().join("j"), &[reloc("a", &a, &to)]).expect_err("occupied");
+    assert!(
+        matches!(&err, MoltError::RelocationFailed { why: RelocationFailure::Io { detail }, .. }
+            if detail.contains("isn't a folder")),
+        "{err:?}"
+    );
+    assert!(fs.ops().iter().all(|op| op.name != "rename"));
+    assert_eq!(read(&to), "someone else's");
+    assert_eq!(read(&a.join("a.exe")), "A");
+}
+
 #[test]
 fn a_new_folder_inside_the_old_one_is_refused() {
     let tmp = TempDir::new("inside");

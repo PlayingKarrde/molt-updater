@@ -154,6 +154,13 @@ fn move_one<F: FsOps>(
     }
     let _ = fs.remove_dir(to); // an empty folder already there would block the rename
     let to_existed = fs.exists(to);
+    // A file or a broken link, and not ours. Windows renames a folder over a file, losing it;
+    // elsewhere the rename would fail.
+    if to_existed && !fs.is_dir(to) {
+        return Err(RelocationFailure::Io {
+            detail: "something that isn't a folder is already there".to_owned(),
+        });
+    }
 
     record.moves.push(MoveEntry {
         key: key.clone(),
