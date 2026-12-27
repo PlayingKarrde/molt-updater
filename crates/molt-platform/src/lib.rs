@@ -25,15 +25,21 @@ use molt_core::inventory::{InventoryRecord, LaunchTarget, ProcessRecord};
 pub mod detect;
 #[cfg(target_os = "linux")]
 mod linux;
+#[cfg(target_os = "macos")]
+mod mac;
 pub mod open_target;
 pub mod parse;
+#[cfg(any(target_os = "linux", target_os = "macos"))]
+mod unix_exec;
 pub mod win;
 
 #[cfg(target_os = "linux")]
 pub use linux::{LinuxConfig, LinuxPlatform, LinuxPlatform as Native, Tools};
+#[cfg(target_os = "macos")]
+pub use mac::{MacConfig, MacPlatform, MacPlatform as Native};
 
 /// The platform this binary was built for: S9's `WindowsPlatform` on Windows, S10's
-/// `LinuxPlatform` on Linux (re-exported above), and a stub until O4 on macOS.
+/// `LinuxPlatform` on Linux and O4's `MacPlatform` on macOS (both re-exported above).
 #[cfg(windows)]
 pub type Native = win::WindowsPlatform;
 
@@ -127,7 +133,8 @@ pub trait Platform: Send + Sync + 'static {
     /// ([`ProcessRecord::started_at`]) it is compared with the live process under that pid,
     /// and a process that started at another time counts as already gone: nothing is sent
     /// and the result is `Ok`. Windows checks and terminates through one handle, and Linux
-    /// through one pidfd, so no reuse can slip in between. A record with no start time is
+    /// through one pidfd, so no reuse can slip in between; macOS has neither, so it checks
+    /// immediately before it signals. A record with no start time is
     /// signalled by pid alone. Pids that are never signalled (0, 1, 4, Molt itself) are an
     /// `Err`.
     fn signal_process(
@@ -177,79 +184,4 @@ pub trait Platform: Send + Sync + 'static {
         &self,
         dir: &Path,
     ) -> impl Future<Output = Result<BundleCheck, MoltError>> + Send;
-}
-
-/// The macOS platform: a placeholder until O4. Windows (S9) and Linux (S10) have real
-/// implementations, wired to [`Native`] above.
-#[cfg(target_os = "macos")]
-#[derive(Debug)]
-pub struct Native {
-    host: HostInfo,
-}
-
-#[cfg(target_os = "macos")]
-impl Native {
-    /// Reads the host facts (arch, `/etc/os-release`) once.
-    pub fn new() -> Result<Self, MoltError> {
-        todo!("O4")
-    }
-}
-
-// Signatures are the O1 contract; bodies are `todo!()` until O4.
-#[cfg(target_os = "macos")]
-#[allow(unused_variables)]
-impl Platform for Native {
-    fn host(&self) -> &HostInfo {
-        &self.host
-    }
-
-    async fn installed_apps(
-        &self,
-        scope: InventoryScope,
-    ) -> Result<Vec<InventoryRecord>, MoltError> {
-        todo!()
-    }
-
-    async fn running_processes(&self) -> Result<Vec<ProcessRecord>, MoltError> {
-        todo!()
-    }
-
-    async fn signal_process(&self, process: &ProcessRecord, force: bool) -> Result<(), MoltError> {
-        todo!()
-    }
-
-    async fn launch_target_for(
-        &self,
-        record: &InventoryRecord,
-    ) -> Result<Option<LaunchTarget>, MoltError> {
-        todo!()
-    }
-
-    async fn launch(&self, target: &Path) -> Result<(), MoltError> {
-        todo!()
-    }
-
-    async fn open(&self, target: &str) -> Result<(), MoltError> {
-        todo!()
-    }
-
-    async fn open_installer(&self, file: &Path) -> Result<(), MoltError> {
-        todo!()
-    }
-
-    async fn run(
-        &self,
-        command: &InstallerCommand,
-        timeout: Duration,
-    ) -> Result<ProcessExit, MoltError> {
-        todo!()
-    }
-
-    async fn extract_bundle(&self, archive: &Path, dest: &Path) -> Result<Extracted, MoltError> {
-        todo!()
-    }
-
-    async fn verify_bundle(&self, dir: &Path) -> Result<BundleCheck, MoltError> {
-        todo!()
-    }
 }

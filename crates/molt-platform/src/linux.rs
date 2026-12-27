@@ -42,8 +42,6 @@
 //! signal on one process. Where `pidfd_open` isn't available (Linux before 5.3) the check is
 //! made just before `kill(2)`, which leaves a window of microseconds.
 
-mod exec;
-
 use std::ffi::{OsStr, OsString};
 use std::future::Future;
 use std::path::{Path, PathBuf};
@@ -60,7 +58,7 @@ use crate::parse::{
 };
 use crate::{BundleCheck, Extracted, InventoryScope, Platform, ProcessExit};
 
-use exec::{Finished, capture, run_quiet, spawn_detached, start_and_check};
+use crate::unix_exec::{Finished, capture, run_quiet, spawn_detached, start_and_check};
 
 /// The names of the tools Molt starts, looked up on `PATH`. Tests point them at fakes.
 #[derive(Debug, Clone, PartialEq, Eq)]

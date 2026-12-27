@@ -3,7 +3,7 @@
 //! git-updater passed any string to `shell.openExternal` or `xdg-open`, so a crafted release
 //! URL or a stored path could start `file:`, `ms-settings:` or `javascript:` handlers. Molt
 //! opens release pages, folders and files only: an `http` or `https` address, or a path that
-//! exists. The rule is pure so that Windows, Linux and (O4) macOS apply the same one.
+//! exists. The rule is pure so that Windows, Linux and macOS apply the same one.
 
 use std::path::Path;
 

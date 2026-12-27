@@ -61,8 +61,11 @@ flate2 = "1"
 bzip2 = "0.6"
 lzma-rust2 = { version = "0.26", default-features = false, features = ["std", "xz"] }
 sevenz-rust2 = { version = "0.20", default-features = false, features = ["bzip2"] }
-# Safe wrappers over syscalls (signals) without libc or unsafe; molt-platform (Linux).
+# Safe wrappers over syscalls (signals) without libc or unsafe; molt-platform (Linux, macOS).
 rustix = { version = "1", default-features = false, features = ["std"] }
+# macOS platform (O4): binary Info.plist files, and `proc_pidinfo` for process start times.
+plist = { version = "1", default-features = false }
+libc = "0.2"
 # Windows platform (S9): the registry through a safe wrapper, and Win32 calls for windows,
 # processes and ShellExecute. Only molt-platform's `cfg(windows)` section depends on them.
 winreg = "0.56"

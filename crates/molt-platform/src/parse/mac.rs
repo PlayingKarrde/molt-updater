@@ -84,6 +84,11 @@ pub fn macos_info_plist_version(xml: &str) -> Option<String> {
     plist_string(xml, "CFBundleShortVersionString").or_else(|| plist_string(xml, "CFBundleVersion"))
 }
 
+/// An XML `Info.plist` to its bundle identifier, read the same way as the version.
+pub fn macos_info_plist_identifier(xml: &str) -> Option<String> {
+    plist_string(xml, "CFBundleIdentifier")
+}
+
 /// JS `/<key>KEY</key>\s*<string>([^<]*)</string>/i`, first match, trimmed, non-empty.
 fn plist_string(xml: &str, key: &str) -> Option<String> {
     // ASCII lower-casing keeps every byte offset, so indices into `lower` index `xml`.
@@ -191,7 +196,7 @@ pub fn macos_stderr_reason(err: &str, tool: &str) -> Option<String> {
 /// words a user reads come from `docs/ux/copy.md`, D8-F13). One variant per case of the JS
 /// `mountFailure`, in its precedence order.
 ///
-/// Mapping to `molt_core::MoltError` (done by the macOS platform code, WP-O4/O6):
+/// Mapping to `molt_core::MoltError` (done by `crate::mac::bundle`):
 ///
 /// | Variant | Error | copy.md row |
 /// |---|---|---|

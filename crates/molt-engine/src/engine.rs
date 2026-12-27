@@ -130,8 +130,13 @@ pub(crate) struct Inner<B: Bk> {
     /// Held across a check-cache flush, so a second flush (shutdown's) waits for one still
     /// writing instead of seeing the dirty flag clear and returning before the file is there.
     pub cache_flush: std::sync::Mutex<()>,
+    /// Held across every read-change-write of state.json in this process (the update lock
+    /// only keeps other processes out, and swaps here run in parallel).
+    pub state_file: std::sync::Mutex<()>,
     /// Startup recovery is owed: it runs the first time this engine takes the update lock.
     pub recovery_pending: std::sync::atomic::AtomicBool,
+    /// Held while that recovery runs, so jobs sharing the lock wait for it.
+    pub recovery: tokio::sync::Mutex<()>,
     ids: AtomicU64,
     activity_id: AtomicU64,
 }
@@ -186,7 +191,9 @@ pub(crate) fn start<P, R, F, S, C>(
         job_ended: Notify::new(),
         cfg_mutex: tokio::sync::Mutex::new(()),
         cache_flush: std::sync::Mutex::new(()),
+        state_file: std::sync::Mutex::new(()),
         recovery_pending: std::sync::atomic::AtomicBool::new(false),
+        recovery: tokio::sync::Mutex::new(()),
         ids: AtomicU64::new(1),
         activity_id: AtomicU64::new(1),
     });
@@ -360,6 +367,33 @@ impl<B: Bk> Inner<B> {
         };
         if let Err(e) = self.store.save_check_cache(&cache) {
             tracing::warn!("couldn't save the check cache: {e}");
+        }
+    }
+
+    /// Change state.json: read it afresh, edit, save. Call with a share of the update lock
+    /// held, so no other process writes it meanwhile.
+    pub fn change_state(&self, edit: impl FnOnce(&mut StateFile)) -> Result<(), MoltError> {
+        let _writing = self
+            .state_file
+            .lock()
+            .unwrap_or_else(PoisonError::into_inner);
+        let mut disk = self.store.load_state()?;
+        edit(&mut disk);
+        self.store.save_state(&disk)?;
+        self.st().state = disk;
+        Ok(())
+    }
+
+    /// Pick up what another Molt process recorded since state.json was last read. One that
+    /// can't be read changes nothing here; the next save reports it.
+    pub fn reload_state(&self) {
+        let _writing = self
+            .state_file
+            .lock()
+            .unwrap_or_else(PoisonError::into_inner);
+        match self.store.load_state() {
+            Ok(disk) => self.st().state = disk,
+            Err(e) => tracing::warn!("couldn't read state.json: {e}"),
         }
     }
 

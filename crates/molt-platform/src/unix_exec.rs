@@ -1,5 +1,5 @@
-//! Subprocess helpers for the Linux implementation: argv only, never a shell, every wait
-//! bounded by a timeout (git-updater `src/platform/exec.js`).
+//! Subprocess helpers for the Linux and macOS implementations: argv only, never a shell,
+//! every wait bounded by a timeout (git-updater `src/platform/exec.js`).
 
 use std::ffi::OsStr;
 use std::io;
@@ -12,10 +12,13 @@ use tokio::time::timeout;
 
 /// A finished (or timed-out) subprocess whose output was captured.
 #[derive(Debug)]
-pub(super) struct Captured {
+pub(crate) struct Captured {
     /// The exit status; `None` when killed by a signal, which includes the watchdog.
     pub code: Option<i32>,
     pub stdout: Vec<u8>,
+    /// Apple's tools put the reason for a failure here. Linux has no use for it.
+    #[cfg_attr(target_os = "linux", allow(dead_code))]
+    pub stderr: Vec<u8>,
     /// The watchdog killed it: it was still running at the limit.
     pub timed_out: bool,
 }
@@ -32,11 +35,11 @@ impl Captured {
     }
 }
 
-/// Run `program args...` with stdin closed, capture stdout (stderr is drained and dropped:
-/// a full pipe would block the child), and kill it when `limit` passes.
+/// Run `program args...` with stdin closed, capture stdout and stderr (a full pipe would
+/// block the child), and kill it when `limit` passes.
 ///
 /// `Err` only when the program could not be started (not on PATH, not executable).
-pub(super) async fn capture<S: AsRef<OsStr>>(
+pub(crate) async fn capture<S: AsRef<OsStr>>(
     program: &str,
     args: &[S],
     limit: Duration,
@@ -62,13 +65,14 @@ pub(super) async fn capture<S: AsRef<OsStr>>(
             }
         };
         let (status, (), ()) = tokio::join!(child.wait(), read_out, read_err);
-        (status, o)
+        (status, o, e)
     };
     let finished = timeout(limit, work).await;
     match finished {
-        Ok((status, stdout)) => Ok(Captured {
+        Ok((status, stdout, stderr)) => Ok(Captured {
             code: status?.code(),
             stdout,
+            stderr,
             timed_out: false,
         }),
         Err(_) => {
@@ -77,6 +81,7 @@ pub(super) async fn capture<S: AsRef<OsStr>>(
             Ok(Captured {
                 code: None,
                 stdout: Vec::new(),
+                stderr: Vec::new(),
                 timed_out: true,
             })
         }
@@ -85,14 +90,14 @@ pub(super) async fn capture<S: AsRef<OsStr>>(
 
 /// How [`run_quiet`] ended.
 #[derive(Debug)]
-pub(super) enum Finished {
+pub(crate) enum Finished {
     Exited(ExitStatus),
     TimedOut,
 }
 
 /// Run a program to completion with no stdin and its output discarded (git-updater
 /// `spawnSync(..., { stdio: 'ignore', timeout })`), killing it when `limit` passes.
-pub(super) async fn run_quiet<S: AsRef<OsStr>>(
+pub(crate) async fn run_quiet<S: AsRef<OsStr>>(
     program: &OsStr,
     args: &[S],
     limit: Duration,
@@ -121,7 +126,8 @@ pub(super) async fn run_quiet<S: AsRef<OsStr>>(
 ///
 /// Returns once the OS has started it. An app that starts and then exits on its own is
 /// indistinguishable from a successful launch, and belongs to the app.
-pub(super) fn spawn_detached<S: AsRef<OsStr>>(program: &OsStr, args: &[S]) -> io::Result<()> {
+#[cfg(target_os = "linux")]
+pub(crate) fn spawn_detached<S: AsRef<OsStr>>(program: &OsStr, args: &[S]) -> io::Result<()> {
     let child = Command::new(program)
         .args(args)
         .stdin(Stdio::null())
@@ -138,7 +144,8 @@ pub(super) fn spawn_detached<S: AsRef<OsStr>>(program: &OsStr, args: &[S]) -> io
 /// Start a program, give it `wait` to finish, and report a failure exit. A program still
 /// running after `wait` is treated as started and left alone: `xdg-open` stays attached to
 /// the browser it launched on some desktops, and that is success, not a hang.
-pub(super) async fn start_and_check<S: AsRef<OsStr>>(
+#[cfg(target_os = "linux")]
+pub(crate) async fn start_and_check<S: AsRef<OsStr>>(
     program: &str,
     args: &[S],
     wait: Duration,

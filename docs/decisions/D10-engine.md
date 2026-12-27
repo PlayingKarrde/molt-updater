@@ -66,11 +66,13 @@ same.
 | **Update lock** (`molt_store::acquire_update_lock`, flock, shared with the CLI) | machine | every install (portable swap or installer), every relocation, every `state.json` write, startup recovery |
 | **Config lock** (`config.lock` in the config folder, fs4, shared with the CLI) | machine | read-modify-validate-save of `config.json` |
 | `cfg_mutex` | process | the same, within this engine |
+| `state_file` | process | every read-change-write of `state.json`; parallel swaps share the update lock, so it can't protect them from each other (R3) |
 | `swap_gate` (RwLock) | process | swaps shared, relocations exclusive: no swap starts while folders move (D9, one relocation pending at a time) |
 | Per-app install-field lock | row | edits to install fields refused (`AppBusy`) while the row is downloading/verifying/installing/… (row-states.md §5); other apps unaffected |
 
 The update lock is reference-counted inside the process (`LockHolder`), so parallel jobs
-share one OS lock; the last share releases it. When another process holds it, the job
+share one OS lock; the last share releases it. Startup recovery that had to wait for the lock
+finishes before any share is handed out: it undoes every journal it finds (R3). When another process holds it, the job
 shows `queued` (reason `updateLock`) and banner B6, polls every second, and can be
 cancelled. Order is always update lock, then config lock.
 
@@ -80,7 +82,8 @@ unreadable config; the GUI's D8 screen or banner B1 says why), applies the edit 
 copy, validates it (a portable app with no folder is reported per app, banner B5, not as a
 failure of the whole config: D8-F20), plans relocations, moves folders under the update lock
 with the rows in `moving`, saves, then commits or undoes the moves straight after the save.
-Two processes editing at once therefore never lose each other's changes.
+Two processes editing at once therefore never lose each other's changes. Swaps stay out until
+the moved folders' new config is in use, not just saved.
 
 ## Jobs (`jobs.rs`)
 
@@ -101,7 +104,9 @@ update: queued(download slot) ─▶ downloading ─▶ verifying ─▶ [queued
   "installed" from rows the scan hasn't filled in.
 - **Snapshot of the config.** A job reads its app's definition when it starts and again
   when it takes a download slot and when it gets its lane: if an install field changed
-  meanwhile, it starts over with the new one (row-states.md §5 "queued"). A check restarts
+  or the app's folder (its category or the portable root) changed meanwhile, it starts over
+  with the new one (row-states.md §5 "queued"). It also starts over if, once it holds the
+  update lock, `state.json` shows that another Molt installed this app while it waited (R3). A check restarts
   the same way when an install field or beta changes while it runs.
 - **Retypes** found by a check are persisted (git-updater `applyRetypes`): the row is
   re-keyed in place (`AppRekeyed`), a toast and an Activity entry say so. If the other type
@@ -118,7 +123,8 @@ update: queued(download slot) ─▶ downloading ─▶ verifying ─▶ [queued
   waiting and Reopen installer act on it.
 - **After an install** `state.json` is read afresh under the update lock, the record is
   set and saved (after `install_portable` returns), and only that app's inventory entry is
-  re-read.
+  re-read. That entry serves its own batch; a later batch looks again (R3). Every batch
+  starts by re-reading `state.json`, for what another Molt recorded.
 - Results go to `JobFinished`, the Activity log, the check cache (`check-cache.json`, with
   each row's result state under `moltRows`, restored as stale at launch), and the batch's
   `BatchFinished` summary and toast.

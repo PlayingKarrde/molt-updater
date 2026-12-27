@@ -29,7 +29,7 @@ Global flags, before or after the verb: `--json`, `--config FILE`, `--config-dir
 | Code | Meaning |
 |---|---|
 | 0 | Done. A `check` that found failures still exits 0, as `watch.js check` did. |
-| 1 | `update`: at least one app failed (`watch.js`: 1). |
+| 1 | `update`: at least one app failed, or a rate limit cut the run short (`watch.js`: 1). |
 | 2 | Usage error: unknown flag, missing argument, no `owner/repo` (`watch.js`: 2). |
 | 3 | Molt couldn't run: `config.json` unreadable, the engine stopped, or GitHub refused `list-assets`. (`watch.js` used 1.) |
 | 4 | Another Molt (the window, or another `molt` command) already holds the update lock. Nothing was changed. (`watch.js` used 1.) |
@@ -43,7 +43,8 @@ cancelled. A second Ctrl-C stops waiting; an install left half-done is recovered
 time Molt starts. Either way the exit code is 130.
 
 A GitHub rate limit ends the run, as it did in `watch.js`: the CLI says when the limit
-resets, cancels the jobs waiting for it, and shows the summary.
+resets, cancels the jobs waiting for it, and shows the summary. An `update` cut short this way
+exits 1.
 
 ## The update lock
 

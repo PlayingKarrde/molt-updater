@@ -142,6 +142,8 @@ pub struct RelInner {
     pub latest_calls: AtomicUsize,
     pub downloads: AtomicUsize,
     pub token: Mutex<Option<String>>,
+    /// Errors served to the next checksum lookups.
+    pub checksum_errors: Mutex<VecDeque<MoltError>>,
 }
 
 #[derive(Clone, Default)]
@@ -297,6 +299,9 @@ impl ReleaseSource for FakeReleases {
         _: &Release,
         _: &str,
     ) -> Result<Option<Expected>, MoltError> {
+        if let Some(e) = self.0.checksum_errors.lock().unwrap().pop_front() {
+            return Err(e);
+        }
         Ok(None)
     }
 }

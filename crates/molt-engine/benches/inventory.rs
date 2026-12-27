@@ -1,14 +1,13 @@
 //! The inventory scan on the real `Native` platform (S12): how long the host takes to list
 //! what is installed (`InventoryScope::Fast`, what a check needs). Windows reads the
-//! registry, Linux reads the dpkg/rpm/flatpak/snap databases.
+//! registry, Linux the dpkg/rpm/flatpak/snap databases, macOS each app's `Info.plist`.
 //!
 //! Host-dependent by nature: the numbers say something about this machine only, so nothing
-//! is asserted. CI runs it once (`-- --test`) to show it still runs; macOS is an O4 stub and
-//! is skipped with a message.
+//! is asserted. CI runs it once (`-- --test`) to show it still runs.
 //!
 //! Run: `cargo bench -p molt-engine --bench inventory`.
 
-#[cfg(any(target_os = "windows", target_os = "linux"))]
+#[cfg(any(target_os = "windows", target_os = "linux", target_os = "macos"))]
 mod bench {
     use std::time::Duration;
 
@@ -51,13 +50,10 @@ mod bench {
     criterion_group!(benches, scan);
 }
 
-#[cfg(any(target_os = "windows", target_os = "linux"))]
+#[cfg(any(target_os = "windows", target_os = "linux", target_os = "macos"))]
 criterion::criterion_main!(bench::benches);
 
-#[cfg(not(any(target_os = "windows", target_os = "linux")))]
+#[cfg(not(any(target_os = "windows", target_os = "linux", target_os = "macos")))]
 fn main() {
-    eprintln!(
-        "inventory bench skipped on this OS: the macOS platform is an O4 stub and the \
-         Native scan is not implemented yet"
-    );
+    eprintln!("inventory bench skipped: no native platform for this OS");
 }

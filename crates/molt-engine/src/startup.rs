@@ -198,19 +198,21 @@ impl<B: Bk> Inner<B> {
         self.emit(Event::TokenChanged { status });
     }
 
-    /// Run startup recovery once, if it is still owed. Call with a share of the update
-    /// lock held.
+    /// Run startup recovery once, if it is still owed, or wait for the job already running
+    /// it: recovery undoes every journal it finds, so no swap may start before it is over.
+    /// Call with a share of the update lock held.
     pub(crate) async fn recover_if_pending(self: &Arc<Self>) {
-        if !self.recovery_pending.swap(false, Ordering::AcqRel) {
+        if !self.recovery_pending.load(Ordering::Acquire) {
+            return;
+        }
+        let _running = self.recovery.lock().await;
+        if !self.recovery_pending.load(Ordering::Acquire) {
             return;
         }
         let me = self.clone();
         let blocked = tokio::task::spawn_blocking(move || me.recover_blocking())
             .await
             .unwrap_or_default();
-        if blocked.is_empty() {
-            return;
-        }
         let mut st = self.st();
         for (key, error) in blocked {
             st.journal_blocked.insert(key.clone(), error.clone());
@@ -221,6 +223,8 @@ impl<B: Bk> Inner<B> {
                 self.emit_row_locked(&st, &key);
             }
         }
+        // Only now: a job that sees it cleared goes straight on to its swap.
+        self.recovery_pending.store(false, Ordering::Release);
     }
 
     /// The recovery steps (module docs). Returns the apps a journal this Molt can't read
