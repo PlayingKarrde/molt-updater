@@ -291,10 +291,15 @@ impl<B: Bk> Inner<B> {
             op,
             apps: planned.len() as u32,
         });
-        let mut ids = Vec::new();
-        for (index, (key, op)) in planned.into_iter().enumerate() {
-            let ctx = self.register_job(&batch, index, key, op, kind);
-            ids.push(ctx.id);
+        // All of them before any starts: one that fails at once stops the others, which it
+        // can only do to those it can see.
+        let jobs: Vec<JobCtx> = planned
+            .into_iter()
+            .enumerate()
+            .map(|(index, (key, op))| self.register_job(&batch, index, key, op, kind))
+            .collect();
+        let ids = jobs.iter().map(|ctx| ctx.id).collect();
+        for ctx in jobs {
             let me = self.clone();
             tokio::spawn(async move {
                 let result = match kind {
