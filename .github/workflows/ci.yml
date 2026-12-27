@@ -72,8 +72,14 @@ jobs:
       fail-fast: false
       matrix:
         os: [windows-latest, macos-latest, ubuntu-latest]
+        # GitHub is short of Apple silicon Macs: jobs for macos-latest are often cancelled
+        # after 15 minutes without having started. Its Intel Macs run the same macOS. The
+        # names stay, as branch protection goes by them. To go back, remove both `include`s.
+        include:
+          - os: macos-latest
+            runner: macos-26-intel
     # A docs-only change reports from a Linux runner whatever the matrix OS is.
-    runs-on: ${{ needs.changes.outputs.code == 'true' && matrix.os || 'ubuntu-latest' }}
+    runs-on: ${{ needs.changes.outputs.code == 'true' && (matrix.runner || matrix.os) || 'ubuntu-latest' }}
     timeout-minutes: 30
     steps:
       - name: Docs-only change
@@ -137,7 +143,10 @@ jobs:
       fail-fast: false
       matrix:
         os: [windows-latest, macos-latest, ubuntu-latest]
-    runs-on: ${{ matrix.os }}
+        include:
+          - os: macos-latest
+            runner: macos-26-intel
+    runs-on: ${{ matrix.runner || matrix.os }}
     steps:
       - uses: actions/checkout@v5
       - name: Install toolchain from rust-toolchain.toml
