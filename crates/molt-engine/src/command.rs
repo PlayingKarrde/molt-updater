@@ -64,6 +64,19 @@ pub struct SettingsPatch {
     pub self_update_prerelease: Option<bool>,
 }
 
+/// What the window can open besides an app's own folder.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub enum Place {
+    /// `PortableFolderUnset` when there is none.
+    PortableRoot,
+    /// A category's folder, by its name.
+    Category(String),
+    /// config.json, in whatever edits it.
+    ConfigFile,
+    ConfigFolder,
+    DataFolder,
+}
+
 /// D6's answer when a new portable apps folder would change the folder of installed apps.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
@@ -213,6 +226,10 @@ pub enum Command {
         key: AppKey,
     },
     OpenLog,
+    /// Open a folder or file Molt uses.
+    OpenPlace {
+        place: Place,
+    },
     /// Settings: clear the Activity history (undoable).
     ClearActivity,
 

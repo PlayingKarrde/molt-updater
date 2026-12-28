@@ -1,0 +1,298 @@
+// Settings (docs/ux/screens/settings.md): a view over the main window. Everything saves as
+// it is changed, except the token, which GitHub has to accept first.
+import { LineEdit, ScrollView } from "std-widgets.slint";
+import { Theme, StatusRole } from "theme.slint";
+import { MoltIcons } from "icons.slint";
+import { Icon, Btn, Tick, NavItem, GroupLabel } from "widgets.slint";
+
+export struct CategoryRow { name: string, folder: string, apps: string }
+
+export global Prefs {
+    in property <[CategoryRow]> categories;
+    in-out property <bool> open;
+    // 0 General, 1 Folders, 2 GitHub access, 3 Updates, 4 Import, 5 Advanced
+    in-out property <int> section;
+
+    in property <bool> check-on-open;
+    in property <string> about;
+
+    // Empty: not set.
+    in property <string> root;
+
+    in-out property <string> token-text;
+    in property <string> token-status;
+    in property <StatusRole> token-role;
+    in property <string> token-placeholder;
+    in property <string> token-store;
+    in property <bool> token-saved;
+    in property <bool> token-allowed: true;
+    in property <bool> token-busy;
+
+    in property <string> self-status;
+    in property <bool> self-busy;
+    in property <bool> self-available;
+    in property <bool> self-beta;
+
+    in property <string> import-found;
+    in property <bool> import-ready;
+
+    in property <string> config-file;
+    in property <string> config-folder;
+    in property <string> data-folder;
+    in property <string> log-folder;
+
+    // A section came into view.
+    callback shown(int);
+    // check-on-open, root, root-open, token-save, token-remove, self-check, self-beta,
+    // import-file, open-config, open-config-folder, open-data, open-logs, reload
+    callback act(string);
+}
+
+component Body inherits Text {
+    color: Theme.text;
+    wrap: word-wrap;
+}
+
+component Help inherits Text {
+    color: Theme.text-secondary;
+    wrap: word-wrap;
+}
+
+component Check inherits VerticalLayout {
+    in property <string> text;
+    in property <string> help;
+    in property <bool> checked;
+    callback toggled();
+    spacing: 4px;
+    HorizontalLayout {
+        spacing: 6px;
+        Tick { checked: root.checked; label: root.text; toggled => { root.toggled(); } }
+        Rectangle {
+            horizontal-stretch: 1;
+            TouchArea { clicked => { root.toggled(); } }
+            Text { x: 0; text: root.text; color: Theme.text; vertical-alignment: center; height: parent.height; }
+        }
+    }
+    HorizontalLayout { padding-left: 30px; Help { text: root.help; } }
+}
+
+component Buttons inherits HorizontalLayout {
+    spacing: 8px;
+    alignment: start;
+}
+
+component PathRow inherits VerticalLayout {
+    in property <string> label;
+    in property <string> path;
+    in property <string> action;
+    spacing: 2px;
+    Body { text: root.label; }
+    HorizontalLayout {
+        spacing: 12px;
+        Text { text: root.path; color: Theme.text-secondary; vertical-alignment: center; horizontal-stretch: 1; wrap: char-wrap; }
+        VerticalLayout { alignment: center; Btn { text: "Open"; label: "Open " + root.label; clicked => { Prefs.act(root.action); } } }
+    }
+}
+
+export component SettingsView inherits Rectangle {
+    callback import();
+    callback new-category();
+    // A category's place in the list, then where to open its menu.
+    callback category-menu(int, length, length);
+    // A dialog over Settings takes the keyboard; it comes back here when the dialog closes.
+    in property <bool> covered;
+    changed covered => { if !covered { keys.focus(); } }
+    property <[string]> sections: ["General", "Folders & categories", "GitHub access", "Updates", "Import", "Advanced"];
+    property <int> section: Prefs.section;
+    changed section => { Prefs.shown(section); }
+    background: Theme.surface;
+    accessible-role: groupbox;
+    accessible-label: "Settings";
+    init => { Prefs.shown(Prefs.section); keys.focus(); }
+
+    TouchArea { }
+    keys := FocusScope {
+        key-pressed(e) => {
+            if e.text == Key.Escape { Prefs.open = false; return accept; }
+            if e.text == Key.UpArrow { Prefs.section = max(0, Prefs.section - 1); return accept; }
+            if e.text == Key.DownArrow { Prefs.section = min(sections.length - 1, Prefs.section + 1); return accept; }
+            reject
+        }
+        VerticalLayout {
+            HorizontalLayout {
+                height: Theme.toolbar-height;
+                padding: 8px;
+                padding-left: 12px;
+                spacing: 12px;
+                Btn { text: "‹  Back to apps"; label: "Back to apps"; h: Theme.toolbar-button-height; clicked => { Prefs.open = false; } }
+                Text { text: "Settings"; color: Theme.text; font-size: Theme.font-title; font-weight: Theme.weight-semibold; vertical-alignment: center; horizontal-stretch: 1; }
+            }
+            Rectangle { height: 1px; background: Theme.border; }
+            HorizontalLayout {
+                vertical-stretch: 1;
+                Rectangle {
+                    width: Theme.sidebar-width;
+                    background: Theme.surface-sunken;
+                    VerticalLayout {
+                        padding: 8px;
+                        spacing: 2px;
+                        alignment: start;
+                        for name[i] in sections: NavItem {
+                            label: name;
+                            active: Prefs.section == i;
+                            clicked => { Prefs.section = i; keys.focus(); }
+                        }
+                    }
+                }
+                Rectangle { width: 1px; background: Theme.border; }
+                scroll := ScrollView {
+                    horizontal-stretch: 1;
+                    content-width: self.visible-width;
+                    VerticalLayout {
+                        x: 0;
+                        width: min(scroll.visible-width, 680px);
+                        padding: 24px;
+                        spacing: 12px;
+                        alignment: start;
+                        Text { text: sections[Prefs.section]; color: Theme.text; font-size: Theme.font-title; font-weight: Theme.weight-semibold; }
+
+                        if Prefs.section == 0: VerticalLayout {
+                            spacing: 20px;
+                            Check {
+                                text: "Check for updates when Molt opens";
+                                help: "Off by default. On, opening Molt checks every app. It never updates or installs anything by itself.";
+                                checked: Prefs.check-on-open;
+                                toggled => { Prefs.act("check-on-open"); }
+                            }
+                            VerticalLayout {
+                                spacing: 6px;
+                                GroupLabel { text: "ABOUT"; }
+                                Body { text: Prefs.about; }
+                                Buttons { Btn { kind: "link"; text: "Molt Updater on GitHub"; clicked => { Platform.open-url("https://github.com/PlayingKarrde/molt-updater"); } } }
+                            }
+                        }
+
+                        if Prefs.section == 1: VerticalLayout {
+                            spacing: 8px;
+                            GroupLabel { text: "PORTABLE APPS FOLDER"; }
+                            Text {
+                                text: Prefs.root == "" ? "Not set" : Prefs.root;
+                                color: Prefs.root == "" ? Theme.warning : Theme.text;
+                                wrap: char-wrap;
+                            }
+                            Buttons {
+                                Btn { text: Prefs.root == "" ? "Choose folder…" : "Change…"; label: "Change the portable apps folder"; h: Theme.toolbar-button-height; clicked => { Prefs.act("root"); } }
+                                if Prefs.root != "": Btn { text: "Open"; label: "Open the portable apps folder"; h: Theme.toolbar-button-height; clicked => { Prefs.act("root-open"); } }
+                            }
+                            Help {
+                                text: Prefs.root == ""
+                                    ? "Choose a folder before adding portable apps without a category."
+                                    : "Each portable app gets its own folder inside this one, unless its category has a folder.";
+                            }
+                            Rectangle { height: 12px; }
+                            GroupLabel { text: "CATEGORIES"; }
+                            if Prefs.categories.length == 0: Body { text: "No categories yet. Categories group apps and give them their own folder."; }
+                            for c[i] in Prefs.categories: Rectangle {
+                                border-radius: Theme.radius-md;
+                                border-width: 1px;
+                                border-color: Theme.border;
+                                HorizontalLayout {
+                                    padding: 8px;
+                                    padding-left: 12px;
+                                    spacing: 12px;
+                                    VerticalLayout {
+                                        horizontal-stretch: 1;
+                                        Text { text: c.name; color: Theme.text; overflow: elide; }
+                                        Text { text: c.folder; color: Theme.text-secondary; font-size: Theme.font-caption; wrap: char-wrap; }
+                                    }
+                                    Text { text: c.apps; color: Theme.text-secondary; vertical-alignment: center; }
+                                    VerticalLayout {
+                                        alignment: center;
+                                        more := Btn {
+                                            has-icon: true;
+                                            icon: MoltIcons.more;
+                                            kind: "ghost";
+                                            label: "Edit category " + c.name;
+                                            clicked => { root.category-menu(i, more.absolute-position.x, more.absolute-position.y + more.height); }
+                                        }
+                                    }
+                                }
+                            }
+                            Buttons { Btn { text: "New category…"; h: Theme.toolbar-button-height; clicked => { root.new-category(); } } }
+                            Help { text: "Each category has its own folder. Moving an app to another category, or changing a category's folder, moves the app's files too."; }
+                        }
+
+                        if Prefs.section == 2: VerticalLayout {
+                            spacing: 10px;
+                            GroupLabel { text: "TOKEN"; }
+                            LineEdit {
+                                input-type: InputType.password;
+                                placeholder-text: Prefs.token-placeholder;
+                                accessible-label: "GitHub token";
+                                enabled: Prefs.token-allowed && !Prefs.token-busy;
+                                text <=> Prefs.token-text;
+                                accepted => { if self.text != "" { Prefs.act("token-save"); } }
+                            }
+                            Text {
+                                text: Prefs.token-status;
+                                color: Theme.role-color(Prefs.token-role);
+                                wrap: word-wrap;
+                                accessible-role: text;
+                                accessible-label: self.text;
+                                accessible-live-region: AccessibleLiveness.polite;
+                            }
+                            Buttons {
+                                Btn { text: Prefs.token-busy ? "Checking…" : "Save"; label: "Save token"; kind: "primary"; h: Theme.toolbar-button-height; enabled: Prefs.token-allowed && !Prefs.token-busy && Prefs.token-text != ""; clicked => { Prefs.act("token-save"); } }
+                                if Prefs.token-saved: Btn { text: "Remove"; label: "Remove token"; h: Theme.toolbar-button-height; enabled: !Prefs.token-busy; clicked => { Prefs.act("token-remove"); } }
+                            }
+                            Help { text: "Optional. Without a token GitHub allows 60 requests an hour per network; with one, 5,000. A fine-grained token with Public repositories (read-only) access and no other permissions is enough. Molt keeps it in " + Prefs.token-store + ", never in its config file."; }
+                            Buttons { Btn { kind: "link"; text: "Create a token on GitHub"; clicked => { Platform.open-url("https://github.com/settings/personal-access-tokens/new"); } } }
+                        }
+
+                        if Prefs.section == 3: VerticalLayout {
+                            spacing: 20px;
+                            VerticalLayout {
+                                spacing: 8px;
+                                Body { text: Prefs.about; }
+                                Body { text: Prefs.self-status; }
+                                Buttons {
+                                    Btn { text: Prefs.self-busy ? "Checking…" : "Check for Molt updates"; h: Theme.toolbar-button-height; enabled: !Prefs.self-busy; clicked => { Prefs.act("self-check"); } }
+                                    if Prefs.self-available: Btn { text: "Download"; kind: "primary"; h: Theme.toolbar-button-height; clicked => { Platform.open-url("https://github.com/PlayingKarrde/molt-updater/releases"); } }
+                                }
+                            }
+                            Check {
+                                text: "Update Molt to beta (pre-release) versions";
+                                help: "Off by default: Molt looks only for stable releases of itself. This is separate from each app's beta setting.";
+                                checked: Prefs.self-beta;
+                                toggled => { Prefs.act("self-beta"); }
+                            }
+                        }
+
+                        if Prefs.section == 4: VerticalLayout {
+                            spacing: 10px;
+                            Body { text: "Bring your apps, categories and folders across from git-updater. Molt only reads git-updater's files; it never changes or moves them."; }
+                            Help { text: Prefs.import-found; }
+                            Buttons {
+                                Btn { text: "Import from git-updater…"; kind: "primary"; h: Theme.toolbar-button-height; enabled: Prefs.import-ready; clicked => { root.import(); } }
+                                Btn { text: "Choose a file…"; label: "Choose a git-updater config file"; h: Theme.toolbar-button-height; clicked => { Prefs.act("import-file"); } }
+                            }
+                        }
+
+                        if Prefs.section == 5: VerticalLayout {
+                            spacing: 14px;
+                            GroupLabel { text: "FILES"; }
+                            PathRow { label: "Config file"; path: Prefs.config-file; action: "open-config"; }
+                            Help { text: "For hand edits. Press Reload when you have saved the file. If it has a mistake, Molt keeps using the last good version and tells you what's wrong."; }
+                            Buttons { Btn { text: "Reload"; label: "Reload the config file"; clicked => { Prefs.act("reload"); } } }
+                            PathRow { label: "Config folder (backups live here)"; path: Prefs.config-folder; action: "open-config-folder"; }
+                            PathRow { label: "Data folder (downloads and staging)"; path: Prefs.data-folder; action: "open-data"; }
+                            PathRow { label: "Log folder"; path: Prefs.log-folder; action: "open-logs"; }
+                            GroupLabel { text: "COMMAND LINE"; }
+                            Body { text: "Molt also has a command-line tool, molt, for checking and updating from scripts. It and this window never update at the same time."; }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

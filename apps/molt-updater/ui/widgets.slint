@@ -1,0 +1,301 @@
+// Molt's own controls, drawn only from the tokens in theme.slint.
+import { Theme, StatusRole } from "theme.slint";
+import { MoltIcons, IconFamily } from "icons.slint";
+
+export component Icon inherits Image {
+    in property <brush> tint: Theme.text;
+    width: Theme.icon-sm;
+    height: Theme.icon-sm;
+    colorize: tint;
+}
+
+export component StatusIcon inherits Rectangle {
+    in property <IconFamily> family;
+    in property <brush> tint;
+    width: Theme.icon-sm;
+    height: Theme.icon-sm;
+    Image {
+        width: parent.width;
+        height: parent.height;
+        source: MoltIcons.family(family, Theme.reduced-motion);
+        colorize: tint;
+        transform-rotation: family == IconFamily.spinner && !Theme.reduced-motion
+            ? Math.mod(animation-tick() / 1ms, Theme.spinner-period / 1ms) / (Theme.spinner-period / 1ms) * 360deg
+            : 0deg;
+    }
+}
+
+export component Btn inherits Rectangle {
+    in property <string> text;
+    in property <image> icon;
+    in property <bool> has-icon: false;
+    in property <string> kind: "secondary"; // primary | secondary | ghost | link | danger
+    in property <bool> enabled: true;
+    in property <length> h: Theme.row-button-height;
+    // Needed when the button is only an icon.
+    in property <string> label: text;
+    callback clicked();
+    out property <bool> has-hover: touch.has-hover;
+    out property <bool> focused: scope.has-focus;
+    height: h;
+    min-width: max(h, layout.preferred-width);
+    horizontal-stretch: 0;
+    border-radius: Theme.radius-md;
+    background: kind == "primary" ? (!enabled ? Theme.badge : touch.has-hover ? Theme.accent-hover : Theme.accent)
+        : kind == "secondary" ? (touch.has-hover && enabled ? Theme.row-hover : Theme.surface-raised)
+        : touch.has-hover && enabled && kind != "link" ? Theme.row-hover : transparent;
+    border-width: kind == "secondary" ? 1px : 0px;
+    border-color: Theme.border;
+    accessible-role: button;
+    accessible-label: root.label;
+    accessible-enabled: root.enabled;
+    accessible-action-default => { if root.enabled { root.clicked(); } }
+    forward-focus: scope;
+    property <brush> fg: !enabled ? Theme.text-disabled
+        : kind == "primary" ? Theme.text-on-accent
+        : kind == "link" ? Theme.link
+        : kind == "danger" ? Theme.danger : Theme.text;
+    touch := TouchArea {
+        enabled: root.enabled;
+        mouse-cursor: root.enabled && root.kind == "link" ? pointer : default;
+        clicked => { root.clicked(); }
+    }
+    scope := FocusScope {
+        enabled: root.enabled;
+        focus-on-click: false;
+        key-pressed(e) => {
+            if e.text == " " || e.text == Key.Return { root.clicked(); return accept; }
+            reject
+        }
+    }
+    layout := HorizontalLayout {
+        padding-left: root.kind == "link" ? 0px : root.text == "" ? 6px : 12px;
+        padding-right: self.padding-left;
+        spacing: 6px;
+        alignment: center;
+        if has-icon: Icon { source: root.icon; tint: fg; y: (parent.height - self.height) / 2; }
+        if root.text != "": Text {
+            text: root.text;
+            color: fg;
+            vertical-alignment: center;
+            font-weight: root.kind == "primary" ? Theme.weight-semibold : Theme.weight-regular;
+        }
+    }
+    if scope.has-focus: Rectangle {
+        border-radius: Theme.radius-md;
+        border-width: Theme.focus-ring-width;
+        border-color: root.kind == "primary" ? Theme.text : Theme.focus-ring;
+    }
+}
+
+export component Chip inherits Rectangle {
+    in property <string> label;
+    in property <int> count;
+    // What it counts.
+    in property <string> unit: "app";
+    in property <string> units: "apps";
+    in property <bool> active;
+    callback clicked();
+    height: Theme.chip-height;
+    min-width: chip-layout.preferred-width;
+    horizontal-stretch: 0;
+    border-radius: Theme.radius-pill;
+    border-width: 1px;
+    border-color: active ? Theme.accent : Theme.border-strong;
+    background: active ? Theme.accent-subtle : touch.has-hover ? Theme.row-hover : transparent;
+    accessible-role: button;
+    accessible-label: label + ", " + count + " " + (count == 1 ? unit : units);
+    accessible-checkable: true;
+    accessible-checked: active;
+    accessible-action-default => { root.clicked(); }
+    touch := TouchArea { clicked => { root.clicked(); } }
+    chip-layout := HorizontalLayout {
+        padding-left: 12px;
+        padding-right: 12px;
+        spacing: 6px;
+        Text { text: label; color: Theme.text; vertical-alignment: center; font-weight: active ? Theme.weight-semibold : Theme.weight-regular; }
+        Text { text: count; color: active ? Theme.text : Theme.text-tertiary; vertical-alignment: center; }
+    }
+}
+
+export component Badge inherits Rectangle {
+    in property <string> text;
+    height: 18px;
+    min-width: badge-text.preferred-width + 12px;
+    horizontal-stretch: 0;
+    border-radius: Theme.radius-sm;
+    background: Theme.badge;
+    badge-text := Text {
+        text: root.text;
+        font-size: Theme.font-caption;
+        color: Theme.text-secondary;
+        horizontal-alignment: center;
+        vertical-alignment: center;
+    }
+}
+
+export component Tick inherits Rectangle {
+    in property <bool> checked;
+    in property <string> label;
+    in property <bool> enabled: true;
+    callback toggled();
+    width: Theme.min-target;
+    height: Theme.min-target;
+    accessible-role: checkbox;
+    accessible-label: label;
+    accessible-checkable: true;
+    accessible-checked: checked;
+    accessible-enabled: root.enabled;
+    accessible-action-default => { if root.enabled { root.toggled(); } }
+    Rectangle {
+        width: 16px;
+        height: 16px;
+        border-radius: Theme.radius-sm;
+        background: checked ? Theme.accent : Theme.surface-raised;
+        border-width: checked ? 0px : 1px;
+        border-color: Theme.border-strong;
+        opacity: root.enabled ? 1 : 0.5;
+        if checked: Icon { source: MoltIcons.check; tint: Theme.text-on-accent; width: 12px; height: 12px; }
+    }
+    TouchArea { enabled: root.enabled; clicked => { root.toggled(); } }
+}
+
+export component ProgressBar inherits Rectangle {
+    // Below 0: the size isn't known.
+    in property <float> progress;
+    height: 6px;
+    border-radius: 3px;
+    background: Theme.progress-track;
+    clip: true;
+    Rectangle {
+        x: progress < 0 && !Theme.reduced-motion
+            ? Math.mod(animation-tick() / 1ms, Theme.indeterminate-period / 1ms) / (Theme.indeterminate-period / 1ms) * (parent.width + self.width) - self.width
+            : 0;
+        width: progress < 0 ? parent.width * 0.3 : parent.width * clamp(progress, 0, 1);
+        height: parent.height;
+        border-radius: parent.border-radius;
+        background: Theme.working;
+    }
+}
+
+export component NavItem inherits Rectangle {
+    in property <string> label;
+    in property <int> count: -1;
+    in property <int> updates: 0;
+    in property <int> problems: 0;
+    in property <bool> active;
+    // Something is dragged over it.
+    in property <bool> dropping;
+    // Something else is shown where the numbers go.
+    in property <bool> covered;
+    callback clicked();
+    // A right-click, in window coordinates.
+    callback menu(length, length);
+    out property <bool> has-hover: touch.has-hover;
+    border-width: dropping ? 2px : 0px;
+    border-color: Theme.accent;
+    height: Theme.nav-item-height;
+    border-radius: Theme.radius-md;
+    background: active ? Theme.accent-subtle : touch.has-hover ? Theme.row-hover : transparent;
+    accessible-role: button;
+    accessible-label: label + (count < 0 ? "" : ", " + count + (count == 1 ? " app" : " apps")) + (updates > 0 ? ", " + updates + " with updates" : "") + (problems > 0 ? ", " + problems + (problems == 1 ? " new problem" : " new problems") : "");
+    accessible-checkable: true;
+    accessible-checked: active;
+    accessible-action-default => { root.clicked(); }
+    touch := TouchArea {
+        clicked => { root.clicked(); }
+        pointer-event(e) => {
+            if e.kind == PointerEventKind.down && e.button == PointerEventButton.right {
+                root.menu(self.absolute-position.x + self.mouse-x, self.absolute-position.y + self.mouse-y);
+            }
+        }
+    }
+    if active: Rectangle {
+        x: 0;
+        width: Theme.selection-bar-width;
+        height: 16px;
+        border-radius: 1.5px;
+        background: Theme.accent;
+    }
+    HorizontalLayout {
+        padding-left: 12px;
+        padding-right: 8px;
+        spacing: 6px;
+        Text {
+            text: label;
+            color: Theme.text;
+            vertical-alignment: center;
+            overflow: elide;
+            horizontal-stretch: 1;
+            font-weight: active ? Theme.weight-semibold : Theme.weight-regular;
+        }
+        if count >= 0: Text { opacity: covered ? 0 : 1; text: count; color: Theme.text-tertiary; vertical-alignment: center; }
+        if problems > 0: HorizontalLayout {
+            spacing: 4px;
+            Icon { source: MoltIcons.attention; tint: Theme.warning; width: 12px; height: 12px; y: (parent.height - self.height) / 2; }
+            Text { text: problems; color: Theme.warning; vertical-alignment: center; font-weight: Theme.weight-semibold; }
+        }
+        if updates > 0: HorizontalLayout {
+            opacity: covered ? 0 : 1;
+            spacing: 2px;
+            Icon { source: MoltIcons.update; tint: Theme.info; width: 12px; height: 12px; y: (parent.height - self.height) / 2; }
+            Text { text: updates; color: Theme.info; vertical-alignment: center; font-weight: Theme.weight-semibold; }
+        }
+    }
+}
+
+export component GroupLabel inherits Text {
+    color: Theme.text-secondary;
+    font-size: Theme.font-label;
+    font-weight: Theme.weight-semibold;
+    letter-spacing: Theme.label-letter-spacing;
+    vertical-alignment: center;
+}
+
+// A heading that sorts its column.
+export component SortCell inherits Rectangle {
+    in property <string> text;
+    in property <bool> sorted;
+    in property <bool> reversed;
+    // Rows have changed since they were sorted.
+    in property <bool> outdated;
+    in property <string> outdated-text: "Re-sort";
+    callback clicked();
+    accessible-role: button;
+    accessible-label: "Sort by " + text + (!sorted ? "" : outdated ? ", out of date" : reversed ? ", sorted in reverse" : ", sorted");
+    accessible-action-default => { root.clicked(); }
+    touch := TouchArea { clicked => { root.clicked(); } }
+    HorizontalLayout {
+        alignment: start;
+        spacing: 4px;
+        Text {
+            text: root.sorted && root.outdated ? root.outdated-text : root.text;
+            color: root.sorted || touch.has-hover ? Theme.text : Theme.text-secondary;
+            font-size: Theme.font-caption;
+            font-weight: Theme.weight-semibold;
+            vertical-alignment: center;
+        }
+        if root.sorted: Icon {
+            source: MoltIcons.chevron-down;
+            width: 12px;
+            height: 12px;
+            y: (parent.height - self.height) / 2;
+            transform-rotation: root.reversed ? 0deg : 180deg;
+        }
+    }
+}
+export component HeaderCell inherits Text {
+    color: Theme.text-secondary;
+    font-size: Theme.font-caption;
+    font-weight: Theme.weight-semibold;
+    vertical-alignment: center;
+    overflow: elide;
+}
+
+export component SectionHeading inherits VerticalLayout {
+    in property <string> text;
+    padding-top: 14px;
+    spacing: 8px;
+    Rectangle { height: 1px; background: Theme.border; }
+    GroupLabel { text: root.text; }
+}

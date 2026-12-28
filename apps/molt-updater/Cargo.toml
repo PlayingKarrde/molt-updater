@@ -16,4 +16,29 @@ path = "src/main.rs"
 workspace = true
 
 [dependencies]
+molt-core.workspace = true
 molt-engine.workspace = true
+molt-github.workspace = true
+molt-import.workspace = true
+molt-store.workspace = true
+# The toolkit (D1). Pinned: Slint's look and accessibility change between releases.
+# `unstable-winit-030` is for the list of displays (src/view.rs), which Slint doesn't give.
+slint = { version = "=1.19.1", features = ["raw-window-handle-06", "unstable-winit-030"] }
+# The system's own folder and file pickers.
+rfd = "0.18"
+# Release notes: Markdown into blocks the details pane can lay out.
+pulldown-cmark = { version = "0.13", default-features = false }
+# The user's own time zone, for Activity. Slint brings it in anyway.
+chrono = { version = "0.4", default-features = false, features = ["clock"] }
+tokio = { workspace = true, features = ["rt-multi-thread", "time", "sync"] }
+
+[build-dependencies]
+slint-build = "=1.19.1"
+
+# For examples/demo.rs, which borrows the engine tests' fakes.
+[dev-dependencies]
+molt-install.workspace = true
+molt-platform.workspace = true
+tempfile.workspace = true
+tokio-util.workspace = true
+zip.workspace = true

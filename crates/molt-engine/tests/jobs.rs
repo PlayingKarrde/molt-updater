@@ -217,18 +217,24 @@ async fn a_rate_limit_pauses_every_job_and_resumes() {
 
 #[tokio::test(flavor = "multi_thread", worker_threads = 4)]
 async fn a_bad_token_stops_the_rest_of_the_batch() {
-    let env = Env::new(windows());
-    env.write_config(vec![installer("a"), installer("b"), installer("c")]);
+    let mut env = Env::new(windows());
+    // No app waits for a slot behind another, so `a` is always the first to answer.
+    env.limits.net = 1000;
+    // Enough apps that `a` fails while the batch is still being set up.
+    let rest: Vec<String> = (0..200).map(|i| format!("app-{i}")).collect();
+    let mut apps = vec![installer("a")];
+    apps.extend(rest.iter().map(|n| installer(n)));
+    env.write_config(apps);
     env.releases.fail(
         "a",
         MoltError::BadToken {
             token: molt_core::error::TokenSource::Saved,
         },
     );
-    for n in ["b", "c"] {
+    for n in &rest {
         env.releases
             .set(n, release("v2.0.0", &[&format!("{n}-setup.exe")]));
-        env.releases.delay(n, Duration::from_millis(300));
+        env.releases.delay(n, Duration::from_secs(5));
     }
     let mut e = env.start();
     e.ready().await;
@@ -242,7 +248,7 @@ async fn a_bad_token_stops_the_rest_of_the_batch() {
             _ => None,
         })
         .collect();
-    assert_eq!(results.len(), 3);
+    assert_eq!(results.len(), 1 + rest.len());
     for r in &results {
         if r.key.repo.repo == "a" {
             assert!(matches!(

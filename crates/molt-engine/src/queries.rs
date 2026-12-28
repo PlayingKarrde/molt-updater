@@ -7,7 +7,7 @@ use std::sync::Arc;
 use molt_core::assets::{asset_choices, pick_asset};
 use molt_core::config::{AppDef, Config, default_portable_dir};
 use molt_core::release::ReleaseQuery;
-use molt_core::{AppKey, AppType, MoltError, RepoRef};
+use molt_core::{AppType, MoltError, RepoRef};
 use molt_github::ReleaseSource;
 use molt_platform::{InventoryScope, Platform};
 
@@ -100,7 +100,7 @@ impl<B: Bk> Inner<B> {
                         detail: e.to_string(),
                     })??;
                 if let Some(app) = app {
-                    entries.retain(|e| activity_mentions(&e.kind, &app));
+                    entries.retain(|e| e.kind.mentions(&app));
                 }
                 // Newest first, `limit` of them.
                 entries.reverse();
@@ -235,16 +235,5 @@ impl<B: Bk> Inner<B> {
             default_dir: default_portable_dir(&config, &probe),
             repo,
         })))
-    }
-}
-
-fn activity_mentions(kind: &molt_core::activity::ActivityKind, app: &AppKey) -> bool {
-    use molt_core::activity::ActivityKind as K;
-    match kind {
-        K::Job { result, .. } => result.key == *app,
-        K::Retyped { from, to, .. } => from == app || to == app,
-        K::Relocated { moves } => moves.iter().any(|m| m.key == *app),
-        K::Added { app: a } | K::Removed { app: a } => a == app,
-        K::Imported { .. } | K::SelfUpdate { .. } | K::RunStopped { .. } => false,
     }
 }

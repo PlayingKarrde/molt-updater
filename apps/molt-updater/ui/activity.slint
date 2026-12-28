@@ -1,0 +1,203 @@
+// Activity: what Molt did, newest first (docs/ux/screens/activity.md). Its toolbar takes the
+// place of the app list's, and the list takes the place of the table and the details.
+import { LineEdit, ListView } from "std-widgets.slint";
+import { Theme, StatusRole } from "theme.slint";
+import { MoltIcons, IconFamily } from "icons.slint";
+import { Icon, StatusIcon, Btn, Chip, GroupLabel } from "widgets.slint";
+
+export struct ActivityRow {
+    // A day, with only its `title`.
+    header: bool,
+    title: string,
+    time: string,
+    name: string,
+    summary: string,
+    detail: string,
+    role: StatusRole,
+    family: IconFamily,
+    open: bool,
+    // The app it is about is still tracked.
+    app: bool,
+}
+
+export struct ActivityChip { label: string, count: int }
+
+export global Activity {
+    in-out property <bool> open;
+    in property <[ActivityRow]> rows;
+    in property <[ActivityChip]> chips;
+    in property <int> chip;
+    in property <string> query;
+    // Only entries about this app; empty for all.
+    in property <string> only;
+    // Failures since it was last looked at.
+    in property <int> problems;
+    in property <bool> has-entries;
+    // Counted up to put the keyboard in the search field.
+    in-out property <int> find;
+
+    callback show();
+    callback search(string);
+    callback select-chip(int);
+    callback any-app();
+    callback clear-filters();
+    callback toggle(int);
+    // -1 copies everything on show.
+    callback copy(int);
+    callback show-app(int);
+    callback clear();
+}
+
+export component ActivityBar inherits Rectangle {
+    background: Theme.surface;
+    TouchArea { }
+    property <int> find: Activity.find;
+    // Typing in the field ends any binding of its text.
+    property <string> query: Activity.query;
+    changed query => { if search.text != query { search.text = query; } }
+    changed find => { search.focus(); search.select-all(); }
+    HorizontalLayout {
+        padding: 8px;
+        padding-left: 12px;
+        padding-right: 12px;
+        spacing: 8px;
+        search := LineEdit {
+            min-width: 160px;
+            max-width: 280px;
+            horizontal-stretch: 1;
+            text: Activity.query;
+            placeholder-text: "Search activity";
+            accessible-label: "Search activity";
+            edited(t) => { Activity.search(t); }
+        }
+        for c[i] in Activity.chips: Chip {
+            y: (parent.height - self.height) / 2;
+            label: c.label;
+            count: c.count;
+            unit: "entry";
+            units: "entries";
+            active: Activity.chip == i;
+            clicked => { Activity.select-chip(i); }
+        }
+        if Activity.only != "": Btn {
+            text: "Only " + Activity.only + "  ×";
+            label: "Only " + Activity.only + ". Show every app";
+            y: (parent.height - self.height) / 2;
+            clicked => { Activity.any-app(); }
+        }
+        Rectangle { horizontal-stretch: 1; }
+        Btn { text: "Copy all"; h: Theme.toolbar-button-height; enabled: Activity.rows.length > 0; clicked => { Activity.copy(-1); } }
+        Btn { text: "Clear"; label: "Clear the activity history"; h: Theme.toolbar-button-height; enabled: Activity.has-entries; clicked => { Activity.clear(); } }
+    }
+}
+
+component Entry inherits Rectangle {
+    in property <ActivityRow> entry;
+    in property <bool> current;
+    callback toggle();
+    callback copy();
+    callback show-app();
+    height: lines.preferred-height;
+    background: current ? Theme.row-selected : touch.has-hover ? Theme.row-hover : transparent;
+    accessible-role: list-item;
+    accessible-label: entry.time + ", " + entry.name + ", " + entry.summary;
+    accessible-expandable: true;
+    accessible-expanded: entry.open;
+    accessible-action-default => { root.toggle(); }
+    accessible-action-expand => { root.toggle(); }
+    touch := TouchArea { height: Theme.row-height; y: 0; clicked => { root.toggle(); } }
+    if current: Rectangle { x: 0; width: Theme.selection-bar-width; background: Theme.accent; }
+    lines := VerticalLayout {
+        HorizontalLayout {
+            height: Theme.row-height;
+            padding-left: 12px;
+            padding-right: 16px;
+            spacing: 10px;
+            Text { width: 44px; text: entry.time; color: Theme.text-tertiary; vertical-alignment: center; }
+            StatusIcon { family: entry.family; tint: Theme.role-color(entry.role); y: (parent.height - self.height) / 2; }
+            Text { width: 150px; text: entry.name; color: Theme.text; font-weight: Theme.weight-semibold; vertical-alignment: center; overflow: elide; }
+            Text { horizontal-stretch: 1; min-width: 0px; text: entry.summary; color: Theme.text; vertical-alignment: center; overflow: elide; }
+            Icon { source: entry.open ? MoltIcons.chevron-down : MoltIcons.chevron-right; tint: Theme.text-secondary; y: (parent.height - self.height) / 2; }
+        }
+        if entry.open: VerticalLayout {
+            // Under the name.
+            padding-left: 92px;
+            padding-right: 16px;
+            padding-bottom: 12px;
+            spacing: 8px;
+            Text { text: entry.detail; color: Theme.text-secondary; wrap: word-wrap; }
+            HorizontalLayout {
+                alignment: start;
+                spacing: 8px;
+                Btn { text: "Copy"; label: "Copy this entry"; clicked => { root.copy(); } }
+                if entry.app: Btn { text: "Show app"; clicked => { root.show-app(); } }
+            }
+        }
+    }
+}
+
+export component ActivityView inherits Rectangle {
+    // A dialog over it takes the keyboard; it comes back here when the dialog closes.
+    in property <bool> covered;
+    changed covered => { if !covered { keys.focus(); } }
+    property <int> current: -1;
+    // Other rows are on show: the highlight would be on another entry.
+    property <int> count: Activity.rows.length;
+    changed count => { root.current = -1; }
+    background: Theme.surface;
+    accessible-role: groupbox;
+    accessible-label: "Activity";
+    init => { keys.focus(); }
+    TouchArea { }
+
+    keys := FocusScope {
+        function go(by: int) {
+            let next = root.current + by;
+            // Over a day's heading.
+            let to = next >= 0 && next < Activity.rows.length && Activity.rows[next].header ? next + by : next;
+            if to >= 0 && to < Activity.rows.length {
+                root.current = to;
+                list.ensure-row-visible(to, ScrollBehavior.instant);
+            }
+        }
+        key-pressed(e) => {
+            if e.text == Key.UpArrow { self.go(-1); return accept; }
+            if e.text == Key.DownArrow { self.go(1); return accept; }
+            if (e.text == Key.Return || e.text == " ") && root.current >= 0 { Activity.toggle(root.current); return accept; }
+            reject
+        }
+        list := ListView {
+            for r[i] in Activity.rows: Rectangle {
+                height: r.header ? Theme.group-header-height : entry.preferred-height;
+                if r.header: HorizontalLayout {
+                    padding-left: 12px;
+                    GroupLabel { text: r.title; }
+                }
+                entry := VerticalLayout {
+                    if !r.header: Entry {
+                        entry: r;
+                        current: root.current == i;
+                        toggle => { root.current = i; keys.focus(); Activity.toggle(i); }
+                        copy => { Activity.copy(i); }
+                        show-app => { Activity.show-app(i); }
+                    }
+                }
+            }
+        }
+        if Activity.rows.length == 0: VerticalLayout {
+            alignment: center;
+            spacing: 12px;
+            padding: 32px;
+            Text {
+                text: Activity.has-entries ? "No entries match." : "Nothing has happened yet. Checks, updates and changes will appear here.";
+                color: Theme.text-secondary;
+                horizontal-alignment: center;
+                wrap: word-wrap;
+            }
+            if Activity.has-entries: HorizontalLayout {
+                alignment: center;
+                Btn { text: "Clear filters"; h: Theme.toolbar-button-height; clicked => { Activity.clear-filters(); } }
+            }
+        }
+    }
+}

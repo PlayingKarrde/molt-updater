@@ -42,7 +42,40 @@ of each phase. The plan is `docs/PLAN.md`; agent briefs follow `docs/AGENT_RULES
    unmounted. The licence and `.pkg`-only cases were checked on images the tests build, not
    on a vendor's. To try more images, put them in a folder and run
    `MOLT_VENDOR_DIR=<folder> cargo test -p molt-platform --lib live_vendor -- --ignored`.
-3. **Phase 4, the GUI** (O7 first), after R3.
+3. **Phase 4, the GUI: a first rough window works** (branch `window`), run on macOS only so
+   far. It has the grouped list, search, filters, categories, details with release notes,
+   check, update, install, cancel, skip, pause, the download chooser, add app, import from
+   git-updater, settings, and a quit that lets installs finish. Seth tries it and it
+   is adjusted from there (PLAN §7).
+   - Settings has General, Folders & categories, GitHub access, Updates, Import and Advanced. Changing the
+     portable apps folder can move the installed apps, with undo (tests:
+     `crates/molt-engine/tests/settings.rs`).
+   - Categories can be created, renamed, given another folder, reordered and removed, from the
+     sidebar or Settings. Apps move between them by dragging to the sidebar, by right-click, with
+     Ctrl/Cmd+Shift+M or from the details; portable apps' files move too, with undo (tests:
+     `crates/molt-engine/tests/categories.rs`).
+   - Apps are put in order by dragging within their category, with Alt+↑/↓ or by right-click.
+     Dropping on another category's rows does nothing, so a near miss never moves files.
+   - Clicking a heading sorts by it (App, Owner, Released, Status), within each category; a third
+     click gives the user's own order back. The order stands still while jobs run.
+   - The window comes back as it was left: size, place, sort, collapsed categories and whether the
+     details show (`src/view.rs`, `window-state.json`).
+   - Activity lists what Molt did, newest first, with search, filters, copying and clearing (with
+     undo); an app's details show its last five entries. A check of several apps is one entry, and
+     a check that finds one app up to date isn't logged (tests: `crates/molt-engine/tests/activity.rs`).
+     Of the design (`docs/ux/screens/activity.md`), these aren't logged yet: changed settings, the
+     token, rate limits, how an installer window ended, and hand edits of the config. "This batch"
+     isn't a filter: a message's View opens the newest entry instead.
+   - Not built yet: editing an app's repository or folder,
+     dragging categories to reorder them, scrolling the list while dragging, stopping a second
+     copy from starting, self-update.
+   - Slint's royalty-free licence needs its badge shown: it is in the About dialog.
+
+## Running the window
+
+- `cargo run --release -p molt-updater` runs the real thing, with Molt's own config.
+- `cargo run -p molt-updater --example demo` runs it on made-up apps: nothing is downloaded,
+  installed or saved, and every state and button can be tried.
 
 ## Testing the CLI on your own apps
 

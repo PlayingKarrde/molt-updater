@@ -1,0 +1,1134 @@
+// The main window (docs/ux/screens/main-window.md), first rough version.
+import { LineEdit, ListView, ScrollView, AboutSlint } from "std-widgets.slint";
+import { Theme, ThemeMode, StatusRole } from "theme.slint";
+import { MoltIcons, IconFamily } from "icons.slint";
+import { Icon, StatusIcon, Btn, Chip, Badge, Tick, ProgressBar, NavItem, GroupLabel, HeaderCell, SortCell, SectionHeading } from "widgets.slint";
+import { Prefs, CategoryRow, SettingsView } from "settings.slint";
+import { Activity, ActivityRow, ActivityChip, ActivityBar, ActivityView } from "activity.slint";
+
+export { Prefs, CategoryRow, Activity, ActivityRow, ActivityChip, Theme, ThemeMode, StatusRole, IconFamily }
+
+export struct Row {
+    header: bool,
+    // Header rows
+    title: string,
+    summary: string,
+    folder: string,
+    collapsed: bool,
+    // App rows
+    name: string,
+    owner: string,
+    kind: string,
+    beta: bool,
+    paused: bool,
+    notice: bool,
+    stale: bool,
+    current: string,
+    available: string,
+    newer: bool,
+    released: string,
+    status: string,
+    role: StatusRole,
+    family: IconFamily,
+    progress: float,
+    action: string,
+    action-enabled: bool,
+    selected: bool,
+    ticked: bool,
+    // What a screen reader says for the row.
+    label: string,
+}
+
+// `category`: its place in the list of categories, -1 for "No category", -2 for neither.
+export struct Count { label: string, count: int, updates: int, category: int }
+
+// `here`: the apps are already in it.
+export struct MoveItem { title: string, here: bool }
+
+export struct CategoryMenu { can-up: bool, can-down: bool, can-remove: bool, remove: string }
+
+export struct Detail {
+    valid: bool,
+    name: string,
+    repo: string,
+    kind: string,
+    beta: bool,
+    paused: bool,
+    status: string,
+    role: StatusRole,
+    family: IconFamily,
+    progress: float,
+    reason: string,
+    versions: string,
+    checked: string,
+    action: string,
+    action-enabled: bool,
+    skip: string,
+    notice-title: string,
+    notice-body: string,
+    notes-title: string,
+    asset: string,
+    asset-how: string,
+    category: string,
+    folder: string,
+    installed: bool,
+    editable: bool,
+}
+
+export struct MdBlock {
+    kind: int, // 0 paragraph, 1 h1, 2 h2+, 3 code block, 4 list item, 5 quote
+    text: styled-text,
+    plain: string,
+    marker: string,
+}
+
+export enum DialogKind { none, confirm, prompt, chooser, busy, about }
+
+export struct Dialog {
+    kind: DialogKind,
+    title: string,
+    body: string,
+    ok: string,
+    danger: bool,
+    placeholder: string,
+    // A second answer beside `ok`; empty for none.
+    alt: string,
+    // What a prompt starts with.
+    text: string,
+    // The Add dialog also asks for the package type.
+    ask-type: bool,
+    // The New category dialog also asks for a folder.
+    ask-folder: bool,
+}
+
+export struct Choice { name: string, note: string, current: bool }
+
+export global Ui {
+    in property <[Row]> rows;
+    in property <[Count]> chips;
+    in property <int> chip;
+    in property <[Count]> scopes;
+    in property <int> scope;
+    in property <bool> has-categories;
+    // 0 name, 1 owner, 2 status, 3 released; -1 for the user's own order.
+    in property <int> sort-column: -1;
+    in property <bool> sort-reversed;
+    in property <bool> sort-outdated;
+
+    in property <string> check-label: "Check all";
+    in property <bool> check-enabled;
+    in property <string> update-label: "Update";
+    in property <bool> update-enabled;
+    in property <string> install-label;
+
+    in property <Detail> detail;
+    in property <[MdBlock]> notes;
+    // Its last few entries in Activity: `time`, `summary`, `family` and `role`.
+    in property <[ActivityRow]> history;
+
+    in property <string> empty-title;
+    in property <string> empty-body;
+    in property <bool> first-run;
+    in property <bool> config-broken;
+
+    in property <string> banner;
+    in property <StatusRole> banner-role;
+    in property <string> banner-action;
+
+    in property <string> toast;
+    in property <StatusRole> toast-role;
+    in property <IconFamily> toast-family;
+    in property <string> toast-action;
+
+    in property <string> jobs;
+    in property <bool> can-cancel;
+    in property <string> quota;
+    in property <bool> quota-low;
+    in property <string> checked;
+
+    in property <Dialog> dialog;
+    in property <string> dialog-error;
+    in property <bool> dialog-busy;
+    in property <[Choice]> choices;
+    in-out property <string> dialog-folder;
+
+    in property <string> move-title;
+    in property <[MoveItem]> move-items;
+    // The move menu is about rows of the table, so it offers Move up and Move down too.
+    in property <bool> move-order;
+    in property <bool> move-can-up;
+    in property <bool> move-can-down;
+    in property <CategoryMenu> category-menu;
+
+    in property <string> query;
+    callback search(string);
+    callback select-chip(int);
+    callback select-scope(int);
+    callback sort-by(int);
+    callback row-clicked(int, bool);
+    callback row-ticked(int);
+    callback row-action(int);
+    callback move-cursor(int) -> int;
+    callback cursor-action();
+    callback check();
+    callback update();
+    callback install();
+    callback cancel-all();
+    // primary, skip, pause, beta, open, folder, page, choose, stop-tracking, dismiss, activity
+    callback detail-action(string);
+    callback web-link(string) -> bool;
+    callback banner-clicked();
+    callback toast-clicked();
+    callback toast-closed();
+    callback add-app();
+    callback import();
+    callback token();
+    callback reload-config();
+    callback restore-config();
+    callback dialog-accept(string, bool);
+    callback dialog-alt();
+    callback dialog-cancel();
+    callback choose(int);
+    callback dialog-pick-folder(string);
+    // These two fill the move menu, and say whether there is anything to move.
+    callback row-menu(int) -> bool;
+    callback move-menu(bool) -> bool;
+    // Its place in the move menu, or -1 for a new category.
+    callback move-pick(int);
+    callback category-menu-for(int) -> bool;
+    // rename, folder, open, up, down, remove
+    callback category-action(string);
+    callback new-category();
+    callback drag-started(int);
+    // Where rows dropped before this row would go: the row to draw the line above, -1 when
+    // that changes nothing, -2 when they can't be dropped there.
+    callback drag-over(int) -> int;
+    // The category, and the row to drop above.
+    callback drag-ended(int, int);
+    // One place up or down; the row the app ends up on, or -1.
+    callback nudge(int) -> int;
+    callback about();
+    callback quit();
+}
+
+// Column widths. Owner, then Released, give way when the table gets narrow.
+global Cols {
+    // Set when the window is resized, so that the layout never depends on itself.
+    in-out property <length> window: 1280px;
+    in-out property <bool> docked;
+    out property <length> table: window - Theme.sidebar-width - 1px - (docked ? Theme.details-width + 1px : 0px);
+    out property <length> owner: table < 940px ? 0px : 116px;
+    out property <length> released: table < 820px ? 0px : 100px;
+    out property <length> version: 92px;
+    out property <length> status: 178px;
+    out property <length> action: 116px;
+}
+
+// Rows being dragged, to the sidebar or to another place in the table, in window coordinates.
+export global Drag {
+    in-out property <bool> active;
+    in-out property <length> x;
+    in-out property <length> y;
+    // The category under the pointer, as in `Count.category`; -2 for none.
+    in-out property <int> target: -2;
+    // The table row under the pointer, and what `Ui.drag-over` said about it.
+    in-out property <int> row: -1;
+    in-out property <int> line: -2;
+    in property <string> label;
+}
+
+component ScopeItem inherits Rectangle {
+    in property <Count> scope;
+    in property <bool> active;
+    callback clicked();
+    callback menu(length, length);
+    height: Theme.nav-item-height;
+    property <bool> over: Drag.active && scope.category >= -1
+        && Drag.x >= self.absolute-position.x && Drag.x < self.absolute-position.x + self.width
+        && Drag.y >= self.absolute-position.y && Drag.y < self.absolute-position.y + self.height;
+    changed over => {
+        if over { Drag.target = scope.category; } else if Drag.target == scope.category { Drag.target = -2; }
+    }
+    nav := NavItem {
+        label: scope.label;
+        count: scope.count;
+        updates: scope.updates;
+        active: root.active;
+        dropping: root.over;
+        covered: more.opacity > 0;
+        clicked => { root.clicked(); }
+        menu(x, y) => { if scope.category >= 0 { root.menu(x, y); } }
+    }
+    more := Btn {
+        x: parent.width - self.width - 2px;
+        width: self.h;
+        visible: scope.category >= 0;
+        opacity: scope.category >= 0 && !Drag.active && (nav.has-hover || self.has-hover || self.focused) ? 1 : 0;
+        has-icon: true;
+        icon: MoltIcons.more;
+        kind: "ghost";
+        label: "Edit category " + scope.label;
+        clicked => { root.menu(self.absolute-position.x, self.absolute-position.y + self.height); }
+    }
+}
+
+component RowView inherits Rectangle {
+    in property <Row> app;
+    callback clicked(bool);
+    callback ticked();
+    callback action();
+    // A right-click, in window coordinates.
+    callback menu(length, length);
+    callback drag-started();
+    height: Theme.row-height;
+    background: app.selected ? (touch.has-hover ? Theme.row-selected-hover : Theme.row-selected)
+        : touch.has-hover ? Theme.row-hover : transparent;
+    accessible-role: list-item;
+    accessible-label: app.label;
+    accessible-item-selectable: true;
+    accessible-item-selected: app.selected;
+    accessible-action-default => { root.clicked(false); }
+    touch := TouchArea {
+        property <bool> dragging;
+        // Pressing a ticked row may be the start of dragging all of them, so it waits.
+        property <bool> pending;
+        mouse-cursor: !self.dragging || !Drag.active ? MouseCursor.default
+            : Drag.target == -2 && Drag.line == -2 ? MouseCursor.no-drop : MouseCursor.grabbing;
+        pointer-event(e) => {
+            if e.kind == PointerEventKind.down && e.button == PointerEventButton.left {
+                self.dragging = false;
+                self.pending = app.ticked && !e.modifiers.control;
+                if !self.pending { root.clicked(e.modifiers.control); }
+            }
+            if e.kind == PointerEventKind.down && e.button == PointerEventButton.right {
+                root.menu(self.absolute-position.x + self.mouse-x, self.absolute-position.y + self.mouse-y);
+            }
+            if e.kind == PointerEventKind.up && e.button == PointerEventButton.left {
+                if self.dragging {
+                    // Not active any more: cancelled with Esc.
+                    let to = Drag.active ? Drag.target : -2;
+                    let line = Drag.active ? Drag.line : -2;
+                    Drag.active = false;
+                    Ui.drag-ended(to, line);
+                } else if self.pending {
+                    root.clicked(false);
+                }
+                self.dragging = false;
+                self.pending = false;
+            }
+            if e.kind == PointerEventKind.cancel && self.dragging {
+                self.dragging = false;
+                Drag.active = false;
+                Ui.drag-ended(-2, -2);
+            }
+        }
+        moved => {
+            if self.pressed && !self.dragging
+                && (abs(self.mouse-x - self.pressed-x) > 4px || abs(self.mouse-y - self.pressed-y) > 4px) {
+                self.dragging = true;
+                Drag.target = -2;
+                Drag.row = -1;
+                Drag.line = -2;
+                Drag.active = true;
+                root.drag-started();
+            }
+            Drag.x = self.absolute-position.x + self.mouse-x;
+            Drag.y = self.absolute-position.y + self.mouse-y;
+        }
+    }
+    if app.selected: Rectangle { x: 0; width: Theme.selection-bar-width; background: Theme.accent; }
+    HorizontalLayout {
+        padding-left: 4px;
+        padding-right: 12px;
+        Rectangle {
+            width: 32px;
+            Tick { checked: app.ticked; label: "Select " + app.name; toggled => { root.ticked(); } }
+        }
+        HorizontalLayout {
+            horizontal-stretch: 1;
+            min-width: 120px;
+            spacing: 6px;
+            padding-left: 8px;
+            padding-right: 8px;
+            Text { text: app.name; color: Theme.text; vertical-alignment: center; overflow: elide; min-width: min(40px, self.preferred-width); }
+            Badge { text: app.kind; y: (parent.height - self.height) / 2; }
+            if app.beta: Badge { text: "Beta"; y: (parent.height - self.height) / 2; }
+            if app.paused: Badge { text: "Paused"; y: (parent.height - self.height) / 2; }
+            if app.notice: Rectangle {
+                width: 8px;
+                height: 8px;
+                y: (parent.height - self.height) / 2;
+                border-radius: 4px;
+                background: Theme.info;
+            }
+            Rectangle { horizontal-stretch: 1; }
+        }
+        if Cols.owner > 0: Text { width: Cols.owner; text: app.owner; color: Theme.text-secondary; vertical-alignment: center; overflow: elide; }
+        Text { width: Cols.version; text: app.current; color: Theme.text; vertical-alignment: center; overflow: elide; }
+        Text {
+            width: Cols.version;
+            text: app.available;
+            color: app.newer ? Theme.info : Theme.text;
+            vertical-alignment: center;
+            overflow: elide;
+            font-weight: app.newer ? Theme.weight-semibold : Theme.weight-regular;
+        }
+        if Cols.released > 0: Text { width: Cols.released; text: app.released; color: Theme.text-secondary; vertical-alignment: center; overflow: elide; }
+        HorizontalLayout {
+            width: Cols.status;
+            spacing: 8px;
+            padding-right: 8px;
+            if app.family == IconFamily.progress: ProgressBar { min-width: 64px; horizontal-stretch: 1; progress: app.progress; y: (parent.height - self.height) / 2; }
+            if app.family != IconFamily.progress: StatusIcon {
+                family: app.family;
+                tint: app.stale ? Theme.muted : Theme.role-color(app.role);
+                y: (parent.height - self.height) / 2;
+            }
+            Text {
+                text: app.status;
+                color: app.stale ? Theme.muted : Theme.role-color(app.role);
+                vertical-alignment: center;
+                overflow: elide;
+                horizontal-stretch: app.family == IconFamily.progress ? 0 : 1;
+            }
+        }
+        HorizontalLayout {
+            width: Cols.action;
+            alignment: end;
+            if app.action != "": Btn {
+                text: app.action;
+                label: app.action + " " + app.name;
+                enabled: app.action-enabled;
+                min-width: 64px;
+                y: (parent.height - self.height) / 2;
+                clicked => { root.action(); }
+            }
+        }
+    }
+}
+
+component GroupView inherits Rectangle {
+    in property <Row> group;
+    callback clicked();
+    height: Theme.group-header-height;
+    background: touch.has-hover ? Theme.row-hover : Theme.surface;
+    accessible-role: button;
+    accessible-label: group.title + ", " + group.summary + (group.collapsed ? ", collapsed" : ", expanded");
+    accessible-action-default => { root.clicked(); }
+    touch := TouchArea { clicked => { root.clicked(); } }
+    Rectangle { y: parent.height - 1px; height: 1px; background: Theme.border; }
+    HorizontalLayout {
+        padding-left: 12px;
+        padding-right: 16px;
+        spacing: 8px;
+        Icon { source: group.collapsed ? MoltIcons.chevron-right : MoltIcons.chevron-down; tint: Theme.text-secondary; y: (parent.height - self.height) / 2; }
+        GroupLabel { text: group.title; }
+        Text { text: group.summary; color: Theme.text-tertiary; vertical-alignment: center; }
+        Text { text: group.folder; color: Theme.text-tertiary; vertical-alignment: center; horizontal-alignment: right; horizontal-stretch: 1; overflow: elide; }
+    }
+}
+
+component NoteBlock inherits VerticalLayout {
+    in property <MdBlock> block;
+    callback link(string);
+    if block.kind == 1 || block.kind == 2: VerticalLayout {
+        padding-top: 6px;
+        Text { text: block.plain; color: Theme.text; font-size: block.kind == 1 ? Theme.font-subtitle : Theme.font-body; font-weight: Theme.weight-semibold; wrap: word-wrap; }
+    }
+    if block.kind == 0 || block.kind == 4 || block.kind == 5: HorizontalLayout {
+        spacing: 6px;
+        if block.kind == 5: Rectangle { width: 3px; background: Theme.border; }
+        if block.kind == 4: Text { text: block.marker; width: 16px; color: Theme.text-secondary; horizontal-alignment: right; }
+        StyledText {
+            horizontal-stretch: 1;
+            // Not exposed to screen readers by itself (D1).
+            accessible-role: text;
+            accessible-label: block.plain;
+            text: block.text;
+            default-color: Theme.text;
+            link-color: Theme.link;
+            link-clicked(url) => { root.link(url); }
+        }
+    }
+    if block.kind == 3: Rectangle {
+        border-radius: Theme.radius-md;
+        background: Theme.code-block;
+        code := VerticalLayout {
+            padding: 8px;
+            Text { text: block.plain; font-family: Theme.font-mono; font-size: Theme.font-caption; color: Theme.text; wrap: char-wrap; }
+        }
+    }
+}
+
+component KeyValue inherits HorizontalLayout {
+    in property <string> key;
+    in property <string> value;
+    spacing: 12px;
+    Text { text: key; width: 76px; color: Theme.text-secondary; }
+    Text { text: value; color: Theme.text; wrap: char-wrap; horizontal-stretch: 1; }
+}
+
+component Details inherits Rectangle {
+    callback close();
+    callback move-menu(length, length);
+    background: Theme.surface;
+    accessible-role: groupbox;
+    accessible-label: "Details of " + Ui.detail.name;
+    scroll := ScrollView {
+        content-width: self.visible-width;
+        VerticalLayout {
+            width: scroll.visible-width;
+            padding: 20px;
+            padding-top: 14px;
+            spacing: 6px;
+            alignment: start;
+            HorizontalLayout {
+                Text { text: Ui.detail.name; font-size: Theme.font-title; font-weight: Theme.weight-semibold; color: Theme.text; horizontal-stretch: 1; vertical-alignment: center; overflow: elide; }
+                Btn { has-icon: true; icon: MoltIcons.close; kind: "ghost"; label: "Hide details"; clicked => { root.close(); } }
+            }
+            HorizontalLayout {
+                alignment: start;
+                Btn { kind: "link"; text: Ui.detail.repo; h: 22px; label: "Open " + Ui.detail.repo + " on GitHub"; clicked => { Ui.detail-action("page"); } }
+            }
+            HorizontalLayout {
+                spacing: 6px;
+                alignment: start;
+                Badge { text: Ui.detail.kind; }
+                if Ui.detail.beta: Badge { text: "Beta"; }
+                if Ui.detail.paused: Badge { text: "Paused"; }
+            }
+            Rectangle { height: 6px; }
+            HorizontalLayout {
+                spacing: 8px;
+                if Ui.detail.family != IconFamily.progress: StatusIcon { family: Ui.detail.family; tint: Theme.role-color(Ui.detail.role); width: Theme.icon-md; height: Theme.icon-md; y: (parent.height - self.height) / 2; }
+                Text { text: Ui.detail.status; color: Theme.role-color(Ui.detail.role); font-size: Theme.font-subtitle; font-weight: Theme.weight-semibold; vertical-alignment: center; wrap: word-wrap; horizontal-stretch: 1; }
+            }
+            if Ui.detail.family == IconFamily.progress: ProgressBar { progress: Ui.detail.progress; }
+            if Ui.detail.versions != "": Text { text: Ui.detail.versions; color: Theme.text; wrap: word-wrap; }
+            if Ui.detail.reason != "": Text { text: Ui.detail.reason; color: Theme.text; wrap: word-wrap; }
+            HorizontalLayout {
+                spacing: 8px;
+                alignment: start;
+                padding-top: 4px;
+                padding-bottom: 4px;
+                if Ui.detail.action != "": Btn { text: Ui.detail.action; kind: Ui.detail.action == "Check" || Ui.detail.action == "Cancel" ? "secondary" : "primary"; h: Theme.toolbar-button-height; enabled: Ui.detail.action-enabled; clicked => { Ui.detail-action("primary"); } }
+                if Ui.detail.skip != "": Btn { text: Ui.detail.skip; h: Theme.toolbar-button-height; clicked => { Ui.detail-action("skip"); } }
+                if Ui.detail.installed && Ui.detail.action != "Open": Btn { text: "Open"; h: Theme.toolbar-button-height; clicked => { Ui.detail-action("open"); } }
+            }
+            Text { text: Ui.detail.checked; color: Theme.text-tertiary; font-size: Theme.font-caption; }
+
+            if Ui.detail.notice-title != "": Rectangle {
+                border-radius: Theme.radius-lg;
+                background: Theme.info-subtle;
+                VerticalLayout {
+                    padding: 12px;
+                    spacing: 4px;
+                    Text { text: Ui.detail.notice-title; color: Theme.text; font-weight: Theme.weight-semibold; wrap: word-wrap; }
+                    Text { text: Ui.detail.notice-body; color: Theme.text; wrap: word-wrap; }
+                    HorizontalLayout { alignment: end; Btn { text: "Dismiss"; clicked => { Ui.detail-action("dismiss"); } } }
+                }
+            }
+
+            SectionHeading { text: "DOWNLOAD"; }
+            Text { text: Ui.detail.asset; color: Theme.text; wrap: char-wrap; }
+            HorizontalLayout {
+                Text { text: Ui.detail.asset-how; color: Theme.text-secondary; vertical-alignment: center; horizontal-stretch: 1; overflow: elide; }
+                Btn { text: "Change…"; label: "Change download"; enabled: Ui.detail.editable; clicked => { Ui.detail-action("choose"); } }
+            }
+
+            SectionHeading { text: "SETTINGS"; }
+            HorizontalLayout {
+                spacing: 12px;
+                Text { text: "Category"; width: 76px; color: Theme.text-secondary; vertical-alignment: center; }
+                Text { text: Ui.detail.category; color: Theme.text; vertical-alignment: center; overflow: elide; horizontal-stretch: 1; }
+                change := Btn {
+                    text: "Change…";
+                    label: "Change category";
+                    enabled: Ui.detail.editable;
+                    clicked => { root.move-menu(change.absolute-position.x, change.absolute-position.y + change.height); }
+                }
+            }
+            if Ui.detail.folder != "": KeyValue { key: "Folder"; value: Ui.detail.folder; }
+            if Ui.detail.folder != "" && Ui.detail.installed: HorizontalLayout { alignment: end; Btn { text: "Open folder"; clicked => { Ui.detail-action("folder"); } } }
+            HorizontalLayout {
+                spacing: 6px;
+                Tick { checked: Ui.detail.beta; label: "Include beta versions"; enabled: Ui.detail.editable; toggled => { Ui.detail-action("beta"); } }
+                Text { text: "Include beta versions"; color: Theme.text; vertical-alignment: center; horizontal-stretch: 1; }
+            }
+            HorizontalLayout {
+                spacing: 6px;
+                Tick { checked: Ui.detail.paused; label: "Pause updates"; toggled => { Ui.detail-action("pause"); } }
+                Text { text: "Pause updates"; color: Theme.text; vertical-alignment: center; horizontal-stretch: 1; }
+            }
+            HorizontalLayout {
+                alignment: start;
+                Btn { kind: "danger"; text: "Stop tracking"; label: "Stop tracking " + Ui.detail.name; enabled: Ui.detail.editable; clicked => { Ui.detail-action("stop-tracking"); } }
+            }
+
+            if Ui.history.length > 0: SectionHeading { text: "HISTORY"; }
+            for h in Ui.history: HorizontalLayout {
+                spacing: 8px;
+                StatusIcon { family: h.family; tint: Theme.role-color(h.role); y: 2px; }
+                VerticalLayout {
+                    horizontal-stretch: 1;
+                    Text { text: h.summary; color: Theme.text; wrap: word-wrap; }
+                    Text { text: h.time; color: Theme.text-tertiary; font-size: Theme.font-caption; }
+                }
+            }
+            if Ui.history.length > 0: HorizontalLayout {
+                alignment: start;
+                Btn { kind: "link"; text: "Show all in Activity"; h: 22px; clicked => { Ui.detail-action("activity"); } }
+            }
+
+            if Ui.detail.notes-title != "": SectionHeading { text: Ui.detail.notes-title; }
+            for b in Ui.notes: NoteBlock { block: b; link(url) => { if Ui.web-link(url) { Platform.open-url(url); } } }
+        }
+    }
+}
+
+component TypeChoice inherits Rectangle {
+    in property <string> text;
+    in property <bool> active;
+    callback clicked();
+    height: Theme.chip-height;
+    min-width: l.preferred-width;
+    border-radius: Theme.radius-pill;
+    border-width: 1px;
+    border-color: active ? Theme.accent : Theme.border-strong;
+    background: active ? Theme.accent-subtle : transparent;
+    accessible-role: radio-button;
+    accessible-label: text;
+    accessible-checkable: true;
+    accessible-checked: active;
+    accessible-action-default => { root.clicked(); }
+    TouchArea { clicked => { root.clicked(); } }
+    l := HorizontalLayout { padding-left: 14px; padding-right: 14px; Text { text: root.text; color: Theme.text; vertical-alignment: center; } }
+}
+
+component Sheet inherits Rectangle {
+    background: Theme.scrim;
+    property <bool> portable: true;
+    property <bool> prompt: Ui.dialog.kind == DialogKind.prompt;
+    property <string> typed: Ui.dialog.text;
+    function submit() {
+        if !Ui.dialog-busy && (!prompt || typed != "") { Ui.dialog-accept(typed, portable); }
+    }
+    init => { if !prompt { keys.focus(); } }
+    TouchArea { }
+    // Tab goes round inside the dialog: one of these on either side sends it back in.
+    FocusScope { width: 1px; height: 1px; focus-gained => { keys.focus(); } }
+    keys := FocusScope {
+        capture-key-pressed(e) => {
+            if e.text == Key.Escape && Ui.dialog.kind != DialogKind.busy { Ui.dialog-cancel(); return accept; }
+            reject
+        }
+        key-pressed(e) => {
+            if e.text == Key.Return && Ui.dialog.kind == DialogKind.confirm { root.submit(); return accept; }
+            if e.text == Key.Tab || e.text == Key.Backtab { return reject; }
+            // Other keys never reach the window behind the dialog.
+            accept
+        }
+        Rectangle {
+            width: min(root.width - 32px, Ui.dialog.kind == DialogKind.chooser ? Theme.sheet-width : Theme.dialog-width);
+            height: min(root.height - 32px, card.preferred-height);
+            background: Theme.surface-raised;
+            border-radius: Theme.radius-xl;
+            border-width: 1px;
+            border-color: Theme.border;
+            drop-shadow-blur: Theme.shadow-sheet-blur;
+            drop-shadow-offset-y: Theme.shadow-sheet-y;
+            drop-shadow-color: Theme.shadow;
+            accessible-role: groupbox;
+            accessible-label: Ui.dialog.title;
+            card := VerticalLayout {
+                padding: 20px;
+                spacing: 12px;
+                Text { text: Ui.dialog.title; color: Theme.text; font-size: Theme.font-subtitle; font-weight: Theme.weight-semibold; wrap: word-wrap; }
+                if Ui.dialog.body != "": Text { text: Ui.dialog.body; color: Theme.text; wrap: word-wrap; }
+                if prompt: LineEdit {
+                    text: Ui.dialog.text;
+                    placeholder-text: Ui.dialog.placeholder;
+                    enabled: !Ui.dialog-busy;
+                    accessible-label: Ui.dialog.title + ", " + Ui.dialog.placeholder;
+                    edited(t) => { root.typed = t; }
+                    accepted => { root.submit(); }
+                    init => { self.focus(); self.select-all(); }
+                }
+                if Ui.dialog.ask-folder: HorizontalLayout {
+                    spacing: 8px;
+                    LineEdit {
+                        horizontal-stretch: 1;
+                        placeholder-text: "Folder";
+                        accessible-label: "Folder";
+                        text <=> Ui.dialog-folder;
+                        accepted => { root.submit(); }
+                    }
+                    Btn { text: "Choose…"; label: "Choose a folder"; h: Theme.toolbar-button-height; y: (parent.height - self.height) / 2; clicked => { Ui.dialog-pick-folder(root.typed); } }
+                }
+                if Ui.dialog.ask-type: HorizontalLayout {
+                    spacing: 8px;
+                    alignment: start;
+                    TypeChoice { text: "Portable"; active: root.portable; clicked => { root.portable = true; } }
+                    TypeChoice { text: "Installer"; active: !root.portable; clicked => { root.portable = false; } }
+                }
+                if Ui.dialog.kind == DialogKind.chooser: ListView {
+                    height: min(360px, Ui.choices.length * 44px);
+                    for c[i] in Ui.choices: Rectangle {
+                        height: 44px;
+                        border-radius: Theme.radius-md;
+                        background: pick.has-hover ? Theme.row-hover : transparent;
+                        accessible-role: button;
+                        accessible-label: c.name + ", " + c.note;
+                        accessible-action-default => { Ui.choose(i); }
+                        pick := TouchArea { clicked => { Ui.choose(i); } }
+                        HorizontalLayout {
+                            padding-left: 8px;
+                            padding-right: 8px;
+                            spacing: 8px;
+                            Rectangle { width: 16px; if c.current: Icon { source: MoltIcons.check; tint: Theme.accent; } }
+                            VerticalLayout {
+                                alignment: center;
+                                Text { text: c.name; color: Theme.text; overflow: elide; }
+                                Text { text: c.note; color: Theme.text-tertiary; font-size: Theme.font-caption; overflow: elide; }
+                            }
+                        }
+                    }
+                }
+                if Ui.dialog.kind == DialogKind.about: AboutSlint { height: 90px; }
+                if Ui.dialog-error != "": Text { text: Ui.dialog-error; color: Theme.danger; wrap: word-wrap; accessible-role: text; accessible-label: self.text; accessible-live-region: AccessibleLiveness.polite; }
+                if Ui.dialog.kind != DialogKind.busy: HorizontalLayout {
+                    alignment: end;
+                    spacing: 8px;
+                    Btn { text: Ui.dialog.kind == DialogKind.about ? "Close" : "Cancel"; h: Theme.toolbar-button-height; clicked => { Ui.dialog-cancel(); } }
+                    if Ui.dialog.alt != "": Btn { text: Ui.dialog.alt; h: Theme.toolbar-button-height; clicked => { Ui.dialog-alt(); } }
+                    if Ui.dialog.ok != "": Btn {
+                        text: Ui.dialog-busy ? "Checking…" : Ui.dialog.ok;
+                        kind: "primary";
+                        h: Theme.toolbar-button-height;
+                        enabled: !Ui.dialog-busy && (!prompt || root.typed != "");
+                        clicked => { root.submit(); }
+                    }
+                }
+            }
+        }
+    }
+    FocusScope { width: 1px; height: 1px; focus-gained => { keys.focus(); } }
+}
+
+export component MainWindow inherits Window {
+    title: "Molt Updater";
+    default-font-size: 14px;
+    preferred-width: 1280px;
+    preferred-height: 760px;
+    min-width: 960px;
+    min-height: 480px;
+    background: Theme.surface;
+
+    in-out property <bool> details-open: true;
+    property <bool> docked: details-open && Ui.detail.valid && Cols.window >= 1200px;
+    changed width => { Cols.window = self.width; }
+    changed docked => { Cols.docked = docked; }
+    property <bool> settings-open: Prefs.open;
+    changed settings-open => { if !settings-open && !activity-open { table.focus(); } }
+    property <bool> activity-open: Activity.open;
+    // Typing in the field ends any binding of its text.
+    property <string> query: Ui.query;
+    changed query => { if search.text != query { search.text = query; } }
+    changed activity-open => { if !activity-open && !settings-open { table.focus(); } }
+    // The only way to the clipboard is through a text field.
+    public function copy-text(t: string) {
+        clip.text = t;
+        clip.select-all();
+        clip.copy();
+        clip.text = "";
+    }
+    clip := TextInput { x: 0; y: 0; width: 0px; height: 0px; opacity: 0; single-line: false; read-only: true; accessible-role: none; }
+    property <bool> dialog-open: Ui.dialog.kind != DialogKind.none;
+    changed dialog-open => { if !dialog-open && !settings-open && !activity-open { table.focus(); } }
+
+    if Platform.os == OperatingSystemType.macos: MenuBar {
+        Menu {
+            title: "Molt Updater";
+            MenuItem { title: "About Molt Updater"; role: MenuItemRole.about; activated => { Ui.about(); } }
+            MenuItem { title: "Settings…"; activated => { Prefs.open = true; } }
+            MenuItem { title: "Quit Molt Updater"; role: MenuItemRole.quit; activated => { Ui.quit(); } }
+        }
+        Menu {
+            title: "Apps";
+            MenuItem { title: "Check"; activated => { Ui.check(); } }
+            MenuItem { title: "Update"; activated => { Ui.update(); } }
+            MenuSeparator { }
+            MenuItem { title: "Add App…"; activated => { Ui.add-app(); } }
+            MenuItem { title: "New Category…"; activated => { Ui.new-category(); } }
+            MenuItem { title: "Import from git-updater…"; activated => { Ui.import(); } }
+            MenuItem { title: "GitHub Token…"; activated => { Ui.token(); } }
+        }
+        Menu {
+            title: "View";
+            MenuItem { title: "Activity"; checkable: true; checked: Activity.open; activated => { if Activity.open { Activity.open = false; } else { Activity.show(); } } }
+            MenuItem { title: "Show Details"; checkable: true; checked: details-open; activated => { details-open = !details-open; } }
+            Menu {
+                title: "Sort By";
+                MenuItem { title: "Manual Order"; checkable: true; checked: Ui.sort-column == -1; activated => { Ui.sort-by(-1); } }
+                MenuSeparator { }
+                MenuItem { title: "Name"; checkable: true; checked: Ui.sort-column == 0; activated => { Ui.sort-by(0); } }
+                MenuItem { title: "Owner"; checkable: true; checked: Ui.sort-column == 1; activated => { Ui.sort-by(1); } }
+                MenuItem { title: "Status"; checkable: true; checked: Ui.sort-column == 2; activated => { Ui.sort-by(2); } }
+                MenuItem { title: "Release Date"; checkable: true; checked: Ui.sort-column == 3; activated => { Ui.sort-by(3); } }
+            }
+        }
+    }
+
+    init => { Cols.window = self.width; table.focus(); }
+
+    // The menus are opened from several places, always at a point in the window.
+    move-area := ContextMenuArea {
+        x: 0;
+        y: 0;
+        width: 0px;
+        height: 0px;
+        Menu {
+            MenuItem { title: Ui.move-title; enabled: false; }
+            for m[i] in Ui.move-items: MenuItem { title: m.title; checkable: true; checked: m.here; activated => { Ui.move-pick(i); } }
+            MenuSeparator { }
+            MenuItem { title: "New category…"; activated => { Ui.move-pick(-1); } }
+            if Ui.move-order: MenuSeparator { }
+            if Ui.move-order && Ui.sort-column >= 0: MenuItem { title: "Sort by Manual order to reorder"; enabled: false; }
+            if Ui.move-order: MenuItem { title: "Move up"; enabled: Ui.move-can-up; activated => { Ui.nudge(-1); } }
+            if Ui.move-order: MenuItem { title: "Move down"; enabled: Ui.move-can-down; activated => { Ui.nudge(1); } }
+        }
+    }
+    category-area := ContextMenuArea {
+        x: 0;
+        y: 0;
+        width: 0px;
+        height: 0px;
+        Menu {
+            MenuItem { title: "Rename…"; activated => { Ui.category-action("rename"); } }
+            MenuItem { title: "Change folder…"; activated => { Ui.category-action("folder"); } }
+            MenuItem { title: "Open folder"; activated => { Ui.category-action("open"); } }
+            MenuSeparator { }
+            MenuItem { title: "Move up"; enabled: Ui.category-menu.can-up; activated => { Ui.category-action("up"); } }
+            MenuItem { title: "Move down"; enabled: Ui.category-menu.can-down; activated => { Ui.category-action("down"); } }
+            MenuSeparator { }
+            MenuItem { title: Ui.category-menu.remove; enabled: Ui.category-menu.can-remove; activated => { Ui.category-action("remove"); } }
+        }
+    }
+    function show-category-menu(i: int, x: length, y: length) {
+        // Clear of the right edge, where a menu would be cut off.
+        if Ui.category-menu-for(i) { category-area.show({ x: min(x, root.width - 320px), y: y }); }
+    }
+    function open-move-menu(x: length, y: length) {
+        move-area.show({ x: min(x, root.width - 260px), y: y });
+    }
+
+    FocusScope {
+        capture-key-pressed(e) => {
+            if Drag.active && e.text == Key.Escape { Drag.active = false; return accept; }
+            if dialog-open { return reject; }
+            if e.modifiers.control && e.text == "," { Prefs.open = !Prefs.open; return accept; }
+            if e.modifiers.control && e.text == "l" { if Activity.open && !Prefs.open { Activity.open = false; } else { Activity.show(); } return accept; }
+            if Prefs.open { return reject; }
+            if Activity.open && e.text == Key.Escape { Activity.open = false; return accept; }
+            if Activity.open && e.modifiers.control && e.text == "f" { Activity.find += 1; return accept; }
+            if Activity.open && e.modifiers.control && (e.text == "i" || e.modifiers.shift) { return reject; }
+            if e.modifiers.control {
+                if e.modifiers.shift && (e.text == "m" || e.text == "M") {
+                    if Ui.move-menu(false) { open-move-menu(Theme.sidebar-width + 60px, Theme.toolbar-height + 60px); }
+                    return accept;
+                }
+                if e.text == "f" { search.focus(); search.select-all(); return accept; }
+                if e.text == "r" { Ui.check(); return accept; }
+                if e.text == "u" { Ui.update(); return accept; }
+                if e.text == "n" { Ui.add-app(); return accept; }
+                if e.text == "i" { details-open = !details-open; return accept; }
+            }
+            reject
+        }
+
+        VerticalLayout {
+            // ---- toolbar
+            Rectangle {
+                visible: !settings-open && !activity-open;
+                height: Theme.toolbar-height;
+                background: Theme.surface;
+                HorizontalLayout {
+                    padding: 8px;
+                    padding-left: 12px;
+                    padding-right: 12px;
+                    spacing: 8px;
+                    search := LineEdit {
+                        min-width: 160px;
+                        max-width: 280px;
+                        horizontal-stretch: 1;
+                        placeholder-text: "Search apps";
+                        accessible-label: "Search apps";
+                        edited(t) => { Ui.search(t); }
+                        accepted => { table.focus(); }
+                    }
+                    for c[i] in Ui.chips: Chip {
+                        y: (parent.height - self.height) / 2;
+                        label: c.label;
+                        count: c.count;
+                        active: Ui.chip == i;
+                        clicked => { Ui.select-chip(i); }
+                    }
+                    Rectangle { horizontal-stretch: 1; }
+                    Btn { text: Ui.check-label; has-icon: true; icon: MoltIcons.refresh; h: Theme.toolbar-button-height; enabled: Ui.check-enabled; clicked => { Ui.check(); } }
+                    Btn { text: Ui.update-label; kind: "primary"; has-icon: true; icon: MoltIcons.update; h: Theme.toolbar-button-height; enabled: Ui.update-enabled; clicked => { Ui.update(); } }
+                    if Ui.install-label != "": Btn { text: Ui.install-label; h: Theme.toolbar-button-height; clicked => { Ui.install(); } }
+                    Btn { has-icon: true; icon: MoltIcons.settings; kind: "ghost"; label: "Settings"; h: Theme.toolbar-button-height; clicked => { Prefs.open = true; } }
+                }
+            }
+            Rectangle { height: 1px; background: Theme.border; }
+
+            if Ui.banner != "": Rectangle {
+                height: Theme.banner-height;
+                background: Theme.role-subtle(Ui.banner-role);
+                accessible-role: text;
+                accessible-label: Ui.banner;
+                accessible-live-region: AccessibleLiveness.polite;
+                HorizontalLayout {
+                    padding-left: 16px;
+                    padding-right: 12px;
+                    spacing: 10px;
+                    Text { text: Ui.banner; color: Theme.text; vertical-alignment: center; horizontal-stretch: 1; overflow: elide; }
+                    if Ui.banner-action != "": Btn { text: Ui.banner-action; y: (parent.height - self.height) / 2; clicked => { Ui.banner-clicked(); } }
+                }
+            }
+
+            Rectangle { vertical-stretch: 1; visible: !settings-open; if activity-open: ActivityView {
+                x: Theme.sidebar-width + 1px;
+                z: 1;
+                width: parent.width - self.x;
+                covered: dialog-open || settings-open;
+            }
+            HorizontalLayout {
+                // ---- sidebar
+                Rectangle {
+                    width: Theme.sidebar-width;
+                    background: Theme.surface-sunken;
+                    accessible-role: groupbox;
+                    accessible-label: "Categories";
+                    VerticalLayout {
+                        padding: 8px;
+                        spacing: 2px;
+                        ScrollView {
+                            vertical-stretch: 1;
+                            VerticalLayout {
+                                alignment: start;
+                                spacing: 2px;
+                                for s[i] in Ui.scopes: VerticalLayout {
+                                    if i == 1: HorizontalLayout {
+                                        height: 32px;
+                                        padding-left: 12px;
+                                        GroupLabel { text: "CATEGORIES"; }
+                                    }
+                                    ScopeItem {
+                                        scope: s;
+                                        active: Ui.scope == i && !activity-open;
+                                        clicked => { Ui.select-scope(i); }
+                                        menu(x, y) => { show-category-menu(s.category, x, y); }
+                                    }
+                                }
+                                HorizontalLayout {
+                                    alignment: start;
+                                    Btn { text: "New category"; has-icon: true; icon: MoltIcons.plus; kind: "ghost"; clicked => { Ui.new-category(); } }
+                                }
+                            }
+                        }
+                        NavItem { label: "Activity"; problems: Activity.problems; active: activity-open; clicked => { Activity.show(); } }
+                        Rectangle { height: 4px; }
+                        Btn { text: "Add app"; has-icon: true; icon: MoltIcons.plus; h: Theme.toolbar-button-height; clicked => { Ui.add-app(); } }
+                    }
+                }
+                Rectangle { width: 1px; background: Theme.border; }
+
+                // ---- table
+                VerticalLayout {
+                    visible: !activity-open;
+                    horizontal-stretch: 1;
+                    if Ui.rows.length > 0: HorizontalLayout {
+                        height: Theme.header-height;
+                        padding-left: 44px;
+                        padding-right: 12px;
+                        SortCell { text: "App"; horizontal-stretch: 1; min-width: 120px; sorted: Ui.sort-column == 0; reversed: Ui.sort-reversed; clicked => { Ui.sort-by(0); table.focus(); } }
+                        if Cols.owner > 0: SortCell { text: "Owner"; width: Cols.owner; sorted: Ui.sort-column == 1; reversed: Ui.sort-reversed; clicked => { Ui.sort-by(1); table.focus(); } }
+                        HeaderCell { text: "Current"; width: Cols.version; }
+                        HeaderCell { text: "Available"; width: Cols.version; }
+                        if Cols.released > 0: SortCell { text: "Released"; width: Cols.released; sorted: Ui.sort-column == 3; reversed: Ui.sort-reversed; outdated: Ui.sort-outdated; clicked => { Ui.sort-by(3); table.focus(); } }
+                        SortCell { text: "Status"; width: Cols.status; sorted: Ui.sort-column == 2; reversed: Ui.sort-reversed; outdated: Ui.sort-outdated; outdated-text: "Sort outdated · Re-sort"; clicked => { Ui.sort-by(2); table.focus(); } }
+                        Rectangle { width: Cols.action; }
+                    }
+                    if Ui.rows.length > 0: Rectangle { height: 1px; background: Theme.border; }
+                    table := FocusScope {
+                        vertical-stretch: 1;
+                        accessible-role: list;
+                        accessible-label: "Apps, " + Ui.rows.length + " rows";
+                        function go(delta: int) {
+                            let row = Ui.move-cursor(delta);
+                            if row >= 0 { app-list.ensure-row-visible(row, ScrollBehavior.instant); }
+                        }
+                        key-pressed(e) => {
+                            if e.modifiers.alt && (e.text == Key.UpArrow || e.text == Key.DownArrow) {
+                                let row = Ui.nudge(e.text == Key.UpArrow ? -1 : 1);
+                                if row >= 0 { app-list.ensure-row-visible(row, ScrollBehavior.instant); }
+                                return accept;
+                            }
+                            if e.text == Key.UpArrow { self.go(-1); return accept; }
+                            if e.text == Key.DownArrow { self.go(1); return accept; }
+                            if e.text == Key.PageUp { self.go(-12); return accept; }
+                            if e.text == Key.PageDown { self.go(12); return accept; }
+                            if e.text == Key.Home { self.go(-100000); return accept; }
+                            if e.text == Key.End { self.go(100000); return accept; }
+                            if e.text == Key.Return {
+                                if e.modifiers.control { Ui.cursor-action(); } else { details-open = true; }
+                                return accept;
+                            }
+                            reject
+                        }
+                        app-list := ListView {
+                            for r[i] in Ui.rows: Rectangle {
+                                height: r.header ? Theme.group-header-height : Theme.row-height;
+                                property <length> below: Drag.y - self.absolute-position.y;
+                                property <bool> over: Drag.active && below >= 0 && below < self.height
+                                    && Drag.x >= app-list.absolute-position.x && Drag.x < app-list.absolute-position.x + app-list.width
+                                    && Drag.y >= app-list.absolute-position.y && Drag.y < app-list.absolute-position.y + app-list.height;
+                                // The nearer edge: above this row, or above the next one.
+                                property <int> gap: !over ? -1 : below < self.height / 2 ? i : i + 1;
+                                changed gap => {
+                                    if gap >= 0 {
+                                        Drag.row = i;
+                                        Drag.line = Ui.drag-over(gap);
+                                    } else if Drag.row == i {
+                                        Drag.row = -1;
+                                        Drag.line = -2;
+                                    }
+                                }
+                                if r.header: GroupView { group: r; clicked => { Ui.row-clicked(i, false); } }
+                                if !r.header: RowView {
+                                    app: r;
+                                    clicked(toggle) => { table.focus(); Ui.row-clicked(i, toggle); }
+                                    ticked => { Ui.row-ticked(i); }
+                                    action => { Ui.row-action(i); }
+                                    menu(x, y) => { if Ui.row-menu(i) { open-move-menu(x, y); } }
+                                    drag-started => { table.focus(); Ui.drag-started(i); }
+                                }
+                                if Drag.active && (Drag.line == i + 1 || (i == 0 && Drag.line == 0)): Rectangle {
+                                    y: Drag.line == i ? 0 : parent.height - 2px;
+                                    height: 2px;
+                                    background: Theme.accent;
+                                }
+                            }
+                        }
+                        if Ui.rows.length == 0: VerticalLayout {
+                            alignment: center;
+                            spacing: 12px;
+                            padding: 32px;
+                            Text { text: Ui.empty-title; color: Theme.text; font-size: Theme.font-title; font-weight: Theme.weight-semibold; horizontal-alignment: center; wrap: word-wrap; }
+                            Text { text: Ui.empty-body; color: Theme.text-secondary; horizontal-alignment: center; wrap: word-wrap; }
+                            HorizontalLayout {
+                                alignment: center;
+                                spacing: 8px;
+                                if Ui.first-run: Btn { text: "Import from git-updater…"; kind: "primary"; h: Theme.toolbar-button-height; clicked => { Ui.import(); } }
+                                if Ui.first-run: Btn { text: "Add app"; h: Theme.toolbar-button-height; clicked => { Ui.add-app(); } }
+                                if Ui.config-broken: Btn { text: "Try again"; kind: "primary"; h: Theme.toolbar-button-height; clicked => { Ui.reload-config(); } }
+                                if Ui.config-broken: Btn { text: "Restore last backup…"; h: Theme.toolbar-button-height; clicked => { Ui.restore-config(); } }
+                            }
+                        }
+                    }
+                }
+
+                if docked: Rectangle { width: 1px; background: Theme.border; }
+                if docked: Details { visible: !activity-open; width: Theme.details-width; close => { details-open = false; table.focus(); } move-menu(x, y) => { if Ui.move-menu(true) { open-move-menu(x, y); } } }
+            }
+
+            }
+
+            // ---- status bar
+            Rectangle { height: 1px; background: Theme.border; }
+            Rectangle {
+                height: Theme.statusbar-height;
+                background: Theme.surface-sunken;
+                accessible-role: groupbox;
+                accessible-label: "Status";
+                HorizontalLayout {
+                    padding-left: 12px;
+                    padding-right: 12px;
+                    spacing: 16px;
+                    Text { text: Ui.jobs; color: Theme.text-secondary; font-size: Theme.font-caption; vertical-alignment: center; }
+                    if Ui.can-cancel: Btn { kind: "link"; text: "Cancel all"; clicked => { Ui.cancel-all(); } }
+                    Rectangle { horizontal-stretch: 1; }
+                    Btn { kind: "link"; text: Ui.quota; label: Ui.quota + ". GitHub token"; clicked => { Ui.token(); } }
+                    Text { text: Ui.checked; color: Theme.text-secondary; font-size: Theme.font-caption; vertical-alignment: center; }
+                    Btn { kind: "link"; text: "About"; clicked => { Ui.about(); } }
+                }
+            }
+        }
+    }
+
+    if activity-open && !settings-open: ActivityBar { x: 0; y: 0; width: parent.width; height: Theme.toolbar-height; }
+
+    // Too narrow for both: the details lie over the table.
+    if details-open && Ui.detail.valid && !docked && !settings-open && !activity-open: Rectangle {
+        x: parent.width - self.width;
+        y: Theme.toolbar-height + 1px;
+        width: Theme.details-width + 1px;
+        height: parent.height - self.y - Theme.statusbar-height - 1px;
+        background: Theme.border;
+        drop-shadow-blur: Theme.shadow-sheet-blur;
+        drop-shadow-color: Theme.shadow;
+        TouchArea { }
+        Details { x: 1px; width: Theme.details-width; close => { details-open = false; table.focus(); } move-menu(x, y) => { if Ui.move-menu(true) { open-move-menu(x, y); } } }
+    }
+
+    if settings-open: SettingsView {
+        width: parent.width;
+        height: parent.height - Theme.statusbar-height - 1px;
+        y: 0;
+        covered: dialog-open;
+        import => { Ui.import(); }
+        new-category => { Ui.new-category(); }
+        category-menu(i, x, y) => { show-category-menu(i, x, y); }
+    }
+
+    // ---- toast: over Settings too, clear of the docked details pane
+    if Ui.toast != "": Rectangle {
+        x: parent.width - self.width - 16px - (docked && !settings-open && !activity-open ? Theme.details-width : 0px);
+        y: parent.height - self.height - Theme.statusbar-height - 17px;
+        width: Theme.toast-width;
+        height: toast-layout.preferred-height;
+        border-radius: Theme.radius-lg;
+        background: Theme.surface-raised;
+        border-width: 1px;
+        border-color: Theme.border;
+        drop-shadow-blur: Theme.shadow-toast-blur;
+        drop-shadow-offset-y: Theme.shadow-toast-y;
+        drop-shadow-color: Theme.shadow;
+        accessible-role: text;
+        accessible-label: Ui.toast;
+        accessible-live-region: AccessibleLiveness.polite;
+        TouchArea { }
+        toast-layout := HorizontalLayout {
+            padding: 12px;
+            padding-right: 8px;
+            spacing: 10px;
+            StatusIcon { family: Ui.toast-family; tint: Theme.role-color(Ui.toast-role); width: Theme.icon-md; height: Theme.icon-md; y: (parent.height - self.height) / 2; }
+            Text { min-width: 0px; text: Ui.toast; color: Theme.text; wrap: word-wrap; vertical-alignment: center; horizontal-stretch: 1; }
+            if Ui.toast-action != "": Btn { text: Ui.toast-action; y: (parent.height - self.height) / 2; clicked => { Ui.toast-clicked(); } }
+            Btn { has-icon: true; icon: MoltIcons.close; kind: "ghost"; label: "Dismiss"; y: (parent.height - self.height) / 2; clicked => { Ui.toast-closed(); } }
+        }
+    }
+
+    if Drag.active: Rectangle {
+        x: Drag.x + 12px;
+        y: Drag.y + 8px;
+        width: drag-text.preferred-width + 20px;
+        height: 26px;
+        border-radius: Theme.radius-md;
+        background: Theme.accent;
+        drag-text := Text { text: Ui.sort-column >= 0 && Drag.row >= 0 ? "Sort by Manual order to reorder" : Drag.label; color: Theme.text-on-accent; }
+    }
+
+    if dialog-open: Sheet { }
+}

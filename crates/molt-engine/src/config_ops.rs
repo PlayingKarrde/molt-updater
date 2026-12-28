@@ -961,7 +961,13 @@ impl<B: Bk> Inner<B> {
                         activity: None,
                     },
                 );
-                let _ = undo;
+                self.toast(
+                    ToastLevel::Success,
+                    ToastKind::Relocated {
+                        apps: changed.moved.iter().map(|m| m.key.clone()).collect(),
+                    },
+                    Some(ToastAction::Undo { undo }),
+                );
                 Ok(Ack::Relocated {
                     moves: changed.moved,
                 })
@@ -1244,13 +1250,20 @@ impl<B: Bk> Inner<B> {
                         })?;
                     let old_name = cfg.categories[i].name.clone();
                     if let Some(new_name) = &r {
+                        // Matched as everywhere else, before the old name is gone.
+                        let members: Vec<bool> = cfg
+                            .apps
+                            .iter()
+                            .map(|a| {
+                                a.category
+                                    .as_deref()
+                                    .and_then(|c| find_category(cfg, c))
+                                    .is_some_and(|c| c.name == old_name)
+                            })
+                            .collect();
                         cfg.categories[i].name = new_name.clone();
-                        for app in &mut cfg.apps {
-                            if app
-                                .category
-                                .as_deref()
-                                .is_some_and(|c| c.trim().eq_ignore_ascii_case(old_name.trim()))
-                            {
+                        for (app, member) in cfg.apps.iter_mut().zip(members) {
+                            if member {
                                 app.category = Some(new_name.clone());
                             }
                         }

@@ -291,10 +291,15 @@ impl<B: Bk> Inner<B> {
             op,
             apps: planned.len() as u32,
         });
-        let mut ids = Vec::new();
-        for (index, (key, op)) in planned.into_iter().enumerate() {
-            let ctx = self.register_job(&batch, index, key, op, kind);
-            ids.push(ctx.id);
+        // All of them before any starts: one that fails at once stops the others, which it
+        // can only do to those it can see.
+        let jobs: Vec<JobCtx> = planned
+            .into_iter()
+            .enumerate()
+            .map(|(index, (key, op))| self.register_job(&batch, index, key, op, kind))
+            .collect();
+        let ids = jobs.iter().map(|ctx| ctx.id).collect();
+        for ctx in jobs {
             let me = self.clone();
             tokio::spawn(async move {
                 let result = match kind {
@@ -423,16 +428,19 @@ impl<B: Bk> Inner<B> {
             job: ctx.id,
             result: result.clone(),
         });
-        self.activity(ActivityKind::Job {
-            operation: ctx.op,
-            result: result.clone(),
-        });
         let done = {
             let mut results = ctx
                 .batch
                 .results
                 .lock()
                 .unwrap_or_else(PoisonError::into_inner);
+            // A check of several apps gets one entry, when they are all done.
+            if result.is_news() && (ctx.op != Operation::Check || results.len() == 1) {
+                self.activity(ActivityKind::Job {
+                    operation: ctx.op,
+                    result: result.clone(),
+                });
+            }
             results[ctx.index] = Some(result);
             ctx.batch.remaining.fetch_sub(1, Ordering::AcqRel) == 1
         };
@@ -463,6 +471,17 @@ impl<B: Bk> Inner<B> {
             );
             self.activity(ActivityKind::RunStopped { error: stopped });
         }
+        let news: Vec<AppResult> = results.iter().filter(|r| r.is_news()).cloned().collect();
+        let dry = summary.counts.would_update + summary.counts.would_install > 0;
+        let logged =
+            !dry && (!news.is_empty() || batch.op == Operation::Check && results.len() > 1);
+        if logged && results.len() > 1 {
+            self.activity(ActivityKind::Batch {
+                operation: batch.op,
+                counts: summary.counts.clone(),
+                results: news,
+            });
+        }
         let choose: Vec<AppKey> = results
             .iter()
             .filter(|r| {
@@ -488,7 +507,7 @@ impl<B: Bk> Inner<B> {
                 op: batch.op,
                 counts: summary.counts.clone(),
             },
-            Some(ToastAction::ViewActivity {
+            logged.then_some(ToastAction::ViewActivity {
                 batch: Some(batch.id),
             }),
         );
